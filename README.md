@@ -1,4 +1,30 @@
-# Futterassi App, v22, flache Struktur
+# Futterassi App, v24, flache Struktur
+
+## Neu in v24
+
+**Einordnung statt Ausnahme-Warnung.** Jedes Rezept hat jetzt eine Einordnung zu den Gesundheitsvorgaben: Alltag, Mit Abstrichen oder Genuss. Kein Verbot, nur Sichtbarkeit. Auf der Katalogkarte steht bei Abstrichen und Genuss ein Abzeichen, darunter in einer Zeile, was abweicht (zum Beispiel `Weißmehl · Salz`). Im Rezept und im Wochenblatt steht dazu ein Kasten mit denselben Stichworten und, falls vorhanden, dem Umbau aus `leichter`. Alltag zeigt nichts. Zwei neue Filter im Katalog: Alltag und Genuss.
+
+Zwei neue optionale Felder in `rezepte.json`, am Rezept und im Feld `original`:
+
+    "einordnung": "alltag" | "abstriche" | "genuss",
+    "abweichungen": ["Weißmehl", "Salz"]
+
+Fehlt `einordnung`, leitet die App ab: `ausnahme: true` ergibt Genuss, die Tags `salzig` oder `verarbeitet` ergeben Abstriche, alles andere Alltag. Fehlt sie im Feld `original`, gilt die Originalfassung als Genuss. Die Originalfassung zeigt also immer ihre eigene Einordnung, unabhängig von der angepassten.
+
+Der Wochenwächter mahnt nicht mehr. Er nennt nur noch, welche Gerichte der Woche Genuss sind ("2 von 6 Gerichten"), ohne Obergrenze. Die Salz-Hinweise bleiben als Information stehen.
+
+Entfernt: Die Vorratsfach-Erkennung aus v23 (Stichwortsuche nach Chips, Schokolade, Nüssen) und alle Erwähnungen des Vorratsfachs in den Texten der App. Die Originalfassung kommt mit allen Zutaten auf die Liste, ohne Markierung.
+
+
+## Neu in v23
+
+**Originalfassung in der Woche.** Beim Einplanen lässt sich für Rezepte mit Feld `original` die Fassung wählen, im Einplanen-Blatt (Angepasst / Original) und danach in der geöffneten Mahlzeit über den Chip "Original". Die gewählte Fassung wandert in die ganze Woche: Wochenblatt, Zutaten der Woche, Nährwerte der Übersicht und Vorkoch-Rechnung nehmen für diese Mahlzeit die Zutaten, Schritte und Nährwerte des Ausgangsrezepts, umgerechnet über `original.portionen` (fehlt das Feld, gilt die Basis der angepassten Fassung). Angepasst und Original desselben Rezepts werden beim Vorkochen nicht zusammengerechnet.
+
+Im Kopiertext steht die Fassung hinter dem Namen: `Mo 21.09.: Chili-Cheese-Nachos mit Putenhack und Kidneybohnen (Original) x3`. Der Chat baut die Einkaufsliste dann aus `original.zutaten`. Vorkochen erscheint als `Meal Prep: Name (Original) x6`. Der Plan-Code zum Teilen und das Einlesen aus dem Chat verstehen den Zusatz, ältere Codes ohne ihn bleiben gültig.
+
+Die Originalfassung zählt in der Wochenübersicht als Genuss (siehe v24).
+
+Korrigiert: Die Ansicht Original rechnete die Portionen mit der Basis der angepassten Fassung. Bei Rezepten, in denen das Original für eine andere Portionszahl gilt, standen die Mengen dadurch falsch. Jetzt gilt `original.portionen`. Im Rezeptkopf steht außerdem der Originalname, wenn `original.name` gesetzt ist.
 
 ## Neu in v22
 
@@ -6,7 +32,7 @@ Rezepte mit dem Feld `original` bekommen im Rezept einen Umschalter **Angepasst 
 
 Umgeschaltet werden genau sechs Felder: `zutaten`, `schritte`, `kcal`, `protein`, `fett`, `quelle`. Tags, Status, Prep-Angaben, Zeit und Geräte bleiben stehen, die gelten nur für die angepasste Fassung. Nährwerte stehen jetzt auch im Rezept selbst, sonst wäre der Unterschied nicht sichtbar.
 
-Portionsrechner, Zutaten kopieren und Kochmodus beziehen sich auf die gerade angezeigte Fassung. Wochenplan, Vorkoch-Rechnung, Zutatenliste der Woche und Nährwertsummen nehmen immer die angepasste, unabhängig davon, was auf dem Bildschirm steht. Anpassen bearbeitet ebenfalls immer die angepasste Fassung und schaltet vorher zurück. Nach dem Kochen der Originalfassung fragt die App nicht nach der Ausbeute, weil `portionen_real` zur angepassten Fassung gehört.
+Portionsrechner, Zutaten kopieren und Kochmodus beziehen sich auf die gerade angezeigte Fassung. Wochenplan, Vorkoch-Rechnung, Zutatenliste der Woche und Nährwertsummen hängen seit v23 an der Fassung, die beim Einplanen gewählt wurde, nicht an dem, was gerade auf dem Bildschirm steht. Anpassen bearbeitet ebenfalls immer die angepasste Fassung und schaltet vorher zurück. Nach dem Kochen der Originalfassung fragt die App nicht nach der Ausbeute, weil `portionen_real` zur angepassten Fassung gehört.
 
 ## Neu in v21
 
@@ -133,12 +159,12 @@ Keine Unterordner. Alle Dateien liegen im selben Verzeichnis, App-Code und Manif
 
 ## Rezepte aktualisieren
 
-Neue `rezepte.json` aus dem Chat direkt im Root ersetzen. `CACHE_NAME` in `service-worker.js` bei jeder Aktualisierung um eins erhöhen, aktuell `futterassi-v22`.
+Neue `rezepte.json` aus dem Chat direkt im Root ersetzen. `CACHE_NAME` in `service-worker.js` bei jeder Aktualisierung um eins erhöhen, aktuell `futterassi-v24`.
 
 Der Service Worker holt die Rezeptdaten immer zuerst aus dem Netz, eine neue Datei kommt also ohne Versionssprung an, sobald die App online geöffnet wird. Der Versionssprung ist nur für Änderungen an HTML, CSS oder JS nötig.
 
 ## Offene Punkte
 
-- Die `rezepte.json` im Repo enthält 37 Rezepte, im Chat-Projekt liegen 49. Die neuere Datei muss noch hochgeladen werden.
+- Die `rezepte.json` im Repo muss nach jeder Chat-Sitzung mit neuen Rezepten ersetzt werden. Stand der Datei bei v24: 72 Rezepte.
 - Die Google-Schriften werden nicht mit gecacht. Beim ersten Start ohne Netz greift die Rückfallschrift des Systems, das Layout bleibt gleich.
 - Zwischen den Geräten wird nichts synchronisiert, das ist Absicht. Die Wochenplanung liegt in `localStorage` und gilt nur für das Gerät, auf dem sie eingegeben wurde.

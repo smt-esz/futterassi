@@ -82,7 +82,12 @@
     "gekocht_am": "2026-08-22",
     "urteil": "kommt wieder",
     "saison": null,
-    "kind_isst": false
+    "kind_isst": false,
+    "einordnung": "genuss",
+    "abweichungen": [
+      "verarbeitet (Ersatzprodukte)",
+      "Käse"
+    ]
   },
   {
     "id": "kritharaki",
@@ -1268,7 +1273,12 @@
     "status": "stamm",
     "gekocht_am": "2026-07",
     "urteil": "kommt wieder",
-    "saison": null
+    "saison": null,
+    "einordnung": "genuss",
+    "abweichungen": [
+      "Zucker",
+      "Schokolade"
+    ]
   },
   {
     "id": "flammkuchen",
@@ -1346,7 +1356,12 @@
     "status": "kandidat",
     "gekocht_am": null,
     "urteil": null,
-    "saison": null
+    "saison": null,
+    "einordnung": "genuss",
+    "abweichungen": [
+      "Schmand und saure Sahne (Fett)",
+      "Weißmehl"
+    ]
   },
   {
     "id": "halloumi",
@@ -1744,7 +1759,12 @@
     "status": "kandidat",
     "gekocht_am": null,
     "urteil": null,
-    "saison": null
+    "saison": null,
+    "einordnung": "genuss",
+    "abweichungen": [
+      "Gnocchi (Weißmehl)",
+      "Käse"
+    ]
   },
   {
     "id": "zucchinipuffer",
@@ -1926,7 +1946,13 @@
     "status": "kandidat",
     "gekocht_am": null,
     "urteil": null,
-    "saison": null
+    "saison": null,
+    "einordnung": "genuss",
+    "abweichungen": [
+      "Würstchen (verarbeitet)",
+      "Weißmehl",
+      "Ketchup und Senf"
+    ]
   },
   {
     "id": "joghurtbowl",
@@ -5904,7 +5930,12 @@
       "zucker": 6.3,
       "salz": 3.17,
       "quelle": "HelloFresh Rezept Nr. 6, Ravioli! Pastataschen mit Pilzfuellung in cremiger Champignonsosse, dazu Kaesebroesel"
-    }
+    },
+    "einordnung": "genuss",
+    "abweichungen": [
+      "Sahnesauce",
+      "Weißmehl (Ravioli)"
+    ]
   },
   {
     "id": "americanbowlhaehnchen",
@@ -6555,6 +6586,1832 @@
       "zucker": 19.9,
       "salz": 1.97,
       "quelle": "HelloFresh Rezept Nr. 12, Koettbullar! Schwedische Hackbaellchen mit Champignonrahmsosse und frischem Salat"
-    }
+    },
+    "einordnung": "genuss",
+    "abweichungen": [
+      "Sahnesauce",
+      "Preiselbeermarmelade (Zucker)"
+    ]
+  },
+  {
+    "id": "chilicheesenachos",
+    "name": "Chili-Cheese-Nachos mit Putenhack und Kidneybohnen",
+    "basis": 3,
+    "portionen_real": null,
+    "typ": "abendessen",
+    "favorit": false,
+    "rest": null,
+    "tags": [
+      "SÄTTIGUNG"
+    ],
+    "geraete": "Thermomix, Backofen mit Grillfunktion, Auflaufform, Backblech",
+    "zeit": "15 Min. aktiv, ca. 45 Min. gesamt",
+    "kcal": 500,
+    "protein": 25,
+    "zutaten": [
+      {
+        "menge": 60,
+        "einheit": "g",
+        "name": "Cheddar, in Stücken"
+      },
+      {
+        "menge": 75,
+        "einheit": "g",
+        "name": "Zwiebeln, halbiert"
+      },
+      {
+        "menge": 2,
+        "einheit": "Stück",
+        "name": "Knoblauchzehen"
+      },
+      {
+        "menge": 1,
+        "einheit": "EL",
+        "name": "Olivenöl"
+      },
+      {
+        "menge": 100,
+        "einheit": "g",
+        "name": "Putenhackfleisch"
+      },
+      {
+        "menge": 200,
+        "einheit": "g",
+        "name": "stückige Tomaten"
+      },
+      {
+        "menge": 1,
+        "einheit": "TL",
+        "name": "Tomatenmark"
+      },
+      {
+        "menge": 1,
+        "einheit": "Stück",
+        "name": "Lorbeerblatt, getrocknet"
+      },
+      {
+        "menge": null,
+        "einheit": "",
+        "name": "Kurkuma, gemahlen (1 Prise)"
+      },
+      {
+        "menge": null,
+        "einheit": "",
+        "name": "Paprika edelsüß (1 Prise)"
+      },
+      {
+        "menge": 1,
+        "einheit": "TL",
+        "name": "Oregano, getrocknet"
+      },
+      {
+        "menge": 1,
+        "einheit": "TL",
+        "name": "Kreuzkümmel, gemahlen"
+      },
+      {
+        "menge": null,
+        "einheit": "",
+        "name": "Nelkenpulver (1 Prise)"
+      },
+      {
+        "menge": 240,
+        "einheit": "g",
+        "name": "Kidneybohnen, abgetropft"
+      },
+      {
+        "menge": 1,
+        "einheit": "TL",
+        "name": "Backkakao, ungesüßt"
+      },
+      {
+        "menge": 2,
+        "einheit": "Stück",
+        "name": "Vollkorn-Tortillas (für die Chips)"
+      },
+      {
+        "menge": 1,
+        "einheit": "TL",
+        "name": "Olivenöl (für die Chips)"
+      },
+      {
+        "menge": 1,
+        "einheit": "Stück",
+        "name": "frische Jalapeño"
+      },
+      {
+        "menge": 1,
+        "einheit": "Stück",
+        "name": "Limette, Saft"
+      },
+      {
+        "menge": 1,
+        "einheit": "Stück",
+        "name": "Avocado (Guacamole)"
+      },
+      {
+        "menge": 100,
+        "einheit": "g",
+        "name": "Naturjoghurt"
+      },
+      {
+        "menge": 0.5,
+        "einheit": "Stück",
+        "name": "Gurke, in Sticks"
+      },
+      {
+        "menge": null,
+        "einheit": "",
+        "name": "Salz (höchstens 1 Prise, erst am Ende abschmecken)"
+      }
+    ],
+    "schritte": [
+      "Backofen auf 180 °C Umluft vorheizen. Tortillas in Dreiecke schneiden, mit 1 TL Öl vermengen, auf einem Blech 8 bis 10 Minuten knusprig backen, dabei einmal wenden. Danach Ofen auf Grillfunktion 200 °C stellen.",
+      "Cheddar in den Mixtopf geben, 10 Sek./Stufe 8 zerkleinern und umfüllen.",
+      "Zwiebeln und Knoblauch in den Mixtopf geben, 3 Sek./Stufe 5 zerkleinern, mit dem Spatel nach unten schieben.",
+      "1 EL Öl zugeben und 8 Min./120 °C/Sanftrührstufe dünsten.",
+      "Putenhack zugeben und 4 Min./120 °C/Linkslauf/Sanftrührstufe anbraten.",
+      "Tomaten, Tomatenmark, Lorbeerblatt, Kurkuma, Paprika, Oregano, Kreuzkümmel und Nelkenpulver in den Mixtopf geben, Gareinsatz einhängen, Kidneybohnen einwiegen und 10 Min./100 °C/Linkslauf/Sanftrührstufe kochen. Gareinsatz mit dem Spatel herausnehmen, Bohnen umfüllen.",
+      "Backkakao zugeben, 3 Min./100 °C/Linkslauf/Sanftrührstufe verrühren, Lorbeerblatt herausnehmen.",
+      "Bohnen zurück in den Mixtopf geben und mit dem Spatel unterheben. Mit Limettensaft (eine halbe Limette) abschmecken, Salz nur, wenn es wirklich fehlt.",
+      "Chili in eine Auflaufform füllen, die Tortilla-Chips darauf verteilen, Jalapeño-Ringe und Cheddar darüber geben und 3 bis 5 Minuten bei 200 °C unter dem Grill überbacken.",
+      "Avocado mit dem Saft der anderen Limettenhälfte zerdrücken. Nachos mit Guacamole, Joghurt und Gurkensticks servieren."
+    ],
+    "notiz": "Original hat 6 Portionen, hier auf 3 halbiert (2 Erwachsene, 1 Kind). Rinderhack durch Putenhack ersetzt, weil rotes Fleisch in den Gesundheitsvorgaben als Risikofaktor steht. Kidneybohnen von 100 auf 240 g pro 3 Portionen erhöht, damit Hülsenfrüchte der Hauptträger sind, dafür stückige Tomaten auf 200 g erhöht. Fertige Tortilla-Chips (Vorratsfach-Verbot) durch selbstgebackene Vollkorn-Chips ersetzt, Schokolade durch Backkakao, Zucker gestrichen. Cheddar von 100 auf 60 g pro 3 Portionen, Salz stark reduziert, Säure über Limette statt Salz. Jalapeños aus dem Glas durch frische ersetzt (weniger Salz). Thermomix-Zeiten und Stufen stammen aus dem Original und wurden für die halbe Menge nicht am Gerät geprüft. Nährwerte geschätzt aus der Zutatenliste, nicht exakt nachgerechnet.",
+    "quelle": "Thermomix-Rezeptplattform (App), Chili-Cheese-Nachos, Screenshots vom 20.09.2026, angepasst",
+    "notizen": "Nicht im Original und von mir ergänzt: Backen der Vollkorn-Chips (8 bis 10 Min. bei 180 °C Umluft, 1 TL Öl, Richtwert, im Blick behalten), Limettensaft, Guacamole-Menge, Joghurt statt Crème fraîche (das Original nennt Crème fraîche, Guacamole oder Salsa nur als Tipp), Gurkensticks. Geändert: Rinderhack 200 g auf Putenhack 100 g, Kidneybohnen 200 g auf 240 g, Cheddar 200 g auf 60 g, Salz 1 TL auf höchstens 1 Prise, Zucker 1 TL gestrichen, Zartbitterschokolade 15 g auf 1 TL Backkakao, Tortilla-Chips 200 g auf 2 Vollkorn-Tortillas, Jalapeño 50 g aus dem Glas auf 1 frische. Das Symbol bei den Rührstufen im Screenshot ist als Sanftrührstufe und Linkslauf gelesen, bitte am Gerät gegenprüfen.",
+    "ausnahme": false,
+    "leichter": null,
+    "varianten": "Fleischfrei: Putenhack durch 30 bis 35 g TVP (trocken) ersetzen, in heißem Wasser quellen lassen (Packungsangabe geht vor, Menge ist ein Richtwert und nicht getestet), ausdrücken und in Schritt 5 wie das Hack zugeben. Alternativ Veggie-Hack, der zählt laut Prüfliste als verarbeitet. Jalapeño nur auf die Erwachsenenportionen, die Sauce selbst ist ohne Chili. Person 1: keine Karotten, kein Kohl, beides nicht enthalten.",
+    "prep": {
+      "geeignet": false,
+      "haltbar_tage": null,
+      "aufwaermen": null,
+      "einfrierbar": false
+    },
+    "fett": 25,
+    "status": "kandidat",
+    "gekocht_am": null,
+    "urteil": null,
+    "saison": null,
+    "original": {
+      "name": "Chili-Cheese-Nachos",
+      "portionen": 6,
+      "zutaten": [
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "Cheddar, in Stücken"
+        },
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Zwiebeln, halbiert"
+        },
+        {
+          "menge": 3,
+          "einheit": "Stück",
+          "name": "Knoblauchzehen"
+        },
+        {
+          "menge": 40,
+          "einheit": "g",
+          "name": "Öl"
+        },
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "Rinderhackfleisch"
+        },
+        {
+          "menge": 160,
+          "einheit": "g",
+          "name": "stückige Tomaten"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Tomatenmark"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Zucker"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Salz"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stück",
+          "name": "Lorbeerblatt, getrocknet"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Kurkuma, gemahlen (1 Prise)"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Paprika edelsüß (1 Prise)"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Oregano, getrocknet"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Kreuzkümmel, gemahlen"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Nelkenpulver (1 Prise)"
+        },
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "Kidneybohnen, abgetropft"
+        },
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "Zartbitter-Schokolade (50 % Kakao)"
+        },
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "Tortilla-Chips"
+        },
+        {
+          "menge": 50,
+          "einheit": "g",
+          "name": "Jalapeño, konserviert, abgetropft"
+        }
+      ],
+      "schritte": [
+        "Cheddar in den Mixtopf geben, 10 Sek./Stufe 8 zerkleinern und umfüllen.",
+        "Zwiebeln und Knoblauch in den Mixtopf geben, 3 Sek./Stufe 5 zerkleinern, mit dem Spatel nach unten schieben.",
+        "Öl zugeben und 8 Min./120 °C/Sanftrührstufe dünsten.",
+        "Hackfleisch zugeben und 4 Min./120 °C/Linkslauf/Sanftrührstufe anbraten. In dieser Zeit den Backofen mit Grillfunktion auf 200 °C vorheizen.",
+        "Tomaten, Tomatenmark, Zucker, Salz, Lorbeerblatt, Kurkuma, Paprika, Oregano, Kreuzkümmel und Nelkenpulver in den Mixtopf geben, Gareinsatz einhängen, Kidneybohnen einwiegen und 10 Min./100 °C/Linkslauf/Sanftrührstufe kochen. Gareinsatz herausnehmen, Bohnen umfüllen.",
+        "Schokolade zugeben, 3 Min./100 °C/Linkslauf/Sanftrührstufe verrühren, Lorbeerblatt herausnehmen.",
+        "Bohnen zurück in den Mixtopf geben und unterheben. Chili in eine Auflaufform füllen, Tortilla-Chips darauf verteilen, Jalapeños auflegen, Käse darüberstreuen und 3 bis 5 Minuten bei 200 °C überbacken. Servieren."
+      ],
+      "tipp": "Dazu passen Crème fraîche, Guacamole oder eine würzige Tomatensalsa.",
+      "zeit": "15 Min. aktiv, 40 Min. gesamt",
+      "kcal": 500,
+      "protein": 20,
+      "fett": 32,
+      "kohlenhydrate": 31,
+      "zucker": 5,
+      "salz": 2.3,
+      "naehrwerte_hinweis": "Geschätzt aus der Zutatenliste, pro Portion bei 6 Portionen. Die Quelle nennt keine Nährwerte.",
+      "quelle": "Thermomix-Rezeptplattform (App), Chili-Cheese-Nachos, 6 Portionen, Bewertung 4,7 (622), Screenshots vom 20.09.2026",
+      "einordnung": "genuss",
+      "abweichungen": [
+        "Chips",
+        "Schokolade",
+        "Zucker",
+        "rotes Fleisch",
+        "viel Käse"
+      ]
+    },
+    "einordnung": "alltag",
+    "abweichungen": []
+  },
+  {
+    "id": "clubsandwich",
+    "name": "Club Sandwich mit Putenschnitzel, Ei und Joghurt-Limettencreme",
+    "basis": 3,
+    "portionen_real": null,
+    "typ": "abendessen",
+    "favorit": false,
+    "rest": null,
+    "tags": [
+      "High Protein"
+    ],
+    "geraete": "Thermomix mit Varoma, Pfanne oder Toaster",
+    "zeit": "30 Min. aktiv, 1 Std. gesamt",
+    "kcal": 485,
+    "protein": 37,
+    "fett": 17,
+    "zutaten": [
+      {
+        "menge": 110,
+        "einheit": "g",
+        "name": "Eisbergsalat, in Stücken"
+      },
+      {
+        "menge": 60,
+        "einheit": "g",
+        "name": "Naturjoghurt (statt Salatcreme)"
+      },
+      {
+        "menge": 0.5,
+        "einheit": "TL",
+        "name": "Limettenschale, unbehandelt, gerieben"
+      },
+      {
+        "menge": 1,
+        "einheit": "TL",
+        "name": "Limettensaft"
+      },
+      {
+        "menge": null,
+        "einheit": "",
+        "name": "Rauchpaprika (1 Prise)"
+      },
+      {
+        "menge": null,
+        "einheit": "",
+        "name": "Salz (1 Prise) und Pfeffer"
+      },
+      {
+        "menge": 3,
+        "einheit": "Stück",
+        "name": "Putenschnitzel (à ca. 80 g)"
+      },
+      {
+        "menge": null,
+        "einheit": "",
+        "name": "Paprika rosenscharf, zum Würzen"
+      },
+      {
+        "menge": 400,
+        "einheit": "g",
+        "name": "Wasser (für den Varoma)"
+      },
+      {
+        "menge": 3,
+        "einheit": "Stück",
+        "name": "Eier"
+      },
+      {
+        "menge": 9,
+        "einheit": "Scheiben",
+        "name": "Vollkorn-Sandwichtoast, getoastet"
+      },
+      {
+        "menge": 12,
+        "einheit": "Scheiben",
+        "name": "Salatgurke (ca. 2 mm)"
+      },
+      {
+        "menge": 3,
+        "einheit": "Scheiben",
+        "name": "Tomate (ca. 5 mm)"
+      },
+      {
+        "menge": 1,
+        "einheit": "Stück",
+        "name": "Avocado, in dünnen Scheiben"
+      }
+    ],
+    "schritte": [
+      "Eisbergsalat in den Mixtopf geben, 2 Sek./Stufe 4.5 zerkleinern und umfüllen.",
+      "Joghurt, Limettenschale, Limettensaft, Pfeffer, 1 Prise Salz und Rauchpaprika in einer Schüssel verrühren.",
+      "Putenschnitzel rundum mit Paprika, Pfeffer und wenig Salz würzen, im Varoma-Behälter verteilen und den Varoma schließen.",
+      "400 g Wasser in den Mixtopf geben, Gareinsatz einhängen, Eier hineingeben, Varoma aufsetzen und 15 Min./Varoma/Stufe 1 garen. In dieser Zeit den Toast toasten.",
+      "Gareinsatz mit dem Spatel herausnehmen, Eier kalt abschrecken, pellen und in Scheiben schneiden.",
+      "Untere Toastscheibe mit etwas Creme bestreichen, mit 4 Gurkenscheiben, Eisbergsalat, Putenschnitzel und Tomate belegen. Zweite Scheibe auflegen, wieder mit Creme bestreichen und mit Salat, Avocado und Ei belegen. Dritte Scheibe obenauf.",
+      "Mit einem Spieß oder Zahnstocher fixieren, diagonal halbieren und sofort servieren."
+    ],
+    "notiz": "Original hat 4 Portionen, hier auf 3 Sandwiches gerechnet (2 Erwachsene, 1 Kind, Kind isst ein halbes). Bacon gestrichen (verarbeitetes Fleisch, viel Salz), Salatcreme aus dem Glas durch Joghurtcreme ersetzt, Weißbrot-Toast durch Vollkorn-Toast. Das Fleisch ist Pute und bleibt drin. Nährwerte geschätzt, nicht exakt nachgerechnet.",
+    "quelle": "Thermomix-Rezeptplattform (App), Club Sandwich, Screenshots vom 20.09.2026, angepasst",
+    "notizen": "Nicht im Original und von mir ergänzt: Joghurtcreme mit Limettensaft und Rauchpaprika als Ersatz für Salatcreme und den Bacon-Geschmack, Menge der Creme (60 g statt 200 g Salatcreme, weil das Rezept nur etwa 60 g verbraucht und so kein Rest bleibt). Geändert: Bacon 8 Scheiben gestrichen, Salz stark reduziert, Weißbrot-Toast auf Vollkorn, Portionen von 4 auf 3 Sandwiches. Die Creme wird von Hand verrührt, nicht im Thermomix, weil 60 g dafür zu wenig sind.",
+    "ausnahme": false,
+    "leichter": null,
+    "varianten": "Fleischfrei: pro Sandwich eine Scheibe fester Tofu (ca. 80 g, gut abgetupft), mit Paprika würzen und in der Pfanne oder im OptiGrill bräunen, statt die Pute in den Varoma zu legen. Die Eier garen unverändert. Alternativ veganer Chicken-Ersatz, der zählt laut Prüfliste als verarbeitet. Person 1: keine Karotten, kein Kohl, beides nicht enthalten.",
+    "prep": {
+      "geeignet": false,
+      "haltbar_tage": null,
+      "aufwaermen": null,
+      "einfrierbar": false
+    },
+    "status": "kandidat",
+    "gekocht_am": null,
+    "urteil": null,
+    "saison": null,
+    "original": {
+      "name": "Club Sandwich",
+      "portionen": 4,
+      "zutaten": [
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Eisbergsalat, in Stücken"
+        },
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "Salatcreme"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Limettenschale, unbehandelt, gerieben"
+        },
+        {
+          "menge": 0.5,
+          "einheit": "TL",
+          "name": "Salz, plus etwas mehr zum Würzen"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Pfeffer (3 Prisen, plus etwas mehr zum Würzen)"
+        },
+        {
+          "menge": 4,
+          "einheit": "Stück",
+          "name": "Putenschnitzel (à ca. 80 g)"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Paprika rosenscharf, zum Würzen"
+        },
+        {
+          "menge": 400,
+          "einheit": "g",
+          "name": "Wasser, plus etwas mehr zum Abschrecken"
+        },
+        {
+          "menge": 4,
+          "einheit": "Stück",
+          "name": "Eier"
+        },
+        {
+          "menge": 8,
+          "einheit": "Scheiben",
+          "name": "Bacon"
+        },
+        {
+          "menge": 12,
+          "einheit": "Scheiben",
+          "name": "Sandwichtoast, getoastet"
+        },
+        {
+          "menge": 16,
+          "einheit": "Scheiben",
+          "name": "Salatgurke (ca. 2 mm)"
+        },
+        {
+          "menge": 4,
+          "einheit": "Scheiben",
+          "name": "Tomate (ca. 5 mm)"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stück",
+          "name": "Avocado, in dünnen Scheiben"
+        }
+      ],
+      "schritte": [
+        "Eisbergsalat in den Mixtopf geben, 2 Sek./Stufe 4.5 zerkleinern und umfüllen.",
+        "Salatcreme, Limettenschale, Salz und Pfeffer in den Mixtopf geben, 10 Sek./Stufe 3 verrühren und umfüllen.",
+        "Putenschnitzel rundum kräftig mit Salz, Pfeffer und Paprika würzen, im Varoma-Behälter verteilen und den Varoma schließen.",
+        "Wasser in den Mixtopf geben, Gareinsatz einhängen, Eier hineingeben, Varoma aufsetzen und 15 Min./Varoma/Stufe 1 garen. Währenddessen den Bacon ohne Fett in einer Pfanne knusprig braten und auf Küchenpapier abtropfen lassen.",
+        "Gareinsatz mit dem Spatel entnehmen, Eier kalt abschrecken, pellen und in Scheiben schneiden.",
+        "Eine Toastscheibe mit ½ EL Limettencreme bestreichen und mit 4 Gurkenscheiben, etwas Eisbergsalat, Putenschnitzel und einer Tomatenscheibe belegen. Zweite Scheibe auflegen, wieder mit ½ EL Creme bestreichen und mit Eisbergsalat, Avocado und Ei belegen. Mit einer dritten Scheibe abschließen.",
+        "Je zwei Baconstreifen auf einen Schaschlikspieß stecken und durch zwei gegenüberliegende Ecken des Sandwichs führen, um es zu fixieren. Drei weitere Sandwiches genauso bauen und sofort servieren."
+      ],
+      "tipp": "Die Putenschnitzel lassen sich horizontal halbieren, dann liegen sie gleichmäßiger auf dem Sandwich. Ein Rezept für den Sandwichtoast gibt es auf der Plattform.",
+      "zeit": "30 Min. aktiv, 1 Std. gesamt",
+      "kcal": 555,
+      "protein": 36,
+      "fett": 26,
+      "kohlenhydrate": 39,
+      "zucker": 5.8,
+      "salz": 2.9,
+      "naehrwerte_hinweis": "Geschätzt aus der Zutatenliste, pro Portion. Die Quelle nennt keine Nährwerte. Salatcreme nur anteilig gerechnet (das Rezept verbraucht etwa 60 g), Bacon als gebraten und abgetropft geschätzt.",
+      "quelle": "Thermomix-Rezeptplattform (App), Club Sandwich, 4 Portionen, Bewertung 4,6 (678), Screenshots vom 20.09.2026",
+      "einordnung": "genuss",
+      "abweichungen": [
+        "Bacon",
+        "Weißbrot",
+        "Salatcreme"
+      ]
+    },
+    "einordnung": "alltag",
+    "abweichungen": []
+  },
+  {
+    "id": "chickenkorma",
+    "name": "Chicken Korma mit Kichererbsen und Vollkornreis",
+    "basis": 4,
+    "portionen_real": null,
+    "typ": "abendessen",
+    "favorit": false,
+    "rest": null,
+    "tags": [
+      "High Protein",
+      "SÄTTIGUNG",
+      "SPORT"
+    ],
+    "geraete": "Thermomix TM7 mit Varoma, Reiskocher",
+    "zeit": "20 Min. aktiv, 45 Min. gesamt",
+    "kcal": 725,
+    "protein": 44,
+    "fett": 29,
+    "zutaten": [
+      {
+        "menge": 100,
+        "einheit": "g",
+        "name": "Cashewkerne"
+      },
+      {
+        "menge": 1,
+        "einheit": "Bund",
+        "name": "Koriander, abgezupft"
+      },
+      {
+        "menge": 2,
+        "einheit": "Stück",
+        "name": "Zwiebeln, halbiert"
+      },
+      {
+        "menge": 2,
+        "einheit": "Stück",
+        "name": "Knoblauchzehen"
+      },
+      {
+        "menge": 1,
+        "einheit": "Stück",
+        "name": "rote Chilischote, frisch, nach Wunsch entkernt"
+      },
+      {
+        "menge": 20,
+        "einheit": "g",
+        "name": "Ingwer, frisch, in dünnen Scheiben"
+      },
+      {
+        "menge": 1,
+        "einheit": "TL",
+        "name": "Kreuzkümmel, gemahlen"
+      },
+      {
+        "menge": 1,
+        "einheit": "TL",
+        "name": "Kurkuma"
+      },
+      {
+        "menge": 0.5,
+        "einheit": "TL",
+        "name": "Kardamom"
+      },
+      {
+        "menge": 1,
+        "einheit": "TL",
+        "name": "Koriander, gemahlen"
+      },
+      {
+        "menge": 40,
+        "einheit": "g",
+        "name": "Tomatenmark"
+      },
+      {
+        "menge": 1,
+        "einheit": "EL",
+        "name": "Olivenöl (statt Ghee)"
+      },
+      {
+        "menge": 150,
+        "einheit": "g",
+        "name": "Wasser"
+      },
+      {
+        "menge": 200,
+        "einheit": "g",
+        "name": "Kokosmilch"
+      },
+      {
+        "menge": 0.5,
+        "einheit": "TL",
+        "name": "Salz"
+      },
+      {
+        "menge": 450,
+        "einheit": "g",
+        "name": "Hähnchenbrust, in Würfeln (2 cm)"
+      },
+      {
+        "menge": 150,
+        "einheit": "g",
+        "name": "Erbsen, TK, aufgetaut"
+      },
+      {
+        "menge": 240,
+        "einheit": "g",
+        "name": "Kichererbsen, abgetropft"
+      },
+      {
+        "menge": 200,
+        "einheit": "g",
+        "name": "Vollkornreis, trocken (Beilage)"
+      }
+    ],
+    "schritte": [
+      "Cashewkerne in den Mixtopf geben, 3 Sek./Stufe 7 zerkleinern und umfüllen.",
+      "Korianderblätter in den Mixtopf geben, 3 Sek./Stufe 8 zerkleinern und umfüllen.",
+      "Zwiebeln, Knoblauch, Chili und Ingwer in den Mixtopf geben, 5 Sek./Stufe 5 zerkleinern und mit dem Spatel nach unten schieben.",
+      "Kreuzkümmel, Kurkuma, Kardamom, gemahlenen Koriander, Tomatenmark und Olivenöl zugeben und 4 Min./120 °C/Stufe 2 dünsten.",
+      "Wasser, Kokosmilch, die zerkleinerten Cashewkerne und Salz zugeben, Gareinsatz einhängen, Hähnchenwürfel einwiegen und 12 Min./Varoma/Stufe 1 garen. Gareinsatz mit dem Spatel herausnehmen. Den Reis parallel im Reiskocher garen.",
+      "Erbsen, Kichererbsen und Hähnchenwürfel in den Mixtopf geben und 7 Min./100 °C/Sanftrührstufe erhitzen. Abschmecken, mit dem zerkleinerten Koriander bestreuen und mit dem Reis servieren."
+    ],
+    "notiz": "Die Cashewkerne bleiben wie im Original. Ghee (30 g) durch 1 EL Olivenöl, Kokosmilch von 400 auf 200 g halbiert (gesättigte Fette), dafür Wasser unverändert. Hähnchen von 600 auf 450 g gesenkt, dafür 240 g Kichererbsen als Hülsenfrucht. Vollkornreis als Beilage ergänzt, deshalb steigen die Kohlenhydrate gegenüber dem Original. Nährwerte geschätzt, nicht exakt nachgerechnet.",
+    "quelle": "Thermomix-Rezeptplattform (App), Chicken Korma, Screenshots vom 20.09.2026, angepasst",
+    "notizen": "Nicht im Original und von mir ergänzt: Kichererbsen, Vollkornreis (das Original nennt Reis oder Naan nur als Servierhinweis). Geändert: Ghee auf Olivenöl, Kokosmilch 400 auf 200 g, Hähnchen 600 auf 450 g, Salz 1 TL auf ½ TL. Die Symbole bei der Rührstufe in Schritt 6 des Originals sind als Sanftrührstufe gelesen, bitte am Gerät gegenprüfen.",
+    "ausnahme": false,
+    "leichter": null,
+    "varianten": "Fleischfrei: Hähnchen weglassen und stattdessen 250 g festen Tofu (gewürfelt, gut abgetupft) oder weitere 240 g Kichererbsen nehmen. Beides nicht in den Gareinsatz, sondern erst mit den Erbsen in den Mixtopf. Schritt 4 dann ohne Gareinsatz mit 100 °C statt Varoma, Zeit beibehalten, nicht getestet. Chili nur für die Erwachsenen: in Schritt 2 weglassen und frisch obendrauf geben.",
+    "prep": {
+      "geeignet": true,
+      "haltbar_tage": 3,
+      "aufwaermen": "Pfanne oder Mikrowelle",
+      "einfrierbar": true
+    },
+    "status": "kandidat",
+    "gekocht_am": null,
+    "urteil": null,
+    "saison": null,
+    "original": {
+      "name": "Chicken Korma",
+      "portionen": 4,
+      "zutaten": [
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Cashewkerne"
+        },
+        {
+          "menge": 1,
+          "einheit": "Bund",
+          "name": "Koriander, abgezupft"
+        },
+        {
+          "menge": 2,
+          "einheit": "Stück",
+          "name": "Zwiebeln, halbiert"
+        },
+        {
+          "menge": 2,
+          "einheit": "Stück",
+          "name": "Knoblauchzehen"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stück",
+          "name": "rote Chilischote, frisch, nach Wunsch entkernt"
+        },
+        {
+          "menge": 20,
+          "einheit": "g",
+          "name": "Ingwer, frisch, in dünnen Scheiben"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Kreuzkümmel (Cumin), gemahlen"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Kurkuma"
+        },
+        {
+          "menge": 0.5,
+          "einheit": "TL",
+          "name": "Kardamom"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Koriander, gemahlen"
+        },
+        {
+          "menge": 40,
+          "einheit": "g",
+          "name": "Tomatenmark"
+        },
+        {
+          "menge": 30,
+          "einheit": "g",
+          "name": "Ghee (Alternative: 30 g Butterschmalz)"
+        },
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Wasser"
+        },
+        {
+          "menge": 400,
+          "einheit": "g",
+          "name": "Kokosmilch"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Salz"
+        },
+        {
+          "menge": 600,
+          "einheit": "g",
+          "name": "Hähnchenbrust, in Würfeln (2 cm)"
+        },
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Erbsen, TK, aufgetaut"
+        }
+      ],
+      "schritte": [
+        "Cashewkerne in den Mixtopf geben, 3 Sek./Stufe 7 zerkleinern und umfüllen.",
+        "Korianderblätter in den Mixtopf geben, 3 Sek./Stufe 8 zerkleinern und umfüllen.",
+        "Zwiebeln, Knoblauch, Chili und Ingwer in den Mixtopf geben, 5 Sek./Stufe 5 zerkleinern und mit dem Spatel nach unten schieben.",
+        "Kreuzkümmel, Kurkuma, Kardamom, gemahlenen Koriander, Tomatenmark und Ghee zugeben und 4 Min./120 °C/Stufe 2 dünsten.",
+        "Wasser, Kokosmilch, Salz und die zerkleinerten Cashewkerne zugeben, Gareinsatz einhängen, Hähnchenwürfel einwiegen und 12 Min./Varoma/Stufe 1 garen. Gareinsatz mit dem Spatel herausnehmen.",
+        "Erbsen und Hähnchenwürfel in den Mixtopf geben und 7 Min./100 °C/Sanftrührstufe erhitzen. Abschmecken, mit dem zerkleinerten Koriander bestreuen und z. B. mit Naan oder Reis servieren."
+      ],
+      "tipp": "Ein Korma ist ein reichhaltiges Gericht, das typischerweise mit Sahne, Joghurt oder Kokosmilch und gemahlenen Nüssen zubereitet wird. Ein Naan-Rezept gibt es auf der Plattform.",
+      "zeit": "20 Min. aktiv, 45 Min. gesamt",
+      "kcal": 630,
+      "protein": 44,
+      "fett": 40,
+      "kohlenhydrate": 22,
+      "zucker": 8.7,
+      "salz": 1.9,
+      "naehrwerte_hinweis": "Geschätzt aus der Zutatenliste, pro Portion. Die Quelle nennt keine Nährwerte. Ohne Beilage (Naan oder Reis stehen nicht in der Zutatenliste).",
+      "quelle": "Thermomix-Rezeptplattform (App), Chicken Korma, 4 Portionen, Bewertung 4,5 (2,1K), Screenshots vom 20.09.2026",
+      "einordnung": "abstriche",
+      "abweichungen": [
+        "Ghee",
+        "viel Kokosmilch"
+      ]
+    },
+    "einordnung": "alltag",
+    "abweichungen": []
+  },
+  {
+    "id": "reispfanneputezucchini",
+    "name": "Mediterrane Reispfanne mit Pute und Zucchini",
+    "basis": 4,
+    "portionen_real": null,
+    "typ": "abendessen",
+    "favorit": false,
+    "rest": null,
+    "tags": [
+      "High Protein",
+      "SÄTTIGUNG",
+      "LEBER"
+    ],
+    "geraete": "Thermomix TM7",
+    "zeit": "20 Min. aktiv, 1 Std. gesamt",
+    "kcal": 450,
+    "protein": 39,
+    "fett": 11,
+    "zutaten": [
+      {
+        "menge": 15,
+        "einheit": "g",
+        "name": "Olivenöl"
+      },
+      {
+        "menge": 20,
+        "einheit": "g",
+        "name": "Zwiebel, in Spalten"
+      },
+      {
+        "menge": 500,
+        "einheit": "g",
+        "name": "Putenschnitzel, in Würfeln (3 cm), trocken getupft"
+      },
+      {
+        "menge": 600,
+        "einheit": "g",
+        "name": "Wasser"
+      },
+      {
+        "menge": 300,
+        "einheit": "g",
+        "name": "Zucchini, in Würfeln (statt Möhren)"
+      },
+      {
+        "menge": 50,
+        "einheit": "g",
+        "name": "Tomatenmark"
+      },
+      {
+        "menge": 0.25,
+        "einheit": "TL",
+        "name": "Salz"
+      },
+      {
+        "menge": 0.5,
+        "einheit": "TL",
+        "name": "Pfeffer"
+      },
+      {
+        "menge": 1,
+        "einheit": "TL",
+        "name": "Thymian, getrocknet"
+      },
+      {
+        "menge": 1,
+        "einheit": "TL",
+        "name": "Oregano, getrocknet"
+      },
+      {
+        "menge": 1,
+        "einheit": "TL",
+        "name": "Gewürzpaste für Gemüsebrühe, gehäuft (Alternative: 1 Würfel Brühe, natriumreduziert)"
+      },
+      {
+        "menge": 200,
+        "einheit": "g",
+        "name": "Reis, parboiled (Garzeit 15 bis 20 Min.)"
+      },
+      {
+        "menge": 100,
+        "einheit": "g",
+        "name": "Paprika, gemischt, in Stücken"
+      },
+      {
+        "menge": 100,
+        "einheit": "g",
+        "name": "Cherrytomaten, halbiert"
+      },
+      {
+        "menge": 2,
+        "einheit": "EL",
+        "name": "Balsamico, hell"
+      },
+      {
+        "menge": 100,
+        "einheit": "g",
+        "name": "Feta, zerkrümelt"
+      },
+      {
+        "menge": 1,
+        "einheit": "EL",
+        "name": "Petersilie, gehackt"
+      }
+    ],
+    "schritte": [
+      "Öl und Zwiebel in den Mixtopf geben und 2 Min. 30 Sek./120 °C/Sanftrührstufe erhitzen.",
+      "250 g Putenwürfel zugeben, gleichmäßig im Mixtopf verteilen, Programm Anbraten starten und danach umfüllen.",
+      "Wasser, Tomatenmark, Salz, Pfeffer, Thymian, Oregano, Gewürzpaste und Reis in den Mixtopf geben, mit dem Spatel umrühren und 15 Min./100 °C/Linkslauf/Stufe 1 garen.",
+      "Paprika, Zucchini und die restlichen 250 g Putenwürfel zugeben, mit dem Spatel umrühren und 10 Min./100 °C/Linkslauf/Stufe 1 garen.",
+      "Cherrytomaten, das angebratene Fleisch und Balsamico zugeben, mit dem Spatel umrühren und 2 Min./100 °C/Linkslauf/Stufe 1 garen. In eine große Schüssel umfüllen, abschmecken, Feta und Petersilie darüberstreuen und heiß servieren."
+    ],
+    "notiz": "Möhren (150 g) durch Zucchini ersetzt, weil Person 1 keine Karotten mag, Paprika von 200 auf 100 g gesenkt (Profil: Paprika selten und klein), dafür Zucchini auf 300 g, die Zucchini kommen erst in Schritt 4 dazu, damit sie nicht zerkochen. Salz von 1 TL auf ¼ TL, Gewürzpaste halbiert, Feta von 200 auf 100 g: das Original ist mit Salz, Paste und Feta das salzlastigste dieser Gerichte. Der Reis bleibt parboiled, weil Vollkornreis in 15 Minuten nicht gar wird (nicht getestet). Nährwerte geschätzt, nicht exakt nachgerechnet.",
+    "quelle": "Thermomix-Rezeptplattform (App), Mediterrane Reispfanne mit Pute, Screenshots vom 20.09.2026, angepasst",
+    "notizen": "Geändert: Möhren 150 g auf Zucchini 300 g, Paprika 200 auf 100 g (Schritt 4 statt 3), Salz 1 TL auf ¼ TL, Gewürzpaste 2 geh. TL auf 1 geh. TL, Feta 200 auf 100 g, Öl 20 auf 15 g. Zwiebel steht im Original mit 20 g, so im Screenshot gelesen. Reis aufgewärmt: schnell abkühlen lassen und nicht lange aufheben, Haltbarkeit von 2 Tagen ist mein vorsichtiger Ansatz, bitte selbst prüfen. Feta erst beim Servieren darüber.",
+    "ausnahme": false,
+    "leichter": null,
+    "varianten": "Fleischfrei: Pute durch 300 g Räuchertofu (gewürfelt, in Schritt 2 wie die Pute anbraten) oder 400 g Kichererbsen (abgetropft, in Schritt 4 statt der zweiten Putenhälfte) ersetzen, nicht getestet. Person 2 mag Möhren: 150 g Möhren in Scheiben wie im Original in Schritt 3 mitgaren.",
+    "prep": {
+      "geeignet": true,
+      "haltbar_tage": 2,
+      "aufwaermen": "Pfanne mit einem Schuss Wasser",
+      "einfrierbar": false
+    },
+    "status": "kandidat",
+    "gekocht_am": null,
+    "urteil": null,
+    "saison": null,
+    "original": {
+      "name": "Mediterrane Reispfanne mit Pute",
+      "portionen": 4,
+      "zutaten": [
+        {
+          "menge": 20,
+          "einheit": "g",
+          "name": "Öl"
+        },
+        {
+          "menge": 20,
+          "einheit": "g",
+          "name": "Zwiebel, in Spalten"
+        },
+        {
+          "menge": 500,
+          "einheit": "g",
+          "name": "Putenschnitzel, in Würfeln (3 cm), trocken getupft"
+        },
+        {
+          "menge": 600,
+          "einheit": "g",
+          "name": "Wasser"
+        },
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Möhren, in Scheiben (5 mm)"
+        },
+        {
+          "menge": 50,
+          "einheit": "g",
+          "name": "Tomatenmark"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Salz"
+        },
+        {
+          "menge": 0.5,
+          "einheit": "TL",
+          "name": "Pfeffer"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Thymian, getrocknet"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Oregano, getrocknet"
+        },
+        {
+          "menge": 2,
+          "einheit": "TL",
+          "name": "Gewürzpaste für Gemüsebrühe, selbst gemacht, gehäuft (Alternative: 2 Würfel Gemüsebrühe für je 0,5 l)"
+        },
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "Reis, parboiled (Garzeit 15 bis 20 Min.)"
+        },
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "Paprika, gemischt, in Stücken"
+        },
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Cherrytomaten, halbiert"
+        },
+        {
+          "menge": 2,
+          "einheit": "EL",
+          "name": "Balsamico, hell"
+        },
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "Feta, zerkrümelt"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Petersilie, gehackt, zum Bestreuen"
+        }
+      ],
+      "schritte": [
+        "Öl und Zwiebel in den Mixtopf geben und 2 Min. 30 Sek./120 °C/Sanftrührstufe erhitzen.",
+        "250 g Putenwürfel zugeben, gleichmäßig im Mixtopf verteilen, Anbraten starten und danach umfüllen.",
+        "Wasser, Möhren, Tomatenmark, Salz, Pfeffer, Thymian, Oregano, Gewürzpaste und Reis in den Mixtopf geben, mit dem Spatel umrühren und 15 Min./100 °C/Linkslauf/Stufe 1 garen.",
+        "Paprika und weitere 250 g Putenwürfel zugeben, mit dem Spatel umrühren und 10 Min./100 °C/Linkslauf/Stufe 1 garen.",
+        "Tomaten, das angebratene Fleisch und Essig zugeben, mit dem Spatel umrühren und 2 Min./100 °C/Linkslauf/Stufe 1 garen. In eine große Schüssel umfüllen, abschmecken, mit Feta und Petersilie bestreuen und heiß servieren."
+      ],
+      "tipp": null,
+      "zeit": "20 Min. aktiv, 1 Std. gesamt",
+      "kcal": 540,
+      "protein": 43,
+      "fett": 18,
+      "kohlenhydrate": 51,
+      "zucker": 8.8,
+      "salz": 4.0,
+      "naehrwerte_hinweis": "Geschätzt aus der Zutatenliste, pro Portion. Die Quelle nennt keine Nährwerte. Die Gewürzpaste ist grob angesetzt (Salzanteil unbekannt), der Salzwert ist deshalb besonders unsicher.",
+      "quelle": "Thermomix-Rezeptplattform (App), Mediterrane Reispfanne mit Pute, 4 Portionen, nur TM7 und TM6, Bewertung 4,1 (4,7K), Screenshots vom 20.09.2026",
+      "einordnung": "abstriche",
+      "abweichungen": [
+        "Salz (Feta, Paste)"
+      ]
+    },
+    "einordnung": "alltag",
+    "abweichungen": []
+  },
+  {
+    "id": "halloumipitas",
+    "name": "Halloumi-Pitas mit Vollkorn und Melanzanicreme",
+    "basis": 3,
+    "portionen_real": null,
+    "typ": "abendessen",
+    "favorit": false,
+    "rest": null,
+    "tags": [
+      "vegetarisch",
+      "High Protein",
+      "SPORT",
+      "salzig"
+    ],
+    "geraete": "Thermomix mit Varoma, Backofen, Pfanne",
+    "zeit": "1 Std. 15 Min. aktiv, 1 Std. 45 Min. gesamt",
+    "kcal": 785,
+    "protein": 33,
+    "fett": 30,
+    "zutaten": [
+      {
+        "menge": 630,
+        "einheit": "g",
+        "name": "Wasser (130 g Teig, 500 g Varoma)"
+      },
+      {
+        "menge": 90,
+        "einheit": "g",
+        "name": "Milch"
+      },
+      {
+        "menge": 15,
+        "einheit": "g",
+        "name": "frische Germ (Hefe)"
+      },
+      {
+        "menge": 170,
+        "einheit": "g",
+        "name": "Weizenmehl, glatt, plus etwas zum Bemehlen"
+      },
+      {
+        "menge": 170,
+        "einheit": "g",
+        "name": "Weizenvollkornmehl"
+      },
+      {
+        "menge": 30,
+        "einheit": "g",
+        "name": "Olivenöl, plus 1 TL zum Braten"
+      },
+      {
+        "menge": 1.25,
+        "einheit": "TL",
+        "name": "Salz (Teig 1 TL, Creme ¼ TL, Gemüse 1 Prise)"
+      },
+      {
+        "menge": 2,
+        "einheit": "Stück",
+        "name": "Melanzani (à 250 bis 300 g)"
+      },
+      {
+        "menge": 300,
+        "einheit": "g",
+        "name": "Zucchini, in dünnen Scheiben (ca. 5 mm)"
+      },
+      {
+        "menge": 50,
+        "einheit": "g",
+        "name": "Champignons, in dünnen Scheiben (ca. 5 mm)"
+      },
+      {
+        "menge": null,
+        "einheit": "",
+        "name": "Pfeffer, frisch gemahlen (3 Prisen)"
+      },
+      {
+        "menge": 200,
+        "einheit": "g",
+        "name": "Halloumi, in 6 Scheiben geschnitten"
+      },
+      {
+        "menge": 2,
+        "einheit": "EL",
+        "name": "Petersilie, Blättchen abgezupft"
+      },
+      {
+        "menge": 2,
+        "einheit": "Stück",
+        "name": "Knoblauchzehen, halbiert"
+      },
+      {
+        "menge": 10,
+        "einheit": "g",
+        "name": "Frischkäse"
+      },
+      {
+        "menge": 1,
+        "einheit": "EL",
+        "name": "Zitronensaft"
+      },
+      {
+        "menge": 6,
+        "einheit": "Stück",
+        "name": "grüne Salatblätter"
+      }
+    ],
+    "schritte": [
+      "Backofen auf 200 °C Ober- und Unterhitze vorheizen, einen Rost mit Backpapier belegen.",
+      "130 g Wasser, Milch und Germ in den Mixtopf geben und 3 Min./37 °C/Stufe 2 erwärmen.",
+      "Beide Mehle, 15 g Olivenöl und 1 TL Salz zugeben und 10 Min. im Teigknetmodus kneten. Teig umfüllen und zugedeckt an einem warmen Ort 30 Minuten gehen lassen. Mixtopf spülen.",
+      "Die Haut der Melanzani rundherum mit einer Gabel einstechen, auf den Rost legen und 1 Stunde bei 200 °C backen.",
+      "Eine Schüssel auf den Mixtopfdeckel stellen. Zucchini und Champignons einwiegen, mit 1 Prise Salz, 1 Prise Pfeffer und 1 TL Öl mischen und im Varoma-Behälter und Einlegeboden verteilen.",
+      "500 g Wasser (ohne Salz) in den Mixtopf geben, Varoma aufsetzen und 15 Min./Varoma/Stufe 1 garen. Varoma zur Seite stellen, Mixtopf leeren.",
+      "Zwei Backbleche mit Backpapier belegen. Den Teig auf einer bemehlten Fläche in 6 Stücke teilen, zu Kugeln formen und zugedeckt 10 Minuten ruhen lassen.",
+      "Wenn die Melanzani fertig sind, herausnehmen und den Ofen auf 250 °C stellen. Melanzani kalt abschrecken und abkühlen lassen.",
+      "Teigkugeln mit eingeölten Händen zu Fladen drücken und nacheinander 6 bis 8 Minuten bei 250 °C backen. Währenddessen die Halloumischeiben mit 1 TL Öl in der Pfanne goldbraun braten.",
+      "Petersilie und Knoblauch in den Mixtopf geben, 3 Sek./Stufe 7 zerkleinern und nach unten schieben.",
+      "Melanzani häuten, das Fruchtfleisch grob schneiden. 10 g Öl, Frischkäse, Melanzani, Zitronensaft, ¼ TL Salz und 2 Prisen Pfeffer in den Mixtopf geben, 20 Sek./Stufe 4 zerkleinern, nach unten schieben.",
+      "Noch einmal 10 Sek./Stufe 4 mischen, abschmecken. Pitas halbieren und mit Melanzanipüree, Salatblatt, Gemüse und Halloumi füllen. Sofort servieren."
+    ],
+    "notiz": "Original hat 6 Stücke, hier als 3 Portionen zu je 2 Pitas geführt (meine Annahme, so bleiben die Mengen unverändert). Weißmehl zur Hälfte durch Vollkorn ersetzt, Zucker in der Hefe gestrichen, Salz von 3¼ auf 1¼ TL gesenkt (das Salz im Varoma-Wasser fällt ganz weg), Halloumi von 300 auf 200 g, die gelbe Paprika (100 g) ist durch 100 g mehr Zucchini ersetzt (Profil: Paprika selten). Trotzdem salzig, deshalb das Tag salzig: höchstens zwei salzlastige Gerichte pro Woche. Der Vollkornteig wird fester und geht evtl. weniger auf, nicht getestet. Nährwerte geschätzt, nicht exakt nachgerechnet.",
+    "quelle": "Thermomix-Rezeptplattform (App), Halloumi-Pitas mit Melanzanicreme, Screenshots vom 20.09.2026, angepasst",
+    "notizen": "Geändert: Weizenmehl 340 g auf 170 g Mehl plus 170 g Vollkorn, Zucker ¾ TL gestrichen, Salz 3¼ TL auf 1¼ TL, Halloumi 300 auf 200 g (dadurch dünnere Scheiben), gelbe Paprika 100 g gestrichen und Zucchini 200 auf 300 g, Öl 25 g plus 1 TL Braten. Im Original steht in Schritt 5 ohne Mengenangabe 1 EL Öl für das Gemüse, hier 1 TL.",
+    "ausnahme": false,
+    "leichter": null,
+    "varianten": "Wer die Salzlast der Woche schon hoch hat: Halloumi auf 150 g reduzieren. Person 1: keine Karotten, kein Kohl, beides nicht enthalten. Fürs Kind ein halbes Pita ohne Halloumi-Rand, dazu Gemüse separat.",
+    "prep": {
+      "geeignet": false,
+      "haltbar_tage": null,
+      "aufwaermen": null,
+      "einfrierbar": false
+    },
+    "status": "kandidat",
+    "gekocht_am": null,
+    "urteil": null,
+    "saison": null,
+    "original": {
+      "name": "Halloumi-Pitas mit Melanzanicreme",
+      "portionen": 3,
+      "zutaten": [
+        {
+          "menge": 630,
+          "einheit": "g",
+          "name": "Wasser"
+        },
+        {
+          "menge": 90,
+          "einheit": "g",
+          "name": "Milch"
+        },
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "frische Germ (Hefe)"
+        },
+        {
+          "menge": 0.75,
+          "einheit": "TL",
+          "name": "Zucker"
+        },
+        {
+          "menge": 340,
+          "einheit": "g",
+          "name": "Weizenmehl, glatt, plus etwas zum Bemehlen"
+        },
+        {
+          "menge": 25,
+          "einheit": "g",
+          "name": "Olivenöl, plus etwas mehr"
+        },
+        {
+          "menge": 3.25,
+          "einheit": "TL",
+          "name": "Salz"
+        },
+        {
+          "menge": 2,
+          "einheit": "Stück",
+          "name": "Melanzani (à 250 bis 300 g)"
+        },
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "Zucchini, in dünnen Scheiben (ca. 5 mm)"
+        },
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "gelbe Paprika, in dünnen Streifen (ca. 5 mm)"
+        },
+        {
+          "menge": 50,
+          "einheit": "g",
+          "name": "Champignons, frisch, in dünnen Scheiben (ca. 5 mm)"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Pfeffer, frisch gemahlen (3 Prisen)"
+        },
+        {
+          "menge": 300,
+          "einheit": "g",
+          "name": "Halloumi, in 6 Scheiben geschnitten"
+        },
+        {
+          "menge": 2,
+          "einheit": "EL",
+          "name": "Petersilie, Blättchen abgezupft"
+        },
+        {
+          "menge": 2,
+          "einheit": "Stück",
+          "name": "Knoblauchzehen, halbiert"
+        },
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "Frischkäse"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Zitronensaft"
+        },
+        {
+          "menge": 6,
+          "einheit": "Stück",
+          "name": "grüne Salatblätter"
+        }
+      ],
+      "schritte": [
+        "Backofen auf 200 °C Ober- und Unterhitze vorheizen, einen Rost mit Backpapier belegen.",
+        "130 g Wasser, Milch, Germ und Zucker in den Mixtopf geben und 3 Min./37 °C/Stufe 2 erwärmen.",
+        "Mehl, 15 g Olivenöl und 1½ TL Salz zugeben und 10 Min. im Teigknetmodus kneten. Teig umfüllen und zugedeckt an einem warmen Ort 30 Minuten gehen lassen. Mixtopf spülen.",
+        "Die Haut der Melanzani rundherum mit einer Gabel einstechen, auf den Rost legen und 1 Stunde bei 200 °C backen.",
+        "Eine Schüssel auf den Mixtopfdeckel stellen. Zucchini, Paprika und Champignons einwiegen, mit ¼ TL Salz, 1 Prise Pfeffer und 1 EL Öl mischen und im Varoma-Behälter und Einlegeboden verteilen.",
+        "500 g Wasser und 1 TL Salz in den Mixtopf geben, Varoma aufsetzen und 15 Min./Varoma/Stufe 1 garen. Varoma zur Seite stellen, Mixtopf leeren.",
+        "Zwei Backbleche mit Backpapier belegen. Den Teig auf einer bemehlten Fläche in 6 Stücke teilen, zu Kugeln formen und zugedeckt 10 Minuten ruhen lassen. Melanzani fertig backen.",
+        "Melanzani aus dem Ofen nehmen und den Ofen auf 250 °C stellen. Melanzani unter kaltem Wasser abschrecken und abkühlen lassen.",
+        "Teigkugeln mit eingeölten Händen zu Fladen drücken und nacheinander 6 bis 8 Minuten bei 250 °C backen. Währenddessen die Halloumischeiben in einer Pfanne mit etwas Öl goldbraun braten.",
+        "Petersilie und Knoblauch in den Mixtopf geben, 3 Sek./Stufe 7 zerkleinern und nach unten schieben.",
+        "Melanzani häuten, das Fruchtfleisch grob schneiden. 10 g Olivenöl, Frischkäse, Melanzani, Zitronensaft, ½ TL Salz und 2 Prisen Pfeffer in den Mixtopf geben, 20 Sek./Stufe 4 zerkleinern, nach unten schieben.",
+        "Noch einmal 10 Sek./Stufe 4 mischen, abschmecken. Pitas halbieren und mit Melanzanipüree, Salatblatt, gegartem Gemüse und gebratenem Halloumi füllen. Sofort servieren."
+      ],
+      "tipp": null,
+      "zeit": "1 Std. 15 Min. aktiv, 1 Std. 45 Min. gesamt",
+      "kcal": 925,
+      "protein": 39,
+      "fett": 40,
+      "kohlenhydrate": 97,
+      "zucker": 14.2,
+      "salz": 7.3,
+      "naehrwerte_hinweis": "Geschätzt aus der Zutatenliste, pro Portion. Die Quelle nennt keine Nährwerte. Pro Portion sind 2 Pitas (6 Stücke insgesamt = 3 Portionen, meine Annahme). Halloumi-Braten mit etwa 10 g Öl angesetzt.",
+      "quelle": "Thermomix-Rezeptplattform (App), Halloumi-Pitas mit Melanzanicreme, 6 Stücke, Bewertung 4,6 (453), Screenshots vom 20.09.2026",
+      "einordnung": "genuss",
+      "abweichungen": [
+        "Halloumi 300 g (Salz)",
+        "Weißmehl",
+        "Zucker",
+        "viel Salz"
+      ]
+    },
+    "einordnung": "abstriche",
+    "abweichungen": [
+      "Halloumi (Salz)",
+      "Weißmehl zur Hälfte"
+    ]
+  },
+  {
+    "id": "spinatschnecke",
+    "name": "Spinat-Frischkäse-Schnecke mit Quark",
+    "basis": 4,
+    "portionen_real": null,
+    "typ": "abendessen",
+    "favorit": false,
+    "rest": null,
+    "tags": [
+      "vegetarisch",
+      "Ausnahme",
+      "verarbeitet",
+      "salzig"
+    ],
+    "geraete": "Thermomix, Backofen, Backblech",
+    "zeit": "25 Min. aktiv, 50 Min. gesamt",
+    "kcal": 780,
+    "protein": 24,
+    "fett": 50,
+    "zutaten": [
+      {
+        "menge": 50,
+        "einheit": "g",
+        "name": "Parmesan, in Stücken"
+      },
+      {
+        "menge": 50,
+        "einheit": "g",
+        "name": "Gouda, in Stücken"
+      },
+      {
+        "menge": 2,
+        "einheit": "Stück",
+        "name": "Knoblauchzehen"
+      },
+      {
+        "menge": 300,
+        "einheit": "g",
+        "name": "Spinat, gehackt, TK, aufgetaut und gut ausgedrückt (dafür ca. 600 g TK-Spinat)"
+      },
+      {
+        "menge": 100,
+        "einheit": "g",
+        "name": "Kräuterfrischkäse"
+      },
+      {
+        "menge": 100,
+        "einheit": "g",
+        "name": "Magerquark (ersetzt die Hälfte des Frischkäses)"
+      },
+      {
+        "menge": 0.5,
+        "einheit": "TL",
+        "name": "Salz"
+      },
+      {
+        "menge": 1,
+        "einheit": "TL",
+        "name": "Pfeffer"
+      },
+      {
+        "menge": 0.5,
+        "einheit": "TL",
+        "name": "Muskat"
+      },
+      {
+        "menge": 2,
+        "einheit": "Stück",
+        "name": "Blätterteig aus dem Kühlregal (je 1 Platte, ca. 24 x 40 cm, 270 g)"
+      },
+      {
+        "menge": null,
+        "einheit": "",
+        "name": "Mehl, zum Bearbeiten"
+      },
+      {
+        "menge": 1,
+        "einheit": "Stück",
+        "name": "Ei, verquirlt (zum Bestreichen)"
+      }
+    ],
+    "schritte": [
+      "Parmesan, Gouda und Knoblauch in den Mixtopf geben, 5 Sek./Stufe 10 zerkleinern und die Hälfte davon umfüllen.",
+      "Spinat, Frischkäse, Quark, Salz, Pfeffer und Muskat in den Mixtopf geben und 10 Sek./Stufe 2 vermischen.",
+      "Backofen auf 220 °C vorheizen, ein Backblech mit Backpapier belegen.",
+      "Die beiden Blätterteigplatten mit den kurzen Seiten überlappend auf eine bemehlte Fläche legen und über die Nahtstelle rollen, damit sie verbunden sind. Die Platte dünn mit Ei bestreichen, dann mit der Spinatmischung bestreichen. Die kurze Seite in etwa 15 Streifen zu je 3 cm teilen. Einen Streifen zur Schnecke aufrollen und in die Mitte des Blechs setzen, die übrigen Streifen mit der Füllung nach innen locker darum wickeln. Mit dem restlichen Käse bestreuen, 20 bis 25 Minuten bei 220 °C backen und sofort servieren."
+    ],
+    "notiz": "Blätterteig ist ein stark verarbeitetes Produkt und Weißmehl, deshalb bleibt das Gericht Ausnahme (höchstens eins pro Woche). Umgebaut ist nur die Füllung: Käse von 150 auf 100 g, Kräuterfrischkäse zur Hälfte durch Magerquark, Salz halbiert. Das bringt wenig, weil der Teig das meiste Fett trägt, siehe leichter. Nährwerte geschätzt, nicht exakt nachgerechnet.",
+    "quelle": "Thermomix-Rezeptplattform (App), Spinat-Frischkäse-Schnecke, Screenshots vom 20.09.2026, angepasst",
+    "notizen": "Geändert: Parmesan 75 auf 50 g, Gouda 75 auf 50 g, Kräuterfrischkäse 150 auf 100 g plus 100 g Magerquark, Salz 1 TL auf ½ TL. Von mir ergänzt: Quark. Die vier Original-Schritte sind in Schritt 4 zusammengefasst wie in der Quelle. Ei: 1 Stück, verquirlt, laut Leonart (im Screenshot abgeschnitten).",
+    "ausnahme": true,
+    "leichter": "Die Füllung ist oben schon leichter gebaut, der Blätterteig bleibt aber das Problem. Noch leichter geht es nur über einen anderen Teig (z. B. Quark-Öl-Teig mit Vollkorn), das wäre ein neues Rezept und ist nicht getestet. Kleiner Hebel: Käse auf dem Blech ganz weglassen und nur in der Füllung nutzen.",
+    "varianten": null,
+    "prep": {
+      "geeignet": false,
+      "haltbar_tage": null,
+      "aufwaermen": null,
+      "einfrierbar": false
+    },
+    "status": "kandidat",
+    "gekocht_am": null,
+    "urteil": null,
+    "saison": null,
+    "original": {
+      "name": "Spinat-Frischkäse-Schnecke",
+      "portionen": 4,
+      "zutaten": [
+        {
+          "menge": 75,
+          "einheit": "g",
+          "name": "Parmesan, in Stücken"
+        },
+        {
+          "menge": 75,
+          "einheit": "g",
+          "name": "Gouda, in Stücken"
+        },
+        {
+          "menge": 2,
+          "einheit": "Stück",
+          "name": "Knoblauchzehen"
+        },
+        {
+          "menge": 300,
+          "einheit": "g",
+          "name": "Spinat, gehackt, TK, aufgetaut und gut ausgedrückt"
+        },
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Kräuterfrischkäse"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Salz"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Pfeffer"
+        },
+        {
+          "menge": 0.5,
+          "einheit": "TL",
+          "name": "Muskat"
+        },
+        {
+          "menge": 2,
+          "einheit": "Stück",
+          "name": "Blätterteig aus dem Kühlregal (je 1 Platte, ca. 24 x 40 cm, 270 g)"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Mehl, zum Bearbeiten"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stück",
+          "name": "Ei, verquirlt"
+        }
+      ],
+      "schritte": [
+        "Parmesan, Gouda und Knoblauch in den Mixtopf geben, 5 Sek./Stufe 10 zerkleinern und die Hälfte davon umfüllen.",
+        "Spinat, Frischkäse, Salz, Pfeffer und Muskat in den Mixtopf geben und 10 Sek./Stufe 2 vermischen.",
+        "Backofen auf 220 °C vorheizen, ein Backblech mit Backpapier belegen.",
+        "Die beiden Blätterteigplatten mit den kurzen Seiten überlappend auf eine bemehlte Fläche legen und mit dem Nudelholz über die Nahtstelle rollen. Die Platte dünn mit Ei bestreichen, dann mit der Frischkäse-Spinat-Mischung bestreichen. Die kurze Seite in etwa 15 Streifen zu je 3 cm teilen. Einen Streifen wie eine Schnecke aufrollen und in die Mitte des Blechs setzen, die restlichen Streifen mit der Füllung nach innen locker darum wickeln, bis eine große Schnecke entsteht. Mit dem restlichen zerkleinerten Käse bestreuen, 20 bis 25 Minuten bei 220 °C backen und sofort servieren."
+      ],
+      "tipp": "Für 300 g aufgetauten, ausgedrückten Spinat braucht man etwa 600 g TK-Spinat.",
+      "zeit": "25 Min. aktiv, 50 Min. gesamt",
+      "kcal": 840,
+      "protein": 25,
+      "fett": 56,
+      "kohlenhydrate": 53,
+      "zucker": 3.6,
+      "salz": 4.1,
+      "naehrwerte_hinweis": "Geschätzt aus der Zutatenliste, pro Portion. Die Quelle nennt keine Nährwerte. Pro Portion sind 3 Stücke (12 Stücke = 4 Portionen, meine Annahme).",
+      "quelle": "Thermomix-Rezeptplattform (App), Spinat-Frischkäse-Schnecke, 12 Stücke, TM7/TM6/TM5/TM31, Bewertung 4,3 (271), Screenshots vom 20.09.2026",
+      "einordnung": "genuss",
+      "abweichungen": [
+        "Blätterteig",
+        "viel Käse",
+        "Salz"
+      ]
+    },
+    "einordnung": "genuss",
+    "abweichungen": [
+      "Blätterteig",
+      "viel Käse",
+      "Salz"
+    ]
+  },
+  {
+    "id": "austernpilzschawarma",
+    "name": "Veganes Austernpilz-Schawarma mit Kichererbsen",
+    "basis": 4,
+    "portionen_real": null,
+    "typ": "abendessen",
+    "favorit": false,
+    "rest": null,
+    "tags": [
+      "vegan",
+      "vegetarisch",
+      "SÄTTIGUNG",
+      "LEBER",
+      "SOJA-CHECK"
+    ],
+    "geraete": "Thermomix TM7, Backofen, Backblech",
+    "zeit": "35 Min. aktiv, 45 Min. gesamt",
+    "kcal": 475,
+    "protein": 18,
+    "fett": 19,
+    "zutaten": [
+      {
+        "menge": 1,
+        "einheit": "TL",
+        "name": "Paprika, geräuchert, gemahlen (Marinade)"
+      },
+      {
+        "menge": 1,
+        "einheit": "TL",
+        "name": "Knoblauch, granuliert (Marinade)"
+      },
+      {
+        "menge": 1,
+        "einheit": "TL",
+        "name": "Kreuzkümmel, gemahlen (Marinade)"
+      },
+      {
+        "menge": 1,
+        "einheit": "TL",
+        "name": "Koriander, gemahlen (Marinade)"
+      },
+      {
+        "menge": 1,
+        "einheit": "TL",
+        "name": "Zwiebelpulver (Marinade)"
+      },
+      {
+        "menge": 0.5,
+        "einheit": "TL",
+        "name": "Zimt (Marinade)"
+      },
+      {
+        "menge": 1,
+        "einheit": "TL",
+        "name": "Paprika, süß (Marinade)"
+      },
+      {
+        "menge": 0.5,
+        "einheit": "TL",
+        "name": "Ingwer, gemahlen (Marinade)"
+      },
+      {
+        "menge": 0.5,
+        "einheit": "TL",
+        "name": "Salz (Marinade)"
+      },
+      {
+        "menge": 0.5,
+        "einheit": "TL",
+        "name": "Pfeffer (Marinade)"
+      },
+      {
+        "menge": 20,
+        "einheit": "g",
+        "name": "Harissa-Paste (Marinade)"
+      },
+      {
+        "menge": 35,
+        "einheit": "g",
+        "name": "pflanzliches Öl (Marinade)"
+      },
+      {
+        "menge": 0.5,
+        "einheit": "Stück",
+        "name": "Zitrone (10 g Saft, 5 g Schale dünn abgerieben)"
+      },
+      {
+        "menge": 400,
+        "einheit": "g",
+        "name": "Austernpilze, frisch"
+      },
+      {
+        "menge": 240,
+        "einheit": "g",
+        "name": "Kichererbsen, abgetropft (ergänzt)"
+      },
+      {
+        "menge": 1,
+        "einheit": "Stück",
+        "name": "Knoblauchzehe (Sauce)"
+      },
+      {
+        "menge": 5,
+        "einheit": "g",
+        "name": "Petersilie, frisch, abgezupft (Sauce)"
+      },
+      {
+        "menge": 5,
+        "einheit": "g",
+        "name": "Minze, frisch, abgezupft (Sauce)"
+      },
+      {
+        "menge": 150,
+        "einheit": "g",
+        "name": "Soja-Joghurtalternative, natur, ungesüßt (Sauce)"
+      },
+      {
+        "menge": 10,
+        "einheit": "g",
+        "name": "Tahin (Sauce)"
+      },
+      {
+        "menge": 5,
+        "einheit": "g",
+        "name": "pflanzliches Öl (Sauce)"
+      },
+      {
+        "menge": 0.25,
+        "einheit": "TL",
+        "name": "Salz (Sauce)"
+      },
+      {
+        "menge": 50,
+        "einheit": "g",
+        "name": "rote Zwiebel, halbiert"
+      },
+      {
+        "menge": 130,
+        "einheit": "g",
+        "name": "Gurke, entkernt, in Stücken (2 bis 3 cm)"
+      },
+      {
+        "menge": 130,
+        "einheit": "g",
+        "name": "Eisbergsalat, in Stücken (8 bis 10 cm)"
+      },
+      {
+        "menge": 4,
+        "einheit": "Stück",
+        "name": "Vollkorn-Tortillas, groß (Ø 30 cm)"
+      }
+    ],
+    "schritte": [
+      "Backofen auf 220 °C vorheizen, ein Backblech mit Backpapier belegen.",
+      "Alle Gewürze der Marinade, Harissa, Öl, Zitronensaft und Zitronenschale in den Mixtopf geben, 6 Sek./Stufe 4 verrühren und in eine Schüssel umfüllen.",
+      "Austernpilze vierteln und in Streifen schneiden. Mit den abgetropften Kichererbsen in die Marinade geben, vermischen, auf das Blech geben und etwa 15 Minuten bei 220 °C backen. In dieser Zeit den Mixtopf spülen.",
+      "Für die Sauce Knoblauch, Petersilie und Minze in den Mixtopf geben, 5 Sek./Stufe 8 zerkleinern und nach unten schieben.",
+      "Soja-Joghurt, Tahin, Öl, Zitronensaft und Salz zugeben, 5 Sek./Stufe 3 verrühren, umfüllen und den Mixtopf spülen.",
+      "Zwiebel, Gurke und Salat in den Mixtopf geben und 2 Sek./Stufe 4.5 zerkleinern.",
+      "Tortillas 2 bis 3 Minuten im Ofen bei 220 °C erwärmen. Mit Pilzen und Kichererbsen, Gemüse und Sauce füllen und aufrollen (Zusammenbau von mir ergänzt, im Original nicht zu sehen)."
+    ],
+    "notiz": "Vegan im Original, deshalb kein Fleisch-Ersatz nötig. Ahornsirup (40 g in der Marinade, 5 g in der Sauce) gestrichen: kein zugesetzter Zucker im Abendessen. Salz halbiert, Weizen- auf Vollkorn-Tortillas, rote Paprika (100 g) durch 50 g mehr Gurke ersetzt (Profil: Paprika selten). Die Marinade hat ohne Sirup weniger Karamell, nicht getestet. Eiweiß im Original niedrig (Pilze tragen kaum Protein), deshalb 240 g Kichererbsen auf dem Blech mitgebacken, das ist ungetestet. Der Soja-Joghurt bleibt, deshalb SOJA-CHECK. Nährwerte geschätzt, nicht exakt nachgerechnet.",
+    "quelle": "Thermomix-Rezeptplattform (App), Veganes Austernpilz-Schawarma, Screenshots vom 20.09.2026, angepasst",
+    "notizen": "Mengen laut Leonart ergänzt: Harissa-Paste 20 g, Öl der Marinade 35 g. Die halbe Zitrone (10 g Saft, 5 g Schale) gilt für das ganze Rezept, das Original teilt sie nicht auf Marinade und Sauce auf, ich rechne mit etwa je 5 g Saft. Schritt 7 ist der letzte, sein Satzende ist im Screenshot abgeschnitten, der Zusammenbau der Wraps ist von mir ergänzt. Von mir ergänzt außerdem: Kichererbsen. Geändert: Ahornsirup 40 g und 5 g gestrichen, Salz 1 TL auf ½ TL (Marinade) und ½ TL auf ¼ TL (Sauce), Weizentortillas auf Vollkorn, rote Paprika 100 g gestrichen und Gurke 80 auf 130 g.",
+    "ausnahme": false,
+    "leichter": null,
+    "varianten": "Person 1: keine Karotten, kein Kohl, beides nicht enthalten. Fürs Kind Zwiebel im Gemüse weglassen und die Sauce separat zum Dippen geben.",
+    "prep": {
+      "geeignet": false,
+      "haltbar_tage": null,
+      "aufwaermen": null,
+      "einfrierbar": false
+    },
+    "status": "kandidat",
+    "gekocht_am": null,
+    "urteil": null,
+    "saison": null,
+    "original": {
+      "name": "Veganes Austernpilz-Schawarma",
+      "portionen": 4,
+      "zutaten": [
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Paprika, geräuchert, gemahlen (Marinade)"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Knoblauch, granuliert (Marinade)"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Kreuzkümmel, gemahlen (Marinade)"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Koriander, gemahlen (Marinade)"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Zwiebelpulver (Marinade)"
+        },
+        {
+          "menge": 0.5,
+          "einheit": "TL",
+          "name": "Zimt (Marinade)"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Paprika, süß (Marinade)"
+        },
+        {
+          "menge": 0.5,
+          "einheit": "TL",
+          "name": "Ingwer, gemahlen (Marinade)"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Salz (Marinade)"
+        },
+        {
+          "menge": 0.5,
+          "einheit": "TL",
+          "name": "Pfeffer (Marinade)"
+        },
+        {
+          "menge": 20,
+          "einheit": "g",
+          "name": "Harissa-Paste (Marinade)"
+        },
+        {
+          "menge": 35,
+          "einheit": "g",
+          "name": "pflanzliches Öl (Marinade)"
+        },
+        {
+          "menge": 0.5,
+          "einheit": "Stück",
+          "name": "Zitrone (10 g Saft, 5 g Schale dünn abgerieben)"
+        },
+        {
+          "menge": 40,
+          "einheit": "g",
+          "name": "Ahornsirup (Marinade)"
+        },
+        {
+          "menge": 400,
+          "einheit": "g",
+          "name": "Austernpilze, frisch"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stück",
+          "name": "Knoblauchzehe (Sauce)"
+        },
+        {
+          "menge": 5,
+          "einheit": "g",
+          "name": "Petersilie, frisch, abgezupft (Sauce)"
+        },
+        {
+          "menge": 5,
+          "einheit": "g",
+          "name": "Minze, frisch, abgezupft (Sauce)"
+        },
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Soja-Joghurtalternative, natur (Sauce)"
+        },
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "Tahini (Sauce)"
+        },
+        {
+          "menge": 5,
+          "einheit": "g",
+          "name": "Ahornsirup (Sauce)"
+        },
+        {
+          "menge": 5,
+          "einheit": "g",
+          "name": "pflanzliches Öl (Sauce)"
+        },
+        {
+          "menge": 0.5,
+          "einheit": "TL",
+          "name": "Salz (Sauce)"
+        },
+        {
+          "menge": 50,
+          "einheit": "g",
+          "name": "rote Zwiebel, halbiert"
+        },
+        {
+          "menge": 80,
+          "einheit": "g",
+          "name": "Gurke, entkernt, in Stücken (2 bis 3 cm)"
+        },
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "rote Paprika, in Stücken (2 bis 3 cm)"
+        },
+        {
+          "menge": 130,
+          "einheit": "g",
+          "name": "Eisbergsalat, in Stücken (8 bis 10 cm)"
+        },
+        {
+          "menge": 4,
+          "einheit": "Stück",
+          "name": "Weizentortillas, groß (Ø 30 cm)"
+        }
+      ],
+      "schritte": [
+        "Backofen auf 220 °C vorheizen und ein Backblech mit Backpapier belegen.",
+        "Alle Gewürze der Marinade, Harissa-Paste, Öl, Zitronensaft, Zitronenschale und Ahornsirup in den Mixtopf geben, 6 Sek./Stufe 4 verrühren und in eine Schüssel umfüllen.",
+        "Die Pilze vierteln und in Streifen schneiden, in die Schüssel zur Marinade geben, vermischen, auf das Backblech geben und etwa 15 Minuten bei 220 °C backen. In dieser Zeit den Mixtopf spülen.",
+        "Für die Joghurt-Minz-Sauce Knoblauch, Petersilie und Minze in den Mixtopf geben, 5 Sek./Stufe 8 zerkleinern und nach unten schieben.",
+        "Joghurt, Tahin, Ahornsirup, Öl, Zitronensaft und Salz zugeben, 5 Sek./Stufe 3 verrühren, umfüllen und den Mixtopf spülen.",
+        "Zwiebel, Gurke, Paprika und Salat in den Mixtopf geben und 2 Sek./Stufe 4.5 zerkleinern.",
+        "Tortillas 2 bis 3 Minuten im Backofen bei 220 °C erwärmen, gleichmäßig ... (Satzende im Screenshot abgeschnitten, Schritt 7 ist laut Leonart der letzte)."
+      ],
+      "tipp": null,
+      "zeit": "35 Min. aktiv, 45 Min. gesamt",
+      "kcal": 420,
+      "protein": 12,
+      "fett": 18,
+      "kohlenhydrate": 52,
+      "zucker": 13.2,
+      "salz": 3.4,
+      "naehrwerte_hinweis": "Geschätzt aus der Zutatenliste, pro Portion. Die Quelle nennt keine Nährwerte.",
+      "fehlt": "Satzende von Schritt 7 nach \"gleichmäßig\" (Screenshot endet dort). Mengen von Harissa (20 g), Öl (35 g) und die halbe Zitrone gesamt (10 g Saft, 5 g Schale) laut Leonart ergänzt.",
+      "quelle": "Thermomix-Rezeptplattform (App), Veganes Austernpilz-Schawarma, 4 Portionen, nur TM7 und TM6, Bewertung 4,4 (16), Screenshots vom 20.09.2026",
+      "einordnung": "abstriche",
+      "abweichungen": [
+        "Ahornsirup (Zucker)",
+        "Salz"
+      ]
+    },
+    "einordnung": "alltag",
+    "abweichungen": []
   }
 ]

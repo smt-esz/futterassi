@@ -824,3 +824,11 @@ body.text-riesig .small-note, body.text-riesig .day-info, body.text-riesig .wb-i
 /* Umschalter Original / Angepasst in der Rezeptkarte */
 .segmented.variante { margin-top: 14px; }
 .segmented.variante button { min-height: 42px; }
+
+/* Einordnung: Genuss und Abstriche, sichtbar aber ohne Warnton */
+.badge.genuss { background: #F3E4EE; color: #7A2E63; }
+.badge.abstriche { background: #FBEEDD; color: #8A5A00; }
+.note-box.genuss { border-left-color: #7A2E63; background: #F7EAF3; }
+.note-box.abstriche { border-left-color: #B7791F; background: #FBF1E0; }
+.note-box.alltag { border-left-color: var(--teal); background: #EAF2F0; }
+.card-abw { margin-top: 6px; font-size: 12px; color: #6B5A66; }

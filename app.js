@@ -5,7 +5,7 @@
 const DATA_FILE = "rezepte.json";
 const SW_FILE = "service-worker.js";
 
-const FILTER_TAGS = ["vegetarisch", "vegan", "High Protein", "Low Carb", "LEBER", "BLUTDRUCK", "SÄTTIGUNG", "SPORT"];
+const FILTER_TAGS = ["vegetarisch", "vegan", "High Protein", "Low Carb", "LEBER", "BLUTDRUCK", "SÄTTIGUNG", "SPORT", "Alltag", "Genuss"];
 const TYP_LABEL = { abendessen: "Abendessen", mittag: "Mittag", fruehstueck: "Frühstück", snack: "Snack", basis: "Basis" };
 const TYP_RANG = { abendessen: 0, mittag: 1, snack: 2, fruehstueck: 3, basis: 4 };
 const PREP_ZIEL = 10;
@@ -107,7 +107,8 @@ function loadPlan() {
       art,
       recipeId,
       portionen: portionenNormal(x.portionen),
-      notiz: typeof x.notiz === "string" ? x.notiz : ""
+      notiz: typeof x.notiz === "string" ? x.notiz : "",
+      fassung: x.fassung === "original" ? "original" : ""
     };
   };
 
@@ -544,7 +545,8 @@ function filteredRecipes() {
     }
     if (ui.tags.length) {
       const rtags = r.tags || [];
-      if (!ui.tags.every(t => rtags.includes(t))) return false;
+      const stufe = einordnung(r).stufe;
+      if (!ui.tags.every(t => t === "Alltag" ? stufe === "alltag" : t === "Genuss" ? stufe === "genuss" : rtags.includes(t))) return false;
     }
     return true;
   }).sort((a, b) => a.name.localeCompare(b.name, "de"));
@@ -629,7 +631,9 @@ function renderCard(r) {
   const badges = [`<span class="badge status ${statusClass(r.status)}">${escapeHtml(statusText(r.status))}</span>`];
   if (r.typ) badges.push(`<span class="badge typ" data-typ="${escapeAttr(r.typ)}">${escapeHtml(typLabel(r.typ))}</span>`);
   if (r._geaendert) badges.push(`<span class="badge geaendert">GEÄNDERT</span>`);
-  if (r.ausnahme) badges.push(`<span class="badge exception">AUSNAHME</span>`);
+  const ein = einordnung(r);
+  if (ein.stufe === "genuss") badges.push(`<span class="badge genuss">GENUSS</span>`);
+  else if (ein.stufe === "abstriche") badges.push(`<span class="badge abstriche">ABSTRICHE</span>`);
   if ((r.tags || []).includes("SPORT")) badges.push(`<span class="badge sport">SPORT</span>`);
   if (r.rest) badges.push(`<span class="badge rest">REST</span>`);
   if (r.urteil === "kommt wieder") badges.push(`<span class="badge gut">KOMMT WIEDER</span>`);
@@ -645,6 +649,7 @@ function renderCard(r) {
   card.innerHTML = `
     <h3>${escapeHtml(r.name)}</h3>
     <div class="card-meta">${badges.join("")}</div>
+    ${ein.stufe !== "alltag" && ein.abweichungen.length ? `<div class="card-abw">${escapeHtml(ein.abweichungen.join(" · "))}</div>` : ""}
     <div class="card-footer">
       <div class="metrics">${metrics.join("")}</div>
       <button class="card-plan" type="button" aria-label="${escapeAttr(r.name)} einplanen">+ Einplanen</button>
@@ -663,13 +668,13 @@ function renderCard(r) {
 
 // ---------- EINPLANEN AUS DEM KATALOG ----------
 
-let planSheet = null;   // { recipeId, datum, kat }
+let planSheet = null;   // { recipeId, datum, kat, fassung }
 
-function planSheetOeffnen(recipeId, datum, kat) {
+function planSheetOeffnen(recipeId, datum, kat, fassung) {
   const r = rezeptMitId(recipeId);
   if (!r) return;
   const vorschlag = KATEGORIE_KEYS.includes(r.typ) ? r.typ : "abendessen";
-  planSheet = { recipeId, datum: datum || heuteIso(), kat: kat || vorschlag };
+  planSheet = { recipeId, datum: datum || heuteIso(), kat: kat || vorschlag, fassung: fassung === "original" && hatOriginal(r) ? "original" : "" };
   scrollSperre(true);
   drawPlanSheet();
 }
@@ -738,6 +743,13 @@ function drawPlanSheet() {
         ${KATEGORIEN.map(k => `<button type="button" data-kat="${k.key}"${k.key === planSheet.kat ? ' class="aktiv"' : ""}>${escapeHtml(k.label)}</button>`).join("")}
       </div>
 
+      ${hatOriginal(r) ? `<span class="label" style="display:block;margin:16px 0 8px">Fassung</span>
+      <div class="segmented">
+        <button type="button" data-fassung=""${planSheet.fassung !== "original" ? ' class="aktiv"' : ""}>Angepasst</button>
+        <button type="button" data-fassung="original"${planSheet.fassung === "original" ? ' class="aktiv"' : ""}>Original</button>
+      </div>
+      ${planSheet.fassung === "original" ? `<p class="small-note" style="margin:8px 0 0">Zutaten und Nährwerte des Ausgangsrezepts, die Einkaufsliste nimmt diese Fassung.</p>` : ""}` : ""}
+
       ${belegtName ? `<p class="small-note" style="margin:12px 0 0">${escapeHtml(tagLabel(planSheet.datum))}, ${escapeHtml(katLabel(planSheet.kat))} ist schon belegt mit ${escapeHtml(belegtName)}. Einplanen ersetzt das.</p>` : ""}
 
       <button class="btn primary full" type="button" id="sheet-ok" style="margin-top:16px">
@@ -758,8 +770,11 @@ function drawPlanSheet() {
   el.querySelectorAll("[data-kat]").forEach(b => {
     b.addEventListener("click", () => { planSheet.kat = b.dataset.kat; drawPlanSheet(); });
   });
+  el.querySelectorAll("[data-fassung]").forEach(b => {
+    b.addEventListener("click", () => { planSheet.fassung = b.dataset.fassung; drawPlanSheet(); });
+  });
   el.querySelector("#sheet-ok").addEventListener("click", () => {
-    slotSetzen(planSheet.datum, planSheet.kat, { art: "rezept", recipeId: planSheet.recipeId, portionen: null, notiz: "" });
+    slotSetzen(planSheet.datum, planSheet.kat, { art: "rezept", recipeId: planSheet.recipeId, portionen: null, notiz: "", fassung: planSheet.fassung || "" });
     const wohin = `${tagLabel(planSheet.datum)}, ${katLabel(planSheet.kat)}`;
     kalenderAnker = isoVon(montagVon(dateVon(planSheet.datum)));
     gewaehltesDatum = planSheet.datum;
@@ -811,12 +826,77 @@ function variantenAnsicht(r, variante) {
   ORIGINAL_FELDER.forEach(f => {
     if (r.original[f] !== undefined) sicht[f] = r.original[f];
   });
+  // Die Mengen des Originals gelten für die Portionszahl der Quelle. Fehlt sie
+  // im Feld original, bleibt die Basis der angepassten Fassung stehen.
+  const opor = Number(r.original.portionen);
+  if (isFinite(opor) && opor > 0) sicht.basis = opor;
+  sicht.portionen_real = null;
   sicht._variante = "original";
   return sicht;
 }
 
+// Eine Mahlzeit kann die Originalfassung tragen (slot.fassung === "original").
+// Nur wirksam, wenn das Rezept ein Feld original hat.
+function slotOriginal(slot) {
+  if (!slot || slot.art !== "rezept" || slot.fassung !== "original") return false;
+  return hatOriginal(rezeptMitId(slot.recipeId));
+}
+
+// Die Fassung, die für diese Mahlzeit zählt: Zutaten, Nährwerte, Portionsbasis.
+function slotAnsicht(slot) {
+  if (!slot || slot.art !== "rezept") return null;
+  const r = rezeptMitId(slot.recipeId);
+  if (!r) return null;
+  return variantenAnsicht(r, slotOriginal(slot) ? "original" : "angepasst");
+}
+
+// Einordnung: Wo steht ein Gericht zu den Gesundheitsvorgaben? Kein Verbot,
+// nur Sichtbarkeit. Stufen: alltag, abstriche, genuss. Steht im Rezept
+// einordnung und abweichungen (Liste kurzer Stichworte), gilt das. Sonst wird
+// abgeleitet: ausnahme ergibt genuss, die Tags salzig und verarbeitet ergeben
+// abstriche. Die Originalfassung gilt als genuss, wenn original.einordnung fehlt.
+const EINORDNUNG_STUFEN = ["alltag", "abstriche", "genuss"];
+
+function einordnung(r) {
+  let stufe;
+  let abw;
+  if (r && r._variante === "original") {
+    const o = r.original || {};
+    stufe = EINORDNUNG_STUFEN.includes(o.einordnung) ? o.einordnung : "genuss";
+    abw = Array.isArray(o.abweichungen) ? o.abweichungen : [];
+  } else {
+    const tags = ((r && r.tags) || []).map(t => String(t).toLowerCase());
+    const abgeleitet = [];
+    if (tags.includes("salzig")) abgeleitet.push("Salz");
+    if (tags.includes("verarbeitet")) abgeleitet.push("verarbeitet");
+    stufe = EINORDNUNG_STUFEN.includes(r && r.einordnung) ? r.einordnung
+      : (r && r.ausnahme ? "genuss" : (abgeleitet.length ? "abstriche" : "alltag"));
+    abw = Array.isArray(r && r.abweichungen) ? r.abweichungen : abgeleitet;
+  }
+  return { stufe, abweichungen: abw.map(String) };
+}
+
+function einordnungLabel(stufe) {
+  return stufe === "genuss" ? "Genuss" : stufe === "abstriche" ? "Mit Abstrichen" : "Alltag";
+}
+
+// Kasten für Detail, Mahlzeit und Wochenblatt. Bei alltag bleibt er leer.
+function einordnungBox(r, opts) {
+  const o = opts || {};
+  const ein = einordnung(r);
+  if (ein.stufe === "alltag" && !r._variante) return "";
+  const teile = [];
+  if (r._variante === "original") teile.push("Ausgangsrezept, Zutaten und Nährwerte wie in der Quelle.");
+  else teile.push("Bewusst gewählt, kein Verbot.");
+  if (ein.abweichungen.length) teile.push(`Abweichungen: ${ein.abweichungen.join(", ")}.`);
+  if (o.leichter && r._variante !== "original" && r.leichter) teile.push(`Leichter gebaut: ${r.leichter}`);
+  const titel = r._variante === "original" ? `Originalfassung, ${einordnungLabel(ein.stufe)}` : einordnungLabel(ein.stufe);
+  return `<div class="note-box ${ein.stufe}" style="margin:${o.rand || "0 0 10px"}"><strong>${escapeHtml(titel)}</strong><p>${escapeHtml(teile.join(" "))}</p></div>`;
+}
+
 // Das ist die Fassung, die gerade auf dem Bildschirm steht. Kochmodus,
-// Portionen und Zutaten kopieren hängen daran, der Wochenplan nie.
+// Portionen und Zutaten kopieren hängen daran. Der Wochenplan hängt an der
+// Fassung, die beim Einplanen gewählt wurde (slot.fassung).
 function detailAnsicht() {
   const r = detailRezept();
   if (!r) return null;
@@ -880,14 +960,14 @@ function drawDetail() {
       <button class="back" type="button" aria-label="Zurück">&larr;</button>
       <button class="btn primary klein js-cook" type="button">Kochmodus</button>
     </div>
-    <h1 class="detail-title">${escapeHtml(r.name)}</h1>
+    <h1 class="detail-title">${escapeHtml(r._variante === "original" && r.original && r.original.name ? r.original.name : r.name)}</h1>
     <div class="recipe-meta">${metaBadges.join("")}</div>
     ${hatOriginal(basisRezept) ? `<div class="segmented klein variante">
       <button type="button" data-variante="angepasst"${detail.variante !== "original" ? ' class="aktiv"' : ""}>Angepasst</button>
       <button type="button" data-variante="original"${detail.variante === "original" ? ' class="aktiv"' : ""}>Original</button>
     </div>
     <p class="small-note" style="margin:8px 0 0">${detail.variante === "original"
-      ? "Ausgangsrezept, nur zur Ansicht. Für Wochenplan, Einkaufsliste und Nährwerte zählt weiter die angepasste Fassung."
+      ? "Ausgangsrezept. In die Woche kommt es nur, wenn du beim Einplanen die Fassung Original wählst."
       : "Angepasste Fassung. Das Ausgangsrezept steht unter Original."}</p>` : ""}
     <div class="detail-chips">
       <button type="button" class="chip" id="btn-plan">Einplanen</button>
@@ -895,7 +975,7 @@ function drawDetail() {
     </div>
     ${naehrwertZeile(r)}
 
-    ${r.ausnahme && r.leichter ? `<div class="note-box exception" style="margin-bottom:10px"><strong>Leichter gebaut</strong><p>${escapeHtml(r.leichter)}</p></div>` : ""}
+    ${einordnungBox(r, { leichter: true })}
     ${r.varianten ? `<div class="note-box" style="margin-bottom:10px"><strong>Varianten</strong><p>${escapeHtml(r.varianten)}</p></div>` : ""}
     ${r.notiz_eigen ? `<div class="note-box eigen" style="margin-bottom:10px"><strong>Meine Notiz</strong><p>${escapeHtml(r.notiz_eigen)}</p></div>` : ""}
 
@@ -946,7 +1026,7 @@ function drawDetail() {
     detail.variante = "angepasst";
     editorOeffnen(r.id);
   });
-  overlay.querySelector("#btn-plan").addEventListener("click", () => planSheetOeffnen(r.id));
+  overlay.querySelector("#btn-plan").addEventListener("click", () => planSheetOeffnen(r.id, undefined, undefined, detail.variante));
 
   overlay.querySelectorAll(".portion-control button").forEach(b => {
     b.addEventListener("click", () => {
@@ -1749,7 +1829,7 @@ function portionenText(n) {
 }
 
 function leererSlot() {
-  return { art: "rezept", recipeId: "", portionen: null, notiz: "" };
+  return { art: "rezept", recipeId: "", portionen: null, notiz: "", fassung: "" };
 }
 
 function slotGefuellt(slot) {
@@ -1765,7 +1845,7 @@ function slotGericht(slot) {
     return ART_LABEL[slot.art] + (zusatz ? " " + zusatz : "");
   }
   const r = rezeptMitId(slot.recipeId);
-  return r ? r.name : "";
+  return r ? r.name + (slotOriginal(slot) ? " (Original)" : "") : "";
 }
 
 // Eine Mahlzeit ist standardmäßig für die beiden Erwachsenen. Die Rezeptbasis
@@ -1816,15 +1896,17 @@ function vorkochGruppen(quelle) {
   const nachRezept = new Map();
   alleSlots(quelle).forEach(eintrag => {
     if (eintrag.slot.art !== "rezept") return;
-    const id = eintrag.slot.recipeId;
+    // Angepasst und Original desselben Rezepts sind zwei verschiedene Gerichte.
+    const id = eintrag.slot.recipeId + (slotOriginal(eintrag.slot) ? "|original" : "");
     if (!nachRezept.has(id)) nachRezept.set(id, []);
     nachRezept.get(id).push(eintrag);
   });
 
   const gruppen = [];
-  nachRezept.forEach((eintraege, id) => {
+  nachRezept.forEach((eintraege) => {
     if (eintraege.length < 2) return;
-    const r = rezeptMitId(id);
+    const original = slotOriginal(eintraege[0].slot);
+    const r = rezeptMitId(eintraege[0].slot.recipeId);
     if (!r) return;
     const kochtag = eintraege[0].tag.datum;
     const portionen = eintraege.reduce((a, e) => a + slotPortionen(e.slot), 0);
@@ -1837,7 +1919,7 @@ function vorkochGruppen(quelle) {
       return { eintrag: e, abstand, lagerung };
     });
 
-    gruppen.push({ rezept: r, kochtag, portionen, nutzung, haltbar });
+    gruppen.push({ rezept: r, original, kochtag, portionen, nutzung, haltbar });
   });
 
   return gruppen.sort((a, b) => (a.kochtag < b.kochtag ? -1 : 1));
@@ -2172,7 +2254,8 @@ function renderMahlzeit(datum, kategorie, tag) {
   const slot = tag.mahlzeiten[kat];
   const offen = offenerSlot && offenerSlot.datum === datum && offenerSlot.kat === kat;
   const gefuellt = slotGefuellt(slot);
-  const r = slot && slot.art === "rezept" ? rezeptMitId(slot.recipeId) : null;
+  const r = slot && slot.art === "rezept" ? slotAnsicht(slot) : null;
+  const rBasis = slot && slot.art === "rezept" ? rezeptMitId(slot.recipeId) : null;
 
   const zeile = document.createElement("div");
   zeile.className = "mahlzeit" + (offen ? " offen" : "") + (gefuellt ? " belegt" : "");
@@ -2228,13 +2311,14 @@ function renderMahlzeit(datum, kategorie, tag) {
         ${weitere.length ? `<optgroup label="Weitere Rezepte">${weitere.map(opt).join("")}</optgroup>` : ""}
       </select>
       ${r ? `<div class="row-between portionen-zeile">
-        <span class="prep-info">Portionen${r.portionen_real ? `, Rezept ergibt ${escapeHtml(portionenText(r.portionen_real))}` : `, Rezeptbasis ${r.basis || 2}`}</span>
+        <span class="prep-info">Portionen${r.portionen_real ? `, Rezept ergibt ${escapeHtml(portionenText(r.portionen_real))}` : `, Rezeptbasis ${r.basis || 2}`}${r._variante === "original" ? " (Original)" : ""}</span>
         <div class="stepper">
           <button type="button" data-p="-0.5" aria-label="Weniger Portionen">−</button>
           <span class="val">${escapeHtml(portionenText(slotPortionen(slot)))}</span>
           <button type="button" data-p="0.5" aria-label="Mehr Portionen">+</button>
         </div>
       </div>` : ""}
+      ${r ? einordnungBox(r, { rand: "8px 0 0" }) : ""}
       ${r ? `<div class="day-info">${[
         r.kcal ? r.kcal + " kcal" : "",
         r.protein ? r.protein + " g Eiweiß" : "",
@@ -2246,6 +2330,7 @@ function renderMahlzeit(datum, kategorie, tag) {
       <div class="mahlzeit-chips">
         <button type="button" class="chip" data-art="reste">Reste</button>
         <button type="button" class="chip" data-art="brotzeit">Brotzeit</button>
+        ${r && rBasis && hatOriginal(rBasis) ? `<button type="button" class="chip${r._variante === "original" ? " active" : ""}" data-act="fassung">${r._variante === "original" ? "Original ✓" : "Original"}</button>` : ""}
         ${r ? `<button type="button" class="chip" data-act="open">Rezept öffnen</button>` : ""}
         ${r ? `<button type="button" class="chip${istGekochtSlot(datum, r) ? " active" : ""}" data-act="gekocht">${istGekochtSlot(datum, r) ? "gekocht ✓" : "gekocht"}</button>` : ""}
         ${gefuellt ? `<button type="button" class="chip" data-act="leeren">Leeren</button>` : ""}
@@ -2254,7 +2339,7 @@ function renderMahlzeit(datum, kategorie, tag) {
 
     auf.querySelector("select").addEventListener("change", (e) => {
       if (!e.target.value) slotLeeren(datum, kat);
-      else slotSetzen(datum, kat, { art: "rezept", recipeId: e.target.value, portionen: null, notiz: "" });
+      else slotSetzen(datum, kat, { art: "rezept", recipeId: e.target.value, portionen: null, notiz: "", fassung: "" });
       render();
     });
     auf.querySelectorAll("[data-p]").forEach(b => {
@@ -2285,11 +2370,18 @@ function renderMahlzeit(datum, kategorie, tag) {
   auf.querySelectorAll("[data-art]").forEach(b => {
     b.addEventListener("click", () => {
       const neu = b.dataset.art;
-      if (neu === "rezept") slotSetzen(datum, kat, { art: "rezept", notiz: "" });
-      else slotSetzen(datum, kat, { art: neu, recipeId: "", portionen: null });
+      if (neu === "rezept") slotSetzen(datum, kat, { art: "rezept", notiz: "", fassung: "" });
+      else slotSetzen(datum, kat, { art: neu, recipeId: "", portionen: null, fassung: "" });
       render();
     });
   });
+  const fassungBtn = auf.querySelector('[data-act="fassung"]');
+  if (fassungBtn) {
+    fassungBtn.addEventListener("click", () => {
+      slotSetzen(datum, kat, { fassung: slotOriginal(slot) ? "" : "original" });
+      render();
+    });
+  }
   const openBtn = auf.querySelector('[data-act="open"]');
   if (openBtn) openBtn.addEventListener("click", () => openDetail(r.id));
   const gekochtBtn = auf.querySelector('[data-act="gekocht"]');
@@ -2397,7 +2489,7 @@ function renderWochenuebersicht() {
     let g = gruppen.find(x => x.datum === tag.datum);
     if (!g) { g = { datum: tag.datum, zeilen: [], kcal: 0, protein: 0, salz: 0, hatSalz: false, sport: tag.sporttag }; gruppen.push(g); }
     g.zeilen.push(`${katLabel(kat)}: ${slotGericht(slot)}`);
-    const r = slot.art === "rezept" ? rezeptMitId(slot.recipeId) : null;
+    const r = slot.art === "rezept" ? slotAnsicht(slot) : null;
     if (r) {
       g.kcal += Number(r.kcal) || 0;
       g.protein += Number(r.protein) || 0;
@@ -2529,7 +2621,7 @@ function renderWochenblattKarte(tag, kat, slot, quelle) {
     return karte;
   }
 
-  const r = rezeptMitId(slot.recipeId);
+  const r = slotAnsicht(slot);
   if (!r) return karte;
 
   const portionen = slotPortionen(slot);
@@ -2547,14 +2639,14 @@ function renderWochenblattKarte(tag, kat, slot, quelle) {
   karte.innerHTML = `
     <div class="wb-kartenkopf">
       <span class="mahlzeit-name" data-typ="${escapeAttr(kat)}">${escapeHtml(katLabel(kat))}</span>
-      <span class="wb-name">${escapeHtml(r.name)}</span>
+      <span class="wb-name">${escapeHtml(r.name)}${r._variante === "original" ? " (Original)" : ""}</span>
     </div>
     <div class="wb-infos">${infos.map(escapeHtml).join(" · ")}</div>
     ${vk && vk.gruppe.nutzung.length > 1 ? `<div class="mahlzeit-vk">${vk.kochtag
       ? `hier ${escapeHtml(portionenText(vk.gruppe.portionen))} Portionen kochen, deckt ${vk.gruppe.nutzung.length} Mahlzeiten`
       : `vorgekocht am ${escapeHtml(tagLabel(vk.gruppe.kochtag))}${vk.info.lagerung === "einfrieren" ? ", aus dem Gefrierfach" : ""}`}</div>` : ""}
-    ${r.ausnahme && r.leichter ? `<div class="warn-lowcarb">Ausnahmegericht. ${escapeHtml(r.leichter)}</div>` : ""}
-    ${r.varianten ? `<div class="day-rest">Varianten: ${escapeHtml(r.varianten)}</div>` : ""}
+    ${einordnungBox(r, { leichter: true, rand: "8px 0 0" })}
+    ${r._variante !== "original" && r.varianten ? `<div class="day-rest">Varianten: ${escapeHtml(r.varianten)}</div>` : ""}
     <details class="klapp wb-klapp">
       <summary>Zutaten für ${escapeHtml(portionenText(portionen))} Portionen</summary>
       <div class="klapp-inhalt">
@@ -2673,7 +2765,7 @@ function drawAbschluss() {
       </div>
 
       <span class="label" style="display:block;margin:18px 0 8px">Notiz zur Woche</span>
-      <textarea id="ab-notiz" placeholder="Was lief gut, was nicht. Hat das Vorkochen gereicht, hat das Vorratsfach gereicht.">${escapeHtml(abschluss.notiz)}</textarea>
+      <textarea id="ab-notiz" placeholder="Was lief gut, was nicht. Hat das Vorkochen gereicht.">${escapeHtml(abschluss.notiz)}</textarea>
 
       <button class="btn primary full" type="button" id="ab-ok" style="margin-top:14px">Abschließen und Planung leeren</button>
       <button class="btn secondary full" type="button" id="ab-leer" style="margin-top:8px">Nur leeren, ohne Bewertung</button>
@@ -2820,7 +2912,7 @@ function planCode(quelle) {
       KATEGORIE_KEYS.map((k, i) => {
         const slot = tag.mahlzeiten[k];
         if (!slotGefuellt(slot)) return null;
-        return [i, ART_CODE.indexOf(slot.art), slot.art === "rezept" ? slot.recipeId : (slot.notiz || ""), slot.portionen || 0];
+        return [i, ART_CODE.indexOf(slot.art), slot.art === "rezept" ? slot.recipeId : (slot.notiz || ""), slot.portionen || 0, slot.fassung === "original" ? 1 : 0];
       }).filter(Boolean)
     ])
   };
@@ -2853,7 +2945,8 @@ function planAusCode(text) {
         art,
         recipeId: art === "rezept" ? String(m[2] || "") : "",
         portionen: portionenNormal(m[3]),
-        notiz: art === "rezept" ? "" : String(m[2] || "")
+        notiz: art === "rezept" ? "" : String(m[2] || ""),
+        fassung: art === "rezept" && m[4] === 1 ? "original" : ""
       };
     });
     tage.push({ datum: eintrag[0], sporttag: eintrag[1] === 1, mahlzeiten });
@@ -3047,6 +3140,10 @@ function parseImportText(text) {
       portionen = portionenNormal(String(mengeMatch[2]).replace(",", "."));
     }
 
+    let fassung = "";
+    const origMatch = name.match(/^(.*?)\s*\((?:original|originalfassung)\)\s*$/i);
+    if (origMatch) { name = origMatch[1].trim(); fassung = "original"; }
+
     const datum = labelZuIso(labelTeil);
     if (!datum) { ohneDatum++; return; }
 
@@ -3055,12 +3152,12 @@ function parseImportText(text) {
 
     const artMatch = name.match(/^(reste|brotzeit)\b[,:]?\s*(.*)$/i);
     if (artMatch) {
-      tag.mahlzeiten[kategorie] = { art: artMatch[1].toLowerCase(), recipeId: "", portionen: null, notiz: artMatch[2].trim() };
+      tag.mahlzeiten[kategorie] = { art: artMatch[1].toLowerCase(), recipeId: "", portionen: null, notiz: artMatch[2].trim(), fassung: "" };
       return;
     }
 
     const r = findRecipeByName(name);
-    if (r) tag.mahlzeiten[kategorie] = { art: "rezept", recipeId: r.id, portionen, notiz: "" };
+    if (r) tag.mahlzeiten[kategorie] = { art: "rezept", recipeId: r.id, portionen, notiz: "", fassung: fassung === "original" && hatOriginal(r) ? "original" : "" };
     else unmatched.push(line);
   });
 
@@ -3165,7 +3262,7 @@ function renderKopiertext() {
       <div class="klapp-inhalt">
         <p class="small-note" style="margin-top:0">
           Rohe Summe aus allen geplanten Mahlzeiten, alphabetisch.
-          Vorrat und Vorratsfach sind darin nicht berücksichtigt, die eigentliche Einkaufsliste kommt weiter aus dem Chat.
+          Der Vorrat ist darin nicht berücksichtigt, die eigentliche Einkaufsliste kommt weiter aus dem Chat.
         </p>
         <div class="copy-panel"><textarea readonly id="rohliste">${escapeHtml(zutaten.join("\n"))}</textarea></div>
       </div>
@@ -3214,7 +3311,7 @@ function buildKopiertext() {
   });
 
   // Vorkochen im gewohnten Format, damit der Chat es unverändert lesen kann.
-  const prep = vorkochGruppen().map(g => `Meal Prep: ${g.rezept.name} x${portionenText(g.portionen)}`);
+  const prep = vorkochGruppen().map(g => `Meal Prep: ${g.rezept.name}${g.original ? " (Original)" : ""} x${portionenText(g.portionen)}`);
   if (prep.length) {
     lines.push("");
     lines.push(...prep);
@@ -3230,24 +3327,25 @@ function wochenHinweise() {
   const hinweise = [];
   const gerichte = alleSlots()
     .filter(e => e.slot.art === "rezept")
-    .map(e => ({ tag: e.tag, kat: e.kat, r: rezeptMitId(e.slot.recipeId) }))
+    .map(e => ({ tag: e.tag, kat: e.kat, r: slotAnsicht(e.slot) }))
     .filter(x => x.r);
 
-  const ausnahmen = gerichte.filter(x => x.r.ausnahme);
-  if (ausnahmen.length > 1) {
-    hinweise.push(`${ausnahmen.length} Ausnahmegerichte in dieser Planung: ${ausnahmen.map(x => x.r.name).join(", ")}. Vorgesehen ist eines pro Woche.`);
+  // Nur Information, keine Grenze. Genuss ist ausdrücklich erlaubt.
+  const genuss = gerichte.filter(x => einordnung(x.r).stufe === "genuss");
+  if (genuss.length) {
+    hinweise.push(`Genuss in dieser Woche: ${genuss.map(x => x.r.name + (x.r._variante === "original" ? " (Original)" : "")).join(", ")}. ${genuss.length} von ${gerichte.length} Gerichten.`);
   }
 
   const salzig = gerichte.filter(x => (x.r.tags || []).some(t => String(t).toLowerCase().includes("salzig")));
   if (salzig.length > 1) {
-    hinweise.push(`${salzig.length} salzig-herzhafte Gerichte: ${salzig.map(x => x.r.name).join(", ")}. In rezepte.json steht kein Salzwert, das ist nur der Tag-Blick.`);
+    hinweise.push(`Salzig-herzhaft: ${salzig.map(x => x.r.name).join(", ")}. Zur Info, in rezepte.json steht kein Salzwert, das ist nur der Tag-Blick.`);
   }
 
   const mitSalz = gerichte.filter(x => salzWert(x.r) != null);
   if (mitSalz.length) {
     const tage = new Set(gerichte.map(x => x.tag.datum)).size || 1;
     const proTag = mitSalz.reduce((a, x) => a + salzWert(x.r), 0) / tage;
-    hinweise.push(`Salz aus den geplanten Gerichten: im Schnitt ${salzText(proTag)} pro Tag und Person, ohne Frühstück, Brotzeit und Vorratsfach. Einen Zielwert gibt keine Projektdatei vor, den setzt ihr mit dem Arzt.`);
+    hinweise.push(`Salz aus den geplanten Gerichten: im Schnitt ${salzText(proTag)} pro Tag und Person, ohne Frühstück und Brotzeit. Einen Zielwert gibt keine Projektdatei vor, den setzt ihr mit dem Arzt.`);
   }
 
   const heute = new Date();
@@ -3295,7 +3393,7 @@ function rohliste() {
 
   alleSlots().forEach(({ slot }) => {
     if (slot.art !== "rezept") return;
-    const r = rezeptMitId(slot.recipeId);
+    const r = slotAnsicht(slot);
     if (r) addiere(r, slotPortionen(slot) / ergiebigkeit(r));
   });
 
