@@ -1,4 +1,14 @@
-# Futterassi App, v24, flache Struktur
+# Futterassi App, v25, flache Struktur
+
+## Neu in v25
+
+**Rezepte werden im Repo gepflegt.** Neue Rezepte entstehen in einer Claude-Code-Sitzung direkt in `rezepte.json`, Eintrag für Eintrag. Die Regeln dafür stehen in `CLAUDE.md`, jede Sitzung liest sie automatisch. Die Datei muss nicht mehr komplett aus dem Chat kommen und von Hand hochgeladen werden.
+
+**Änderungen aus der App kommen zurück.** Im Reiter Daten steht oben "Zurück ins Repo", sobald auf dem Gerät etwas angepasst, gekocht oder bewertet wurde. Ein Knopf kopiert einen Block, den Claude mit `werkzeug/einspielen.py` in `rezepte.json` überträgt. Liegt die neue Datei auf `main`, räumt die App die angekommenen Änderungen beim nächsten Öffnen selbst weg und sagt das.
+
+**Prüfung.** `werkzeug/pruefe.py` meldet doppelte IDs, fehlende Pflichtfelder, falsche Typen und Schritt-Verweise ins Leere. Eine GitHub Action führt es bei jedem Push mit geänderter `rezepte.json` aus.
+
+`rezepte.json` hat jetzt die Form `{ "stand": "...", "rezepte": [...] }`. Die App las beide Formen schon vorher.
 
 ## Neu in v24
 
@@ -159,12 +169,12 @@ Keine Unterordner. Alle Dateien liegen im selben Verzeichnis, App-Code und Manif
 
 ## Rezepte aktualisieren
 
-Neue `rezepte.json` aus dem Chat direkt im Root ersetzen. `CACHE_NAME` in `service-worker.js` bei jeder Aktualisierung um eins erhöhen, aktuell `futterassi-v24`.
+Seit v25 in einer Claude-Code-Sitzung, siehe `CLAUDE.md`. `CACHE_NAME` in `service-worker.js` nur bei Änderungen an HTML, CSS oder JS um eins erhöhen, aktuell `futterassi-v25`.
 
 Der Service Worker holt die Rezeptdaten immer zuerst aus dem Netz, eine neue Datei kommt also ohne Versionssprung an, sobald die App online geöffnet wird. Der Versionssprung ist nur für Änderungen an HTML, CSS oder JS nötig.
 
 ## Offene Punkte
 
-- Die `rezepte.json` im Repo muss nach jeder Chat-Sitzung mit neuen Rezepten ersetzt werden. Stand der Datei bei v24: 72 Rezepte.
+- Nährwerte sind bisher geschätzt. Der Abgleich mit einer Nährwert-Datenbank steht aus, `werkzeug/pruefe.py` zählt die offenen Rezepte. Stand der Datei bei v25: 72 Rezepte.
 - Die Google-Schriften werden nicht mit gecacht. Beim ersten Start ohne Netz greift die Rückfallschrift des Systems, das Layout bleibt gleich.
 - Zwischen den Geräten wird nichts synchronisiert, das ist Absicht. Die Wochenplanung liegt in `localStorage` und gilt nur für das Gerät, auf dem sie eingegeben wurde.

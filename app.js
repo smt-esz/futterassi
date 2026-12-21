@@ -65,6 +65,7 @@ let dateiStand = "";
 let DATEI_WRAPPER = false;
 let driftHinweis = [];
 let speicherDefekt = false;
+let angekommen = [];    // Namen der Rezepte, deren lokale Änderungen jetzt in rezepte.json stehen
 
 // ---------- Zustand laden und speichern ----------
 
@@ -244,6 +245,31 @@ function pruefePatchDrift() {
   });
 }
 
+// Steht ein lokal geändertes Feld inzwischen genauso in rezepte.json, ist die
+// Änderung im Repo angekommen und wird hier nicht mehr gebraucht. So leert sich
+// die Liste "Meine Änderungen" von selbst, sobald Claude sie eingespielt hat.
+function aufraeumenAngekommen() {
+  angekommen = [];
+  let geaendert = false;
+  Object.keys(patches).forEach(id => {
+    const roh = ROH_RECIPES.find(r => r.id === id);
+    const p = patches[id];
+    if (!roh || !p) return;
+    const felder = Object.keys(p).filter(f => f !== "_stempel");
+    const gleich = felder.filter(f => JSON.stringify(roh[f]) === JSON.stringify(p[f]));
+    if (!gleich.length) return;
+    gleich.forEach(f => delete p[f]);
+    geaendert = true;
+    angekommen.push(roh.name);
+    const rest = Object.keys(p).filter(f => f !== "_stempel");
+    if (!rest.length) delete patches[id];
+    // Der Fingerabdruck galt für alle Felder zusammen. Für die übrigen wird er
+    // neu genommen, sonst meldet die Drift-Prüfung einen Fehlalarm.
+    else p._stempel = feldStempel(roh, rest);
+  });
+  if (geaendert) savePatches();
+}
+
 function geaenderteRezepte() {
   return RECIPES.filter(r => patches[r.id]);
 }
@@ -331,6 +357,7 @@ async function ladeDaten() {
     const kopfDatum = (res.headers && typeof res.headers.get === "function") ? res.headers.get("Last-Modified") : null;
     dateiStand = (!Array.isArray(roh) && roh.stand) ? String(roh.stand) : (kopfDatum || "");
     ROH_RECIPES = daten.filter(r => r && r.id && r.name);
+    aufraeumenAngekommen();
     RECIPES = mergeRecipes();
     pruefePlanBezuege();
     pruefePatchDrift();
@@ -3425,6 +3452,16 @@ function renderDaten() {
     wrap.appendChild(warn);
   }
 
+  if (angekommen.length) {
+    const ok = document.createElement("div");
+    ok.className = "note-box";
+    ok.style.marginBottom = "14px";
+    ok.innerHTML = `<strong>Im Repo angekommen</strong><p>${escapeHtml(angekommen.join(", "))}. Die lokalen Änderungen dazu stehen jetzt in ${escapeHtml(DATA_FILE)} und wurden hier aufgeräumt.</p>`;
+    wrap.appendChild(ok);
+  }
+
+  if (geaendert.length) wrap.appendChild(repoKarte(geaendert));
+
   const kopf = document.createElement("div");
   kopf.className = "day-card";
   kopf.style.marginBottom = "18px";
@@ -3608,8 +3645,8 @@ function renderDaten() {
   exp.className = "day-card";
   exp.innerHTML = `
     <p class="small-note" style="margin-top:0">
-      Zwei Wege zurück in das Projekt. Der kurze Textblock ist der übliche, die vollständige Datei brauchst du nur,
-      wenn du ${escapeHtml(DATA_FILE)} direkt im Repo ersetzen willst.
+      Normalerweise reicht oben "Zurück ins Repo". Die vollständige Datei ist die Notlösung,
+      falls du ${escapeHtml(DATA_FILE)} von Hand im Repo ersetzen willst.
     </p>
   `;
   const dl = document.createElement("button");
@@ -3636,10 +3673,6 @@ function renderDaten() {
   exp.appendChild(hinweis);
   wrap.appendChild(exp);
 
-  if (geaendert.length) {
-    wrap.appendChild(textBlock("Änderungen für den Chat", aenderungsText(),
-      "Reicht dem Chat, um rezepte.json im Projekt nachzuziehen. Danach die neue Datei ins Repo legen und hier zurücksetzen."));
-  }
 
   // Darstellung
   const labelD = document.createElement("span");
@@ -3816,6 +3849,51 @@ function exportJson() {
   return JSON.stringify(inhalt, null, 2);
 }
 
+// Karte ganz oben im Reiter Daten, sobald es lokale Änderungen gibt.
+function repoKarte(geaendert) {
+  const karte = document.createElement("div");
+  karte.className = "day-card";
+  karte.style.marginBottom = "18px";
+  karte.innerHTML = `
+    <span class="label">Zurück ins Repo</span>
+    <p style="margin:6px 0 10px"><strong>${geaendert.length} ${geaendert.length === 1 ? "Rezept hat" : "Rezepte haben"} Änderungen, die nur auf diesem Gerät liegen.</strong></p>
+    <ol class="small-note" style="margin:0 0 12px;padding-left:20px">
+      <li>Auf Kopieren tippen.</li>
+      <li>In einer Claude-Code-Sitzung einfügen und "einspielen" dazuschreiben.</li>
+      <li>Nach dem Push die App einmal neu öffnen. Die Änderungen verschwinden dann hier von selbst.</li>
+    </ol>
+  `;
+  const btn = document.createElement("button");
+  btn.className = "btn primary full";
+  btn.type = "button";
+  btn.textContent = "Änderungen kopieren";
+  btn.addEventListener("click", () => copyToClipboard(repoBlock(), btn, "Änderungen kopieren"));
+  karte.appendChild(btn);
+
+  const details = document.createElement("details");
+  details.style.marginTop = "10px";
+  details.innerHTML = `<summary class="small-note">Lesbare Fassung anzeigen</summary>`;
+  const pre = document.createElement("pre");
+  pre.className = "small-note";
+  pre.style.whiteSpace = "pre-wrap";
+  pre.textContent = aenderungsText();
+  details.appendChild(pre);
+  karte.appendChild(details);
+  return karte;
+}
+
+// Maschinenlesbarer Block für werkzeug/einspielen.py. Die erste Zeile ist die
+// Kennung, danach ein JSON-Objekt mit den geänderten Feldern je Rezept-ID.
+function repoBlock() {
+  const rezepte = {};
+  Object.keys(patches).forEach(id => {
+    const p = Object.assign({}, patches[id]);
+    delete p._stempel;
+    if (Object.keys(p).length) rezepte[id] = p;
+  });
+  return "FUTTERASSI-AENDERUNGEN v1\n" + JSON.stringify({ stand: heuteIso(), rezepte }, null, 1);
+}
+
 function aenderungsText() {
   const zeilen = [`Änderungen aus der App, Stand ${tagLabel(heuteIso())}`];
   geaenderteRezepte().forEach(r => {
@@ -3834,6 +3912,9 @@ function aenderungsText() {
     if (p.notiz_eigen) zeilen.push(`notiz_eigen: ${p.notiz_eigen}`);
     if (p.gekocht_am) zeilen.push(`gekocht_am: ${p.gekocht_am}`);
     if (p.urteil) zeilen.push(`urteil: ${p.urteil}`);
+    if (p.portionen_real != null) zeilen.push(`portionen_real: ${p.portionen_real}`);
+    if (typeof p.kind_isst === "boolean") zeilen.push(`kind_isst: ${p.kind_isst ? "ja" : "nein"}`);
+    if (typeof p.favorit === "boolean") zeilen.push(`favorit: ${p.favorit ? "ja" : "nein"}`);
   });
   return zeilen.join("\n");
 }

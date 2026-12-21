@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""Prüft rezepte.json auf Fehler, die die App stolpern lassen.
+
+Aufruf:  python3 werkzeug/pruefe.py [pfad/zu/rezepte.json]
+Ergebnis: Fehler (Exit 1) und Hinweise (Exit 0). Nur Standardbibliothek.
+"""
+import json
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+
+PFAD = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent / "rezepte.json"
+
+TYPEN = {"abendessen", "mittag", "fruehstueck", "snack", "basis"}
+STATUS = {"kandidat", "stamm", "raus"}
+EINORDNUNG = {"alltag", "abstriche", "genuss"}
+PFLICHT = ["id", "name", "basis", "typ", "tags", "zutaten", "schritte", "kcal", "protein", "fett", "status"]
+
+fehler, hinweise = [], []
+
+
+def zahl(x):
+    return isinstance(x, (int, float)) and not isinstance(x, bool)
+
+
+def pruefe_zutaten(rid, zutaten, wo):
+    if not isinstance(zutaten, list) or not zutaten:
+        fehler.append(f"{rid}: {wo}zutaten fehlt oder ist leer")
+        return set()
+    namen = set()
+    for i, z in enumerate(zutaten):
+        if not isinstance(z, dict) or not isinstance(z.get("name"), str) or not z["name"].strip():
+            fehler.append(f"{rid}: {wo}zutaten[{i}] braucht einen Namen")
+            continue
+        if z.get("menge") is not None and not zahl(z["menge"]):
+            fehler.append(f"{rid}: {wo}zutaten[{i}] ({z['name']}): menge muss Zahl oder null sein, ist {z['menge']!r}")
+        if not isinstance(z.get("einheit", ""), str):
+            fehler.append(f"{rid}: {wo}zutaten[{i}] ({z['name']}): einheit muss Text sein")
+        namen.add(z["name"])
+        if z.get("ref"):
+            namen.add(z["ref"])
+    return namen
+
+
+def pruefe_schritte(rid, schritte, namen, anzahl, wo):
+    if not isinstance(schritte, list) or not schritte:
+        fehler.append(f"{rid}: {wo}schritte fehlt oder ist leer")
+        return
+    for i, s in enumerate(schritte):
+        if isinstance(s, str):
+            continue
+        if not isinstance(s, dict) or not isinstance(s.get("text"), str):
+            fehler.append(f"{rid}: {wo}schritte[{i}] muss Text oder {{text, zutaten}} sein")
+            continue
+        for v in s.get("zutaten") or []:
+            if isinstance(v, int) and 0 <= v < anzahl:
+                continue
+            if isinstance(v, str) and v in namen:
+                continue
+            fehler.append(f"{rid}: {wo}schritte[{i}] verweist auf unbekannte Zutat {v!r}")
+
+
+def main():
+    try:
+        roh = json.loads(PFAD.read_text(encoding="utf-8"))
+    except Exception as e:  # noqa: BLE001
+        print(f"FEHLER: {PFAD} ist kein gültiges JSON: {e}")
+        return 1
+
+    if isinstance(roh, list):
+        rezepte = roh
+    elif isinstance(roh, dict) and isinstance(roh.get("rezepte"), list):
+        rezepte = roh["rezepte"]
+    else:
+        print("FEHLER: Datei ist weder Liste noch Objekt mit 'rezepte'")
+        return 1
+
+    ids = Counter(r.get("id") for r in rezepte if isinstance(r, dict))
+    for i, n in ids.items():
+        if n > 1:
+            fehler.append(f"ID doppelt: {i} ({n}x)")
+
+    for r in rezepte:
+        if not isinstance(r, dict):
+            fehler.append("Eintrag ist kein Objekt")
+            continue
+        rid = r.get("id", "?")
+        for f in PFLICHT:
+            if f not in r:
+                fehler.append(f"{rid}: Pflichtfeld {f} fehlt")
+        if not re.fullmatch(r"[a-z0-9_-]+", str(rid)):
+            fehler.append(f"{rid}: id nur aus a-z, 0-9, - und _")
+        if r.get("typ") not in TYPEN:
+            fehler.append(f"{rid}: typ {r.get('typ')!r} unbekannt, erlaubt: {', '.join(sorted(TYPEN))}")
+        if r.get("status") not in STATUS:
+            fehler.append(f"{rid}: status {r.get('status')!r} unbekannt")
+        if "einordnung" in r and r["einordnung"] not in EINORDNUNG:
+            fehler.append(f"{rid}: einordnung {r['einordnung']!r} unbekannt")
+        for f in ("basis", "kcal", "protein", "fett"):
+            if f in r and not zahl(r[f]):
+                fehler.append(f"{rid}: {f} muss eine Zahl sein")
+        for f in ("zeit_aktiv", "zeit_gesamt", "salz_g", "kohlenhydrate", "portionen_real"):
+            if r.get(f) is not None and not zahl(r[f]):
+                fehler.append(f"{rid}: {f} muss Zahl oder null sein")
+        if not isinstance(r.get("tags", []), list):
+            fehler.append(f"{rid}: tags muss eine Liste sein")
+        if not isinstance(r.get("prep", {}), dict):
+            fehler.append(f"{rid}: prep muss ein Objekt sein")
+
+        namen = pruefe_zutaten(rid, r.get("zutaten"), "")
+        pruefe_schritte(rid, r.get("schritte"), namen, len(r.get("zutaten") or []), "")
+
+        o = r.get("original")
+        if o is not None:
+            if not isinstance(o, dict):
+                fehler.append(f"{rid}: original muss ein Objekt sein")
+            else:
+                on = pruefe_zutaten(rid, o.get("zutaten"), "original.")
+                pruefe_schritte(rid, o.get("schritte"), on, len(o.get("zutaten") or []), "original.")
+
+        if not r.get("naehrwerte_quelle"):
+            hinweise.append(rid)
+
+    for f in fehler:
+        print("FEHLER:", f)
+    if hinweise:
+        print(f"Hinweis: {len(hinweise)} von {len(rezepte)} Rezepten haben noch keinen Datenbank-Abgleich der Nährwerte (naehrwerte_quelle).")
+    print(f"{len(rezepte)} Rezepte geprüft, {len(fehler)} Fehler.")
+    return 1 if fehler else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

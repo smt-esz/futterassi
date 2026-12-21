@@ -1,0 +1,14 @@
+name: Rezepte prüfen
+
+on:
+  push:
+    paths: ["rezepte.json", "werkzeug/**"]
+  pull_request:
+    paths: ["rezepte.json", "werkzeug/**"]
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 werkzeug/pruefe.py
