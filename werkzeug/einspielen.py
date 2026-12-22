@@ -21,6 +21,8 @@ KENNUNG = "FUTTERASSI-AENDERUNGEN v1"
 # Gleiche Liste wie PATCH_FELDER in app.js, ohne _stempel.
 FELDER = ["zutaten", "schritte", "basis", "notiz_eigen", "gekocht_am", "urteil",
           "favorit", "portionen_real", "kind_isst"]
+# Gleiche Liste wie URTEILE in app.js. Andere Urteile stammen von Hand aus dem Chat.
+STANDARD_URTEILE = ["Highlight", "kommt wieder", "war ok", "fliegt raus"]
 
 
 def lies_block(text):
@@ -49,6 +51,8 @@ def main():
             if f not in FELDER:
                 print(f"übersprungen: {rid}.{f} darf die App nicht ändern")
                 continue
+            if f == "urteil" and r.get(f) and r.get(f) not in STANDARD_URTEILE and r.get(f) != wert:
+                print(f"ACHTUNG {rid}: eigenes Urteil {r.get(f)!r} wird durch {wert!r} ersetzt. Mit dem Nutzer klären.")
             if r.get(f) != wert:
                 print(f"{rid}.{f}: {json.dumps(r.get(f), ensure_ascii=False)[:60]} -> {json.dumps(wert, ensure_ascii=False)[:60]}")
             r[f] = wert

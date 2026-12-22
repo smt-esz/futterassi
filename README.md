@@ -1,4 +1,18 @@
-# Futterassi App, v25, flache Struktur
+# Futterassi App, v26, flache Struktur
+
+## Neu in v26
+
+**Einkaufsliste zum Abhaken.** In der Planung unten, statt der rohen Zutatensumme. Gleiche Zutaten aus verschiedenen Rezepten werden zusammengezählt, Klammerzusätze wie "(fürs Dressing)" fallen dafür weg, Wasser taucht nicht auf. Mengen sind zum Einkaufen gerundet: Stück und Bund auf ganze, Gramm auf glatte Werte. Antippen heißt "ist im Haus". "immer da" legt eine Zutat in den Grundvorrat, der in jeder Woche abgehakt bleibt. Der Knopf darunter kopiert nur, was fehlt, mit der Bitte an den Chat, es in die geteilte Erinnerungen-Liste zu übernehmen. Die Haken der Woche verschwinden beim Leeren oder Abschließen der Planung, der Grundvorrat bleibt.
+
+**Urteil Highlight.** Vierte Stufe vor "kommt wieder", zählt bei den Vorschlägen genauso. `werkzeug/einspielen.py` warnt, wenn ein eigenes Urteil aus dem Chat überschrieben würde.
+
+**Saison.** Das Feld `saison` (Monate 1 bis 12) wird jetzt gelesen: Abzeichen auf der Karte, Filter "Saison <Monat>" im Katalog, bis zu zwei Vorschläge "hat gerade Saison" in der Planung.
+
+**Filter "Kind isst mit".** Zeigt Rezepte mit `kind_isst: true` oder dem Tag `Kind`.
+
+**Rauchtest.** `werkzeug/smoketest.js` öffnet die App im Browser, startet den Kochmodus und prüft die Einkaufsliste. Läuft als GitHub Action bei jedem Push.
+
+Nährwerte: Der Abgleich mit der Datenbank passiert im Claude-Projekt auf claude.ai. `kcal`, `protein` und `fett` dürfen `null` sein, solange er aussteht.
 
 ## Neu in v25
 
@@ -169,12 +183,12 @@ Keine Unterordner. Alle Dateien liegen im selben Verzeichnis, App-Code und Manif
 
 ## Rezepte aktualisieren
 
-Seit v25 in einer Claude-Code-Sitzung, siehe `CLAUDE.md`. `CACHE_NAME` in `service-worker.js` nur bei Änderungen an HTML, CSS oder JS um eins erhöhen, aktuell `futterassi-v25`.
+Seit v25 in einer Claude-Code-Sitzung, siehe `CLAUDE.md`. `CACHE_NAME` in `service-worker.js` nur bei Änderungen an HTML, CSS oder JS um eins erhöhen, aktuell `futterassi-v26`.
 
 Der Service Worker holt die Rezeptdaten immer zuerst aus dem Netz, eine neue Datei kommt also ohne Versionssprung an, sobald die App online geöffnet wird. Der Versionssprung ist nur für Änderungen an HTML, CSS oder JS nötig.
 
 ## Offene Punkte
 
-- Nährwerte sind bisher geschätzt. Der Abgleich mit einer Nährwert-Datenbank steht aus, `werkzeug/pruefe.py` zählt die offenen Rezepte. Stand der Datei bei v25: 72 Rezepte.
+- Die Einkaufsliste sortiert alphabetisch, nicht nach Abteilungen im Laden.
 - Die Google-Schriften werden nicht mit gecacht. Beim ersten Start ohne Netz greift die Rückfallschrift des Systems, das Layout bleibt gleich.
 - Zwischen den Geräten wird nichts synchronisiert, das ist Absicht. Die Wochenplanung liegt in `localStorage` und gilt nur für das Gerät, auf dem sie eingegeben wurde.

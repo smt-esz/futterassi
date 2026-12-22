@@ -9,7 +9,8 @@ Nie die ganze Datei neu schreiben, sondern nur die betroffenen Einträge ändern
 ## Ablauf bei jeder Änderung
 
 1. Änderung machen (siehe unten).
-2. `python3 werkzeug/pruefe.py` muss mit 0 Fehlern durchlaufen.
+2. `python3 werkzeug/pruefe.py` muss mit 0 Fehlern durchlaufen. Bei Änderungen an `app.js`, `style.css` oder `index.html`
+   zusätzlich `python3 -m http.server 8765` starten und `node werkzeug/smoketest.js` laufen lassen.
 3. Committen und auf den Arbeitsbranch pushen.
 4. Dem Nutzer kurz sagen, was sich geändert hat. Auf `main` erst nach ausdrücklicher Freigabe pushen.
    Danach dauert es ein bis zwei Minuten, bis die Seite den neuen Stand hat.
@@ -30,24 +31,27 @@ Unklares (Portionen, Gerät, ob für das Kind) lieber nachfragen als raten.
 | `tags` | aus: vegetarisch, vegan, High Protein, Low Carb, LEBER, BLUTDRUCK, SÄTTIGUNG, SPORT, SOJA-CHECK, schnell, einfrierbar, salzig, verarbeitet, Kind |
 | `zutaten` | Liste `{ "menge": Zahl oder null, "einheit": "g", "name": "..." }`, Einheiten: g, ml, Stück, EL, TL, Bund, Scheiben oder leer |
 | `schritte` | Liste aus Texten. Minutenangaben im Text ("10 Min.") werden im Kochmodus zum Timer |
-| `kcal`, `protein`, `fett` | pro Portion, Zahl. Dazu `kohlenhydrate`, `salz_g` wenn bekannt |
-| `naehrwerte_quelle` | woher die Nährwerte stammen, siehe unten |
+| `kcal`, `protein`, `fett` | pro Portion, Zahl, oder `null`, solange der Abgleich im Projekt aussteht. Dazu `kohlenhydrate`, `salz_g` wenn bekannt |
+| `naehrwerte_quelle` | optional, woher die Nährwerte stammen |
 | `zeit`, `zeit_aktiv`, `zeit_gesamt` | Freitext und Minuten |
 | `geraete` | Freitext |
 | `prep` | `{ "geeignet": bool, "haltbar_tage": Zahl/null, "aufwaermen": Text/null, "einfrierbar": bool }` |
 | `einordnung`, `abweichungen` | `alltag`, `abstriche` oder `genuss`, dazu Stichworte wie `["Weißmehl", "Salz"]` |
 | `notiz`, `leichter`, `quelle` | Freitext, `quelle` mit Link, wenn es einen gibt |
 | `original` | nur wenn das Rezept umgebaut wurde: Zutaten, Schritte und Nährwerte der Vorlage |
-| `favorit`, `rest`, `varianten`, `saison`, `gekocht_am`, `urteil`, `portionen_real`, `kind_isst` | neu: `false` oder `null` |
+| `saison` | Liste der Monate, in denen das Rezept passt, 1 = Januar, sonst `null`. Die App schlägt es dann vor |
+| `urteil` | aus der App: `Highlight`, `kommt wieder`, `war ok`, `fliegt raus` |
+| `favorit`, `rest`, `varianten`, `gekocht_am`, `portionen_real`, `kind_isst` | neu: `false` oder `null` |
 
 Gesundheitsrahmen der Familie, Stand der bestehenden Rezepte: Leber (LEBER), Blutdruck und Salz (BLUTDRUCK), Sättigung,
 Sport, Soja im Blick (SOJA-CHECK). Nicht verbieten, sondern über `einordnung` sichtbar machen.
 
 ## Nährwerte
 
-Nährwerte nicht schätzen, sondern über die Zutaten aus einer Datenbank rechnen, pro 100 g, dann auf Menge und Portion.
-In `naehrwerte_quelle` steht, welche Datenbank und welches Datum. Wo eine Zutat nicht sicher zuzuordnen war,
-das im Feld dazuschreiben und dem Nutzer sagen.
+Der Abgleich mit der Nährwert-Datenbank läuft im Claude-Projekt auf claude.ai, nicht hier. Kommen Rezepte von dort mit
+abgeglichenen Werten, die Werte so übernehmen. Hier Nährwerte nicht selbst schätzen, sondern fehlende Werte offen lassen
+(`null`) und dem Nutzer sagen, dass der Abgleich im Projekt noch aussteht. Wenn bekannt, in `naehrwerte_quelle` vermerken,
+woher die Werte stammen.
 
 ## Änderungen aus der App einspielen
 
@@ -59,4 +63,5 @@ Wird er hier eingefügt:
 Das Skript übernimmt nur Felder, die die App ändern darf, setzt `stand` auf heute und prüft die Datei.
 Sobald die neue Datei auf `main` liegt und die App neu geöffnet wird, räumt die App die eingespielten Änderungen auf dem Gerät von selbst weg.
 
+Meldet das Skript "ACHTUNG", wird ein eigenes Urteil aus dem Chat (zum Beispiel "fantastisch") überschrieben: nachfragen.
 Steht im Block ein Urteil wie "fliegt raus", nachfragen, ob `status` auf `raus` soll. Das macht das Skript nicht allein.

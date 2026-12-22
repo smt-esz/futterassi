@@ -39,6 +39,7 @@ const LS_UI = "futterassi_ui_v1";
 const LS_PATCH = "futterassi_patch_v1";
 const LS_TIMER = "futterassi_timer_v1";
 const LS_ARCHIV = "futterassi_archiv_v1";
+const LS_EINKAUF = "futterassi_einkauf_v1";
 
 // Name des Kurzbefehls auf dem iPhone, an den der Timer übergeben wird.
 const SHORTCUT_NAME = "Küchentimer";
@@ -60,6 +61,7 @@ let importErgebnis = null;  // bleibt über das Neuzeichnen hinweg sichtbar
 let planHinweis = "";
 let geteilterPlan = null;
 let archiv = loadArchiv();
+let einkauf = loadEinkauf();
 let abschluss = null;   // { gerichte: [...], notiz }
 let dateiStand = "";
 let DATEI_WRAPPER = false;
@@ -70,7 +72,7 @@ let angekommen = [];    // Namen der Rezepte, deren lokale Änderungen jetzt in 
 // ---------- Zustand laden und speichern ----------
 
 function loadUi() {
-  const d = { view: "katalog", search: "", tags: [], typen: [], showRaus: false, schnell: false, planAnsicht: "planen", textgroesse: "normal" };
+  const d = { view: "katalog", search: "", tags: [], typen: [], showRaus: false, schnell: false, kind: false, saison: false, planAnsicht: "planen", textgroesse: "normal" };
   try {
     const raw = JSON.parse(localStorage.getItem(LS_UI));
     if (!raw || typeof raw !== "object") return d;
@@ -81,6 +83,9 @@ function loadUi() {
       typen: Array.isArray(raw.typen) ? raw.typen.filter(t => typeof t === "string") : [],
       showRaus: raw.showRaus === true,
       schnell: raw.schnell === true,
+      kind: raw.kind === true,
+      einkaufOffen: raw.einkaufOffen === true,
+      saison: raw.saison === true,
       textgroesse: ["normal", "gross", "riesig"].includes(raw.textgroesse) ? raw.textgroesse : "normal",
       planAnsicht: raw.planAnsicht === "woche" ? "woche" : "planen"
     };
@@ -176,6 +181,26 @@ function loadArchiv() {
   }
   if (!Array.isArray(raw)) return [];
   return raw.filter(w => w && typeof w === "object" && Array.isArray(w.gerichte));
+}
+
+// Einkaufsliste: haben gilt nur für die aktuelle Planung und wird beim Leeren
+// zurückgesetzt, vorrat bleibt dauerhaft (Salz, Öl, Gewürze).
+function loadEinkauf() {
+  const d = { haben: {}, vorrat: {} };
+  try {
+    const raw = JSON.parse(localStorage.getItem(LS_EINKAUF));
+    if (!raw || typeof raw !== "object") return d;
+    return {
+      haben: raw.haben && typeof raw.haben === "object" ? raw.haben : {},
+      vorrat: raw.vorrat && typeof raw.vorrat === "object" ? raw.vorrat : {}
+    };
+  } catch (e) {
+    return d;
+  }
+}
+
+function saveEinkauf() {
+  speichern(LS_EINKAUF, einkauf);
 }
 
 function saveArchiv() {
@@ -499,6 +524,12 @@ function renderKatalog() {
     chipbar.appendChild(chip(`unter ${SCHNELL_GRENZE} Min gesamt`, ui.schnell, () => {
       ui.schnell = !ui.schnell;
     }));
+    chipbar.appendChild(chip("Kind isst mit", ui.kind, () => {
+      ui.kind = !ui.kind;
+    }));
+    chipbar.appendChild(chip(`Saison ${MONAT_NAME[new Date().getMonth()]}`, ui.saison, () => {
+      ui.saison = !ui.saison;
+    }));
     chipbar.appendChild(chip(ui.showRaus ? "raus: eingeblendet" : "raus ausgeblendet", ui.showRaus, () => {
       ui.showRaus = !ui.showRaus;
     }));
@@ -510,13 +541,13 @@ function renderKatalog() {
     zahl.style.margin = "0";
     zahl.textContent = `${liste.length} von ${RECIPES.length} Rezepten`;
     zeile.appendChild(zahl);
-    if (ui.tags.length || ui.typen.length || ui.search || ui.showRaus || ui.schnell) {
+    if (ui.tags.length || ui.typen.length || ui.search || ui.showRaus || ui.schnell || ui.kind || ui.saison) {
       const reset = document.createElement("button");
       reset.type = "button";
       reset.className = "linkbtn";
       reset.textContent = "Filter zurücksetzen";
       reset.addEventListener("click", () => {
-        ui.tags = []; ui.typen = []; ui.search = ""; ui.showRaus = false; ui.schnell = false;
+        ui.tags = []; ui.typen = []; ui.search = ""; ui.showRaus = false; ui.schnell = false; ui.kind = false; ui.saison = false;
         input.value = "";
         saveUi();
         update();
@@ -566,6 +597,8 @@ function filteredRecipes() {
     if (!ui.showRaus && r.status === "raus") return false;
     if (ui.typen.length && !ui.typen.includes(r.typ)) return false;
     if (s && !suchtext(r).includes(s)) return false;
+    if (ui.kind && !kindIsstMit(r)) return false;
+    if (ui.saison && !inSaison(r)) return false;
     if (ui.schnell) {
       const min = gesamtMinuten(r);
       if (min == null || min > SCHNELL_GRENZE) return false;
@@ -663,7 +696,9 @@ function renderCard(r) {
   else if (ein.stufe === "abstriche") badges.push(`<span class="badge abstriche">ABSTRICHE</span>`);
   if ((r.tags || []).includes("SPORT")) badges.push(`<span class="badge sport">SPORT</span>`);
   if (r.rest) badges.push(`<span class="badge rest">REST</span>`);
-  if (r.urteil === "kommt wieder") badges.push(`<span class="badge gut">KOMMT WIEDER</span>`);
+  if (r.urteil === "Highlight") badges.push(`<span class="badge gut">HIGHLIGHT</span>`);
+  else if (r.urteil === "kommt wieder") badges.push(`<span class="badge gut">KOMMT WIEDER</span>`);
+  if (inSaison(r)) badges.push(`<span class="badge saison">SAISON</span>`);
   if (r.prep && r.prep.geeignet) badges.push(`<span class="badge">PREP</span>`);
 
   const metrics = [];
@@ -2079,6 +2114,18 @@ function renderPlanung() {
 
 // ---------- VORSCHLÄGE ----------
 
+const GUTE_URTEILE = ["Highlight", "kommt wieder"];
+
+// saison in rezepte.json: Liste der Monate, 1 = Januar.
+function inSaison(r, monat) {
+  const m = monat || (new Date().getMonth() + 1);
+  return Array.isArray(r.saison) && r.saison.includes(m);
+}
+
+function kindIsstMit(r) {
+  return r.kind_isst === true || (r.tags || []).includes("Kind");
+}
+
 // Was kam gut an und ist lange her, dazu Kandidaten, die noch nie dran waren.
 // Alles, was in dieser Planung schon steht, fällt raus.
 function planVorschlaege() {
@@ -2091,7 +2138,7 @@ function planVorschlaege() {
   };
 
   const bewaehrt = frei
-    .filter(r => r.urteil === "kommt wieder" || r.favorit === true)
+    .filter(r => GUTE_URTEILE.includes(r.urteil) || r.favorit === true)
     .map(r => ({ r, tage: tageSeit(r) }))
     .filter(x => x.tage === null || x.tage >= 10)
     .sort((a, b) => (b.tage === null ? 9999 : b.tage) - (a.tage === null ? 9999 : a.tage))
@@ -2102,7 +2149,13 @@ function planVorschlaege() {
     .sort((a, b) => a.name.localeCompare(b.name, "de"))
     .map(r => ({ rezept: r, grund: "noch nie gekocht" }));
 
-  return bewaehrt.slice(0, 3).concat(neue.slice(0, 2));
+  const schonDrin = new Set(bewaehrt.slice(0, 3).concat(neue.slice(0, 2)).map(x => x.rezept.id));
+  const saison = frei
+    .filter(r => inSaison(r) && !schonDrin.has(r.id))
+    .sort((a, b) => a.name.localeCompare(b.name, "de"))
+    .map(r => ({ rezept: r, grund: "hat gerade Saison" }));
+
+  return bewaehrt.slice(0, 3).concat(neue.slice(0, 2), saison.slice(0, 2));
 }
 
 function renderVorschlaege() {
@@ -2699,7 +2752,7 @@ function renderWochenblattKarte(tag, kat, slot, quelle) {
 
 // ---------- WOCHE ABSCHLIESSEN ----------
 
-const URTEILE = ["kommt wieder", "war ok", "fliegt raus"];
+const URTEILE = ["Highlight", "kommt wieder", "war ok", "fliegt raus"];
 
 function abschlussOeffnen() {
   const gesehen = new Map();
@@ -2853,6 +2906,8 @@ function drawAbschluss() {
 function planLeeren() {
   plan = { tage: [] };
   savePlan();
+  einkauf.haben = {};
+  saveEinkauf();
   gewaehltesDatum = null;
   offenerSlot = null;
   pruefePlanBezuege();
@@ -3279,30 +3334,7 @@ function renderKopiertext() {
   linkBtn.addEventListener("click", () => copyToClipboard(teilenLink(), linkBtn, "Link zur Woche kopieren"));
   wrap.appendChild(linkBtn);
 
-  const zutaten = rohliste();
-  if (zutaten.length) {
-    const det = document.createElement("details");
-    det.className = "klapp";
-    det.style.marginTop = "14px";
-    det.innerHTML = `
-      <summary>Zutaten der ganzen Woche, ${zutaten.length} Posten</summary>
-      <div class="klapp-inhalt">
-        <p class="small-note" style="margin-top:0">
-          Rohe Summe aus allen geplanten Mahlzeiten, alphabetisch.
-          Der Vorrat ist darin nicht berücksichtigt, die eigentliche Einkaufsliste kommt weiter aus dem Chat.
-        </p>
-        <div class="copy-panel"><textarea readonly id="rohliste">${escapeHtml(zutaten.join("\n"))}</textarea></div>
-      </div>
-    `;
-    const kopf = document.createElement("button");
-    kopf.type = "button";
-    kopf.className = "btn secondary full";
-    kopf.style.marginTop = "8px";
-    kopf.textContent = "Zutatenliste kopieren";
-    kopf.addEventListener("click", () => copyToClipboard(zutaten.join("\n"), kopf, "Zutatenliste kopieren"));
-    det.querySelector(".klapp-inhalt").appendChild(kopf);
-    wrap.appendChild(det);
-  }
+  if (einkaufsPosten().length) wrap.appendChild(renderEinkauf());
 
   return wrap;
 }
@@ -3402,19 +3434,25 @@ function offeneReste() {
 
 // ---------- ZUTATEN-ROHLISTE ----------
 
-function rohliste() {
+// Posten der Woche als Objekte: key zum Abhaken, text für die Liste.
+// Gleiche Zutat in gleicher Einheit wird zusammengezählt.
+function einkaufsPosten() {
   const summe = new Map();
-  const ohneMenge = new Set();
+  const ohneMenge = new Map();
 
   const addiere = (r, factor) => {
     (r.zutaten || []).forEach(z => {
       if (!z || !z.name) return;
-      const key = `${z.name}||${z.einheit || ""}`;
+      const name = einkaufName(z.name);
+      if (!name || /^(leitungs)?wasser\b/i.test(name)) return;   // kommt aus dem Hahn
+      const k = einkaufKey(name);
       if (z.menge == null || isNaN(Number(z.menge))) {
-        ohneMenge.add(z.name + (z.einheit ? ` (${z.einheit})` : ""));
+        if (!ohneMenge.has(k)) ohneMenge.set(k, name);
         return;
       }
-      summe.set(key, (summe.get(key) || 0) + Number(z.menge) * factor);
+      const key = `${k}||${z.einheit || ""}`;
+      const alt = summe.get(key);
+      summe.set(key, { name: alt ? alt.name : name, einheit: z.einheit || "", menge: (alt ? alt.menge : 0) + Number(z.menge) * factor });
     });
   };
 
@@ -3424,16 +3462,110 @@ function rohliste() {
     if (r) addiere(r, slotPortionen(slot) / ergiebigkeit(r));
   });
 
-  const zeilen = [...summe.entries()]
-    .map(([key, menge]) => {
-      const [name, einheit] = key.split("||");
-      return { name, einheit, menge: round1(menge) };
-    })
-    .sort((a, b) => a.name.localeCompare(b.name, "de"))
-    .map(z => `${z.menge}${z.einheit ? " " + z.einheit : ""} ${z.name}`);
+  const posten = [...summe.values()]
+    .map(({ name, einheit, menge }) => ({
+      key: einkaufKey(name), name, text: `${einkaufMenge(menge, einheit)}${einheit ? " " + einheit : ""} ${name}`
+    }));
+  ohneMenge.forEach((name, key) => {
+    if (!posten.some(p => p.key === key)) posten.push({ key, name, text: `nach Bedarf ${name}` });
+  });
+  return posten.sort((a, b) => a.name.localeCompare(b.name, "de"));
+}
 
-  [...ohneMenge].sort((a, b) => a.localeCompare(b, "de")).forEach(n => zeilen.push(`nach Bedarf ${n}`));
-  return zeilen;
+// Klammerzusätze wie "(fürs Dressing)" fallen weg, damit gleiche Zutaten
+// aus verschiedenen Rezepten zusammenkommen.
+function einkaufName(name) {
+  return String(name || "").replace(/\([^)]*\)/g, "").replace(/\s+/g, " ").replace(/[\s,]+$/, "").trim();
+}
+
+// Schlüssel zum Abhaken. Einfache Mehrzahl auf -en, -ln, -rn wird gekürzt,
+// so landen Knoblauchzehe und Knoblauchzehen auf derselben Zeile.
+function einkaufKey(name) {
+  return einkaufName(name).toLowerCase().replace(/(e|l|r)n$/, "$1");
+}
+
+// Mengen zum Einkaufen: Stück und Bund aufrunden, Gramm und Milliliter auf
+// glatte Werte, Löffel auf halbe.
+function einkaufMenge(menge, einheit) {
+  let n;
+  if (["Stück", "Bund", "Scheiben", ""].includes(einheit)) n = Math.ceil(menge - 0.05);
+  else if (einheit === "g" || einheit === "ml") n = menge >= 100 ? Math.ceil(menge / 10) * 10 : Math.ceil(menge / 5) * 5;
+  else n = Math.max(0.5, Math.round(menge * 2) / 2);
+  return String(n).replace(".", ",");
+}
+
+// Text für den Chat, der daraus die geteilte Erinnerungen-Liste füllt.
+function einkaufsText() {
+  const fehlt = einkaufsPosten().filter(p => !einkauf.haben[p.key] && !einkauf.vorrat[p.key]);
+  const tage = plan.tage.map(t => t.datum).sort();
+  const kopf = tage.length ? `Einkaufsliste ${tagLabel(tage[0])} bis ${tagLabel(tage[tage.length - 1])}` : "Einkaufsliste";
+  return [kopf + ", bitte in die Erinnerungen-Liste übernehmen:"].concat(fehlt.map(p => `- ${p.text}`)).join("\n");
+}
+
+// Liste zum Abhaken. Antippen = ist im Haus. "Immer da" schiebt eine Zutat in
+// den Grundvorrat, der in jeder Woche automatisch abgehakt ist.
+function renderEinkauf() {
+  const det = document.createElement("details");
+  det.className = "klapp einkauf";
+  det.style.marginTop = "14px";
+  if (ui.einkaufOffen) det.open = true;
+  det.addEventListener("toggle", () => { ui.einkaufOffen = det.open; saveUi(); });
+
+  const summary = document.createElement("summary");
+  det.appendChild(summary);
+  const inhalt = document.createElement("div");
+  inhalt.className = "klapp-inhalt";
+  det.appendChild(inhalt);
+
+  const zeichne = () => {
+    const posten = einkaufsPosten();
+    const vorrat = posten.filter(p => einkauf.vorrat[p.key]);
+    const rest = posten.filter(p => !einkauf.vorrat[p.key]);
+    const fehlt = rest.filter(p => !einkauf.haben[p.key]);
+    summary.textContent = `Einkaufsliste, ${fehlt.length} von ${posten.length} fehlen`;
+    inhalt.innerHTML = `<p class="small-note" style="margin-top:0">Antippen, was schon im Haus ist. "Immer da" merkt sich Grundvorrat wie Salz oder Öl für alle Wochen. Kopiert werden nur die fehlenden Posten.</p>`;
+
+    const zeile = (p, imVorrat) => {
+      const z = document.createElement("div");
+      const da = imVorrat || !!einkauf.haben[p.key];
+      z.className = "ek-zeile" + (da ? " da" : "");
+      z.innerHTML = `
+        <button type="button" class="ek-haken" aria-pressed="${da}">
+          <span class="ek-box">${da ? "✓" : ""}</span><span class="ek-text">${escapeHtml(p.text)}</span>
+        </button>
+        <button type="button" class="linkbtn ek-vorrat">${imVorrat ? "nicht immer" : "immer da"}</button>`;
+      z.querySelector(".ek-haken").addEventListener("click", () => {
+        if (imVorrat) return;
+        if (einkauf.haben[p.key]) delete einkauf.haben[p.key]; else einkauf.haben[p.key] = true;
+        saveEinkauf(); zeichne();
+      });
+      z.querySelector(".ek-vorrat").addEventListener("click", () => {
+        if (imVorrat) delete einkauf.vorrat[p.key]; else einkauf.vorrat[p.key] = true;
+        saveEinkauf(); zeichne();
+      });
+      return z;
+    };
+    rest.forEach(p => inhalt.appendChild(zeile(p, false)));
+    if (vorrat.length) {
+      const l = document.createElement("span");
+      l.className = "label";
+      l.style.display = "block";
+      l.style.margin = "14px 0 6px";
+      l.textContent = "Grundvorrat, immer da";
+      inhalt.appendChild(l);
+      vorrat.forEach(p => inhalt.appendChild(zeile(p, true)));
+    }
+
+    const kopf = document.createElement("button");
+    kopf.type = "button";
+    kopf.className = "btn primary full";
+    kopf.style.marginTop = "12px";
+    kopf.textContent = `Fehlende ${fehlt.length} Posten kopieren`;
+    kopf.addEventListener("click", () => copyToClipboard(einkaufsText(), kopf, kopf.textContent));
+    inhalt.appendChild(kopf);
+  };
+  zeichne();
+  return det;
 }
 
 // ---------- DATEN-REITER ----------
@@ -3608,7 +3740,7 @@ function renderDaten() {
     const karte = document.createElement("div");
     karte.className = "day-card";
     karte.style.marginBottom = "10px";
-    const urteile = ["kommt wieder", "war ok", "fliegt raus"];
+    const urteile = URTEILE;
     karte.innerHTML = `
       <div class="prep-kopf">
         <span class="prep-name">${escapeHtml(r.name)}</span>

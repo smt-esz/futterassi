@@ -97,14 +97,19 @@ def main():
             fehler.append(f"{rid}: status {r.get('status')!r} unbekannt")
         if "einordnung" in r and r["einordnung"] not in EINORDNUNG:
             fehler.append(f"{rid}: einordnung {r['einordnung']!r} unbekannt")
-        for f in ("basis", "kcal", "protein", "fett"):
-            if f in r and not zahl(r[f]):
-                fehler.append(f"{rid}: {f} muss eine Zahl sein")
+        if "basis" in r and not zahl(r["basis"]):
+            fehler.append(f"{rid}: basis muss eine Zahl sein")
+        for f in ("kcal", "protein", "fett"):
+            if f in r and r[f] is not None and not zahl(r[f]):
+                fehler.append(f"{rid}: {f} muss Zahl oder null sein")
         for f in ("zeit_aktiv", "zeit_gesamt", "salz_g", "kohlenhydrate", "portionen_real"):
             if r.get(f) is not None and not zahl(r[f]):
                 fehler.append(f"{rid}: {f} muss Zahl oder null sein")
         if not isinstance(r.get("tags", []), list):
             fehler.append(f"{rid}: tags muss eine Liste sein")
+        sa = r.get("saison")
+        if sa is not None and not (isinstance(sa, list) and all(isinstance(m, int) and 1 <= m <= 12 for m in sa)):
+            fehler.append(f"{rid}: saison muss eine Liste von Monaten 1 bis 12 sein")
         if not isinstance(r.get("prep", {}), dict):
             fehler.append(f"{rid}: prep muss ein Objekt sein")
 
@@ -119,13 +124,13 @@ def main():
                 on = pruefe_zutaten(rid, o.get("zutaten"), "original.")
                 pruefe_schritte(rid, o.get("schritte"), on, len(o.get("zutaten") or []), "original.")
 
-        if not r.get("naehrwerte_quelle"):
+        if any(r.get(f) is None for f in ("kcal", "protein", "fett")):
             hinweise.append(rid)
 
     for f in fehler:
         print("FEHLER:", f)
     if hinweise:
-        print(f"Hinweis: {len(hinweise)} von {len(rezepte)} Rezepten haben noch keinen Datenbank-Abgleich der Nährwerte (naehrwerte_quelle).")
+        print(f"Hinweis: Bei {', '.join(hinweise)} fehlen Nährwerte, der Abgleich im Claude-Projekt steht noch aus.")
     print(f"{len(rezepte)} Rezepte geprüft, {len(fehler)} Fehler.")
     return 1 if fehler else 0
 

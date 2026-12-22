@@ -832,3 +832,13 @@ body.text-riesig .small-note, body.text-riesig .day-info, body.text-riesig .wb-i
 .note-box.abstriche { border-left-color: #B7791F; background: #FBF1E0; }
 .note-box.alltag { border-left-color: var(--teal); background: #EAF2F0; }
 .card-abw { margin-top: 6px; font-size: 12px; color: #6B5A66; }
+
+/* v25: Einkaufsliste und Saison */
+.badge.saison { background: #FFF1D6; color: #8A5A00; }
+.ek-zeile { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid rgba(0,0,0,0.06); }
+.ek-haken { flex: 1; display: flex; align-items: flex-start; gap: 10px; background: none; border: 0; padding: 10px 0; text-align: left; font: inherit; color: inherit; cursor: pointer; min-width: 0; }
+.ek-box { flex: none; width: 22px; height: 22px; border: 2px solid currentColor; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; line-height: 1; opacity: 0.7; }
+.ek-text { overflow-wrap: anywhere; }
+.ek-zeile.da .ek-text { text-decoration: line-through; opacity: 0.5; }
+.ek-zeile.da .ek-box { background: var(--status-stamm, #2E7D4F); border-color: var(--status-stamm, #2E7D4F); color: #fff; opacity: 1; }
+.ek-vorrat { flex: none; font-size: 12px; white-space: nowrap; }
