@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-21",
+  "stand": "2026-12-22",
   "rezepte": [
     {
       "id": "sandwich",
@@ -95,7 +95,7 @@
       "id": "kritharaki",
       "name": "Griechischer Kritharaki-Salat mit Tzatziki-Dressing",
       "basis": 2,
-      "portionen_real": null,
+      "portionen_real": 4,
       "typ": "abendessen",
       "favorit": true,
       "rest": "½ Salatgurke",
@@ -202,9 +202,10 @@
       },
       "fett": 30,
       "status": "stamm",
-      "gekocht_am": "2026-07",
+      "gekocht_am": "2026-11-10",
       "urteil": "kommt wieder",
-      "saison": null
+      "saison": null,
+      "kind_isst": false
     },
     {
       "id": "falafelwrap",
@@ -648,7 +649,7 @@
       },
       "fett": 27,
       "status": "kandidat",
-      "gekocht_am": null,
+      "gekocht_am": "2026-09-11",
       "urteil": null,
       "saison": null
     },
@@ -1218,7 +1219,7 @@
       "id": "knoppers",
       "name": "High Protein Knoppers Bowl",
       "basis": 2,
-      "portionen_real": null,
+      "portionen_real": 4,
       "typ": "fruehstueck",
       "favorit": true,
       "rest": null,
@@ -1273,14 +1274,15 @@
       },
       "fett": 10,
       "status": "stamm",
-      "gekocht_am": "2026-07",
+      "gekocht_am": "2026-09-10",
       "urteil": "kommt wieder",
       "saison": null,
       "einordnung": "genuss",
       "abweichungen": [
         "Zucker",
         "Schokolade"
-      ]
+      ],
+      "kind_isst": true
     },
     {
       "id": "flammkuchen",
@@ -1356,14 +1358,15 @@
       },
       "fett": 35,
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
+      "gekocht_am": "2026-11-14",
+      "urteil": "kommt wieder",
       "saison": null,
       "einordnung": "genuss",
       "abweichungen": [
         "Schmand und saure Sahne (Fett)",
         "Weißmehl"
-      ]
+      ],
+      "kind_isst": false
     },
     {
       "id": "halloumi",
@@ -1960,7 +1963,7 @@
       "id": "joghurtbowl",
       "name": "Joghurt-Bowl mit Beeren, Zimt und Knusper-Hafer (to go)",
       "basis": 2,
-      "portionen_real": null,
+      "portionen_real": 2,
       "typ": "fruehstueck",
       "favorit": false,
       "rest": null,
@@ -2015,9 +2018,10 @@
       },
       "fett": 6,
       "status": "kandidat",
-      "gekocht_am": "2026-08-28",
-      "urteil": null,
-      "saison": null
+      "gekocht_am": "2026-11-11",
+      "urteil": "kommt wieder",
+      "saison": null,
+      "kind_isst": false
     },
     {
       "id": "linsenbolo",
@@ -3160,7 +3164,7 @@
       },
       "fett": 17,
       "status": "kandidat",
-      "gekocht_am": "2026-08-25",
+      "gekocht_am": "2026-11-10",
       "urteil": "kommt wieder",
       "saison": null,
       "kind_isst": false
@@ -3578,10 +3582,11 @@
         "einfrierbar": false
       },
       "status": "stamm",
-      "gekocht_am": "2026-08-03",
-      "urteil": "fantastisch",
+      "gekocht_am": "2026-12-02",
+      "urteil": "kommt wieder",
       "saison": null,
-      "portionen_real": null
+      "portionen_real": 1.5,
+      "kind_isst": false
     },
     {
       "id": "linsensuppe_zitrone",
@@ -3749,10 +3754,11 @@
         "einfrierbar": false
       },
       "status": "stamm",
-      "gekocht_am": "2026-08-07",
-      "urteil": "sehr gut",
+      "gekocht_am": "2026-09-23",
+      "urteil": "kommt wieder",
       "saison": null,
-      "portionen_real": null
+      "portionen_real": 4,
+      "kind_isst": false
     },
     {
       "id": "tofu_wok_reis",
@@ -5392,8 +5398,8 @@
       },
       "fett": 35,
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
+      "gekocht_am": "2026-11-11",
+      "urteil": "kommt wieder",
       "saison": null,
       "original": {
         "zutaten": [
@@ -5456,7 +5462,8 @@
         "zucker": 7.3,
         "salz": 2.28,
         "quelle": "HelloFresh Rezept Nr. 43, Chipotle Chicken Tinga Bowl mit pinken Zwiebeln dazu Avocado und Reis mit schwarzen Bohnen"
-      }
+      },
+      "kind_isst": false
     },
     {
       "id": "roestkartoffelnkraeuterseitling",
@@ -5791,7 +5798,7 @@
       "id": "raviolipilzsahne",
       "name": "Pastataschen mit Pilzfüllung in cremiger Champignonsoße",
       "basis": 2,
-      "portionen_real": null,
+      "portionen_real": 3,
       "typ": "abendessen",
       "favorit": false,
       "rest": null,
@@ -5872,8 +5879,8 @@
       },
       "fett": 20,
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
+      "gekocht_am": "2026-09-08",
+      "urteil": "kommt wieder",
       "saison": null,
       "original": {
         "zutaten": [
@@ -5937,13 +5944,14 @@
       "abweichungen": [
         "Sahnesauce",
         "Weißmehl (Ravioli)"
-      ]
+      ],
+      "kind_isst": false
     },
     {
       "id": "americanbowlhaehnchen",
       "name": "American Bowl mit Hähnchen und Avocado",
       "basis": 2,
-      "portionen_real": null,
+      "portionen_real": 2.5,
       "typ": "abendessen",
       "favorit": false,
       "rest": null,
@@ -6030,8 +6038,8 @@
       },
       "fett": 24,
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
+      "gekocht_am": "2026-11-09",
+      "urteil": "kommt wieder",
       "saison": null,
       "original": {
         "zutaten": [
@@ -6094,13 +6102,14 @@
         "zucker": 3,
         "salz": 2.4,
         "quelle": "HelloFresh Rezept Nr. 19, American Bowl mit Haehnchen und Avocado"
-      }
+      },
+      "kind_isst": false
     },
     {
       "id": "griechischetacos",
       "name": "Griechische Tacos mit Kichererbsen und Tzatziki",
       "basis": 2,
-      "portionen_real": null,
+      "portionen_real": 4,
       "typ": "abendessen",
       "favorit": false,
       "rest": null,
@@ -6191,8 +6200,8 @@
       },
       "fett": 24,
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
+      "gekocht_am": "2026-11-30",
+      "urteil": "kommt wieder",
       "saison": null,
       "original": {
         "zutaten": [
@@ -6265,13 +6274,14 @@
         "zucker": 22.3,
         "salz": 5.91,
         "quelle": "HelloFresh Rezept Nr. 34, Griechische Tacos mit Kichererbsen und Zaziki"
-      }
+      },
+      "kind_isst": false
     },
     {
       "id": "halloumibowlroest",
       "name": "Halloumi-Bowl mit Röst-Kichererbsen und Avocado",
       "basis": 2,
-      "portionen_real": null,
+      "portionen_real": 2,
       "typ": "abendessen",
       "favorit": false,
       "rest": null,
@@ -6352,8 +6362,8 @@
       },
       "fett": 40,
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
+      "gekocht_am": "2026-12-03",
+      "urteil": "kommt wieder",
       "saison": null,
       "original": {
         "zutaten": [
@@ -6411,7 +6421,8 @@
         "zucker": 2.4,
         "salz": 4.75,
         "quelle": "HelloFresh Rezept Nr. 23, Halloumi Bowl mit Roest-Kichererbsen und Avocado"
-      }
+      },
+      "kind_isst": false
     },
     {
       "id": "koettbullar",
@@ -6955,7 +6966,7 @@
           "name": "Eier"
         },
         {
-          "menge": 9,
+          "menge": 6,
           "einheit": "Scheiben",
           "name": "Vollkorn-Sandwichtoast, getoastet"
         },
@@ -6997,8 +7008,8 @@
         "einfrierbar": false
       },
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
+      "gekocht_am": "2026-09-24",
+      "urteil": "kommt wieder",
       "saison": null,
       "original": {
         "name": "Club Sandwich",
@@ -7240,8 +7251,8 @@
         "einfrierbar": true
       },
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
+      "gekocht_am": "2026-09-22",
+      "urteil": "kommt wieder",
       "saison": null,
       "original": {
         "name": "Chicken Korma",
@@ -7364,7 +7375,7 @@
       "id": "reispfanneputezucchini",
       "name": "Mediterrane Reispfanne mit Pute und Zucchini",
       "basis": 4,
-      "portionen_real": null,
+      "portionen_real": 3,
       "typ": "abendessen",
       "favorit": false,
       "rest": null,
@@ -7485,8 +7496,8 @@
         "einfrierbar": false
       },
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
+      "gekocht_am": "2026-12-01",
+      "urteil": "kommt wieder",
       "saison": null,
       "original": {
         "name": "Mediterrane Reispfanne mit Pute",
@@ -7601,7 +7612,8 @@
         ]
       },
       "einordnung": "alltag",
-      "abweichungen": []
+      "abweichungen": [],
+      "kind_isst": false
     },
     {
       "id": "halloumipitas",
@@ -8239,8 +8251,8 @@
         "einfrierbar": false
       },
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
+      "gekocht_am": "2026-11-16",
+      "urteil": "kommt wieder",
       "saison": null,
       "original": {
         "name": "Veganes Austernpilz-Schawarma",
