@@ -4,6 +4,11 @@
 
 const DATA_FILE = "rezepte.json";
 const SW_FILE = "service-worker.js";
+const VERSION_FILE = "version.json";
+
+// Version dieses App-Codes. Muss zu version.json und CACHE_NAME im Service
+// Worker passen, werkzeug/pruefe.py vergleicht die drei.
+const APP_VERSION = 27;
 
 const FILTER_TAGS = ["vegetarisch", "vegan", "High Protein", "Low Carb", "LEBER", "BLUTDRUCK", "SÄTTIGUNG", "SPORT", "Alltag", "Genuss"];
 const TYP_LABEL = { abendessen: "Abendessen", mittag: "Mittag", fruehstueck: "Frühstück", snack: "Snack", basis: "Basis" };
@@ -364,6 +369,120 @@ async function init() {
 
   const ok = await ladeDaten();
   if (ok) render();
+
+  updatePruefen();
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && Date.now() - (versionInfo.geprueft || 0) > 30 * 60000) updatePruefen();
+  });
+}
+
+// ---------- UPDATE ----------
+
+// Die App fragt version.json immer direkt beim Server, am Cache vorbei. Steht
+// dort eine höhere Nummer, erscheint oben ein Hinweis mit Knopf.
+let versionInfo = { server: null, neu: "", datum: "", geprueft: 0, fehler: "", laeuft: false };
+
+async function updatePruefen() {
+  versionInfo.laeuft = true;
+  try {
+    const res = await fetch(`${VERSION_FILE}?t=${Date.now()}`, { cache: "no-store" });
+    if (!res.ok) throw new Error("Server antwortet mit " + res.status);
+    const v = await res.json();
+    versionInfo.server = Number(v.version) || null;
+    versionInfo.neu = typeof v.neu === "string" ? v.neu : "";
+    versionInfo.datum = typeof v.datum === "string" ? v.datum : "";
+    versionInfo.fehler = "";
+  } catch (e) {
+    versionInfo.fehler = (typeof navigator.onLine === "boolean" && !navigator.onLine) ? "Kein Netz" : "Server nicht erreichbar";
+  }
+  versionInfo.geprueft = Date.now();
+  versionInfo.laeuft = false;
+  if (ROH_RECIPES.length && !cook) render();
+}
+
+function updateDa() {
+  return versionInfo.server != null && versionInfo.server > APP_VERSION;
+}
+
+// Holt die neue Version sicher: Service Worker neu anstoßen, alle Caches
+// leeren, neu laden. Danach kommt jede Datei frisch vom Server.
+async function appAktualisieren(knopf) {
+  if (knopf) { knopf.disabled = true; knopf.textContent = "Wird aktualisiert …"; }
+  try {
+    if ("serviceWorker" in navigator) {
+      const reg = await navigator.serviceWorker.getRegistration();
+      if (reg) await reg.update().catch(() => {});
+    }
+    if (window.caches) {
+      const keys = await caches.keys();
+      await Promise.all(keys.map(k => caches.delete(k)));
+    }
+  } catch (e) {
+    /* neu laden hilft trotzdem meistens */
+  }
+  location.reload();
+}
+
+function renderUpdateBanner() {
+  const box = document.createElement("div");
+  box.className = "update-banner";
+  box.innerHTML = `
+    <div><strong>Neue Version ${escapeHtml(versionInfo.server)}</strong>${versionInfo.neu ? `<span>${escapeHtml(versionInfo.neu)}</span>` : ""}</div>
+    <button type="button" class="btn primary">Jetzt aktualisieren</button>`;
+  const btn = box.querySelector("button");
+  btn.addEventListener("click", () => appAktualisieren(btn));
+  return box;
+}
+
+function renderVersionKarte() {
+  const karte = document.createElement("div");
+  karte.className = "day-card";
+  karte.style.marginBottom = "18px";
+  const zeit = versionInfo.geprueft ? new Date(versionInfo.geprueft).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) : "";
+  let status;
+  if (versionInfo.laeuft) status = "Wird geprüft …";
+  else if (versionInfo.fehler) status = `${versionInfo.fehler}, zuletzt versucht ${zeit} Uhr`;
+  else if (updateDa()) status = `Version ${versionInfo.server} ist da.`;
+  else if (versionInfo.server != null) status = `Aktuell. Geprüft ${zeit} Uhr.`;
+  else status = "Noch nicht geprüft.";
+  karte.innerHTML = `
+    <span class="label">App-Version</span>
+    <div class="daten-zahlen">
+      <div><strong>${APP_VERSION}</strong><span>auf diesem Gerät</span></div>
+      <div><strong>${versionInfo.server != null ? escapeHtml(versionInfo.server) : "?"}</strong><span>auf dem Server</span></div>
+    </div>
+    <p class="small-note" style="margin:4px 0 10px">${escapeHtml(status)}${versionInfo.neu && versionInfo.server != null ? ` Neu in ${escapeHtml(versionInfo.server)}: ${escapeHtml(versionInfo.neu)}` : ""}</p>
+  `;
+  const pruefen = document.createElement("button");
+  pruefen.type = "button";
+  pruefen.className = updateDa() ? "btn secondary full" : "btn primary full";
+  pruefen.textContent = "Nach Updates suchen";
+  pruefen.addEventListener("click", async () => {
+    pruefen.disabled = true;
+    pruefen.textContent = "Wird geprüft …";
+    await updatePruefen();
+    render();
+  });
+  if (updateDa()) {
+    const los = document.createElement("button");
+    los.type = "button";
+    los.className = "btn primary full";
+    los.style.marginBottom = "8px";
+    los.textContent = `Auf Version ${versionInfo.server} aktualisieren`;
+    los.addEventListener("click", () => appAktualisieren(los));
+    karte.appendChild(los);
+  }
+  karte.appendChild(pruefen);
+  const neuLaden = document.createElement("button");
+  neuLaden.type = "button";
+  neuLaden.className = "linkbtn";
+  neuLaden.style.marginTop = "8px";
+  neuLaden.textContent = "Trotzdem alles frisch laden";
+  neuLaden.addEventListener("click", () => {
+    if (confirm("App-Dateien neu vom Server holen? Planung und Änderungen bleiben erhalten.")) appAktualisieren(neuLaden);
+  });
+  karte.appendChild(neuLaden);
+  return karte;
 }
 
 async function ladeDaten() {
@@ -461,6 +580,7 @@ function render() {
     w.textContent = "Dieses Gerät speichert gerade nichts dauerhaft, die Planung ist nach dem Schließen weg. Privater Safari-Modus oder voller Speicher.";
     app.appendChild(w);
   }
+  if (updateDa()) app.appendChild(renderUpdateBanner());
   if (geteilterPlan) app.appendChild(renderGeteilt());
   else if (ui.view === "planung") app.appendChild(renderPlanung());
   else if (ui.view === "daten") app.appendChild(renderDaten());
@@ -1389,11 +1509,56 @@ function zutatZuRef(r, ref) {
 
 // ---------- KOCHMODUS ----------
 
+// cook.i: -1 ist die Vorbereitung, danach 0 bis n-1 die Schritte.
+// cook.ansicht: "schritt", "zutaten" oder "uebersicht".
+// Fortschritt wird gespeichert, damit ein versehentliches Schließen nichts kostet.
+const LS_KOCH = "futterassi_koch_v1";
+const KOCH_MERKEN_STUNDEN = 12;
+
+function kochSchluessel(r) {
+  return `${r.id}|${r._variante || ""}`;
+}
+
+function kochStandLaden(r) {
+  try {
+    const raw = JSON.parse(localStorage.getItem(LS_KOCH));
+    if (!raw || raw.key !== kochSchluessel(r)) return null;
+    if (Date.now() - (raw.zeit || 0) > KOCH_MERKEN_STUNDEN * 3600000) return null;
+    return raw;
+  } catch (e) {
+    return null;
+  }
+}
+
+function kochStandSpeichern() {
+  if (!cook) return;
+  speichern(LS_KOCH, {
+    key: kochSchluessel(cook.recipe),
+    i: cook.i,
+    portionen: cook.portionen,
+    bereit: [...cook.bereit],
+    drin: [...cook.drin],
+    zeit: Date.now()
+  });
+}
+
 function openCookMode(r, portionen) {
   const el = document.createElement("div");
   el.className = "cook fullscreen";
   document.body.appendChild(el);
-  cook = { el, recipe: r, i: 0, portionen: portionen || ergiebigkeit(r), zutatenOffen: false, touchX: null };
+  const stand = kochStandLaden(r);
+  const gesamt = (r.schritte || []).length;
+  const fortsetzen = stand && stand.i >= 0 && stand.i < gesamt && (!portionen || stand.portionen === portionen);
+  cook = {
+    el, recipe: r,
+    i: fortsetzen ? stand.i : -1,
+    portionen: portionen || ergiebigkeit(r),
+    ansicht: "schritt",
+    bereit: new Set(fortsetzen ? stand.bereit || [] : []),
+    drin: new Set(fortsetzen ? stand.drin || [] : []),
+    fortgesetzt: !!fortsetzen,
+    touchX: null
+  };
   scrollSperre(true);
   wakeLockAn();
 
@@ -1404,7 +1569,7 @@ function openCookMode(r, portionen) {
     if (!cook || cook.touchX == null) return;
     const dx = e.changedTouches[0].clientX - cook.touchX;
     cook.touchX = null;
-    if (Math.abs(dx) < 60) return;
+    if (Math.abs(dx) < 60 || cook.ansicht !== "schritt") return;
     if (dx < 0) schrittVor(); else schrittZurueck();
   }, { passive: true });
 
@@ -1413,11 +1578,31 @@ function openCookMode(r, portionen) {
 
 function closeCook() {
   if (!cook) return;
+  kochStandSpeichern();
   cook.el.remove();
   cook = null;
-  if (!timer) wakeLockAus();
+  if (!timers.length) wakeLockAus();
   zeichneTimer();
   if (!detail) scrollSperre(false);
+}
+
+// Mengen im Schritt: Zutat aus der Liste, auf die Portionen umgerechnet. Steht
+// am Verweis ein anteil (0,5 für die Hälfte), wird nur dieser Teil gezeigt.
+function kochMenge(z, factor, anteil) {
+  const f = factor * (anteil || 1);
+  const menge = zutatLine(z, f, true);
+  if (anteil && anteil < 1 && z.menge != null) return `${menge} (von ${zutatLine(z, factor, true)})`;
+  return menge;
+}
+
+function kochZutatZeile(z, factor, key, haken, anteil) {
+  const teil = anteil && anteil < 1 && z.menge != null;
+  const menge = zutatLine(z, factor * (teil ? anteil : 1), true);
+  return `<button type="button" class="koch-zutat${haken ? " haken" : ""}" data-key="${escapeAttr(key)}" aria-pressed="${haken}">
+    <span class="koch-box">${haken ? "✓" : ""}</span>
+    <span class="koch-name">${escapeHtml(z.name || "")}</span>
+    <span class="koch-menge">${escapeHtml(menge || "")}${teil ? `<small>von ${escapeHtml(zutatLine(z, factor, true))}</small>` : ""}</span>
+  </button>`;
 }
 
 function drawCook() {
@@ -1425,65 +1610,113 @@ function drawCook() {
   const r = cook.recipe;
   const steps = r.schritte || [];
   const gesamt = steps.length;
-  const anzeigeNr = gesamt ? cook.i + 1 : 0;
-  const breite = gesamt ? Math.round(((cook.i + 1) / gesamt) * 100) : 0;
   const factor = cook.portionen / ergiebigkeit(r);
+  const vorbereitung = cook.i < 0;
+  const breite = gesamt ? Math.round(((cook.i + 1) / gesamt) * 100) : 0;
+  const aktText = !vorbereitung && gesamt ? schrittText(steps[cook.i]) : "";
+
+  let inhalt;
+  if (cook.ansicht === "zutaten") {
+    inhalt = `<div class="cook-scroll"><div class="koch-liste">${(r.zutaten || []).map(z =>
+      `<div class="koch-zutat statisch"><span class="koch-name">${escapeHtml(z && z.name)}</span><span class="koch-menge">${escapeHtml(zutatLine(z, factor, true))}</span></div>`).join("")}</div></div>`;
+  } else if (cook.ansicht === "uebersicht") {
+    inhalt = `<div class="cook-scroll"><ol class="koch-uebersicht">
+      <li><button type="button" data-sprung="-1" class="${vorbereitung ? "aktiv" : ""}"><span class="koch-nr">0</span><span>Vorbereiten</span></button></li>
+      ${steps.map((s, i) => `<li><button type="button" data-sprung="${i}" class="${i === cook.i ? "aktiv" : ""}${i < cook.i ? " erledigt" : ""}">
+        <span class="koch-nr">${i + 1}</span><span>${escapeHtml(schrittText(s))}</span></button></li>`).join("")}
+    </ol></div>`;
+  } else if (vorbereitung) {
+    const zl = r.zutaten || [];
+    const offen = zl.filter((z, idx) => !cook.bereit.has(String(idx))).length;
+    inhalt = `<div class="cook-scroll">
+      <p class="koch-kopf">Vorbereiten</p>
+      <p class="koch-hinweis">Alles bereitstellen und abhaken. ${offen ? `Noch ${offen} von ${zl.length}.` : "Alles da."}</p>
+      <div class="koch-liste">${zl.map((z, idx) => kochZutatZeile(z, factor, String(idx), cook.bereit.has(String(idx)))).join("")}</div>
+      ${gesamt ? `<p class="koch-naechster"><span>Danach</span>${escapeHtml(schrittText(steps[0]))}</p>` : ""}
+    </div>`;
+  } else {
+    const treffer = schrittZutatenMitAnteil(r, steps[cook.i]);
+    const lang = aktText.length > 150 ? " lang" : aktText.length > 90 ? " mittel" : "";
+    inhalt = `<div class="cook-scroll" id="cook-step">
+      <p class="koch-text${lang}">${kochTextHtml(aktText)}</p>
+      ${treffer.length ? `<div class="koch-liste koch-im-schritt">${treffer.map(t => {
+        const key = `${cook.i}:${t.idx}`;
+        return kochZutatZeile(t.z, factor, key, cook.drin.has(key), t.anteil);
+      }).join("")}</div>` : ""}
+      ${cook.i < gesamt - 1 ? `<p class="koch-naechster"><span>Als Nächstes</span>${escapeHtml(schrittText(steps[cook.i + 1]))}</p>` : `<p class="koch-naechster"><span>Letzter Schritt</span>Danach fragt die App kurz, wie viele Portionen herausgekommen sind.</p>`}
+    </div>`;
+  }
+
+  const weiterText = cook.ansicht !== "schritt" ? "Zurück zum Schritt" : vorbereitung ? "Los geht's" : cook.i < gesamt - 1 ? "Weiter" : "Fertig";
 
   cook.el.innerHTML = `
     <div>
       <div class="cook-progress">
         <button class="cook-close" type="button" aria-label="Kochmodus schließen">&times;</button>
-        <span>${anzeigeNr} / ${gesamt}</span>
-        <button class="cook-zutaten-btn" type="button">${cook.zutatenOffen ? "Schritt" : "Zutaten"}</button>
+        <button class="cook-pill${cook.ansicht === "uebersicht" ? " an" : ""}" type="button" data-ansicht="uebersicht">${vorbereitung ? "Vorbereiten" : `Schritt ${cook.i + 1} / ${gesamt}`} ▾</button>
+        <button class="cook-pill${cook.ansicht === "zutaten" ? " an" : ""}" type="button" data-ansicht="zutaten">Zutaten</button>
       </div>
-      <div class="cook-progress-bar"><span style="width:${breite}%"></span></div>
-      <div class="cook-title">${escapeHtml(r.name)} · ${escapeHtml(portionenText(cook.portionen))} Portionen${r._variante === "original" ? " · Original" : ""}</div>
-      ${timerZeile(gesamt ? schrittText(steps[cook.i]) : "")}
+      <div class="cook-progress-bar"><span style="width:${vorbereitung ? 0 : breite}%"></span></div>
+      <div class="cook-title">${escapeHtml(r.name)} · ${escapeHtml(portionenText(cook.portionen))} Portionen${r._variante === "original" ? " · Original" : ""}${cook.fortgesetzt ? ` · <button type="button" class="koch-vonvorn">fortgesetzt, von vorn?</button>` : ""}</div>
+      ${timerZeile(cook.ansicht === "schritt" ? aktText : "")}
     </div>
-    ${cook.zutatenOffen
-      ? `<div class="cook-zutaten"><ul>${(r.zutaten || []).map(z =>
-          `<li><span>${escapeHtml(z && z.name)}</span><span>${escapeHtml(zutatLine(z, factor, true))}</span></li>`).join("")}</ul></div>`
-      : `<div class="cook-step" id="cook-step">
-           <div>
-             <p>${escapeHtml(gesamt ? schrittText(steps[cook.i]) : "Für dieses Rezept sind keine Schritte hinterlegt.")}</p>
-             ${gesamt ? (() => {
-               const treffer = schrittZutaten(r, steps[cook.i]);
-               return treffer.length
-                 ? `<div class="cook-mengen">${treffer.map(z => `<span>${escapeHtml(zutatLine(z, factor))}</span>`).join("")}</div>`
-                 : "";
-             })() : ""}
-           </div>
-         </div>`}
+    ${inhalt}
     <div class="cook-actions">
-      <button class="btn secondary" type="button" id="cook-prev" ${cook.i === 0 ? "disabled" : ""}>Zurück</button>
-      <button class="btn primary" type="button" id="cook-next">${cook.i < gesamt - 1 ? "Weiter" : "Fertig"}</button>
+      <button class="btn secondary" type="button" id="cook-prev" ${cook.ansicht === "schritt" && vorbereitung ? "disabled" : ""}>Zurück</button>
+      <button class="btn primary" type="button" id="cook-next">${weiterText}</button>
     </div>
   `;
 
-  cook.el.querySelector(".cook-close").addEventListener("click", closeCook);
-  cook.el.querySelector(".cook-zutaten-btn").addEventListener("click", () => {
-    cook.zutatenOffen = !cook.zutatenOffen;
+  const q = sel => cook.el.querySelector(sel);
+  q(".cook-close").addEventListener("click", closeCook);
+  cook.el.querySelectorAll("[data-ansicht]").forEach(b => b.addEventListener("click", () => {
+    cook.ansicht = cook.ansicht === b.dataset.ansicht ? "schritt" : b.dataset.ansicht;
+    drawCook();
+  }));
+  cook.el.querySelectorAll("[data-sprung]").forEach(b => b.addEventListener("click", () => {
+    cook.i = parseInt(b.dataset.sprung, 10);
+    cook.ansicht = "schritt";
+    cook.fortgesetzt = false;
+    kochStandSpeichern();
+    drawCook();
+  }));
+  cook.el.querySelectorAll(".koch-zutat[data-key]").forEach(b => b.addEventListener("click", () => {
+    const menge = vorbereitung ? cook.bereit : cook.drin;
+    const key = b.dataset.key;
+    if (menge.has(key)) menge.delete(key); else menge.add(key);
+    kochStandSpeichern();
+    drawCook();
+  }));
+  const vonvorn = q(".koch-vonvorn");
+  if (vonvorn) vonvorn.addEventListener("click", () => {
+    cook.i = -1; cook.bereit.clear(); cook.drin.clear(); cook.fortgesetzt = false;
+    kochStandSpeichern();
     drawCook();
   });
-  cook.el.querySelector("#cook-prev").addEventListener("click", schrittZurueck);
-  cook.el.querySelector("#cook-next").addEventListener("click", schrittVor);
-
-  const stepEl = cook.el.querySelector("#cook-step");
-  if (stepEl) stepEl.addEventListener("click", schrittVor);
+  q("#cook-prev").addEventListener("click", schrittZurueck);
+  q("#cook-next").addEventListener("click", schrittVor);
 
   cook.el.querySelectorAll("[data-timer]").forEach(b => {
     b.addEventListener("click", (e) => {
       e.stopPropagation();
       const wert = b.dataset.timer;
-      if (wert === "stop") timerStopp();
-      else if (wert === "uhr") {
-        const zeiten = findeZeiten(schrittText((cook.recipe.schritte || [])[cook.i]));
+      if (wert === "uhr") {
+        const zeiten = findeZeiten(aktText);
         anUhrUebergeben(zeiten[0] || 10);
         return;
-      } else timerStart(parseInt(wert, 10));
+      }
+      if (wert.startsWith("stop:")) timerStopp(wert.slice(5));
+      else timerStart(parseInt(wert, 10), cook.i >= 0 ? `Schritt ${cook.i + 1}` : "");
       drawCook();
     });
   });
+}
+
+// Zeiten und Temperaturen im Schritttext fett, damit sie beim Hinsehen auffallen.
+function kochTextHtml(text) {
+  return escapeHtml(text).replace(
+    /(\d{1,3}(?:[,.]\d)?\s*(?:bis|-|–)?\s*(?:\d{1,3})?\s*(?:Minuten|Minute|Min\.?|Stunden|Stunde|Std\.?|°C|Grad))/g,
+    "<strong>$1</strong>");
 }
 
 // ---------- TIMER ----------
@@ -1503,11 +1736,12 @@ function findeZeiten(text) {
   return [...new Set(gefunden)];
 }
 
-// Der Timer rechnet mit einem Endzeitpunkt, nicht mit einem herunterzählenden
-// Zähler. Legt iOS die Seite bei ausgeschaltetem Display schlafen, steht danach
-// trotzdem die richtige Zeit da. Ein Wecker bei dunklem Bildschirm ist damit
-// nicht möglich, dafür fehlt dem Browser die Berechtigung, im Hintergrund zu laufen.
-let timer = null;      // { ende: ms, gesamt: sek, alarm: bool }
+// Mehrere Timer gleichzeitig, etwa Nudeln und Soße. Jeder rechnet mit einem
+// Endzeitpunkt statt mit einem Zähler. Legt iOS die Seite bei ausgeschaltetem
+// Display schlafen, steht danach trotzdem die richtige Zeit da. Ein Wecker bei
+// dunklem Bildschirm ist damit nicht möglich, dafür fehlt dem Browser die
+// Berechtigung, im Hintergrund zu laufen.
+let timers = [];       // [{ id, label, ende: ms, gesamt: sek, alarm: bool }]
 let timerTickId = null;
 
 function mmss(sek) {
@@ -1518,9 +1752,12 @@ function mmss(sek) {
   return `${negativ ? "+" : ""}${m}:${pad2(s)}`;
 }
 
-function timerRest() {
-  if (!timer) return 0;
-  return Math.round((timer.ende - Date.now()) / 1000);
+function timerRest(t) {
+  return t ? Math.round((t.ende - Date.now()) / 1000) : 0;
+}
+
+function timerSpeichern() {
+  speichern(LS_TIMER, timers.length ? timers : null);
 }
 
 function timerLaden() {
@@ -1530,31 +1767,36 @@ function timerLaden() {
   } catch (e) {
     return;
   }
-  if (!raw || !raw.ende) return;
-  // Älter als eine Stunde über der Zeit: nicht mehr interessant.
-  if (Date.now() - raw.ende > 3600000) {
-    speichern(LS_TIMER, null);
-    return;
-  }
-  timer = { ende: raw.ende, gesamt: raw.gesamt || 0, alarm: raw.ende <= Date.now() };
-  timerLauf();
+  // Ältere Fassung: ein einzelnes Objekt.
+  const liste = Array.isArray(raw) ? raw : (raw && raw.ende ? [raw] : []);
+  // Mehr als eine Stunde über der Zeit: nicht mehr interessant.
+  timers = liste
+    .filter(t => t && t.ende && Date.now() - t.ende < 3600000)
+    .map((t, i) => ({ id: String(t.id || `t${i}${t.ende}`), label: t.label || "", ende: t.ende, gesamt: t.gesamt || 0, alarm: t.ende <= Date.now() }));
+  timerSpeichern();
+  if (timers.length) timerLauf();
 }
 
-function timerStart(minuten) {
+function timerStart(minuten, label) {
   if (!minuten || minuten <= 0) return;
-  timer = { ende: Date.now() + minuten * 60000, gesamt: minuten * 60, alarm: false };
-  speichern(LS_TIMER, timer);
+  timers.push({ id: `t${Date.now()}`, label: label || "", ende: Date.now() + minuten * 60000, gesamt: minuten * 60, alarm: false });
+  timers.sort((a, b) => a.ende - b.ende);
+  timerSpeichern();
   tonFreischalten();
   wakeLockAn();
   timerLauf();
   zeichneTimer();
 }
 
-function timerStopp() {
-  timer = null;
-  if (timerTickId) { clearInterval(timerTickId); timerTickId = null; }
-  speichern(LS_TIMER, null);
-  if (!cook) wakeLockAus();
+// Ohne id: alle Timer aus (Knopf in der Leiste außerhalb des Kochmodus nimmt
+// den nächsten fälligen, siehe zeichneTimer).
+function timerStopp(id) {
+  timers = id ? timers.filter(t => t.id !== id) : [];
+  timerSpeichern();
+  if (!timers.length) {
+    if (timerTickId) { clearInterval(timerTickId); timerTickId = null; }
+    if (!cook) wakeLockAus();
+  }
   zeichneTimer();
 }
 
@@ -1564,36 +1806,39 @@ function timerLauf() {
 }
 
 function timerPruefen() {
-  if (!timer) return;
-  if (!timer.alarm && timerRest() <= 0) {
-    timer.alarm = true;
-    speichern(LS_TIMER, timer);
+  if (!timers.length) return;
+  let neuFertig = false;
+  timers.forEach(t => {
+    if (!t.alarm && timerRest(t) <= 0) { t.alarm = true; neuFertig = true; }
+  });
+  if (neuFertig) {
+    timerSpeichern();
     piep();
     if (navigator.vibrate) { try { navigator.vibrate([400, 200, 400, 200, 600]); } catch (e) { /* egal */ } }
   }
   zeichneTimer();
 }
 
-// Läuft ein Timer, zeigt eine Leiste am unteren Rand die Zeit, auch außerhalb
-// des Kochmodus. Im Kochmodus steht die große Anzeige oben, dann bleibt sie weg.
+// Im Kochmodus stehen alle Timer groß oben. Außerhalb läuft eine Leiste am
+// unteren Rand mit dem nächsten fälligen Timer.
 function zeichneTimer() {
-  const rest = timerRest();
-
   if (cook) {
-    const gross = document.querySelector(".cook-timer-rest");
-    if (gross) {
-      gross.textContent = timer ? mmss(rest) : "";
-      const box = gross.closest(".cook-timer");
-      if (box) box.classList.toggle("fertig", !!(timer && timer.alarm));
-      const knopf = box && box.querySelector('[data-timer="stop"]');
-      if (knopf) knopf.textContent = timer && timer.alarm ? "Ok" : "Stopp";
-    } else if (timer) {
-      drawCook();
+    const anzeigen = cook.el.querySelectorAll(".koch-timer[data-id]");
+    if (anzeigen.length !== timers.length) { drawCook(); }
+    else {
+      anzeigen.forEach(box => {
+        const t = timers.find(x => x.id === box.dataset.id);
+        if (!t) return;
+        box.classList.toggle("fertig", t.alarm);
+        box.querySelector(".cook-timer-rest").textContent = mmss(timerRest(t));
+        const knopf = box.querySelector("[data-timer]");
+        if (knopf) knopf.textContent = t.alarm ? "Ok" : "Stopp";
+      });
     }
   }
 
   let leiste = document.getElementById("timer-bar");
-  if (!timer || cook) {
+  if (!timers.length || cook) {
     if (leiste) leiste.remove();
     document.body.classList.remove("timer-an");
     return;
@@ -1607,29 +1852,30 @@ function zeichneTimer() {
       <span class="timer-bar-rest"></span>
       <button type="button" class="timer-bar-stop">Stopp</button>
     `;
-    leiste.querySelector(".timer-bar-stop").addEventListener("click", timerStopp);
     document.body.appendChild(leiste);
   }
-  leiste.classList.toggle("fertig", !!timer.alarm);
-  leiste.querySelector(".timer-bar-rest").textContent = timer.alarm ? `Zeit um ${mmss(rest)}` : mmss(rest);
-  leiste.querySelector(".timer-bar-stop").textContent = timer.alarm ? "Ok" : "Stopp";
+  const t = timers.find(x => x.alarm) || timers[0];
+  const rest = timerRest(t);
+  const mehr = timers.length > 1 ? ` · +${timers.length - 1}` : "";
+  leiste.classList.toggle("fertig", !!t.alarm);
+  leiste.querySelector(".timer-bar-rest").textContent = (t.alarm ? `Zeit um ${mmss(rest)}` : mmss(rest)) + (t.label ? ` ${t.label}` : "") + mehr;
+  const stop = leiste.querySelector(".timer-bar-stop");
+  stop.textContent = t.alarm ? "Ok" : "Stopp";
+  stop.onclick = () => timerStopp(t.id);
 }
 
 function timerZeile(schrittText) {
-  if (timer) {
-    const rest = timerRest();
-    return `<div class="cook-timer${timer.alarm ? " fertig" : ""}">
-      <span class="cook-timer-rest">${mmss(rest)}</span>
-      <span class="cook-timer-label">${timer.alarm ? "Zeit um" : "läuft"}</span>
-      <button type="button" class="cook-timer-btn" data-timer="stop">${timer.alarm ? "Ok" : "Stopp"}</button>
-    </div>`;
-  }
+  const laufend = timers.map(t => `<div class="cook-timer koch-timer${t.alarm ? " fertig" : ""}" data-id="${escapeAttr(t.id)}">
+      <span class="cook-timer-rest">${mmss(timerRest(t))}</span>
+      <span class="cook-timer-label">${t.alarm ? "Zeit um" : "läuft"}${t.label ? ` · ${escapeHtml(t.label)}` : ""}</span>
+      <button type="button" class="cook-timer-btn" data-timer="stop:${escapeAttr(t.id)}">${t.alarm ? "Ok" : "Stopp"}</button>
+    </div>`).join("");
   const zeiten = findeZeiten(schrittText);
-  if (!zeiten.length) return "";
-  return `<div class="cook-timer">
-    ${zeiten.slice(0, 3).map(m => `<button type="button" class="cook-timer-btn" data-timer="${m}">${m} Min</button>`).join("")}
+  const start = zeiten.length ? `<div class="cook-timer koch-timer-start">
+    ${zeiten.slice(0, 3).map(m => `<button type="button" class="cook-timer-btn" data-timer="${m}">${timers.length ? "+ " : ""}${m} Min</button>`).join("")}
     <button type="button" class="cook-timer-btn leise" data-timer="uhr">iPhone-Uhr</button>
-  </div>`;
+  </div>` : "";
+  return laufend + start;
 }
 
 // Der Browser darf nur nach einer Berührung Ton abspielen. Beim Start des Timers
@@ -1687,48 +1933,84 @@ function anUhrUebergeben(minuten) {
   }
 }
 
-// Welche Zutaten kommen in diesem Schritt vor? Verglichen werden die Wörter des
-// Zutatennamens mit dem Schritttext, dazu eine grobe Endungsbereinigung, damit
-// "Zwiebel" auch "Zwiebeln würfeln" trifft.
-function schrittZutaten(r, schritt) {
+// Welche Zutaten gehören zu diesem Schritt? Gepflegte Verweise im Schritt
+// gehen vor: { text, zutaten: ["Name", 3, { name: "Olivenöl", anteil: 0.5 }] }.
+// Eine leere Liste heißt: in diesem Schritt keine Zutaten.
+function schrittZutatenMitAnteil(r, schritt) {
+  const liste = r.zutaten || [];
   const refs = schrittRefs(schritt);
   if (refs) {
-    const treffer = refs.map(ref => zutatZuRef(r, ref)).filter(Boolean);
-    if (treffer.length) return treffer;
+    const treffer = [];
+    refs.forEach(ref => {
+      const anteil = ref && typeof ref === "object" && Number(ref.anteil) > 0 ? Number(ref.anteil) : null;
+      const schluessel = ref && typeof ref === "object" ? (ref.ref != null ? ref.ref : ref.name) : ref;
+      const z = zutatZuRef(r, schluessel);
+      const idx = liste.indexOf(z);
+      if (z && !treffer.some(t => t.idx === idx)) treffer.push({ z, idx, anteil });
+    });
+    if (treffer.length || !refs.length) return treffer;
   }
+  return schrittZutatenRaten(r, schritt).map(z => ({ z, idx: liste.indexOf(z), anteil: null }));
+}
 
-  // Ohne gepflegte Verweise wird geraten: Wörter des Schritttextes gegen
-  // Zutatennamen, mit grober Endungsbereinigung.
-  const text = normName(schrittText(schritt));
-  if (!text) return [];
-  const stamm = w => w.replace(/(en|er|n|e|s)$/, "");
-  const schrittWorte = text.split(" ").map(stamm).filter(w => w.length >= 4);
-  const treffer = [];
+function schrittZutaten(r, schritt) {
+  return schrittZutatenMitAnteil(r, schritt).map(t => t.z);
+}
 
-  (r.zutaten || []).forEach(z => {
-    if (!z || !z.name) return;
-    const basis = normName(String(z.name).split("(")[0].split(",")[0]);
-    const worte = basis.split(" ").filter(w => w.length >= 4).map(stamm);
-    const passt = worte.some(w => schrittWorte.some(sw => w.includes(sw) || sw.includes(w)));
-    if (passt && !treffer.includes(z)) treffer.push(z);
-  });
+// Ohne gepflegte Verweise wird geraten, aber nur über ganze Wörter. "Oliven"
+// passt nicht mehr auf "Olivenöl", "Knoblauch" aber auf "Knoblauchzehe" und
+// "Öl" auf "Olivenöl".
+const RATEN_STOPP = new Set(["oder", "und", "mit", "frisch", "frische", "frischer", "gehackt", "fein", "grob", "klein", "etwas",
+  "nach", "bedarf", "prise", "stück", "scheiben", "für", "zum", "zur", "der", "die", "das", "abgetropft", "dose", "glas",
+  "natur", "wunsch", "entkernt", "halbiert", "gemahlen", "getrocknet", "geschält", "statt", "unbehandelt", "optional",
+  "rote", "roter", "rotes", "grüne", "grüner", "weiße", "weißer", "schwarze", "schwarzer", "gelbe", "fester", "griechischer"]);
+const RATEN_GRUNDWORT = ["öl", "salz", "zucker", "milch", "mehl", "essig", "käse", "sahne", "zwiebel", "zwiebeln", "pfeffer",
+  "paprika", "saft", "brühe", "joghurt", "nudeln", "reis", "tomaten", "senf", "gurke", "quark", "linsen", "bohnen"];
 
-  return treffer.slice(0, 6);
+function ratenWorte(text) {
+  return normName(text).split(" ").filter(w => w.length >= 2);
+}
+
+function ratenPasst(zw, sw) {
+  if (zw === sw) return true;
+  for (const e of ["n", "en", "e", "s", "es", "er", "ern", "em"]) {
+    if (sw === zw + e || zw === sw + e) return true;
+  }
+  if (sw.length >= 5 && zw.startsWith(sw)) return true;
+  if (RATEN_GRUNDWORT.includes(sw) && zw.endsWith(sw) && zw.length - sw.length >= 3) return true;
+  return false;
+}
+
+function schrittZutatenRaten(r, schritt) {
+  const sw = ratenWorte(schrittText(schritt));
+  if (!sw.length) return [];
+  return (r.zutaten || []).filter(z => {
+    if (!z || !z.name) return false;
+    const zw = ratenWorte(String(z.name).split("(")[0]).filter(w => w.length >= 3 && !RATEN_STOPP.has(w));
+    return zw.some(a => sw.some(b => ratenPasst(a, b)));
+  }).slice(0, 8);
 }
 
 function schrittVor() {
   if (!cook) return;
-  if (cook.zutatenOffen) { cook.zutatenOffen = false; drawCook(); return; }
+  if (cook.ansicht !== "schritt") { cook.ansicht = "schritt"; drawCook(); return; }
   const gesamt = (cook.recipe.schritte || []).length;
-  if (cook.i < gesamt - 1) { cook.i++; drawCook(); }
+  cook.fortgesetzt = false;
+  if (cook.i < gesamt - 1) { cook.i++; kochStandSpeichern(); drawCook(); kochNachOben(); }
   else {
     const r = cook.recipe;
     const menge = cook.portionen;
     closeCook();
+    speichern(LS_KOCH, null);
     // Nach dem Original wird nicht gefragt, die gemessene Ausbeute gehört
     // zur angepassten Fassung.
     if (!r._variante) mengeFragen(r, menge);
   }
+}
+
+function kochNachOben() {
+  const sc = cook && cook.el.querySelector(".cook-scroll");
+  if (sc) sc.scrollTop = 0;
 }
 
 // Direkt nach dem Kochen steht der Topf da, das ist der ehrlichste Moment für
@@ -1811,10 +2093,13 @@ function drawAusbeute() {
 
 function schrittZurueck() {
   if (!cook) return;
-  if (cook.zutatenOffen) { cook.zutatenOffen = false; drawCook(); return; }
-  if (cook.i === 0) return;
+  if (cook.ansicht !== "schritt") { cook.ansicht = "schritt"; drawCook(); return; }
+  if (cook.i < 0) return;
   cook.i--;
+  cook.fortgesetzt = false;
+  kochStandSpeichern();
   drawCook();
+  kochNachOben();
 }
 
 // Bildschirmsperre im Kochmodus verhindern. Wird nicht überall unterstützt,
@@ -3592,6 +3877,7 @@ function renderDaten() {
     wrap.appendChild(ok);
   }
 
+  wrap.appendChild(renderVersionKarte());
   if (geaendert.length) wrap.appendChild(repoKarte(geaendert));
 
   const kopf = document.createElement("div");

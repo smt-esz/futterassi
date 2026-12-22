@@ -54,11 +54,31 @@ def pruefe_schritte(rid, schritte, namen, anzahl, wo):
             fehler.append(f"{rid}: {wo}schritte[{i}] muss Text oder {{text, zutaten}} sein")
             continue
         for v in s.get("zutaten") or []:
+            if isinstance(v, dict):
+                anteil = v.get("anteil")
+                if anteil is not None and not (zahl(anteil) and 0 < anteil <= 1):
+                    fehler.append(f"{rid}: {wo}schritte[{i}] anteil muss zwischen 0 und 1 liegen")
+                v = v.get("ref", v.get("name"))
             if isinstance(v, int) and 0 <= v < anzahl:
                 continue
             if isinstance(v, str) and v in namen:
                 continue
             fehler.append(f"{rid}: {wo}schritte[{i}] verweist auf unbekannte Zutat {v!r}")
+
+
+def pruefe_version():
+    """APP_VERSION in app.js, version.json und CACHE_NAME müssen gleich sein."""
+    wurzel = PFAD.parent
+    try:
+        app = re.search(r"const APP_VERSION = (\d+);", (wurzel / "app.js").read_text(encoding="utf-8"))
+        sw = re.search(r'CACHE_NAME = "futterassi-v(\d+)"', (wurzel / "service-worker.js").read_text(encoding="utf-8"))
+        vj = json.loads((wurzel / "version.json").read_text(encoding="utf-8")).get("version")
+    except FileNotFoundError as e:
+        fehler.append(f"Versionsprüfung: Datei fehlt: {e.filename}")
+        return
+    werte = {"app.js": app and int(app.group(1)), "service-worker.js": sw and int(sw.group(1)), "version.json": vj}
+    if len(set(werte.values())) != 1:
+        fehler.append("Versionen passen nicht zusammen: " + ", ".join(f"{k} {v}" for k, v in werte.items()))
 
 
 def main():
@@ -127,6 +147,7 @@ def main():
         if any(r.get(f) is None for f in ("kcal", "protein", "fett")):
             hinweise.append(rid)
 
+    pruefe_version()
     for f in fehler:
         print("FEHLER:", f)
     if hinweise:

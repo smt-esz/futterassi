@@ -14,7 +14,9 @@ Nie die ganze Datei neu schreiben, sondern nur die betroffenen Einträge ändern
 3. Committen und auf den Arbeitsbranch pushen.
 4. Dem Nutzer kurz sagen, was sich geändert hat. Auf `main` erst nach ausdrücklicher Freigabe pushen.
    Danach dauert es ein bis zwei Minuten, bis die Seite den neuen Stand hat.
-5. `CACHE_NAME` in `service-worker.js` nur hochzählen, wenn sich HTML, CSS oder JS geändert hat. Für `rezepte.json` ist das unnötig.
+5. Bei Änderungen an HTML, CSS oder JS die Version an drei Stellen gleich hochzählen: `APP_VERSION` in `app.js`,
+   `CACHE_NAME` in `service-worker.js` und `version.json` (dort auch `datum` und ein Satz `neu`, den die App im Update-Hinweis zeigt).
+   `pruefe.py` meldet, wenn sie auseinanderlaufen. Für `rezepte.json` allein ist kein Versionssprung nötig.
 
 ## Neues Rezept anlegen
 
@@ -30,7 +32,7 @@ Unklares (Portionen, Gerät, ob für das Kind) lieber nachfragen als raten.
 | `status` | neue Rezepte: `kandidat`. Später `stamm` oder `raus` |
 | `tags` | aus: vegetarisch, vegan, High Protein, Low Carb, LEBER, BLUTDRUCK, SÄTTIGUNG, SPORT, SOJA-CHECK, schnell, einfrierbar, salzig, verarbeitet, Kind |
 | `zutaten` | Liste `{ "menge": Zahl oder null, "einheit": "g", "name": "..." }`, Einheiten: g, ml, Stück, EL, TL, Bund, Scheiben oder leer |
-| `schritte` | Liste aus Texten. Minutenangaben im Text ("10 Min.") werden im Kochmodus zum Timer |
+| `schritte` | Liste aus `{ "text": "...", "zutaten": [...] }`. In `zutaten` stehen die Namen der Zutaten, die in genau diesem Schritt abgemessen oder zugegeben werden, so wie sie in `zutaten` des Rezepts heißen. Wird nur ein Teil gebraucht: `{ "name": "Zwiebel", "anteil": 0.5 }`. Leere Liste, wenn der Schritt keine Zutat braucht. Jede Zutat taucht beim ersten Gebrauch auf, nicht bei jedem Umrühren. Minutenangaben im Text ("10 Min.") werden im Kochmodus zum Timer |
 | `kcal`, `protein`, `fett` | pro Portion, Zahl, oder `null`, solange der Abgleich im Projekt aussteht. Dazu `kohlenhydrate`, `salz_g` wenn bekannt |
 | `naehrwerte_quelle` | optional, woher die Nährwerte stammen |
 | `zeit`, `zeit_aktiv`, `zeit_gesamt` | Freitext und Minuten |

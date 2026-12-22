@@ -1,4 +1,20 @@
-# Futterassi App, v26, flache Struktur
+# Futterassi App, v27, flache Struktur
+
+## Neu in v27
+
+**Kochmodus neu.** Jeder Schritt aller 72 Rezepte (und der Originalfassungen) weiß jetzt, welche Zutaten in ihm abgemessen werden. Nichts wird mehr über Wortähnlichkeit geraten, "Oliven" zieht kein Olivenöl mehr mit. Teilmengen stehen dabei, etwa "0,5 Stück, von 1 Stück" bei der Zwiebel, die auf zwei Schritte verteilt wird. Fehlen die Verweise (neue Rezepte ohne Pflege, eigene Anpassungen), rät die App weiter, aber nur noch über ganze Wörter.
+
+Dazu:
+- Vor Schritt 1 steht "Vorbereiten" mit allen Zutaten zum Abhaken.
+- Im Schritt lassen sich die Zutaten abhaken, sobald sie drin sind.
+- Unten steht, was als Nächstes kommt.
+- Antippen von "Schritt 3 / 7" zeigt alle Schritte, ein Tipper springt hin.
+- Mehrere Timer laufen gleichzeitig, jeder mit Angabe des Schritts. Außerhalb des Kochmodus zeigt die Leiste unten den nächsten fälligen.
+- Wird der Kochmodus geschlossen, merkt sich die App den Schritt und die Haken für zwölf Stunden. Beim nächsten Öffnen geht es dort weiter, mit "von vorn?" als Ausweg.
+- Zeiten und Temperaturen im Schritttext sind hervorgehoben.
+- Antippen des Schritttextes blättert nicht mehr weiter, das passierte beim Abhaken zu leicht. Weiter geht es über den Knopf oder Wischen.
+
+**Versionsprüfung.** Die App fragt beim Start und beim Zurückkehren (höchstens alle 30 Minuten) `version.json` direkt beim Server ab, am Cache vorbei. Ist dort eine höhere Nummer, steht oben ein Hinweis mit "Jetzt aktualisieren". Im Reiter Daten zeigt die Karte "App-Version" beide Nummern, wann zuletzt geprüft wurde, und hat "Nach Updates suchen" und "Trotzdem alles frisch laden". Aktualisieren leert die Caches der App und lädt neu, Planung und Änderungen bleiben.
 
 ## Neu in v26
 
@@ -183,7 +199,7 @@ Keine Unterordner. Alle Dateien liegen im selben Verzeichnis, App-Code und Manif
 
 ## Rezepte aktualisieren
 
-Seit v25 in einer Claude-Code-Sitzung, siehe `CLAUDE.md`. `CACHE_NAME` in `service-worker.js` nur bei Änderungen an HTML, CSS oder JS um eins erhöhen, aktuell `futterassi-v26`.
+Seit v25 in einer Claude-Code-Sitzung, siehe `CLAUDE.md`. `CACHE_NAME` in `service-worker.js` nur bei Änderungen an HTML, CSS oder JS um eins erhöhen, aktuell `futterassi-v27`, dazu `APP_VERSION` in `app.js` und `version.json`.
 
 Der Service Worker holt die Rezeptdaten immer zuerst aus dem Netz, eine neue Datei kommt also ohne Versionssprung an, sobald die App online geöffnet wird. Der Versionssprung ist nur für Änderungen an HTML, CSS oder JS nötig.
 

@@ -29,8 +29,26 @@ const pruefe = (ok, text) => { if (!ok) fehler.push(text); else console.log("ok:
   } else {
     fehler.push("Kein Knopf Kochmodus im Rezept");
   }
+  pruefe(await page.locator(".koch-kopf").count() === 1, "Kochmodus beginnt mit Vorbereiten");
+  await page.click("#cook-next");
+  pruefe(await page.locator(".koch-text").count() === 1, "Erster Schritt erscheint");
   await page.reload();
   await page.waitForSelector(".card");
+
+  // Jeder gepflegte Zutatenverweis in einem Schritt muss eine Zutat finden.
+  const kaputt = await page.evaluate(() => {
+    const aus = [];
+    RECIPES.forEach(r => {
+      const fassungen = [r].concat(r.original ? [Object.assign({}, r, r.original)] : []);
+      fassungen.forEach(f => (f.schritte || []).forEach((s, i) => {
+        const refs = schrittRefs(s);
+        if (refs && schrittZutatenMitAnteil(f, s).length !== refs.length) aus.push(`${r.id} Schritt ${i + 1}`);
+      }));
+    });
+    return aus;
+  });
+  pruefe(!kaputt.length, `Alle Zutatenverweise in Schritten lösen auf${kaputt.length ? ": " + kaputt.slice(0, 5).join(", ") : ""}`);
+  pruefe(await page.locator(".update-banner").count() === 0, "Kein Update-Hinweis, wenn die Version aktuell ist");
 
   // Zwei Rezepte einplanen und die Einkaufsliste prüfen
   await page.evaluate(() => {

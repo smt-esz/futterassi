@@ -64,10 +64,34 @@
         }
       ],
       "schritte": [
-        "Veganen Chicken-Ersatz und Bacon in der Pfanne oder im OptiGrill knusprig braten.",
-        "Avocado in Scheiben schneiden, salzen und pfeffern.",
-        "Eier in etwas Öl als Spiegelei braten.",
-        "Brot toasten, mit Käse, Chicken-Ersatz, Bacon, Avocado und Spiegelei belegen und mit dem zweiten Brotstück verschließen."
+        {
+          "text": "Veganen Chicken-Ersatz und Bacon in der Pfanne oder im OptiGrill knusprig braten.",
+          "zutaten": [
+            "veganer Chicken-Ersatz",
+            "veganer Bacon"
+          ]
+        },
+        {
+          "text": "Avocado in Scheiben schneiden, salzen und pfeffern.",
+          "zutaten": [
+            "Avocado",
+            "Salz, Pfeffer (nach Bedarf)"
+          ]
+        },
+        {
+          "text": "Eier in etwas Öl als Spiegelei braten.",
+          "zutaten": [
+            "Eier",
+            "Olivenöl"
+          ]
+        },
+        {
+          "text": "Brot toasten, mit Käse, Chicken-Ersatz, Bacon, Avocado und Spiegelei belegen und mit dem zweiten Brotstück verschließen.",
+          "zutaten": [
+            "Toastbrot oder Ciabatta",
+            "Cheddar oder Gouda, in Scheiben"
+          ]
+        }
       ],
       "notiz": "Stark verarbeitet (veganer Bacon, Chicken-Ersatz), Weißmehl-Toast. Kein LEBER.",
       "ausnahme": true,
@@ -183,12 +207,51 @@
         }
       ],
       "schritte": [
-        "Wasser mit Salz aufkochen, Kritharaki nach Packungsangabe bissfest kochen, abgießen, kalt abspülen und abkühlen lassen.",
-        "Für das Tzatziki die halbe Gurke fein raspeln, leicht salzen, kurz ziehen lassen und danach gut ausdrücken.",
-        "Joghurt mit der ausgedrückten Gurke, gepresstem Knoblauch, 1 EL Olivenöl, Zitronensaft und Salz zum Dressing verrühren.",
-        "Tomaten würfeln, rote Zwiebel fein würfeln, Oliven halbieren, Feta würfeln.",
-        "Abgekühlte Kritharaki mit Tomaten, Zwiebel und Oliven mischen, mit 3 EL Olivenöl, Rotweinessig, Salz und Pfeffer abschmecken.",
-        "Tzatziki-Dressing unterheben oder zum Servieren danebengeben, Feta darüberstreuen."
+        {
+          "text": "Wasser mit Salz aufkochen, Kritharaki nach Packungsangabe bissfest kochen, abgießen, kalt abspülen und abkühlen lassen.",
+          "zutaten": [
+            "Wasser zum Kochen der Nudeln",
+            "Kritharaki (Orzo-Nudeln)",
+            "Salz, Pfeffer (nach Bedarf)"
+          ]
+        },
+        {
+          "text": "Für das Tzatziki die halbe Gurke fein raspeln, leicht salzen, kurz ziehen lassen und danach gut ausdrücken.",
+          "zutaten": [
+            "Salatgurke"
+          ]
+        },
+        {
+          "text": "Joghurt mit der ausgedrückten Gurke, gepresstem Knoblauch, 1 EL Olivenöl, Zitronensaft und Salz zum Dressing verrühren.",
+          "zutaten": [
+            "griechischer Joghurt (2%)",
+            "Knoblauchzehe",
+            "Olivenöl (fürs Dressing)",
+            "Zitronensaft",
+            "Salz, Pfeffer (nach Bedarf)"
+          ]
+        },
+        {
+          "text": "Tomaten würfeln, rote Zwiebel fein würfeln, Oliven halbieren, Feta würfeln.",
+          "zutaten": [
+            "Tomaten",
+            "rote Zwiebel",
+            "schwarze Oliven, entsteint",
+            "Feta"
+          ]
+        },
+        {
+          "text": "Abgekühlte Kritharaki mit Tomaten, Zwiebel und Oliven mischen, mit 3 EL Olivenöl, Rotweinessig, Salz und Pfeffer abschmecken.",
+          "zutaten": [
+            "Olivenöl",
+            "Rotweinessig",
+            "Salz, Pfeffer (nach Bedarf)"
+          ]
+        },
+        {
+          "text": "Tzatziki-Dressing unterheben oder zum Servieren danebengeben, Feta darüberstreuen.",
+          "zutaten": []
+        }
       ],
       "notiz": "Feta auf 100 g, Oliven auf 50 g, Joghurt auf 2 Prozent. Orzo bleibt Weißmehl, deshalb kein LEBER.",
       "ausnahme": false,
@@ -266,9 +329,29 @@
         }
       ],
       "schritte": [
-        "Falafel nach Packungsangabe im Ofen oder in der Pfanne erhitzen.",
-        "Joghurt mit gepresstem Knoblauch, fein gewürfelter Gurke, Zitronensaft, Salz, Pfeffer und etwas Kreuzkümmel zum Dip verrühren.",
-        "Wraps mit Salat, Tomaten und Falafel belegen, mit dem Dip beträufeln, einrollen."
+        {
+          "text": "Falafel nach Packungsangabe im Ofen oder in der Pfanne erhitzen.",
+          "zutaten": [
+            "Falafel"
+          ]
+        },
+        {
+          "text": "Joghurt mit gepresstem Knoblauch, fein gewürfelter Gurke, Zitronensaft, Salz, Pfeffer und etwas Kreuzkümmel zum Dip verrühren.",
+          "zutaten": [
+            "Joghurt",
+            "Knoblauchzehe",
+            "Salatgurke",
+            "Zitrone",
+            "Salz, Pfeffer, Kreuzkümmel (nach Bedarf)"
+          ]
+        },
+        {
+          "text": "Wraps mit Salat, Tomaten und Falafel belegen, mit dem Dip beträufeln, einrollen.",
+          "zutaten": [
+            "Tortilla-Wraps",
+            "Salat, Tomaten zum Belegen"
+          ]
+        }
       ],
       "notiz": "Fertig-Falafel und Weißmehl-Wrap. Mit selbstgemachten Falafel und Vollkorn-Wrap wäre LEBER drin.",
       "ausnahme": false,
@@ -337,10 +420,32 @@
         }
       ],
       "schritte": [
-        "Wassermelone würfeln und in eine Schüssel geben.",
-        "Feta grob hineinbröckeln oder würfeln.",
-        "Minze fein schneiden und dazugeben.",
-        "Limettensaft, Olivenöl und Pfeffer darüber, vorsichtig mischen."
+        {
+          "text": "Wassermelone würfeln und in eine Schüssel geben.",
+          "zutaten": [
+            "Wassermelone, entkernt, gewürfelt"
+          ]
+        },
+        {
+          "text": "Feta grob hineinbröckeln oder würfeln.",
+          "zutaten": [
+            "Feta"
+          ]
+        },
+        {
+          "text": "Minze fein schneiden und dazugeben.",
+          "zutaten": [
+            "Minzblätter"
+          ]
+        },
+        {
+          "text": "Limettensaft, Olivenöl und Pfeffer darüber, vorsichtig mischen.",
+          "zutaten": [
+            "Limette",
+            "Olivenöl",
+            "schwarzer Pfeffer (nach Bedarf)"
+          ]
+        }
       ],
       "notiz": "Viel Fruchtzucker, dazu Feta. Als Beilage okay, nicht als Leber-Gericht.",
       "ausnahme": false,
@@ -427,11 +532,38 @@
         }
       ],
       "schritte": [
-        "Bohnen abspülen, abtropfen lassen, in eine Schüssel geben.",
-        "Tomaten würfeln, Zwiebel fein würfeln, einen kleinen Teil der Zwiebel für den Dip zurücklegen, den Rest unter die Bohnen mischen.",
-        "Mit Öl, Essig, Salz und Pfeffer abschmecken.",
-        "Für den Dip Magerquark mit etwas Wasser (ca. 2 EL) cremig rühren, restliche Zwiebel und gehackte Petersilie einrühren, salzen und pfeffern.",
-        "Salat mit dem Dip servieren."
+        {
+          "text": "Bohnen abspülen, abtropfen lassen, in eine Schüssel geben.",
+          "zutaten": [
+            "weiße Bohnen, abgetropft (aus der Dose)"
+          ]
+        },
+        {
+          "text": "Tomaten würfeln, Zwiebel fein würfeln, einen kleinen Teil der Zwiebel für den Dip zurücklegen, den Rest unter die Bohnen mischen.",
+          "zutaten": [
+            "Tomaten",
+            "rote Zwiebel"
+          ]
+        },
+        {
+          "text": "Mit Öl, Essig, Salz und Pfeffer abschmecken.",
+          "zutaten": [
+            "Olivenöl",
+            "Weißweinessig",
+            "Salz, Pfeffer (nach Bedarf)"
+          ]
+        },
+        {
+          "text": "Für den Dip Magerquark mit etwas Wasser (ca. 2 EL) cremig rühren, restliche Zwiebel und gehackte Petersilie einrühren, salzen und pfeffern.",
+          "zutaten": [
+            "Magerquark",
+            "Petersilie"
+          ]
+        },
+        {
+          "text": "Salat mit dem Dip servieren.",
+          "zutaten": []
+        }
       ],
       "notiz": "Hülsenfrüchte, Magerquark, Essig statt Salz. Bestes Gericht im Bestand.",
       "ausnahme": false,
@@ -534,12 +666,45 @@
         }
       ],
       "schritte": [
-        "Tofu würfeln, mit Sojasauce, Öl und gepresstem Knoblauch kurz marinieren.",
-        "Zucchini, Paprika und Zwiebel in Stücke schneiden.",
-        "Tofu und Gemüse abwechselnd auf Spieße stecken.",
-        "Im OptiGrill ca. 8 Minuten grillen, bis Röststellen da sind.",
-        "Für den Dip Tahin mit Wasser, salzreduzierter Sojasauce, Limettensaft und Chiliflocken glattrühren.",
-        "Spieße mit dem Dip servieren."
+        {
+          "text": "Tofu würfeln, mit Sojasauce, Öl und gepresstem Knoblauch kurz marinieren.",
+          "zutaten": [
+            "fester Tofu",
+            "Sojasauce, salzreduziert",
+            "Olivenöl",
+            "Knoblauchzehe"
+          ]
+        },
+        {
+          "text": "Zucchini, Paprika und Zwiebel in Stücke schneiden.",
+          "zutaten": [
+            "Zucchini",
+            "rote Paprika",
+            "rote Zwiebel"
+          ]
+        },
+        {
+          "text": "Tofu und Gemüse abwechselnd auf Spieße stecken.",
+          "zutaten": []
+        },
+        {
+          "text": "Im OptiGrill ca. 8 Minuten grillen, bis Röststellen da sind.",
+          "zutaten": []
+        },
+        {
+          "text": "Für den Dip Tahin mit Wasser, salzreduzierter Sojasauce, Limettensaft und Chiliflocken glattrühren.",
+          "zutaten": [
+            "Tahin (Sesammus)",
+            "Wasser",
+            "Sojasauce, salzreduziert (für den Dip)",
+            "Limettensaft",
+            "Chiliflocken (nach Bedarf)"
+          ]
+        },
+        {
+          "text": "Spieße mit dem Dip servieren.",
+          "zutaten": []
+        }
       ],
       "notiz": "Erdnussmus durch Tahin ersetzt, salzreduzierte Sojasauce. Damit auch blutdruckfreundlich.",
       "ausnahme": false,
@@ -631,11 +796,41 @@
         }
       ],
       "schritte": [
-        "Glasnudeln nach Packungsangabe in heißem Wasser einweichen, abtropfen lassen, abkühlen.",
-        "Tofu würfeln und in der Pfanne oder im OptiGrill knusprig anbraten.",
-        "Gurke in feine Streifen schneiden, Frühlingszwiebeln in Ringe.",
-        "Für das Dressing Tahin, salzreduzierte Sojasauce, Limettensaft, Ahornsirup und Sesamöl glattrühren, mit etwa 2 EL Wasser verdünnen.",
-        "Alles mischen, mit gehacktem Koriander oder Minze bestreuen."
+        {
+          "text": "Glasnudeln nach Packungsangabe in heißem Wasser einweichen, abtropfen lassen, abkühlen.",
+          "zutaten": [
+            "Glasnudeln"
+          ]
+        },
+        {
+          "text": "Tofu würfeln und in der Pfanne oder im OptiGrill knusprig anbraten.",
+          "zutaten": [
+            "fester Tofu"
+          ]
+        },
+        {
+          "text": "Gurke in feine Streifen schneiden, Frühlingszwiebeln in Ringe.",
+          "zutaten": [
+            "Salatgurke",
+            "Frühlingszwiebeln"
+          ]
+        },
+        {
+          "text": "Für das Dressing Tahin, salzreduzierte Sojasauce, Limettensaft, Ahornsirup und Sesamöl glattrühren, mit etwa 2 EL Wasser verdünnen.",
+          "zutaten": [
+            "Tahin (Sesammus)",
+            "Sojasauce, salzreduziert",
+            "Limettensaft",
+            "Ahornsirup",
+            "Sesamöl"
+          ]
+        },
+        {
+          "text": "Alles mischen, mit gehacktem Koriander oder Minze bestreuen.",
+          "zutaten": [
+            "Koriander oder Minze"
+          ]
+        }
       ],
       "notiz": "Erdnussmus durch Tahin ersetzt. Glasnudeln bleiben raffiniert, deshalb kein LEBER.",
       "ausnahme": false,
@@ -716,11 +911,39 @@
         }
       ],
       "schritte": [
-        "Linsen in dem Wasser nach Packungsangabe kochen, bis sie weich, aber bissfest sind. Abtropfen, abkühlen lassen.",
-        "Spinat grob schneiden, unter die Linsen mischen.",
-        "Feta grob würfeln oder bröckeln, dazugeben.",
-        "Weißweinessig, gepressten Knoblauch und Olivenöl als Dressing verrühren.",
-        "Salat mit dem Dressing vermengen, mit Salz und Pfeffer abschmecken."
+        {
+          "text": "Linsen in dem Wasser nach Packungsangabe kochen, bis sie weich, aber bissfest sind. Abtropfen, abkühlen lassen.",
+          "zutaten": [
+            "Wasser zum Kochen der Linsen",
+            "rote oder braune Linsen"
+          ]
+        },
+        {
+          "text": "Spinat grob schneiden, unter die Linsen mischen.",
+          "zutaten": [
+            "frischer Spinat"
+          ]
+        },
+        {
+          "text": "Feta grob würfeln oder bröckeln, dazugeben.",
+          "zutaten": [
+            "Feta"
+          ]
+        },
+        {
+          "text": "Weißweinessig, gepressten Knoblauch und Olivenöl als Dressing verrühren.",
+          "zutaten": [
+            "Weißweinessig",
+            "Knoblauchzehe",
+            "Olivenöl"
+          ]
+        },
+        {
+          "text": "Salat mit dem Dressing vermengen, mit Salz und Pfeffer abschmecken.",
+          "zutaten": [
+            "Salz, Pfeffer (nach Bedarf)"
+          ]
+        }
       ],
       "notiz": "Zitrone durch Weißweinessig ersetzt, Feta auf 100 g.",
       "ausnahme": false,
@@ -820,11 +1043,42 @@
         }
       ],
       "schritte": [
-        "Tomaten, Paprika, Zwiebel und Knoblauch grob würfeln, mit Tomatenmark, Öl, Chiliflocken, Salz und Pfeffer fein pürieren.",
-        "Die Masse mit dem Veggie-Hack vermischen.",
-        "Die Mischung dünn auf die Wraps streichen, auf ein Blech legen.",
-        "Im Ofen bei 180 Grad ca. 8 Minuten backen, bis die Wraps Röststellen haben.",
-        "Mit gewürfelter Gurke, Tomaten, Salat und einem Spritzer Zitronensaft belegen."
+        {
+          "text": "Tomaten, Paprika, Zwiebel und Knoblauch grob würfeln, mit Tomatenmark, Öl, Chiliflocken, Salz und Pfeffer fein pürieren.",
+          "zutaten": [
+            "Tomaten",
+            "Paprika",
+            "Zwiebel",
+            "Knoblauchzehen",
+            "Tomatenmark",
+            "Olivenöl",
+            "Chiliflocken, Salz, Pfeffer (nach Bedarf)"
+          ]
+        },
+        {
+          "text": "Die Masse mit dem Veggie-Hack vermischen.",
+          "zutaten": [
+            "Veggie-Hack"
+          ]
+        },
+        {
+          "text": "Die Mischung dünn auf die Wraps streichen, auf ein Blech legen.",
+          "zutaten": [
+            "Tortilla-Wraps"
+          ]
+        },
+        {
+          "text": "Im Ofen bei 180 Grad ca. 8 Minuten backen, bis die Wraps Röststellen haben.",
+          "zutaten": []
+        },
+        {
+          "text": "Mit gewürfelter Gurke, Tomaten, Salat und einem Spritzer Zitronensaft belegen.",
+          "zutaten": [
+            "Salatgurke (zum Belegen)",
+            "Tomaten (zum Belegen)",
+            "Salat, Zitronensaft (zum Belegen)"
+          ]
+        }
       ],
       "notiz": "Veggie-Hack ist Fertigprodukt, Wraps sind Weißmehl.",
       "ausnahme": false,
@@ -917,12 +1171,45 @@
         }
       ],
       "schritte": [
-        "Zwiebel und Knoblauch fein hacken, Zucchini würfeln.",
-        "In Öl die Zwiebel glasig dünsten, Zucchini dazugeben und kurz mitbraten.",
-        "Gewürze zugeben, kurz mitrösten, dann die Tomaten dazugeben und ca. 10 Minuten köcheln lassen.",
-        "Mit Salz und Pfeffer abschmecken, kleine Mulden in die Sauce drücken und die Eier hineingleiten lassen.",
-        "Mit Deckel ca. 5 Minuten stocken lassen, bis das Eiweiß fest, das Eigelb aber noch weich ist.",
-        "Feta darüberbröckeln, mit Petersilie bestreuen."
+        {
+          "text": "Zwiebel und Knoblauch fein hacken, Zucchini würfeln.",
+          "zutaten": [
+            "Zwiebel",
+            "Knoblauchzehen",
+            "Zucchini"
+          ]
+        },
+        {
+          "text": "In Öl die Zwiebel glasig dünsten, Zucchini dazugeben und kurz mitbraten.",
+          "zutaten": [
+            "Olivenöl"
+          ]
+        },
+        {
+          "text": "Gewürze zugeben, kurz mitrösten, dann die Tomaten dazugeben und ca. 10 Minuten köcheln lassen.",
+          "zutaten": [
+            "Paprikapulver",
+            "Kreuzkümmel",
+            "Tomaten, gehackt"
+          ]
+        },
+        {
+          "text": "Mit Salz und Pfeffer abschmecken, kleine Mulden in die Sauce drücken und die Eier hineingleiten lassen.",
+          "zutaten": [
+            "Salz, Pfeffer, Petersilie (nach Bedarf)",
+            "Eier"
+          ]
+        },
+        {
+          "text": "Mit Deckel ca. 5 Minuten stocken lassen, bis das Eiweiß fest, das Eigelb aber noch weich ist.",
+          "zutaten": []
+        },
+        {
+          "text": "Feta darüberbröckeln, mit Petersilie bestreuen.",
+          "zutaten": [
+            "Feta"
+          ]
+        }
       ],
       "notiz": "Eier bringen etwas Jod und Selen, deshalb SCHILDDRÜSE, aber schwach.",
       "ausnahme": false,
@@ -1018,12 +1305,47 @@
         }
       ],
       "schritte": [
-        "Zwiebel und Knoblauch hacken und im Öl anbraten.",
-        "Süßkartoffel würfeln, mit dem Currypulver 5 Minuten mitbraten.",
-        "Mit der salzarmen Gemüsebrühe ablöschen und etwa 15 Minuten ohne Deckel köcheln.",
-        "Kokosmilch zugeben und glatt pürieren.",
-        "Kichererbsen ganz in die Suppe geben, kurz mit erhitzen. Sie bleiben ganz, das gibt Biss und Protein.",
-        "Limette auspressen, Saft unterrühren, mit Koriander und Pfeffer abschmecken."
+        {
+          "text": "Zwiebel und Knoblauch hacken und im Öl anbraten.",
+          "zutaten": [
+            "Zwiebel",
+            "Knoblauchzehe",
+            "Bratöl"
+          ]
+        },
+        {
+          "text": "Süßkartoffel würfeln, mit dem Currypulver 5 Minuten mitbraten.",
+          "zutaten": [
+            "Süßkartoffel",
+            "Currypulver"
+          ]
+        },
+        {
+          "text": "Mit der salzarmen Gemüsebrühe ablöschen und etwa 15 Minuten ohne Deckel köcheln.",
+          "zutaten": [
+            "Gemüsebrühe, salzarm"
+          ]
+        },
+        {
+          "text": "Kokosmilch zugeben und glatt pürieren.",
+          "zutaten": [
+            "Kokosmilch"
+          ]
+        },
+        {
+          "text": "Kichererbsen ganz in die Suppe geben, kurz mit erhitzen. Sie bleiben ganz, das gibt Biss und Protein.",
+          "zutaten": [
+            "Kichererbsen, abgetropft (aus der Dose)"
+          ]
+        },
+        {
+          "text": "Limette auspressen, Saft unterrühren, mit Koriander und Pfeffer abschmecken.",
+          "zutaten": [
+            "Limette",
+            "Koriander",
+            "Meersalz, Pfeffer (nach Bedarf)"
+          ]
+        }
       ],
       "notiz": "Erdnussmus raus, Kichererbsen rein. Aus 578 kcal bei 10 g Protein wurden 390 kcal bei 13 g.",
       "ausnahme": false,
@@ -1107,10 +1429,34 @@
         }
       ],
       "schritte": [
-        "Zwiebel und Knoblauch in Öl anschwitzen.",
-        "Currypulver kurz mitrösten.",
-        "Linsen, Tomaten und Zucchini zugeben, mit etwas Wasser (ca. 200 ml) aufgießen.",
-        "Kokosmilch einrühren, ca. 20 Minuten köcheln, bis die Linsen weich sind."
+        {
+          "text": "Zwiebel und Knoblauch in Öl anschwitzen.",
+          "zutaten": [
+            "Olivenöl",
+            "Zwiebel",
+            "Knoblauchzehen"
+          ]
+        },
+        {
+          "text": "Currypulver kurz mitrösten.",
+          "zutaten": [
+            "Currypulver"
+          ]
+        },
+        {
+          "text": "Linsen, Tomaten und Zucchini zugeben, mit etwas Wasser (ca. 200 ml) aufgießen.",
+          "zutaten": [
+            "rote Linsen",
+            "Tomaten, gehackt",
+            "Zucchini"
+          ]
+        },
+        {
+          "text": "Kokosmilch einrühren, ca. 20 Minuten köcheln, bis die Linsen weich sind.",
+          "zutaten": [
+            "Kokosmilch"
+          ]
+        }
       ],
       "notiz": "Kokosmilch ist der Schwachpunkt. Mit 100 ml statt 200 ml oder light sauber leberfreundlich.",
       "varianten": "Person 2 kann Brokkoli oder Blumenkohl mitkochen, dafür eine kleine Portion abteilen. Grundgericht bleibt ohne.",
@@ -1193,11 +1539,39 @@
         }
       ],
       "schritte": [
-        "Gurken hobeln, salzen und 15 bis 20 Minuten ziehen lassen, Wasser abgießen.",
-        "Crème fraîche, Joghurt, Essig und Öl verrühren.",
-        "Knoblauch fein reiben, Dill schneiden, beides unterrühren.",
-        "Mit Zucker und Pfeffer abschmecken.",
-        "Gurken ausdrücken, untermischen, kurz durchziehen lassen."
+        {
+          "text": "Gurken hobeln, salzen und 15 bis 20 Minuten ziehen lassen, Wasser abgießen.",
+          "zutaten": [
+            "Salatgurken",
+            "Salz"
+          ]
+        },
+        {
+          "text": "Crème fraîche, Joghurt, Essig und Öl verrühren.",
+          "zutaten": [
+            "Kräuter-Crème fraîche",
+            "Joghurt, ab 3,5% Fett",
+            "weißer Balsamessig",
+            "Olivenöl"
+          ]
+        },
+        {
+          "text": "Knoblauch fein reiben, Dill schneiden, beides unterrühren.",
+          "zutaten": [
+            "kleine Knoblauchzehe",
+            "frischer Dill"
+          ]
+        },
+        {
+          "text": "Mit Zucker und Pfeffer abschmecken.",
+          "zutaten": [
+            "Zucker, Pfeffer (nach Bedarf)"
+          ]
+        },
+        {
+          "text": "Gurken ausdrücken, untermischen, kurz durchziehen lassen.",
+          "zutaten": []
+        }
       ],
       "notiz": "Beilage. Crème fraîche und Zucker, kaum Protein.",
       "ausnahme": false,
@@ -1258,9 +1632,24 @@
         }
       ],
       "schritte": [
-        "Zartbitterschokolade klein schneiden und im Wasserbad schmelzen. Magerquark mit etwas Wasser cremig rühren.",
-        "Zwei Schüsseln schichten: Filinchen, Schokopudding, Filinchen, Magerquark, Filinchen, dann die geschmolzene Schokolade.",
-        "5 bis 10 Minuten in den Tiefkühler stellen."
+        {
+          "text": "Zartbitterschokolade klein schneiden und im Wasserbad schmelzen. Magerquark mit etwas Wasser cremig rühren.",
+          "zutaten": [
+            "Zartbitterschokolade, mind. 70%",
+            "Magerquark (0,1%)"
+          ]
+        },
+        {
+          "text": "Zwei Schüsseln schichten: Filinchen, Schokopudding, Filinchen, Magerquark, Filinchen, dann die geschmolzene Schokolade.",
+          "zutaten": [
+            "Waffelbrot (Filinchen)",
+            "High Protein Schokopudding"
+          ]
+        },
+        {
+          "text": "5 bis 10 Minuten in den Tiefkühler stellen.",
+          "zutaten": []
+        }
       ],
       "notiz": "Fertigpudding und Schokolade. Bleibt als bewusste Ausnahme, leichtere Fassung im Feld leichter.",
       "ausnahme": true,
@@ -1340,11 +1729,36 @@
         }
       ],
       "schritte": [
-        "Mehl, Öl, Wasser und Salz zu glattem Teig kneten, kurz ruhen lassen.",
-        "Teig dünn ausrollen, auf den Pizzaschieber legen.",
-        "Schmand und saure Sahne verrühren, würzen, dünn aufstreichen.",
-        "Belag nach Vorrat verteilen.",
-        "Im vorgeheizten Ooni 2 bis 4 Minuten backen, zwischendurch drehen."
+        {
+          "text": "Mehl, Öl, Wasser und Salz zu glattem Teig kneten, kurz ruhen lassen.",
+          "zutaten": [
+            "Mehl",
+            "Olivenöl",
+            "Wasser",
+            "Salz"
+          ]
+        },
+        {
+          "text": "Teig dünn ausrollen, auf den Pizzaschieber legen.",
+          "zutaten": []
+        },
+        {
+          "text": "Schmand und saure Sahne verrühren, würzen, dünn aufstreichen.",
+          "zutaten": [
+            "Schmand",
+            "saure Sahne"
+          ]
+        },
+        {
+          "text": "Belag nach Vorrat verteilen.",
+          "zutaten": [
+            "Belag nach Vorrat (Champignons, rote Zwiebeln, Käse)"
+          ]
+        },
+        {
+          "text": "Im vorgeheizten Ooni 2 bis 4 Minuten backen, zwischendurch drehen.",
+          "zutaten": []
+        }
       ],
       "notiz": "Weißmehl, Schmand, saure Sahne. Bleibt als Familiengericht, nicht als Leber-Gericht.",
       "ausnahme": true,
@@ -1436,12 +1850,43 @@
         }
       ],
       "schritte": [
-        "Halloumi in etwa 1 cm dicke Scheiben schneiden.",
-        "Im OptiGrill oder in einer Grillpfanne ohne Öl von beiden Seiten goldbraun grillen, bis Röststellen da sind.",
-        "Tomaten und Gurke würfeln, rote Zwiebel fein schneiden, Minze hacken.",
-        "Kichererbsen abspülen, abtropfen lassen und mit dem Gemüse mischen.",
-        "Mit Olivenöl, Weißweinessig und Pfeffer abschmecken. Salz braucht es kaum, der Halloumi bringt genug mit.",
-        "Halloumi auf den Salat legen. Dazu passt warmes Vollkorn-Fladenbrot."
+        {
+          "text": "Halloumi in etwa 1 cm dicke Scheiben schneiden.",
+          "zutaten": [
+            "Halloumi"
+          ]
+        },
+        {
+          "text": "Im OptiGrill oder in einer Grillpfanne ohne Öl von beiden Seiten goldbraun grillen, bis Röststellen da sind.",
+          "zutaten": []
+        },
+        {
+          "text": "Tomaten und Gurke würfeln, rote Zwiebel fein schneiden, Minze hacken.",
+          "zutaten": [
+            "Tomaten",
+            "Salatgurke",
+            "rote Zwiebel",
+            "Minze"
+          ]
+        },
+        {
+          "text": "Kichererbsen abspülen, abtropfen lassen und mit dem Gemüse mischen.",
+          "zutaten": [
+            "Kichererbsen, abgetropft (aus der Dose)"
+          ]
+        },
+        {
+          "text": "Mit Olivenöl, Weißweinessig und Pfeffer abschmecken. Salz braucht es kaum, der Halloumi bringt genug mit.",
+          "zutaten": [
+            "Olivenöl",
+            "Weißweinessig",
+            "Salz, Pfeffer (nach Bedarf)"
+          ]
+        },
+        {
+          "text": "Halloumi auf den Salat legen. Dazu passt warmes Vollkorn-Fladenbrot.",
+          "zutaten": []
+        }
       ],
       "notiz": "Halloumi von 400 g auf 200 g halbiert, dafür Kichererbsen dazu. Gleiche Sättigung, halbe Salzlast, mehr Ballaststoffe. Nach Kochtest: Minze kann weggelassen werden, schmeckt auch ohne. Sehr gut als Wrap im Fladenbrot serviert.",
       "ausnahme": false,
@@ -1542,11 +1987,43 @@
         }
       ],
       "schritte": [
-        "Zwiebel und Knoblauch fein hacken, in Olivenöl glasig dünsten.",
-        "Tomatenmark kurz mitrösten, Paprikapulver und Oregano zugeben.",
-        "Gehackte Tomaten und Wasser angießen, mit Salz und Pfeffer würzen, ca. 10 Minuten köcheln.",
-        "Bohnen zugeben und weitere 10 bis 15 Minuten schmoren, bis die Sauce sämig ist.",
-        "Feta darüberbröckeln, optional kurz im Ofen überbacken, mit Petersilie bestreuen."
+        {
+          "text": "Zwiebel und Knoblauch fein hacken, in Olivenöl glasig dünsten.",
+          "zutaten": [
+            "Zwiebel",
+            "Knoblauchzehen",
+            "Olivenöl"
+          ]
+        },
+        {
+          "text": "Tomatenmark kurz mitrösten, Paprikapulver und Oregano zugeben.",
+          "zutaten": [
+            "Tomatenmark, ohne Salzzusatz",
+            "Paprikapulver edelsüß",
+            "Oregano, getrocknet"
+          ]
+        },
+        {
+          "text": "Gehackte Tomaten und Wasser angießen, mit Salz und Pfeffer würzen, ca. 10 Minuten köcheln.",
+          "zutaten": [
+            "Tomaten, gehackt (Dose)",
+            "Wasser",
+            "Salz, Pfeffer (nach Bedarf)"
+          ]
+        },
+        {
+          "text": "Bohnen zugeben und weitere 10 bis 15 Minuten schmoren, bis die Sauce sämig ist.",
+          "zutaten": [
+            "weiße Riesenbohnen oder große weiße Bohnen, abgetropft (2 Dosen)"
+          ]
+        },
+        {
+          "text": "Feta darüberbröckeln, optional kurz im Ofen überbacken, mit Petersilie bestreuen.",
+          "zutaten": [
+            "Feta",
+            "Petersilie"
+          ]
+        }
       ],
       "notiz": "Feta auf 100 g, Tomatenmark ohne Salzzusatz.",
       "ausnahme": false,
@@ -1643,11 +2120,42 @@
         }
       ],
       "schritte": [
-        "Couscous mit der heißen Brühe übergießen, abgedeckt ca. 8 Minuten quellen lassen, dann mit einer Gabel auflockern.",
-        "Tomaten und Gurke würfeln, Zwiebel fein schneiden, Minze hacken.",
-        "Couscous mit Kichererbsen, Gemüse und Minze mischen.",
-        "Mit Olivenöl, Weißweinessig, Salz, Pfeffer und etwas Kreuzkümmel abschmecken.",
-        "Feta darüberbröckeln. Hält sich gut und eignet sich auch zum Mitnehmen."
+        {
+          "text": "Couscous mit der heißen Brühe übergießen, abgedeckt ca. 8 Minuten quellen lassen, dann mit einer Gabel auflockern.",
+          "zutaten": [
+            "Vollkorn-Couscous",
+            "heiße Gemüsebrühe, salzarm"
+          ]
+        },
+        {
+          "text": "Tomaten und Gurke würfeln, Zwiebel fein schneiden, Minze hacken.",
+          "zutaten": [
+            "Tomaten",
+            "Salatgurke",
+            "rote Zwiebel",
+            "Minze"
+          ]
+        },
+        {
+          "text": "Couscous mit Kichererbsen, Gemüse und Minze mischen.",
+          "zutaten": [
+            "Kichererbsen, abgetropft (aus der Dose)"
+          ]
+        },
+        {
+          "text": "Mit Olivenöl, Weißweinessig, Salz, Pfeffer und etwas Kreuzkümmel abschmecken.",
+          "zutaten": [
+            "Olivenöl",
+            "Weißweinessig",
+            "Salz, Pfeffer, Kreuzkümmel (nach Bedarf)"
+          ]
+        },
+        {
+          "text": "Feta darüberbröckeln. Hält sich gut und eignet sich auch zum Mitnehmen.",
+          "zutaten": [
+            "Feta"
+          ]
+        }
       ],
       "notiz": "Vollkorn-Couscous, Feta auf 100 g. Damit leber- und blutdruckfreundlich.",
       "ausnahme": false,
@@ -1743,12 +2251,45 @@
         }
       ],
       "schritte": [
-        "Backofen auf 200 Grad Ober-/Unterhitze vorheizen.",
-        "Zucchini würfeln, Zwiebel in Spalten, Knoblauch grob hacken.",
-        "Gnocchi, Zucchini, Kirschtomaten, Zwiebel und Knoblauch auf einem Blech mit Olivenöl, Oregano, Salz und Pfeffer mischen.",
-        "Ca. 20 Minuten backen, einmal wenden.",
-        "Mozzarella zupfen und mit dem geriebenen Käse darüber verteilen, weitere 5 bis 8 Minuten überbacken.",
-        "Mit Basilikum bestreuen."
+        {
+          "text": "Backofen auf 200 Grad Ober-/Unterhitze vorheizen.",
+          "zutaten": []
+        },
+        {
+          "text": "Zucchini würfeln, Zwiebel in Spalten, Knoblauch grob hacken.",
+          "zutaten": [
+            "Zucchini",
+            "Zwiebel",
+            "Knoblauchzehen"
+          ]
+        },
+        {
+          "text": "Gnocchi, Zucchini, Kirschtomaten, Zwiebel und Knoblauch auf einem Blech mit Olivenöl, Oregano, Salz und Pfeffer mischen.",
+          "zutaten": [
+            "Gnocchi (Kühlregal)",
+            "Kirschtomaten",
+            "Olivenöl",
+            "Oregano, getrocknet",
+            "Salz, Pfeffer (nach Bedarf)"
+          ]
+        },
+        {
+          "text": "Ca. 20 Minuten backen, einmal wenden.",
+          "zutaten": []
+        },
+        {
+          "text": "Mozzarella zupfen und mit dem geriebenen Käse darüber verteilen, weitere 5 bis 8 Minuten überbacken.",
+          "zutaten": [
+            "Mozzarella",
+            "geriebener Käse (z.B. Gouda)"
+          ]
+        },
+        {
+          "text": "Mit Basilikum bestreuen.",
+          "zutaten": [
+            "Basilikum"
+          ]
+        }
       ],
       "notiz": "Gnocchi, Mozzarella, Gouda. Kindgericht, nicht leberfreundlich.",
       "ausnahme": true,
@@ -1843,11 +2384,40 @@
         }
       ],
       "schritte": [
-        "Zucchini grob raspeln, leicht salzen, 10 Minuten ziehen lassen und gut ausdrücken.",
-        "Mit Eiern, Mehl, zerbröseltem Feta und fein geschnittenen Frühlingszwiebeln zu einem Teig verrühren, mit Pfeffer würzen.",
-        "In Öl portionsweise kleine Puffer von beiden Seiten goldbraun braten.",
-        "Für den Dip Joghurt mit geriebenem Knoblauch, gehacktem Dill und Salz verrühren.",
-        "Puffer mit dem Dip servieren. Zum Dippen mag das auch der Kleine."
+        {
+          "text": "Zucchini grob raspeln, leicht salzen, 10 Minuten ziehen lassen und gut ausdrücken.",
+          "zutaten": [
+            "Zucchini",
+            "Salz, Pfeffer (nach Bedarf)"
+          ]
+        },
+        {
+          "text": "Mit Eiern, Mehl, zerbröseltem Feta und fein geschnittenen Frühlingszwiebeln zu einem Teig verrühren, mit Pfeffer würzen.",
+          "zutaten": [
+            "Eier",
+            "Mehl",
+            "Feta",
+            "Frühlingszwiebeln"
+          ]
+        },
+        {
+          "text": "In Öl portionsweise kleine Puffer von beiden Seiten goldbraun braten.",
+          "zutaten": [
+            "Olivenöl (zum Braten)"
+          ]
+        },
+        {
+          "text": "Für den Dip Joghurt mit geriebenem Knoblauch, gehacktem Dill und Salz verrühren.",
+          "zutaten": [
+            "Joghurt",
+            "kleine Knoblauchzehe",
+            "Dill"
+          ]
+        },
+        {
+          "text": "Puffer mit dem Dip servieren. Zum Dippen mag das auch der Kleine.",
+          "zutaten": []
+        }
       ],
       "notiz": "Weißmehl und Bratöl. Viel Gemüse und Protein, deshalb SÄTTIGUNG.",
       "ausnahme": false,
@@ -1931,11 +2501,39 @@
         }
       ],
       "schritte": [
-        "Brötchen im Ofen kurz aufbacken, bis sie warm und weich sind.",
-        "Würstchen sanft in heißem (nicht kochendem) Wasser erwärmen oder kurz im OptiGrill anrösten.",
-        "Tomaten und Gewürzgurken in Scheiben schneiden, Schnittlauch fein schneiden.",
-        "Alle Toppings in Schälchen auf den Tisch stellen: Hüttenkäse, Tomaten, Gurken, Röstzwiebeln, Ketchup, Senf, Schnittlauch.",
-        "Jeder belegt sein Brötchen selbst. Für den Kleinen mild halten, Senf und Schärfe erst auf die Erwachsenenportion."
+        {
+          "text": "Brötchen im Ofen kurz aufbacken, bis sie warm und weich sind.",
+          "zutaten": [
+            "Vollkorn-Hotdogbrötchen (oder Laugenstangen)"
+          ]
+        },
+        {
+          "text": "Würstchen sanft in heißem (nicht kochendem) Wasser erwärmen oder kurz im OptiGrill anrösten.",
+          "zutaten": [
+            "vegetarische Würstchen (oder Geflügelwürstchen)"
+          ]
+        },
+        {
+          "text": "Tomaten und Gewürzgurken in Scheiben schneiden, Schnittlauch fein schneiden.",
+          "zutaten": [
+            "Tomaten",
+            "Gewürzgurken",
+            "Schnittlauch"
+          ]
+        },
+        {
+          "text": "Alle Toppings in Schälchen auf den Tisch stellen: Hüttenkäse, Tomaten, Gurken, Röstzwiebeln, Ketchup, Senf, Schnittlauch.",
+          "zutaten": [
+            "Hüttenkäse",
+            "Röstzwiebeln",
+            "Ketchup",
+            "Senf"
+          ]
+        },
+        {
+          "text": "Jeder belegt sein Brötchen selbst. Für den Kleinen mild halten, Senf und Schärfe erst auf die Erwachsenenportion.",
+          "zutaten": []
+        }
       ],
       "notiz": "Würstchen, Ketchup, Weißmehlbrötchen. Bewusst selten.",
       "ausnahme": true,
@@ -2001,10 +2599,29 @@
         }
       ],
       "schritte": [
-        "Haferflocken in einer trockenen Pfanne kurz rösten, bis sie duften, abkühlen lassen.",
-        "Beeren waschen, größere Stücke klein schneiden. Ein Drittel mit der Gabel zerdrücken, das süßt den Joghurt ohne Zucker.",
-        "In zwei Gläser mit Deckel schichten: Joghurt, zerdrückte und ganze Beeren, geröstete Haferflocken, Zimt.",
-        "Deckel drauf, kühl lagern und zum Frühstück mitnehmen."
+        {
+          "text": "Haferflocken in einer trockenen Pfanne kurz rösten, bis sie duften, abkühlen lassen.",
+          "zutaten": [
+            "Haferflocken"
+          ]
+        },
+        {
+          "text": "Beeren waschen, größere Stücke klein schneiden. Ein Drittel mit der Gabel zerdrücken, das süßt den Joghurt ohne Zucker.",
+          "zutaten": [
+            "Beeren (Blaubeeren, Erdbeeren oder Himbeeren)"
+          ]
+        },
+        {
+          "text": "In zwei Gläser mit Deckel schichten: Joghurt, zerdrückte und ganze Beeren, geröstete Haferflocken, Zimt.",
+          "zutaten": [
+            "griechischer Joghurt (2%) oder Skyr",
+            "Zimt (nach Bedarf)"
+          ]
+        },
+        {
+          "text": "Deckel drauf, kühl lagern und zum Frühstück mitnehmen.",
+          "zutaten": []
+        }
       ],
       "notiz": "Honig und Nüsse raus, Süße kommt aus zerdrückten Beeren, Joghurt auf 2 Prozent.",
       "ausnahme": false,
@@ -2124,13 +2741,53 @@
         }
       ],
       "schritte": [
-        "Zwiebeln und Knoblauch fein hacken, Zucchini klein würfeln.",
-        "Alles in Olivenöl anbraten, bis die Zwiebeln glasig sind.",
-        "Tomatenmark, Oregano und Paprikapulver kurz mitrösten.",
-        "Linsen, gehackte Tomaten und 600 ml Wasser zugeben, aufkochen, dann etwa 30 Minuten leise köcheln, bis die Linsen weich sind. Bei Bedarf Wasser nachgießen.",
-        "Mit Weißweinessig, Pfeffer und wenig Salz abschmecken. Der Essig ersetzt hier einen Teil des Salzes.",
-        "Vollkornnudeln separat kochen. Für die Vorratsdosen Nudeln und Sauce getrennt einfüllen und erst beim Aufwärmen mischen.",
-        "Basilikum erst kurz vor dem Essen dazu."
+        {
+          "text": "Zwiebeln und Knoblauch fein hacken, Zucchini klein würfeln.",
+          "zutaten": [
+            "Zwiebel",
+            "Knoblauchzehen",
+            "Zucchini"
+          ]
+        },
+        {
+          "text": "Alles in Olivenöl anbraten, bis die Zwiebeln glasig sind.",
+          "zutaten": [
+            "Olivenöl"
+          ]
+        },
+        {
+          "text": "Tomatenmark, Oregano und Paprikapulver kurz mitrösten.",
+          "zutaten": [
+            "Tomatenmark, ohne Salzzusatz",
+            "Oregano, getrocknet",
+            "Paprikapulver edelsüß"
+          ]
+        },
+        {
+          "text": "Linsen, gehackte Tomaten und 600 ml Wasser zugeben, aufkochen, dann etwa 30 Minuten leise köcheln, bis die Linsen weich sind. Bei Bedarf Wasser nachgießen.",
+          "zutaten": [
+            "braune oder grüne Linsen, trocken",
+            "Tomaten, gehackt (Dose)",
+            "Wasser"
+          ]
+        },
+        {
+          "text": "Mit Weißweinessig, Pfeffer und wenig Salz abschmecken. Der Essig ersetzt hier einen Teil des Salzes.",
+          "zutaten": [
+            "Weißweinessig",
+            "Pfeffer, wenig Salz, frisches Basilikum (nach Bedarf)"
+          ]
+        },
+        {
+          "text": "Vollkornnudeln separat kochen. Für die Vorratsdosen Nudeln und Sauce getrennt einfüllen und erst beim Aufwärmen mischen.",
+          "zutaten": [
+            "Vollkornnudeln"
+          ]
+        },
+        {
+          "text": "Basilikum erst kurz vor dem Essen dazu.",
+          "zutaten": []
+        }
       ],
       "fett": 12,
       "status": "kandidat",
@@ -2244,14 +2901,59 @@
         }
       ],
       "schritte": [
-        "Vollkornreis im Reiskocher mit dem Wasser aufsetzen.",
-        "Zwiebel, Knoblauch und Ingwer fein hacken, in Olivenöl anbraten.",
-        "Currypulver und Kreuzkümmel kurz mitrösten, bis es duftet.",
-        "Gehackte Tomaten und Kokosmilch zugeben, etwa 10 Minuten köcheln.",
-        "Kichererbsen zugeben, weitere 8 Minuten köcheln.",
-        "Spinat portionsweise unterheben, bis er zusammenfällt.",
-        "Mit Weißweinessig, Pfeffer, wenig Salz und Chili abschmecken. Kinderportion vorher abnehmen.",
-        "Reis und Curry getrennt in die Dosen füllen."
+        {
+          "text": "Vollkornreis im Reiskocher mit dem Wasser aufsetzen.",
+          "zutaten": [
+            "Vollkornreis",
+            "Wasser für den Reis"
+          ]
+        },
+        {
+          "text": "Zwiebel, Knoblauch und Ingwer fein hacken, in Olivenöl anbraten.",
+          "zutaten": [
+            "Zwiebel",
+            "Knoblauchzehen",
+            "frischer Ingwer",
+            "Olivenöl"
+          ]
+        },
+        {
+          "text": "Currypulver und Kreuzkümmel kurz mitrösten, bis es duftet.",
+          "zutaten": [
+            "Currypulver",
+            "Kreuzkümmel, gemahlen"
+          ]
+        },
+        {
+          "text": "Gehackte Tomaten und Kokosmilch zugeben, etwa 10 Minuten köcheln.",
+          "zutaten": [
+            "Tomaten, gehackt (Dose)",
+            "Kokosmilch"
+          ]
+        },
+        {
+          "text": "Kichererbsen zugeben, weitere 8 Minuten köcheln.",
+          "zutaten": [
+            "Kichererbsen, abgetropft (2 Dosen)"
+          ]
+        },
+        {
+          "text": "Spinat portionsweise unterheben, bis er zusammenfällt.",
+          "zutaten": [
+            "frischer Spinat (oder tiefgekühlt)"
+          ]
+        },
+        {
+          "text": "Mit Weißweinessig, Pfeffer, wenig Salz und Chili abschmecken. Kinderportion vorher abnehmen.",
+          "zutaten": [
+            "Weißweinessig",
+            "Pfeffer, wenig Salz, Chili (nach Bedarf)"
+          ]
+        },
+        {
+          "text": "Reis und Curry getrennt in die Dosen füllen.",
+          "zutaten": []
+        }
       ],
       "fett": 14,
       "status": "kandidat",
@@ -2369,14 +3071,58 @@
         }
       ],
       "schritte": [
-        "Backofen auf 200 Grad Ober- und Unterhitze vorheizen.",
-        "Zucchini in Halbmonde schneiden, Zwiebel in Spalten. Mit Kirschtomaten, 2 EL Olivenöl, Oregano, Kreuzkümmel und Pfeffer auf ein Blech geben.",
-        "Etwa 25 Minuten backen, einmal wenden. Die Tomaten sollen aufplatzen.",
-        "Bulgur mit dem heißen Wasser übergießen, abgedeckt 15 Minuten quellen lassen, dann mit der Gabel auflockern.",
-        "Bohnen abspülen und abtropfen lassen.",
-        "Für die Sauce Tahin mit Weißweinessig, gepresstem Knoblauch, 100 ml Wasser und Pfeffer glattrühren. Sie wird erst fest, dann wieder cremig, einfach weiterrühren.",
-        "Bulgur, Bohnen und Ofengemüse mischen, Petersilie hacken und untermischen.",
-        "In die Dosen füllen, Sauce separat."
+        {
+          "text": "Backofen auf 200 Grad Ober- und Unterhitze vorheizen.",
+          "zutaten": []
+        },
+        {
+          "text": "Zucchini in Halbmonde schneiden, Zwiebel in Spalten. Mit Kirschtomaten, 2 EL Olivenöl, Oregano, Kreuzkümmel und Pfeffer auf ein Blech geben.",
+          "zutaten": [
+            "Zucchini",
+            "rote Zwiebel",
+            "Kirschtomaten",
+            "Olivenöl",
+            "Oregano, getrocknet",
+            "Kreuzkümmel, gemahlen",
+            "Pfeffer, wenig Salz (nach Bedarf)"
+          ]
+        },
+        {
+          "text": "Etwa 25 Minuten backen, einmal wenden. Die Tomaten sollen aufplatzen.",
+          "zutaten": []
+        },
+        {
+          "text": "Bulgur mit dem heißen Wasser übergießen, abgedeckt 15 Minuten quellen lassen, dann mit der Gabel auflockern.",
+          "zutaten": [
+            "Bulgur (Vollkorn)",
+            "heißes Wasser oder salzarme Gemüsebrühe"
+          ]
+        },
+        {
+          "text": "Bohnen abspülen und abtropfen lassen.",
+          "zutaten": [
+            "weiße Bohnen, abgetropft (2 Dosen)"
+          ]
+        },
+        {
+          "text": "Für die Sauce Tahin mit Weißweinessig, gepresstem Knoblauch, 100 ml Wasser und Pfeffer glattrühren. Sie wird erst fest, dann wieder cremig, einfach weiterrühren.",
+          "zutaten": [
+            "Tahin (Sesammus)",
+            "Weißweinessig",
+            "Knoblauchzehe",
+            "Wasser für die Sauce"
+          ]
+        },
+        {
+          "text": "Bulgur, Bohnen und Ofengemüse mischen, Petersilie hacken und untermischen.",
+          "zutaten": [
+            "Petersilie"
+          ]
+        },
+        {
+          "text": "In die Dosen füllen, Sauce separat.",
+          "zutaten": []
+        }
       ],
       "fett": 16,
       "status": "kandidat",
@@ -2488,14 +3234,58 @@
         }
       ],
       "schritte": [
-        "Vollkornreis im Reiskocher mit dem Wasser aufsetzen.",
-        "Tofu würfeln, gut trocken tupfen, mit der Speisestärke bestäuben und durchschütteln.",
-        "Im Wok in heißem Bratöl rundherum knusprig braten, herausnehmen.",
-        "Zucchini würfeln, Knoblauch und Ingwer hacken, Frühlingszwiebeln in Ringe schneiden.",
-        "Zucchini im Wok scharf anbraten, Knoblauch und Ingwer zugeben.",
-        "Edamame gefroren dazugeben, 3 Minuten mitbraten.",
-        "Tofu zurück in den Wok, mit salzreduzierter Sojasauce, Sesamöl, Essig und Chili abschmecken.",
-        "Mit dem Reis in die Dosen füllen, Frühlingszwiebeln obendrauf."
+        {
+          "text": "Vollkornreis im Reiskocher mit dem Wasser aufsetzen.",
+          "zutaten": [
+            "Vollkornreis",
+            "Wasser für den Reis"
+          ]
+        },
+        {
+          "text": "Tofu würfeln, gut trocken tupfen, mit der Speisestärke bestäuben und durchschütteln.",
+          "zutaten": [
+            "fester Tofu",
+            "Speisestärke"
+          ]
+        },
+        {
+          "text": "Im Wok in heißem Bratöl rundherum knusprig braten, herausnehmen.",
+          "zutaten": [
+            "Bratöl"
+          ]
+        },
+        {
+          "text": "Zucchini würfeln, Knoblauch und Ingwer hacken, Frühlingszwiebeln in Ringe schneiden.",
+          "zutaten": [
+            "Zucchini",
+            "Knoblauchzehen",
+            "frischer Ingwer",
+            "Frühlingszwiebeln"
+          ]
+        },
+        {
+          "text": "Zucchini im Wok scharf anbraten, Knoblauch und Ingwer zugeben.",
+          "zutaten": []
+        },
+        {
+          "text": "Edamame gefroren dazugeben, 3 Minuten mitbraten.",
+          "zutaten": [
+            "Edamame, tiefgekühlt, ohne Schote"
+          ]
+        },
+        {
+          "text": "Tofu zurück in den Wok, mit salzreduzierter Sojasauce, Sesamöl, Essig und Chili abschmecken.",
+          "zutaten": [
+            "Sojasauce, salzreduziert",
+            "Sesamöl",
+            "Reisessig oder Weißweinessig",
+            "Chiliflocken, Pfeffer (nach Bedarf)"
+          ]
+        },
+        {
+          "text": "Mit dem Reis in die Dosen füllen, Frühlingszwiebeln obendrauf.",
+          "zutaten": []
+        }
       ],
       "fett": 18,
       "status": "kandidat",
@@ -2553,11 +3343,33 @@
         }
       ],
       "schritte": [
-        "Backofen auf 200 Grad Ober- und Unterhitze vorheizen.",
-        "Kichererbsen abspülen, abtropfen lassen und gut trocken tupfen. Je trockener, desto knuspriger.",
-        "Mit Öl und Gewürzen mischen, auf einem Blech verteilen.",
-        "25 bis 30 Minuten backen, einmal wenden. Sie sollen leicht dunkel werden.",
-        "Am selben Abend essen. Über Nacht ziehen sie Wasser und werden zäh."
+        {
+          "text": "Backofen auf 200 Grad Ober- und Unterhitze vorheizen.",
+          "zutaten": []
+        },
+        {
+          "text": "Kichererbsen abspülen, abtropfen lassen und gut trocken tupfen. Je trockener, desto knuspriger.",
+          "zutaten": [
+            "Kichererbsen, abgetropft (aus der Dose)"
+          ]
+        },
+        {
+          "text": "Mit Öl und Gewürzen mischen, auf einem Blech verteilen.",
+          "zutaten": [
+            "Olivenöl",
+            "Paprikapulver edelsüß",
+            "Kreuzkümmel, gemahlen",
+            "Pfeffer, wenig Salz (nach Bedarf)"
+          ]
+        },
+        {
+          "text": "25 bis 30 Minuten backen, einmal wenden. Sie sollen leicht dunkel werden.",
+          "zutaten": []
+        },
+        {
+          "text": "Am selben Abend essen. Über Nacht ziehen sie Wasser und werden zäh.",
+          "zutaten": []
+        }
       ],
       "notiz": "Nährwerte geschätzt. Leonart kennt und mag das Rezept.",
       "ausnahme": false,
@@ -2610,10 +3422,27 @@
         }
       ],
       "schritte": [
-        "1 TL Öl in einen Topf mit Deckel geben, Mais dazu, Deckel drauf.",
-        "Mittlere Hitze, Topf immer wieder schütteln, etwa 3 Minuten.",
-        "Wenn das Ploppen nachlässt, vom Herd nehmen.",
-        "Mit Paprikapulver oder wenig Salz würzen. Kein Airfryer, die Körner fliegen in die Heizspirale."
+        {
+          "text": "1 TL Öl in einen Topf mit Deckel geben, Mais dazu, Deckel drauf.",
+          "zutaten": [
+            "Öl",
+            "Puffmais"
+          ]
+        },
+        {
+          "text": "Mittlere Hitze, Topf immer wieder schütteln, etwa 3 Minuten.",
+          "zutaten": []
+        },
+        {
+          "text": "Wenn das Ploppen nachlässt, vom Herd nehmen.",
+          "zutaten": []
+        },
+        {
+          "text": "Mit Paprikapulver oder wenig Salz würzen. Kein Airfryer, die Körner fliegen in die Heizspirale.",
+          "zutaten": [
+            "Paprikapulver oder wenig Salz (nach Bedarf)"
+          ]
+        }
       ],
       "notiz": "Nährwerte geschätzt, pro Portion aus 30 g Mais.",
       "ausnahme": false,
@@ -2664,8 +3493,18 @@
         }
       ],
       "schritte": [
-        "Edamame in kochendem Wasser 4 bis 5 Minuten garen, abgießen.",
-        "Mit Chiliflocken und Pfeffer würzen. Salz sparsam."
+        {
+          "text": "Edamame in kochendem Wasser 4 bis 5 Minuten garen, abgießen.",
+          "zutaten": [
+            "Edamame, tiefgekühlt, ohne Schote"
+          ]
+        },
+        {
+          "text": "Mit Chiliflocken und Pfeffer würzen. Salz sparsam.",
+          "zutaten": [
+            "Chiliflocken, Pfeffer, wenig Salz (nach Bedarf)"
+          ]
+        }
       ],
       "notiz": "Nährwerte geschätzt.",
       "ausnahme": false,
@@ -2724,9 +3563,25 @@
         }
       ],
       "schritte": [
-        "Hüttenkäse auf das Knäckebrot streichen.",
-        "Gurke in dünne Scheiben, darauf legen.",
-        "Pfeffer und Schnittlauch drüber."
+        {
+          "text": "Hüttenkäse auf das Knäckebrot streichen.",
+          "zutaten": [
+            "Vollkorn-Knäckebrot",
+            "Hüttenkäse"
+          ]
+        },
+        {
+          "text": "Gurke in dünne Scheiben, darauf legen.",
+          "zutaten": [
+            "Salatgurke"
+          ]
+        },
+        {
+          "text": "Pfeffer und Schnittlauch drüber.",
+          "zutaten": [
+            "Pfeffer, Schnittlauch (nach Bedarf)"
+          ]
+        }
       ],
       "notiz": "Nährwerte geschätzt.",
       "ausnahme": false,
@@ -2785,9 +3640,25 @@
         }
       ],
       "schritte": [
-        "Skyr mit dem Kakao und etwas Wasser cremig rühren.",
-        "Banane zerdrücken und unterheben. Das süßt ohne Zucker.",
-        "Zimt drüber."
+        {
+          "text": "Skyr mit dem Kakao und etwas Wasser cremig rühren.",
+          "zutaten": [
+            "Skyr",
+            "Backkakao, ungesüßt"
+          ]
+        },
+        {
+          "text": "Banane zerdrücken und unterheben. Das süßt ohne Zucker.",
+          "zutaten": [
+            "Banane"
+          ]
+        },
+        {
+          "text": "Zimt drüber.",
+          "zutaten": [
+            "Zimt (nach Bedarf)"
+          ]
+        }
       ],
       "notiz": "Nährwerte geschätzt. Milchprodukt, Abstand zu L-Thyroxin beachten, falls morgens.",
       "ausnahme": false,
@@ -2841,8 +3712,19 @@
         }
       ],
       "schritte": [
-        "Beeren 10 Minuten antauen lassen.",
-        "Skyr darüber, Zimt drauf."
+        {
+          "text": "Beeren 10 Minuten antauen lassen.",
+          "zutaten": [
+            "gefrorene Beeren"
+          ]
+        },
+        {
+          "text": "Skyr darüber, Zimt drauf.",
+          "zutaten": [
+            "Skyr",
+            "Zimt (nach Bedarf)"
+          ]
+        }
       ],
       "notiz": "Nährwerte geschätzt. Von Claude vorgeschlagen, noch nicht getestet.",
       "ausnahme": false,
@@ -2887,7 +3769,12 @@
         }
       ],
       "schritte": [
-        "Glas auf, essen."
+        {
+          "text": "Glas auf, essen.",
+          "zutaten": [
+            "Salzgurken"
+          ]
+        }
       ],
       "notiz": "Nährwerte geschätzt. Salzlast beachten, passt schlecht zu einer salzigen Woche.",
       "ausnahme": false,
@@ -2930,7 +3817,12 @@
         }
       ],
       "schritte": [
-        "Melone würfeln, kalt stellen, essen."
+        {
+          "text": "Melone würfeln, kalt stellen, essen.",
+          "zutaten": [
+            "Wassermelone, entkernt"
+          ]
+        }
       ],
       "notiz": "Nährwerte geschätzt. Fruchtzucker, aber ganzes Obst ist laut Vorgaben erlaubt.",
       "ausnahme": false,
@@ -2984,7 +3876,13 @@
         }
       ],
       "schritte": [
-        "Ei 8 bis 9 Minuten kochen, abschrecken, pellen, pfeffern."
+        {
+          "text": "Ei 8 bis 9 Minuten kochen, abschrecken, pellen, pfeffern.",
+          "zutaten": [
+            "Ei",
+            "Pfeffer (nach Bedarf)"
+          ]
+        }
       ],
       "notiz": "Von Leonart abgelehnt, bleibt in der Datei, damit es nicht erneut vorgeschlagen wird.",
       "ausnahme": false,
@@ -3055,11 +3953,36 @@
         }
       ],
       "schritte": [
-        "Am Vorabend Haferflocken, Leinschrot und Flüssigkeit in zwei Schraubgläser geben und verrühren.",
-        "Skyr direkt untermischen, nicht schichten. Kalt eingerührt gerinnt nichts.",
-        "Ein Drittel der Beeren mit der Gabel zerdrücken und unterheben, das süßt ohne Zucker. Rest ganz obenauf.",
-        "Zimt darüber, Deckel drauf, über Nacht in den Kühlschrank.",
-        "Morgens kalt mitnehmen und in der Schule essen. Der Hafer ist über Nacht weich geworden."
+        {
+          "text": "Am Vorabend Haferflocken, Leinschrot und Flüssigkeit in zwei Schraubgläser geben und verrühren.",
+          "zutaten": [
+            "Haferflocken, kernig",
+            "Leinsamen, geschrotet",
+            "Wasser oder ungesüßter Haferdrink"
+          ]
+        },
+        {
+          "text": "Skyr direkt untermischen, nicht schichten. Kalt eingerührt gerinnt nichts.",
+          "zutaten": [
+            "Skyr oder Magerquark"
+          ]
+        },
+        {
+          "text": "Ein Drittel der Beeren mit der Gabel zerdrücken und unterheben, das süßt ohne Zucker. Rest ganz obenauf.",
+          "zutaten": [
+            "Beeren (Blaubeeren, Himbeeren oder Erdbeeren)"
+          ]
+        },
+        {
+          "text": "Zimt darüber, Deckel drauf, über Nacht in den Kühlschrank.",
+          "zutaten": [
+            "Zimt (nach Bedarf)"
+          ]
+        },
+        {
+          "text": "Morgens kalt mitnehmen und in der Schule essen. Der Hafer ist über Nacht weich geworden.",
+          "zutaten": []
+        }
       ],
       "notiz": "Kein Zucker, keine Nüsse. Leinschrot bringt Ballaststoffe und liefert die Fettsäuren, die sonst über Nüsse kämen. Naehrwerte sind geschätzt.",
       "quelle": "Eigenbau, Baukasten-Frühstück aus dem Chat vom 13.08.2026",
@@ -3144,11 +4067,38 @@
         }
       ],
       "schritte": [
-        "Tahin mit Weißweinessig und 2 EL Wasser glattrühren, bis eine helle Sauce entsteht.",
-        "Tomaten und Gurke in grobe Würfel schneiden, Schnittlauch fein schneiden.",
-        "Hüttenkäse in zwei Dosen füllen, Gemüse daraufgeben, Tahinsauce darüber, Schnittlauch und Pfeffer obenauf.",
-        "Brot separat einpacken, sonst weicht es durch.",
-        "Salz braucht es nicht, der Hüttenkäse bringt genug mit."
+        {
+          "text": "Tahin mit Weißweinessig und 2 EL Wasser glattrühren, bis eine helle Sauce entsteht.",
+          "zutaten": [
+            "Tahin",
+            "Weißweinessig"
+          ]
+        },
+        {
+          "text": "Tomaten und Gurke in grobe Würfel schneiden, Schnittlauch fein schneiden.",
+          "zutaten": [
+            "Tomaten",
+            "Salatgurke",
+            "Schnittlauch"
+          ]
+        },
+        {
+          "text": "Hüttenkäse in zwei Dosen füllen, Gemüse daraufgeben, Tahinsauce darüber, Schnittlauch und Pfeffer obenauf.",
+          "zutaten": [
+            "Hüttenkäse",
+            "Pfeffer (nach Bedarf)"
+          ]
+        },
+        {
+          "text": "Brot separat einpacken, sonst weicht es durch.",
+          "zutaten": [
+            "grobes Vollkornbrot"
+          ]
+        },
+        {
+          "text": "Salz braucht es nicht, der Hüttenkäse bringt genug mit.",
+          "zutaten": []
+        }
       ],
       "notiz": "Die stärkere der beiden Frühstücksoptionen, weil kein süßer Reiz am Morgen. Naehrwerte sind geschätzt.",
       "quelle": "Eigenbau, Baukasten-Frühstück aus dem Chat vom 13.08.2026",
@@ -3246,12 +4196,51 @@
         }
       ],
       "schritte": [
-        "Spalterbsen kalt abspülen. Zwiebel und Knoblauch grob würfeln.",
-        "Zwiebel und Knoblauch in 1 EL Olivenöl glasig dünsten, Spalterbsen zugeben, mit dem Wasser aufgießen.",
-        "Ohne Deckel bei kleiner Hitze 35 bis 45 Minuten köcheln lassen. Anfangs den Schaum abschöpfen. Fertig ist es, wenn die Erbsen zerfallen und das Wasser fast weg ist.",
-        "Mit dem Pürierstab glatt pürieren. Ist es zu fest, esslöffelweise heißes Wasser zugeben.",
-        "Mit dem restlichen Olivenöl, Zitronensaft, Oregano, Salz und Pfeffer abschmecken. Beim Auskühlen wird es deutlich fester.",
-        "Mit fein gehackter roter Zwiebel und Petersilie anrichten."
+        {
+          "text": "Spalterbsen kalt abspülen. Zwiebel und Knoblauch grob würfeln.",
+          "zutaten": [
+            "gelbe Spalterbsen, trocken",
+            "Zwiebel",
+            "Knoblauchzehen"
+          ]
+        },
+        {
+          "text": "Zwiebel und Knoblauch in 1 EL Olivenöl glasig dünsten, Spalterbsen zugeben, mit dem Wasser aufgießen.",
+          "zutaten": [
+            {
+              "name": "Olivenöl",
+              "anteil": 0.5
+            },
+            "Wasser"
+          ]
+        },
+        {
+          "text": "Ohne Deckel bei kleiner Hitze 35 bis 45 Minuten köcheln lassen. Anfangs den Schaum abschöpfen. Fertig ist es, wenn die Erbsen zerfallen und das Wasser fast weg ist.",
+          "zutaten": []
+        },
+        {
+          "text": "Mit dem Pürierstab glatt pürieren. Ist es zu fest, esslöffelweise heißes Wasser zugeben.",
+          "zutaten": []
+        },
+        {
+          "text": "Mit dem restlichen Olivenöl, Zitronensaft, Oregano, Salz und Pfeffer abschmecken. Beim Auskühlen wird es deutlich fester.",
+          "zutaten": [
+            {
+              "name": "Olivenöl",
+              "anteil": 0.5
+            },
+            "Zitrone, Saft",
+            "Oregano, getrocknet",
+            "Salz, Pfeffer (nach Bedarf)"
+          ]
+        },
+        {
+          "text": "Mit fein gehackter roter Zwiebel und Petersilie anrichten.",
+          "zutaten": [
+            "rote Zwiebel, roh, zum Anrichten",
+            "Petersilie"
+          ]
+        }
       ],
       "notiz": "Nährwerte sind Schätzung auf Basis von Trockengewicht, nicht einzeln verifiziert. Salzarm, das Salz kommt erst am Ende und in kleiner Menge, die Säure trägt den Geschmack. Griechisches Standardgericht, hier ohne Kapern und ohne Oliven gebaut, um die Salzlast unten zu halten. Rest wird im Kühlschrank fest, vor dem Essen mit etwas heißem Wasser aufschlagen.",
       "ausnahme": false,
@@ -3350,12 +4339,46 @@
         }
       ],
       "schritte": [
-        "Bohnen putzen und halbieren, Kartoffeln schälen und in grobe Stücke schneiden. Zwiebel und Knoblauch fein hacken.",
-        "Zwiebel und Knoblauch in Olivenöl glasig dünsten.",
-        "Grüne Bohnen und Kartoffeln zugeben, kurz mitdünsten.",
-        "Gehackte Tomaten, Wasser und Oregano zugeben, mit wenig Salz und Pfeffer würzen. Deckel drauf, 30 Minuten bei kleiner Hitze schmoren.",
-        "Weiße Bohnen unterheben und weitere 5 Minuten ziehen lassen.",
-        "Vom Herd nehmen, Dill oder Petersilie unterrühren. Schmeckt warm und lauwarm."
+        {
+          "text": "Bohnen putzen und halbieren, Kartoffeln schälen und in grobe Stücke schneiden. Zwiebel und Knoblauch fein hacken.",
+          "zutaten": [
+            "grüne Bohnen, frisch oder TK",
+            "festkochende Kartoffeln",
+            "Zwiebel",
+            "Knoblauchzehen"
+          ]
+        },
+        {
+          "text": "Zwiebel und Knoblauch in Olivenöl glasig dünsten.",
+          "zutaten": [
+            "Olivenöl"
+          ]
+        },
+        {
+          "text": "Grüne Bohnen und Kartoffeln zugeben, kurz mitdünsten.",
+          "zutaten": []
+        },
+        {
+          "text": "Gehackte Tomaten, Wasser und Oregano zugeben, mit wenig Salz und Pfeffer würzen. Deckel drauf, 30 Minuten bei kleiner Hitze schmoren.",
+          "zutaten": [
+            "Tomaten, gehackt (Dose)",
+            "Wasser",
+            "Oregano, getrocknet",
+            "Salz, Pfeffer (nach Bedarf)"
+          ]
+        },
+        {
+          "text": "Weiße Bohnen unterheben und weitere 5 Minuten ziehen lassen.",
+          "zutaten": [
+            "weiße Bohnen, abgetropft (1 Dose)"
+          ]
+        },
+        {
+          "text": "Vom Herd nehmen, Dill oder Petersilie unterrühren. Schmeckt warm und lauwarm.",
+          "zutaten": [
+            "Dill oder Petersilie"
+          ]
+        }
       ],
       "notiz": "Nährwerte sind Schätzung. Protein liegt bei etwa 12 g pro Portion, das ist für dieses Projekt eher niedrig, deshalb kein High-Protein-Tag. Als Mittagessen mit einem Becher Skyr dazu oder mit Vollkornbrot ergänzen. Salzarm gebaut, die Säure der Tomate und das Kraut tragen den Geschmack.",
       "ausnahme": false,
@@ -3470,15 +4493,67 @@
         }
       ],
       "schritte": [
-        "Ofen auf 180 Grad Ober- und Unterhitze vorheizen.",
-        "Von Paprika und Tomaten die Deckel abschneiden und aufheben. Das Innere der Tomaten mit einem Löffel auskratzen und auffangen, die Paprika entkernen.",
-        "Das Tomateninnere pürieren oder klein hacken. Zwiebel und Knoblauch fein würfeln und in 1 EL Olivenöl glasig dünsten.",
-        "Reis und rote Linsen zugeben, kurz mitrösten. Tomatenmasse und Wasser angießen, Oregano zugeben, 5 Minuten köcheln. Der Reis soll noch deutlich Biss haben, er gart im Ofen fertig.",
-        "Vom Herd nehmen, gehackte Petersilie und Minze unterrühren, mit wenig Salz und Pfeffer abschmecken.",
-        "Gemüse zu zwei Dritteln füllen, die Masse quillt noch auf. Deckel aufsetzen, in die Auflaufform stellen.",
-        "Kartoffeln in Spalten schneiden und in die Lücken zwischen das Gemüse legen. Restliches Olivenöl darüber, einen Fingerbreit Wasser angießen.",
-        "60 Minuten backen. Nach 40 Minuten prüfen, ob genug Flüssigkeit in der Form ist, sonst nachgießen.",
-        "Mindestens 15 Minuten stehen lassen vor dem Essen."
+        {
+          "text": "Ofen auf 180 Grad Ober- und Unterhitze vorheizen.",
+          "zutaten": []
+        },
+        {
+          "text": "Von Paprika und Tomaten die Deckel abschneiden und aufheben. Das Innere der Tomaten mit einem Löffel auskratzen und auffangen, die Paprika entkernen.",
+          "zutaten": [
+            "Paprika",
+            "große Fleischtomaten"
+          ]
+        },
+        {
+          "text": "Das Tomateninnere pürieren oder klein hacken. Zwiebel und Knoblauch fein würfeln und in 1 EL Olivenöl glasig dünsten.",
+          "zutaten": [
+            "Zwiebel",
+            "Knoblauchzehen",
+            {
+              "name": "Olivenöl",
+              "anteil": 0.5
+            }
+          ]
+        },
+        {
+          "text": "Reis und rote Linsen zugeben, kurz mitrösten. Tomatenmasse und Wasser angießen, Oregano zugeben, 5 Minuten köcheln. Der Reis soll noch deutlich Biss haben, er gart im Ofen fertig.",
+          "zutaten": [
+            "Rundkornreis, trocken",
+            "rote Linsen, trocken",
+            "Wasser",
+            "Oregano, getrocknet"
+          ]
+        },
+        {
+          "text": "Vom Herd nehmen, gehackte Petersilie und Minze unterrühren, mit wenig Salz und Pfeffer abschmecken.",
+          "zutaten": [
+            "Petersilie",
+            "Minze, frisch",
+            "Salz, Pfeffer (nach Bedarf)"
+          ]
+        },
+        {
+          "text": "Gemüse zu zwei Dritteln füllen, die Masse quillt noch auf. Deckel aufsetzen, in die Auflaufform stellen.",
+          "zutaten": []
+        },
+        {
+          "text": "Kartoffeln in Spalten schneiden und in die Lücken zwischen das Gemüse legen. Restliches Olivenöl darüber, einen Fingerbreit Wasser angießen.",
+          "zutaten": [
+            "festkochende Kartoffeln",
+            {
+              "name": "Olivenöl",
+              "anteil": 0.5
+            }
+          ]
+        },
+        {
+          "text": "60 Minuten backen. Nach 40 Minuten prüfen, ob genug Flüssigkeit in der Form ist, sonst nachgießen.",
+          "zutaten": []
+        },
+        {
+          "text": "Mindestens 15 Minuten stehen lassen vor dem Essen.",
+          "zutaten": []
+        }
       ],
       "notiz": "Nährwerte sind Schätzung. Klassisch ist nur Reis in der Füllung, die roten Linsen sind hier ergänzt, um Protein und Ballaststoffe zu heben. Ofenzeit und Temperatur sind Erfahrungswerte, keine Angabe aus einer Originalquelle. Lange Ofenzeit, deshalb eher ein Sonntag-Prep-Gericht als ein Feierabendessen.",
       "ausnahme": false,
@@ -3564,12 +4639,49 @@
         }
       ],
       "schritte": [
-        "Ofen auf 200 Grad Ober- und Unterhitze vorheizen.",
-        "Lachsfilets auf ein Blech legen, mit Olivenöl bestreichen, mit gepresstem Knoblauch, Salz und Pfeffer würzen.",
-        "15 bis 18 Minuten backen, bis der Lachs gar ist.",
-        "TK-Brokkoli parallel 3 bis 4 Minuten in kochendem Salzwasser blanchieren, abgießen. Nicht mit in den Ofen, sonst wird er zu weich.",
-        "Für die Sauce Tahin mit dem Saft einer halben Zitrone, Wasser und einer Prise Salz glattrühren.",
-        "Lachs und Brokkoli mit der Tahin-Zitronen-Sauce beträufeln, restlichen Zitronensaft nach Geschmack dazugeben, servieren."
+        {
+          "text": "Ofen auf 200 Grad Ober- und Unterhitze vorheizen.",
+          "zutaten": []
+        },
+        {
+          "text": "Lachsfilets auf ein Blech legen, mit Olivenöl bestreichen, mit gepresstem Knoblauch, Salz und Pfeffer würzen.",
+          "zutaten": [
+            "Lachsfilet",
+            "Olivenöl",
+            "Knoblauchzehe",
+            "Salz, Pfeffer (nach Bedarf)"
+          ]
+        },
+        {
+          "text": "15 bis 18 Minuten backen, bis der Lachs gar ist.",
+          "zutaten": []
+        },
+        {
+          "text": "TK-Brokkoli parallel 3 bis 4 Minuten in kochendem Salzwasser blanchieren, abgießen. Nicht mit in den Ofen, sonst wird er zu weich.",
+          "zutaten": [
+            "Brokkoli, TK-Röschen"
+          ]
+        },
+        {
+          "text": "Für die Sauce Tahin mit dem Saft einer halben Zitrone, Wasser und einer Prise Salz glattrühren.",
+          "zutaten": [
+            "Tahin",
+            {
+              "name": "Zitrone",
+              "anteil": 0.5
+            },
+            "Wasser, zum Verdünnen der Sauce"
+          ]
+        },
+        {
+          "text": "Lachs und Brokkoli mit der Tahin-Zitronen-Sauce beträufeln, restlichen Zitronensaft nach Geschmack dazugeben, servieren.",
+          "zutaten": [
+            {
+              "name": "Zitrone",
+              "anteil": 0.5
+            }
+          ]
+        }
       ],
       "notiz": "Nährwerte geschätzt. Bislang das einzige Gericht im Bestand mit einer echten Jodquelle, deshalb SCHILDDRÜSE. Nach Kochtest: TK-Brokkoli separat blanchiert statt im Ofen mitgeröstet, behält so Biss. Urteil: fantastisch. Portionsdefinition am 18.08.2026 von 3 auf 2 umgestellt, Zutatenmengen unverändert, Nährwerte pro Portion entsprechend hochgerechnet.",
       "ausnahme": false,
@@ -3658,10 +4770,35 @@
         }
       ],
       "schritte": [
-        "Zwiebel und Knoblauch fein würfeln, in Olivenöl glasig dünsten.",
-        "Kreuzkümmel und Paprikapulver kurz mitrösten.",
-        "Linsen und Brühe dazugeben, 15 bis 20 Minuten köcheln lassen, bis die Linsen weich sind.",
-        "Mit Zitronensaft, Salz und Pfeffer abschmecken."
+        {
+          "text": "Zwiebel und Knoblauch fein würfeln, in Olivenöl glasig dünsten.",
+          "zutaten": [
+            "Zwiebel",
+            "Knoblauchzehen",
+            "Olivenöl"
+          ]
+        },
+        {
+          "text": "Kreuzkümmel und Paprikapulver kurz mitrösten.",
+          "zutaten": [
+            "Kreuzkümmel",
+            "Paprikapulver"
+          ]
+        },
+        {
+          "text": "Linsen und Brühe dazugeben, 15 bis 20 Minuten köcheln lassen, bis die Linsen weich sind.",
+          "zutaten": [
+            "rote Linsen",
+            "Gemüsebrühe"
+          ]
+        },
+        {
+          "text": "Mit Zitronensaft, Salz und Pfeffer abschmecken.",
+          "zutaten": [
+            "Zitrone",
+            "Salz, Pfeffer (nach Bedarf)"
+          ]
+        }
       ],
       "notiz": "Nährwerte geschätzt. Instant-Brühe zählt bei der Salzlast mit, mit den anderen Gerichten der Woche abgleichen. Portionsdefinition am 18.08.2026 von 3 auf 2 umgestellt, Zutatenmengen unverändert, Nährwerte pro Portion entsprechend hochgerechnet.",
       "ausnahme": false,
@@ -3737,11 +4874,35 @@
         }
       ],
       "schritte": [
-        "Ofen auf 200 Grad vorheizen.",
-        "Kirschtomaten, Kichererbsen und Zwiebel in eine Auflaufform geben, mit Olivenöl, Oregano, Salz und Pfeffer mischen.",
-        "Feta-Block in die Mitte legen, mit etwas Öl beträufeln.",
-        "20 bis 25 Minuten backen, bis die Tomaten aufplatzen und der Feta weich ist.",
-        "Alles zusammen zerdrücken und vermengen."
+        {
+          "text": "Ofen auf 200 Grad vorheizen.",
+          "zutaten": []
+        },
+        {
+          "text": "Kirschtomaten, Kichererbsen und Zwiebel in eine Auflaufform geben, mit Olivenöl, Oregano, Salz und Pfeffer mischen.",
+          "zutaten": [
+            "Kirschtomaten",
+            "Kichererbsen, abgetropft (aus der Dose)",
+            "rote Zwiebel",
+            "Olivenöl",
+            "getrockneter Oregano",
+            "Salz, Pfeffer (nach Bedarf)"
+          ]
+        },
+        {
+          "text": "Feta-Block in die Mitte legen, mit etwas Öl beträufeln.",
+          "zutaten": [
+            "Feta, am Stück"
+          ]
+        },
+        {
+          "text": "20 bis 25 Minuten backen, bis die Tomaten aufplatzen und der Feta weich ist.",
+          "zutaten": []
+        },
+        {
+          "text": "Alles zusammen zerdrücken und vermengen.",
+          "zutaten": []
+        }
       ],
       "notiz": "Nährwerte geschätzt. Salzig wegen Feta, in derselben Woche nicht mit Halloumi oder Oliven-Gerichten kombinieren. Nach Kochtest: sehr gut mit selbstgebackenem Fladenbrot und Tzatziki als Beilage. Portionsdefinition am 18.08.2026 von 3 auf 2 umgestellt, Zutatenmengen unverändert, Nährwerte pro Portion entsprechend hochgerechnet.",
       "ausnahme": false,
@@ -3836,11 +4997,41 @@
         }
       ],
       "schritte": [
-        "Reis nach Packungsangabe im Reiskocher zubereiten.",
-        "Tofu würfeln, im Wok mit etwas Öl knusprig anbraten, herausnehmen.",
-        "Paprika, Brokkoli und Karotte klein schneiden, im Wok mit Knoblauch und Ingwer scharf anbraten.",
-        "Tofu zurück in den Wok geben, mit Sojasauce und Sesamöl ablöschen, kurz durchschwenken.",
-        "Mit Reis servieren, nach Geschmack Chiliflocken darüber."
+        {
+          "text": "Reis nach Packungsangabe im Reiskocher zubereiten.",
+          "zutaten": [
+            "Reis, roh"
+          ]
+        },
+        {
+          "text": "Tofu würfeln, im Wok mit etwas Öl knusprig anbraten, herausnehmen.",
+          "zutaten": [
+            "Räuchertofu, gewürfelt"
+          ]
+        },
+        {
+          "text": "Paprika, Brokkoli und Karotte klein schneiden, im Wok mit Knoblauch und Ingwer scharf anbraten.",
+          "zutaten": [
+            "rote Paprika",
+            "Brokkoli, in Röschen",
+            "Karotte",
+            "Knoblauchzehe",
+            "Ingwer, daumengroßes Stück"
+          ]
+        },
+        {
+          "text": "Tofu zurück in den Wok geben, mit Sojasauce und Sesamöl ablöschen, kurz durchschwenken.",
+          "zutaten": [
+            "Sojasauce, salzreduziert",
+            "Sesamöl"
+          ]
+        },
+        {
+          "text": "Mit Reis servieren, nach Geschmack Chiliflocken darüber.",
+          "zutaten": [
+            "Chiliflocken (nach Bedarf)"
+          ]
+        }
       ],
       "notiz": "Nährwerte geschätzt. Salzreduzierte Sojasauce, Räuchertofu bringt Umami ohne viel zusätzliches Salz. Portionsdefinition am 18.08.2026 von 3 auf 2 umgestellt, Zutatenmengen unverändert, Nährwerte pro Portion entsprechend hochgerechnet.",
       "ausnahme": false,
@@ -3917,10 +5108,32 @@
         }
       ],
       "schritte": [
-        "Fenchel in dünne Streifen schneiden, Orange filetieren, austretenden Saft auffangen.",
-        "Garnelen in Olivenöl mit Knoblauch und Chili scharf anbraten, 2 bis 3 Minuten, herausnehmen.",
-        "Fenchel im selben Fett kurz anbraten, mit dem Orangensaft ablöschen.",
-        "Garnelen zurückgeben, Orangenfilets untermengen, kurz erwärmen, mit Salz und Pfeffer abschmecken."
+        {
+          "text": "Fenchel in dünne Streifen schneiden, Orange filetieren, austretenden Saft auffangen.",
+          "zutaten": [
+            "Fenchel",
+            "Orange"
+          ]
+        },
+        {
+          "text": "Garnelen in Olivenöl mit Knoblauch und Chili scharf anbraten, 2 bis 3 Minuten, herausnehmen.",
+          "zutaten": [
+            "Garnelen, geschält",
+            "Olivenöl",
+            "Knoblauchzehe",
+            "Chilischote, oder Chiliflocken"
+          ]
+        },
+        {
+          "text": "Fenchel im selben Fett kurz anbraten, mit dem Orangensaft ablöschen.",
+          "zutaten": []
+        },
+        {
+          "text": "Garnelen zurückgeben, Orangenfilets untermengen, kurz erwärmen, mit Salz und Pfeffer abschmecken.",
+          "zutaten": [
+            "Salz, Pfeffer (nach Bedarf)"
+          ]
+        }
       ],
       "notiz": "Nährwerte geschätzt. Garnelen sind wie Lachs eine echte Jodquelle, deshalb SCHILDDRÜSE. Portionsdefinition am 18.08.2026 von 3 auf 2 umgestellt, Zutatenmengen unverändert, Nährwerte pro Portion entsprechend hochgerechnet.",
       "ausnahme": false,
@@ -3991,11 +5204,36 @@
         }
       ],
       "schritte": [
-        "Eier verquirlen, mit Salz und Pfeffer würzen.",
-        "Tomaten würfeln, Kräuter fein hacken.",
-        "Öl in der Pfanne erhitzen, Eier hineingeben, bei mittlerer Hitze stocken lassen.",
-        "Tomaten und Ziegenfrischkäse in Klecksen darüber verteilen, Kräuter darüberstreuen.",
-        "Einmal falten oder offen servieren."
+        {
+          "text": "Eier verquirlen, mit Salz und Pfeffer würzen.",
+          "zutaten": [
+            "Eier",
+            "Salz, Pfeffer (nach Bedarf)"
+          ]
+        },
+        {
+          "text": "Tomaten würfeln, Kräuter fein hacken.",
+          "zutaten": [
+            "Tomaten",
+            "Schnittlauch oder Petersilie"
+          ]
+        },
+        {
+          "text": "Öl in der Pfanne erhitzen, Eier hineingeben, bei mittlerer Hitze stocken lassen.",
+          "zutaten": [
+            "Olivenöl"
+          ]
+        },
+        {
+          "text": "Tomaten und Ziegenfrischkäse in Klecksen darüber verteilen, Kräuter darüberstreuen.",
+          "zutaten": [
+            "Ziegenfrischkäse"
+          ]
+        },
+        {
+          "text": "Einmal falten oder offen servieren.",
+          "zutaten": []
+        }
       ],
       "notiz": "Nährwerte geschätzt. Milchprodukt am Abend, L-Thyroxin-Abstand hier nicht relevant, da kein Frühstück. Portionsdefinition am 18.08.2026 von 3 auf 2 umgestellt, Zutatenmengen unverändert, Nährwerte pro Portion entsprechend hochgerechnet.",
       "ausnahme": false,
@@ -4071,17 +5309,75 @@
         }
       ],
       "schritte": [
-        "Abends Sauerteig ansetzen: 15 g Anstellgut, 50 g Weizenmehl 550, 50 ml lauwarmes Wasser verrühren, abgedeckt bei Raumtemperatur reifen lassen, bis er sich verdoppelt hat und die Oberfläche gewölbt ist.",
-        "Gleichzeitig Brühstück ansetzen: Saaten mit 100 ml kochendem Wasser übergießen, umrühren, abgedeckt über Nacht quellen lassen.",
-        "Am Morgen 240 g Weizenmehl, 110 g Roggenvollkornmehl und 215 ml Wasser grob vermischen, 40 Minuten Autolyse ohne Kneten.",
-        "Sauerteig und Salz zugeben, 5 Minuten am Knethaken auf niedriger Stufe kneten. Abgetropftes Brühstück nur so lange unterkneten, bis die Saaten verteilt sind.",
-        "Stockgare 3,5 bis 4,5 Stunden bei 22 bis 24 Grad. In der ersten Stunde dreimal im Abstand von 20 Minuten dehnen und falten.",
-        "Unter Spannung rund formen, mit Schluss nach oben in den bemehlten Gärkorb setzen.",
-        "Stückgare 1 Stunde bei Raumtemperatur oder über Nacht im Kühlschrank. Die kalte Führung bringt mehr Aroma und lässt sich besser einschneiden.",
-        "Gusseisentopf mit Deckel 45 Minuten bei 250 Grad Ober- und Unterhitze vorheizen.",
-        "Teigling stürzen, tief und schräg einschneiden, in den heißen Topf setzen, 20 Minuten mit Deckel bei 250 Grad backen.",
-        "Deckel abnehmen, auf 210 Grad senken, 25 Minuten fertig backen bis die Kruste dunkelbraun ist, Kerntemperatur 96 bis 98 Grad.",
-        "Mindestens 2 Stunden auf dem Gitter vollständig auskühlen lassen, erst dann anschneiden."
+        {
+          "text": "Abends Sauerteig ansetzen: 15 g Anstellgut, 50 g Weizenmehl 550, 50 ml lauwarmes Wasser verrühren, abgedeckt bei Raumtemperatur reifen lassen, bis er sich verdoppelt hat und die Oberfläche gewölbt ist.",
+          "zutaten": [
+            "Weizensauerteig-Anstellgut, aktiv",
+            {
+              "name": "Weizenmehl 550",
+              "anteil": 0.1724
+            },
+            {
+              "name": "Wasser",
+              "anteil": 0.1887
+            }
+          ]
+        },
+        {
+          "text": "Gleichzeitig Brühstück ansetzen: Saaten mit 100 ml kochendem Wasser übergießen, umrühren, abgedeckt über Nacht quellen lassen.",
+          "zutaten": [
+            "Saatenmischung (Sonnenblumenkerne, Kürbiskerne, Leinsamen)",
+            "kochendes Wasser für das Brühstück"
+          ]
+        },
+        {
+          "text": "Am Morgen 240 g Weizenmehl, 110 g Roggenvollkornmehl und 215 ml Wasser grob vermischen, 40 Minuten Autolyse ohne Kneten.",
+          "zutaten": [
+            {
+              "name": "Weizenmehl 550",
+              "anteil": 0.8276
+            },
+            "Roggenvollkornmehl",
+            {
+              "name": "Wasser",
+              "anteil": 0.8113
+            }
+          ]
+        },
+        {
+          "text": "Sauerteig und Salz zugeben, 5 Minuten am Knethaken auf niedriger Stufe kneten. Abgetropftes Brühstück nur so lange unterkneten, bis die Saaten verteilt sind.",
+          "zutaten": [
+            "Salz"
+          ]
+        },
+        {
+          "text": "Stockgare 3,5 bis 4,5 Stunden bei 22 bis 24 Grad. In der ersten Stunde dreimal im Abstand von 20 Minuten dehnen und falten.",
+          "zutaten": []
+        },
+        {
+          "text": "Unter Spannung rund formen, mit Schluss nach oben in den bemehlten Gärkorb setzen.",
+          "zutaten": []
+        },
+        {
+          "text": "Stückgare 1 Stunde bei Raumtemperatur oder über Nacht im Kühlschrank. Die kalte Führung bringt mehr Aroma und lässt sich besser einschneiden.",
+          "zutaten": []
+        },
+        {
+          "text": "Gusseisentopf mit Deckel 45 Minuten bei 250 Grad Ober- und Unterhitze vorheizen.",
+          "zutaten": []
+        },
+        {
+          "text": "Teigling stürzen, tief und schräg einschneiden, in den heißen Topf setzen, 20 Minuten mit Deckel bei 250 Grad backen.",
+          "zutaten": []
+        },
+        {
+          "text": "Deckel abnehmen, auf 210 Grad senken, 25 Minuten fertig backen bis die Kruste dunkelbraun ist, Kerntemperatur 96 bis 98 Grad.",
+          "zutaten": []
+        },
+        {
+          "text": "Mindestens 2 Stunden auf dem Gitter vollständig auskühlen lassen, erst dann anschneiden.",
+          "zutaten": []
+        }
       ],
       "notiz": "Salz bei 1,4 Prozent aufs Mehl statt der üblichen 1,7 bis 1,9. Roggenanteil 27 Prozent, das ist der Kompromiss zwischen Volumen und Geschmack. Saaten als Brühstück, sonst ziehen sie dem Teig Wasser aus der Krume. Nährwerte je Scheibe sind geschätzt.",
       "quelle": "Eigenbau für Leonarts Weizen- und Roggensauerteig, Chat vom 13.08.2026",
@@ -4158,14 +5454,62 @@
         }
       ],
       "schritte": [
-        "Sauerteig ansetzen: 15 g Roggen-Anstellgut, 150 g Roggenvollkornmehl, 150 ml lauwarmes Wasser verrühren, abgedeckt 16 Stunden bei 26 bis 28 Grad reifen lassen. Er stellt 43 Prozent des Mehls, daher kommt die Stabilität.",
-        "Quellstück ansetzen: Saaten mit 160 ml kochendem Wasser übergießen, abgedeckt über Nacht quellen lassen.",
-        "Reifen Sauerteig, 200 g Roggenvollkornmehl, 130 ml Wasser, Salz, Brotgewürz und Quellstück 6 bis 8 Minuten auf niedriger Stufe mischen. Es entsteht eine zähe, klebrige Masse, kein glatter Teig.",
-        "Kastenform fetten, Teig mit nassem Schaber einfüllen, Oberfläche nass glattstreichen.",
-        "Stückgare 60 bis 90 Minuten bei Raumtemperatur, bis die Oberfläche aufreißt. Die Risse sind das Signal, nicht die Uhr.",
-        "Bei 250 Grad Ober- und Unterhitze einschießen, eine Tasse heißes Wasser auf den Ofenboden, 15 Minuten anbacken.",
-        "Dampf ablassen, auf 190 Grad senken, 60 Minuten fertig backen, Kerntemperatur 96 bis 98 Grad.",
-        "Sofort stürzen und 24 Stunden auf dem Gitter ruhen lassen, erst dann anschneiden. Danach in Scheiben schneiden und bis auf zwei bis drei Scheiben einfrieren."
+        {
+          "text": "Sauerteig ansetzen: 15 g Roggen-Anstellgut, 150 g Roggenvollkornmehl, 150 ml lauwarmes Wasser verrühren, abgedeckt 16 Stunden bei 26 bis 28 Grad reifen lassen. Er stellt 43 Prozent des Mehls, daher kommt die Stabilität.",
+          "zutaten": [
+            "Roggensauerteig-Anstellgut, aktiv",
+            {
+              "name": "Roggenvollkornmehl",
+              "anteil": 0.4286
+            },
+            {
+              "name": "Wasser",
+              "anteil": 0.5357
+            }
+          ]
+        },
+        {
+          "text": "Quellstück ansetzen: Saaten mit 160 ml kochendem Wasser übergießen, abgedeckt über Nacht quellen lassen.",
+          "zutaten": [
+            "grobe Saaten (Sonnenblumenkerne, Leinsamen, Kürbiskerne)",
+            "kochendes Wasser für das Quellstück"
+          ]
+        },
+        {
+          "text": "Reifen Sauerteig, 200 g Roggenvollkornmehl, 130 ml Wasser, Salz, Brotgewürz und Quellstück 6 bis 8 Minuten auf niedriger Stufe mischen. Es entsteht eine zähe, klebrige Masse, kein glatter Teig.",
+          "zutaten": [
+            {
+              "name": "Roggenvollkornmehl",
+              "anteil": 0.5714
+            },
+            {
+              "name": "Wasser",
+              "anteil": 0.4643
+            },
+            "Salz",
+            "Kümmel, Koriander und Fenchel, gemörsert"
+          ]
+        },
+        {
+          "text": "Kastenform fetten, Teig mit nassem Schaber einfüllen, Oberfläche nass glattstreichen.",
+          "zutaten": []
+        },
+        {
+          "text": "Stückgare 60 bis 90 Minuten bei Raumtemperatur, bis die Oberfläche aufreißt. Die Risse sind das Signal, nicht die Uhr.",
+          "zutaten": []
+        },
+        {
+          "text": "Bei 250 Grad Ober- und Unterhitze einschießen, eine Tasse heißes Wasser auf den Ofenboden, 15 Minuten anbacken.",
+          "zutaten": []
+        },
+        {
+          "text": "Dampf ablassen, auf 190 Grad senken, 60 Minuten fertig backen, Kerntemperatur 96 bis 98 Grad.",
+          "zutaten": []
+        },
+        {
+          "text": "Sofort stürzen und 24 Stunden auf dem Gitter ruhen lassen, erst dann anschneiden. Danach in Scheiben schneiden und bis auf zwei bis drei Scheiben einfrieren.",
+          "zutaten": []
+        }
       ],
       "notiz": "Das im Arztpapier gemeinte grobe Vollkornbrot, 100 Prozent Roggenvollkorn. Wird nicht luftig, das liegt am fehlenden Klebergerüst des Roggens und nicht am Rezept. Salz 1,7 Prozent aufs Mehl, bei reinem Roggen bricht der Geschmack darunter ein. Nährwerte je Scheibe geschätzt.",
       "quelle": "Eigenbau für Leonarts Roggensauerteig, Chat vom 13.08.2026",
@@ -4253,14 +5597,64 @@
         }
       ],
       "schritte": [
-        "Sauerteig ansetzen: 15 g Roggen-Anstellgut, 150 g Roggenvollkornmehl, 150 ml lauwarmes Wasser, 16 Stunden warm reifen lassen.",
-        "Quellstück ansetzen: 120 g Saaten mit 200 ml kochendem Wasser übergießen, über Nacht quellen lassen.",
-        "Reifen Sauerteig, 150 g Roggenvollkornmehl, Lupinen- oder Sojamehl, Magerquark, 80 ml Wasser, Salz, Brotgewürz und Quellstück 8 Minuten auf niedriger Stufe mischen. Der Teig ist klebriger als beim Grundrezept, nicht mit Mehl gegensteuern.",
-        "Kastenform fetten, Teig einfüllen, Oberfläche nass glattstreichen, nach Wunsch Saaten aufstreuen.",
-        "Stückgare 75 bis 100 Minuten, bis die Oberfläche aufreißt. Geht langsamer als das Grundrezept, weil Lupinen- und Sojamehl den Hefen keine Nahrung liefern.",
-        "Bei 250 Grad einschießen, Tasse heißes Wasser auf den Ofenboden, 15 Minuten anbacken.",
-        "Dampf ablassen, auf 185 Grad senken, 65 Minuten fertig backen. Bei zu schneller Bräunung mit Alufolie abdecken.",
-        "Stürzen, 24 Stunden ruhen lassen, in Scheiben schneiden und bis auf zwei bis drei Scheiben einfrieren."
+        {
+          "text": "Sauerteig ansetzen: 15 g Roggen-Anstellgut, 150 g Roggenvollkornmehl, 150 ml lauwarmes Wasser, 16 Stunden warm reifen lassen.",
+          "zutaten": [
+            "Roggensauerteig-Anstellgut, aktiv",
+            {
+              "name": "Roggenvollkornmehl",
+              "anteil": 0.5
+            },
+            {
+              "name": "Wasser",
+              "anteil": 0.6522
+            }
+          ]
+        },
+        {
+          "text": "Quellstück ansetzen: 120 g Saaten mit 200 ml kochendem Wasser übergießen, über Nacht quellen lassen.",
+          "zutaten": [
+            "Saatenmischung (Sonnenblumenkerne, Kürbiskerne, Leinsamen)",
+            "kochendes Wasser für das Quellstück"
+          ]
+        },
+        {
+          "text": "Reifen Sauerteig, 150 g Roggenvollkornmehl, Lupinen- oder Sojamehl, Magerquark, 80 ml Wasser, Salz, Brotgewürz und Quellstück 8 Minuten auf niedriger Stufe mischen. Der Teig ist klebriger als beim Grundrezept, nicht mit Mehl gegensteuern.",
+          "zutaten": [
+            {
+              "name": "Roggenvollkornmehl",
+              "anteil": 0.5
+            },
+            "Lupinenmehl oder entöltes Sojamehl",
+            "Magerquark",
+            {
+              "name": "Wasser",
+              "anteil": 0.3478
+            },
+            "Salz",
+            "Kümmel, Koriander und Fenchel, gemörsert"
+          ]
+        },
+        {
+          "text": "Kastenform fetten, Teig einfüllen, Oberfläche nass glattstreichen, nach Wunsch Saaten aufstreuen.",
+          "zutaten": []
+        },
+        {
+          "text": "Stückgare 75 bis 100 Minuten, bis die Oberfläche aufreißt. Geht langsamer als das Grundrezept, weil Lupinen- und Sojamehl den Hefen keine Nahrung liefern.",
+          "zutaten": []
+        },
+        {
+          "text": "Bei 250 Grad einschießen, Tasse heißes Wasser auf den Ofenboden, 15 Minuten anbacken.",
+          "zutaten": []
+        },
+        {
+          "text": "Dampf ablassen, auf 185 Grad senken, 65 Minuten fertig backen. Bei zu schneller Bräunung mit Alufolie abdecken.",
+          "zutaten": []
+        },
+        {
+          "text": "Stürzen, 24 Stunden ruhen lassen, in Scheiben schneiden und bis auf zwei bis drei Scheiben einfrieren.",
+          "zutaten": []
+        }
       ],
       "notiz": "Kein Eiweißbrot im Handelssinne, die kommen nur über Nussmehle und Sojaprotein-Isolat auf ihre Werte. Hier ungefähr 7 g Eiweiß je Scheibe statt 4 g beim Grundrezept. Lupinen- und Sojamehl sind nicht im Vorrat und müssen zugekauft werden. Nährwerte geschätzt, Packungsangaben des Mehls prüfen.",
       "quelle": "Eigenbau, Eiweißvariante des groben Roggenvollkornbrots, Chat vom 13.08.2026",
@@ -4372,12 +5766,49 @@
         }
       ],
       "schritte": [
-        "TVP mit Wasser, Nährhefe, Taco-Gewürz, Knoblauch- und Zwiebelpulver in einer Pfanne vermengen und 15 Minuten bei mittlerer Hitze köcheln, bis die Flüssigkeit fast verkocht ist.",
-        "Schwarze Bohnen unterrühren und kurz mit erhitzen.",
-        "Für die Käse-Sauce Seidentofu, Sojamilch, grüne Chilis, Nährhefe und Salz im Mixer oder Thermomix cremig pürieren.",
-        "Ofen auf 190°C vorheizen. Füllung auf die Tortillas verteilen, aufrollen, mit der Naht nach unten in eine Auflaufform legen.",
-        "Mit Enchiladasauce übergießen, Tofu-Käse-Sauce darüber verteilen.",
-        "20 bis 25 Minuten backen, bis die Oberfläche leicht bräunt."
+        {
+          "text": "TVP mit Wasser, Nährhefe, Taco-Gewürz, Knoblauch- und Zwiebelpulver in einer Pfanne vermengen und 15 Minuten bei mittlerer Hitze köcheln, bis die Flüssigkeit fast verkocht ist.",
+          "zutaten": [
+            "TVP, trocken",
+            "Wasser",
+            "Nährhefe (für die Füllung)",
+            "Taco-Gewürzmischung, natriumreduziert",
+            "Knoblauchpulver",
+            "Zwiebelpulver"
+          ]
+        },
+        {
+          "text": "Schwarze Bohnen unterrühren und kurz mit erhitzen.",
+          "zutaten": [
+            "schwarze Bohnen, abgetropft"
+          ]
+        },
+        {
+          "text": "Für die Käse-Sauce Seidentofu, Sojamilch, grüne Chilis, Nährhefe und Salz im Mixer oder Thermomix cremig pürieren.",
+          "zutaten": [
+            "Seidentofu (für die Käse-Sauce)",
+            "Sojamilch, ungesüßt",
+            "grüne Chilis aus der Dose",
+            "Nährhefe (für die Käse-Sauce)",
+            "Salz (nach Bedarf)"
+          ]
+        },
+        {
+          "text": "Ofen auf 190°C vorheizen. Füllung auf die Tortillas verteilen, aufrollen, mit der Naht nach unten in eine Auflaufform legen.",
+          "zutaten": [
+            "Vollkorn-Tortillas"
+          ]
+        },
+        {
+          "text": "Mit Enchiladasauce übergießen, Tofu-Käse-Sauce darüber verteilen.",
+          "zutaten": [
+            "Enchiladasauce, natriumreduziert wenn erhältlich"
+          ]
+        },
+        {
+          "text": "20 bis 25 Minuten backen, bis die Oberfläche leicht bräunt.",
+          "zutaten": []
+        }
       ],
       "notiz": "Ausgangsrichtung ist Tex-Mex, nicht mediterran, passt aber als gelegentliches Comfort-Food-Gericht. Enchiladasauce und Taco-Gewürz auf Natriumgehalt prüfen, das ist der Hebel bei Bluthochdruck. Nährwerte geschätzt, mit YAZIO zu prüfen.",
       "quelle": "proteindeficientvegan.com, High Protein Black Bean & TVP Enchiladas, angepasst",
@@ -4462,8 +5893,24 @@
         }
       ],
       "schritte": [
-        "Alle Zutaten in einer Pfanne bei mittlerer Hitze gut vermengen.",
-        "15 bis 20 Minuten unter regelmäßigem Rühren köcheln lassen, bis die gewünschte Feuchtigkeit erreicht ist. Mit einem Holzlöffel vom Boden lösen, damit nichts anbrennt."
+        {
+          "text": "Alle Zutaten in einer Pfanne bei mittlerer Hitze gut vermengen.",
+          "zutaten": [
+            "TVP, trocken",
+            "Wasser",
+            "Knoblauchpulver",
+            "Zwiebelpulver",
+            "Rauchpaprika",
+            "Salz",
+            "Nährhefe",
+            "Ahornsirup",
+            "Sojasauce, natriumreduziert"
+          ]
+        },
+        {
+          "text": "15 bis 20 Minuten unter regelmäßigem Rühren köcheln lassen, bis die gewünschte Feuchtigkeit erreicht ist. Mit einem Holzlöffel vom Boden lösen, damit nichts anbrennt.",
+          "zutaten": []
+        }
       ],
       "notiz": "Salz plus Sojasauce ergeben zusammen einen spürbaren Natriumanteil, deshalb natriumreduzierte Sojasauce verwenden und an Tagen mit anderen salzigen Gerichten gegenrechnen. Ahornsirup ist die einzige Zuckerquelle im Rezept, 1 EL auf 4 Portionen ist gering. Einfrierbarkeit ist vom Original nicht angegeben und noch nicht getestet.",
       "quelle": "proteindeficientvegan.com, High Protein Vegan Bacon Bits",
@@ -4604,12 +6051,55 @@
         }
       ],
       "schritte": [
-        "Kartoffeln waschen, halbieren, in kochendem Wasser 20 bis 25 Minuten garen, bis sie weich sind.",
-        "Für die Speck-Krümel TVP mit Wasser, Knoblauch- und Zwiebelpulver, Rauchpaprika, Salz, Nährhefe, Ahornsirup und Sojasauce in einer Pfanne 15 Minuten köcheln lassen.",
-        "Für das Dressing Seidentofu, festen Tofu, Zitronensaft, Nährhefe, Apfelessig, Salz, Knoblauch- und Zwiebelpulver im Mixer oder Thermomix cremig pürieren.",
-        "Dill von Hand unterrühren, damit das Dressing nicht grün wird.",
-        "Kartoffeln, Speck-Krümel, Dressing und veganen Cheddar vermengen.",
-        "Warm servieren oder im Kühlschrank durchziehen lassen."
+        {
+          "text": "Kartoffeln waschen, halbieren, in kochendem Wasser 20 bis 25 Minuten garen, bis sie weich sind.",
+          "zutaten": [
+            "kleine Kartoffeln"
+          ]
+        },
+        {
+          "text": "Für die Speck-Krümel TVP mit Wasser, Knoblauch- und Zwiebelpulver, Rauchpaprika, Salz, Nährhefe, Ahornsirup und Sojasauce in einer Pfanne 15 Minuten köcheln lassen.",
+          "zutaten": [
+            "TVP, trocken",
+            "Wasser",
+            "Knoblauchpulver (für die Krümel)",
+            "Zwiebelpulver (für die Krümel)",
+            "Rauchpaprika",
+            "Salz (für die Krümel, nach Bedarf)",
+            "Nährhefe (für die Krümel)",
+            "Ahornsirup",
+            "Sojasauce, natriumreduziert"
+          ]
+        },
+        {
+          "text": "Für das Dressing Seidentofu, festen Tofu, Zitronensaft, Nährhefe, Apfelessig, Salz, Knoblauch- und Zwiebelpulver im Mixer oder Thermomix cremig pürieren.",
+          "zutaten": [
+            "Seidentofu",
+            "fester Tofu",
+            "Zitronensaft",
+            "Nährhefe (für das Dressing)",
+            "Apfelessig",
+            "Salz (für das Dressing, nach Bedarf)",
+            "Knoblauchpulver (für das Dressing)",
+            "Zwiebelpulver (für das Dressing)"
+          ]
+        },
+        {
+          "text": "Dill von Hand unterrühren, damit das Dressing nicht grün wird.",
+          "zutaten": [
+            "frischer Dill, fein gehackt"
+          ]
+        },
+        {
+          "text": "Kartoffeln, Speck-Krümel, Dressing und veganen Cheddar vermengen.",
+          "zutaten": [
+            "veganer Cheddar, gerieben (optional)"
+          ]
+        },
+        {
+          "text": "Warm servieren oder im Kühlschrank durchziehen lassen.",
+          "zutaten": []
+        }
       ],
       "notiz": "Zucker aus dem Original-Dressing gestrichen, wird nicht gebraucht. Veganer Cheddar ist optional, ohne bleibt es näher an pflanzlicher Vollwertkost. Passt sommerlich zu Grillabenden oder kalt als Mittagessen. Nährwerte geschätzt, aus der Krümel- und Dressing-Berechnung abgeleitet, nicht aus der Quelle übernommen.",
       "quelle": "proteindeficientvegan.com, High Protein Loaded Potato Salad, angepasst mit eigener TVP-Speck-Krümel-Variante",
@@ -4750,13 +6240,58 @@
         }
       ],
       "schritte": [
-        "Kartoffeln schälen, würfeln, in kochendem Wasser 20 Minuten garen, bis sie weich sind. Mit Sojamilch und Salz cremig stampfen oder mit dem Handrührer aufschlagen, veganen Käse unterheben.",
-        "Zwiebel in einer großen Pfanne 5 Minuten andünsten, Knoblauch dazugeben und 2 bis 3 Minuten mitgaren.",
-        "Champignons zugeben und braten, bis das meiste Wasser verkocht ist.",
-        "TVP und Gemüsebrühe einrühren, Nährhefe, Zwiebel- und Knoblauchpulver, Basilikum, Sojasauce, Thymian, Salz und Worcestershiresauce untermischen, offen köcheln, bis die Flüssigkeit größtenteils aufgenommen ist.",
-        "Erbsen und Mais unterrühren, weitere 5 bis 10 Minuten köcheln, bis die Füllung nicht mehr matschig ist.",
-        "Ofen auf 177°C vorheizen. Füllung in eine Auflaufform geben, Kartoffelstampf darauf verteilen und glattstreichen.",
-        "20 Minuten backen, zum Schluss kurz überbacken, bis die Oberfläche Farbe bekommt. Vor dem Anschneiden 10 Minuten ruhen lassen."
+        {
+          "text": "Kartoffeln schälen, würfeln, in kochendem Wasser 20 Minuten garen, bis sie weich sind. Mit Sojamilch und Salz cremig stampfen oder mit dem Handrührer aufschlagen, veganen Käse unterheben.",
+          "zutaten": [
+            "Kartoffeln, geschält und gewürfelt",
+            "Sojamilch, ungesüßt",
+            "Salz (für den Stampf, nach Bedarf)",
+            "veganer Käse, gerieben (optional, sonst mehr Nährhefe)"
+          ]
+        },
+        {
+          "text": "Zwiebel in einer großen Pfanne 5 Minuten andünsten, Knoblauch dazugeben und 2 bis 3 Minuten mitgaren.",
+          "zutaten": [
+            "kleine Zwiebel, gewürfelt",
+            "Knoblauchzehen, gehackt"
+          ]
+        },
+        {
+          "text": "Champignons zugeben und braten, bis das meiste Wasser verkocht ist.",
+          "zutaten": [
+            "braune Champignons, in Scheiben"
+          ]
+        },
+        {
+          "text": "TVP und Gemüsebrühe einrühren, Nährhefe, Zwiebel- und Knoblauchpulver, Basilikum, Sojasauce, Thymian, Salz und Worcestershiresauce untermischen, offen köcheln, bis die Flüssigkeit größtenteils aufgenommen ist.",
+          "zutaten": [
+            "TVP, trocken",
+            "Gemüsebrühe",
+            "Nährhefe",
+            "Zwiebelpulver",
+            "Knoblauchpulver",
+            "getrockneter Basilikum",
+            "Sojasauce, natriumreduziert",
+            "getrockneter Thymian",
+            "Salz (für die Füllung, nach Bedarf)",
+            "Worcestershiresauce, vegan (Etikett prüfen)"
+          ]
+        },
+        {
+          "text": "Erbsen und Mais unterrühren, weitere 5 bis 10 Minuten köcheln, bis die Füllung nicht mehr matschig ist.",
+          "zutaten": [
+            "Erbsen, tiefgekühlt",
+            "Mais, tiefgekühlt"
+          ]
+        },
+        {
+          "text": "Ofen auf 177°C vorheizen. Füllung in eine Auflaufform geben, Kartoffelstampf darauf verteilen und glattstreichen.",
+          "zutaten": []
+        },
+        {
+          "text": "20 Minuten backen, zum Schluss kurz überbacken, bis die Oberfläche Farbe bekommt. Vor dem Anschneiden 10 Minuten ruhen lassen.",
+          "zutaten": []
+        }
       ],
       "notiz": "Das Original enthält keine Möhren, sondern Champignons, Erbsen und Mais, die befürchtete Möhren-Frage stellt sich hier nicht. Salz kommt aus Brühe, Sojasauce und Worcestershiresauce zusammen, beim Nachsalzen zurückhaltend sein. Veganer Käse ist optional. Nährwerte aus der Quelle übernommen, nicht selbst nachgerechnet.",
       "quelle": "proteindeficientvegan.com, High Protein Vegan Shepherd's Pie, angepasst",
@@ -4859,9 +6394,32 @@
         }
       ],
       "schritte": [
-        "TVP, Wasser, Nährhefe, Zwiebel- und Knoblauchpulver sowie Taco-Gewürz in einer Pfanne bei mittlerer Hitze gut vermengen, solange die Masse noch feucht ist.",
-        "10 bis 15 Minuten unter regelmäßigem Rühren braten, bis das TVP leicht gebräunt ist und die gewünschte Feuchtigkeit erreicht ist.",
-        "Tortillas mit der TVP-Mischung, Käse, Salat, Oliven, Salsa und Sojajoghurt belegen."
+        {
+          "text": "TVP, Wasser, Nährhefe, Zwiebel- und Knoblauchpulver sowie Taco-Gewürz in einer Pfanne bei mittlerer Hitze gut vermengen, solange die Masse noch feucht ist.",
+          "zutaten": [
+            "TVP, trocken",
+            "Wasser",
+            "Nährhefe",
+            "Zwiebelpulver",
+            "Knoblauchpulver",
+            "Taco-Gewürzmischung, natriumreduziert"
+          ]
+        },
+        {
+          "text": "10 bis 15 Minuten unter regelmäßigem Rühren braten, bis das TVP leicht gebräunt ist und die gewünschte Feuchtigkeit erreicht ist.",
+          "zutaten": []
+        },
+        {
+          "text": "Tortillas mit der TVP-Mischung, Käse, Salat, Oliven, Salsa und Sojajoghurt belegen.",
+          "zutaten": [
+            "Vollkorn-Tortillas",
+            "veganer Käse, gerieben (optional)",
+            "Römersalat, nach Bedarf",
+            "Oliven, in Scheiben",
+            "Salsa, nach Bedarf",
+            "Sojajoghurt, ungesüßt (statt veganer Sauerrahm)"
+          ]
+        }
       ],
       "notiz": "Kein Kohl, keine Möhren, keine Nüsse, unkompliziertestes der vier neuen Rezepte. Veganer Sauerrahm im Original durch Sojajoghurt ersetzt, weniger verarbeitet bei gleicher Funktion. Nährwerte aus der Quelle übernommen, nicht selbst nachgerechnet.",
       "quelle": "proteindeficientvegan.com, High Protein TVP Tacos, angepasst",
@@ -4983,12 +6541,52 @@
         }
       ],
       "schritte": [
-        "TVP mit heißer Gemüsebrühe übergießen und 10 Minuten quellen lassen.",
-        "Zwiebel und Knoblauch in Olivenöl andünsten, Paprikawürfel dazugeben und mitbraten.",
-        "Tomatenmark kurz mitrösten, mit den stückigen Tomaten ablöschen.",
-        "TVP, Kidneybohnen, schwarze Bohnen, Chilipulver, Kreuzkümmel und Rauchpaprika einrühren, 15 bis 20 Minuten offen köcheln lassen.",
-        "Mais in den letzten 5 Minuten zugeben.",
-        "Mit Limettensaft, Salz und Pfeffer abschmecken."
+        {
+          "text": "TVP mit heißer Gemüsebrühe übergießen und 10 Minuten quellen lassen.",
+          "zutaten": [
+            "TVP, trocken",
+            "Gemüsebrühe"
+          ]
+        },
+        {
+          "text": "Zwiebel und Knoblauch in Olivenöl andünsten, Paprikawürfel dazugeben und mitbraten.",
+          "zutaten": [
+            "Olivenöl",
+            "Zwiebel, gewürfelt",
+            "Knoblauchzehen, gehackt",
+            "rote Paprika, gewürfelt"
+          ]
+        },
+        {
+          "text": "Tomatenmark kurz mitrösten, mit den stückigen Tomaten ablöschen.",
+          "zutaten": [
+            "Tomatenmark",
+            "stückige Tomaten (Dose)"
+          ]
+        },
+        {
+          "text": "TVP, Kidneybohnen, schwarze Bohnen, Chilipulver, Kreuzkümmel und Rauchpaprika einrühren, 15 bis 20 Minuten offen köcheln lassen.",
+          "zutaten": [
+            "Kidneybohnen, abgetropft",
+            "schwarze Bohnen, abgetropft",
+            "Chilipulver",
+            "Kreuzkümmel, gemahlen",
+            "Rauchpaprika"
+          ]
+        },
+        {
+          "text": "Mais in den letzten 5 Minuten zugeben.",
+          "zutaten": [
+            "Mais, tiefgekühlt oder aus der Dose"
+          ]
+        },
+        {
+          "text": "Mit Limettensaft, Salz und Pfeffer abschmecken.",
+          "zutaten": [
+            "Limette, Saft davon",
+            "Salz, Pfeffer (nach Bedarf)"
+          ]
+        }
       ],
       "notiz": "Eigenbau, kein Vorbild übernommen. Mais bewusst in kleiner Menge nach der neuen Vorgabe. Keine Möhren drin, ließen sich in kleiner Menge mitkochen, Person 1 mag sie geschmacklich aber grundsätzlich nicht. Richtung ist Tex-Mex, nicht mediterran, das ist hier bewusst so, weil explizit Comfort Food gewünscht war. Nährwerte geschätzt, mit YAZIO zu prüfen.",
       "quelle": "Eigenbau, TVP-Chili nach Comfort-Food-Wunsch aus dem Chat vom 05.09.2026",
@@ -5105,13 +6703,56 @@
         }
       ],
       "schritte": [
-        "TVP mit heißer Gemüsebrühe übergießen und 10 Minuten quellen lassen.",
-        "Vollkornnudeln nach Packungsangabe kochen.",
-        "Zwiebel in Olivenöl andünsten, Knoblauch dazugeben.",
-        "Champignons zugeben und braten, bis das meiste Wasser verkocht ist.",
-        "TVP, Tomatenmark, Paprikapulver, Senf und Sojasauce einrühren, kurz mitbraten.",
-        "Seidentofu und Sojamilch im Mixer oder Thermomix cremig pürieren, zur Pfanne geben und bei niedriger Hitze erwärmen, nicht mehr kochen lassen.",
-        "Mit Salz und Pfeffer abschmecken, über die Nudeln geben, mit Petersilie garnieren."
+        {
+          "text": "TVP mit heißer Gemüsebrühe übergießen und 10 Minuten quellen lassen.",
+          "zutaten": [
+            "TVP, trocken",
+            "Gemüsebrühe"
+          ]
+        },
+        {
+          "text": "Vollkornnudeln nach Packungsangabe kochen.",
+          "zutaten": [
+            "Vollkornnudeln, trocken"
+          ]
+        },
+        {
+          "text": "Zwiebel in Olivenöl andünsten, Knoblauch dazugeben.",
+          "zutaten": [
+            "Olivenöl",
+            "Zwiebel, gewürfelt",
+            "Knoblauchzehen, gehackt"
+          ]
+        },
+        {
+          "text": "Champignons zugeben und braten, bis das meiste Wasser verkocht ist.",
+          "zutaten": [
+            "braune Champignons, in Scheiben"
+          ]
+        },
+        {
+          "text": "TVP, Tomatenmark, Paprikapulver, Senf und Sojasauce einrühren, kurz mitbraten.",
+          "zutaten": [
+            "Tomatenmark",
+            "Paprikapulver, edelsüß",
+            "Senf, mittelscharf",
+            "Sojasauce, natriumreduziert"
+          ]
+        },
+        {
+          "text": "Seidentofu und Sojamilch im Mixer oder Thermomix cremig pürieren, zur Pfanne geben und bei niedriger Hitze erwärmen, nicht mehr kochen lassen.",
+          "zutaten": [
+            "Seidentofu",
+            "Sojamilch, ungesüßt"
+          ]
+        },
+        {
+          "text": "Mit Salz und Pfeffer abschmecken, über die Nudeln geben, mit Petersilie garnieren.",
+          "zutaten": [
+            "Salz, Pfeffer (nach Bedarf)",
+            "frische Petersilie, gehackt"
+          ]
+        }
       ],
       "notiz": "Eigenbau, kein Vorbild übernommen. Tofu-Sahne statt saurer Sahne oder Cashewsahne, keine Nüsse. Eher ein Herbst-Winter-Gericht als sommerlich, das ist hier bewusst so, weil explizit Comfort Food gewünscht war. Nährwerte geschätzt, mit YAZIO zu prüfen.",
       "quelle": "Eigenbau, TVP-Pilz-Stroganoff nach Comfort-Food-Wunsch aus dem Chat vom 05.09.2026",
@@ -5207,12 +6848,53 @@
         }
       ],
       "schritte": [
-        "Bohnen abspülen und abtropfen lassen. Hackfleisch in einer Pfanne ohne zusätzliches Fett anbraten, bis es krümelig ist, Bohnen kurz mitbraten.",
-        "Tomatensauce zur Hälfte einrühren, mit Kreuzkümmel, Paprika und Chili würzen, kurz köcheln lassen.",
-        "Vollkorn-Tortillas mit der Füllung belegen, aufrollen und mit der Naht nach unten in eine Auflaufform legen.",
-        "Restliche Tomatensauce darüber verteilen, mit Gouda bestreuen.",
-        "Unter dem Ofengrill 3 bis 5 Minuten überbacken, bis der Käse geschmolzen ist.",
-        "Mit Joghurt und gehackter Petersilie servieren."
+        {
+          "text": "Bohnen abspülen und abtropfen lassen. Hackfleisch in einer Pfanne ohne zusätzliches Fett anbraten, bis es krümelig ist, Bohnen kurz mitbraten.",
+          "zutaten": [
+            "Kidneybohnen, abgetropft",
+            "Veggie-Hack"
+          ]
+        },
+        {
+          "text": "Tomatensauce zur Hälfte einrühren, mit Kreuzkümmel, Paprika und Chili würzen, kurz köcheln lassen.",
+          "zutaten": [
+            {
+              "name": "passierte Tomaten oder Tomatensauce, natriumarm",
+              "anteil": 0.5
+            },
+            "Kreuzkümmel, gemahlen",
+            "Paprikapulver",
+            "Chiliflocken",
+            "Salz, Pfeffer (sparsam, nach Bedarf)"
+          ]
+        },
+        {
+          "text": "Vollkorn-Tortillas mit der Füllung belegen, aufrollen und mit der Naht nach unten in eine Auflaufform legen.",
+          "zutaten": [
+            "Vollkorn-Tortillas"
+          ]
+        },
+        {
+          "text": "Restliche Tomatensauce darüber verteilen, mit Gouda bestreuen.",
+          "zutaten": [
+            {
+              "name": "passierte Tomaten oder Tomatensauce, natriumarm",
+              "anteil": 0.5
+            },
+            "junger Gouda, gerieben"
+          ]
+        },
+        {
+          "text": "Unter dem Ofengrill 3 bis 5 Minuten überbacken, bis der Käse geschmolzen ist.",
+          "zutaten": []
+        },
+        {
+          "text": "Mit Joghurt und gehackter Petersilie servieren.",
+          "zutaten": [
+            "Naturjoghurt",
+            "Petersilie, glatt"
+          ]
+        }
       ],
       "notiz": "Groesster Hebel war das Salz (Original ueber 6,5 g pro Portion), dazu jetzt auch das Fleisch: Rinderhack durch Veggie-Hack ersetzt, wie im Bestand bei den Lahmacun-Wraps schon verwendet. Vollkorntortillas statt Weissmehl, Kaese von 75 auf 50 g reduziert, eigene Gewuerzmischung statt Fertigmix. Naehrwerte geschaetzt und nach dem Fleisch-Tausch neu abgeschaetzt, nicht exakt nachgerechnet.",
       "quelle": "HelloFresh Rezept Nr. 42, angepasst und vegetarisch",
@@ -5275,11 +6957,45 @@
           }
         ],
         "schritte": [
-          "Bohnen abgiessen und abspuelen. Hackfleisch in einer Pfanne anbraten, Bohnen zugeben und mitbraten.",
-          "Tomate wuerfeln, mit der halben Salsa und dem Gewuerzmix zur Fuellung geben.",
-          "Tortillas fuellen, aufrollen, in eine Auflaufform legen, restliche Salsa und Kaese darauf verteilen.",
-          "Unter dem Grill 3 bis 5 Minuten ueberbacken.",
-          "Mit Joghurt und Petersilie garnieren."
+          {
+            "text": "Bohnen abgiessen und abspuelen. Hackfleisch in einer Pfanne anbraten, Bohnen zugeben und mitbraten.",
+            "zutaten": [
+              "Kidneybohnen",
+              "Bio-Rinderhackfleischzubereitung"
+            ]
+          },
+          {
+            "text": "Tomate wuerfeln, mit der halben Salsa und dem Gewuerzmix zur Fuellung geben.",
+            "zutaten": [
+              {
+                "name": "Tomaten-Salsa-Sosse",
+                "anteil": 0.5
+              },
+              "Gewuerzmischung Hello Fiesta"
+            ]
+          },
+          {
+            "text": "Tortillas fuellen, aufrollen, in eine Auflaufform legen, restliche Salsa und Kaese darauf verteilen.",
+            "zutaten": [
+              "Weizentortillas",
+              {
+                "name": "Tomaten-Salsa-Sosse",
+                "anteil": 0.5
+              },
+              "junger Gouda, gerieben"
+            ]
+          },
+          {
+            "text": "Unter dem Grill 3 bis 5 Minuten ueberbacken.",
+            "zutaten": []
+          },
+          {
+            "text": "Mit Joghurt und Petersilie garnieren.",
+            "zutaten": [
+              "Naturjoghurt",
+              "Petersilie, glatt"
+            ]
+          }
         ],
         "kcal": 1117,
         "protein": 56,
@@ -5377,12 +7093,49 @@
         }
       ],
       "schritte": [
-        "Zwiebel in feine Streifen schneiden, mit Essig, Zucker, Salz und etwas Wasser kurz aufkochen und ziehen lassen.",
-        "Reis nach Packungsangabe garen.",
-        "Hähnchen in Hühnerbrühe bei niedriger Hitze gar ziehen lassen, danach mit zwei Gabeln zerzupfen.",
-        "Knoblauch, Chipotle-Paste und Kreuzkümmel in einem Topf kurz anschwitzen, gezupftes Hähnchen zurückgeben und mit etwas Brühe binden.",
-        "Bohnen erwärmen, Avocado in Scheiben schneiden.",
-        "Reis und Bohnen in Schalen anrichten, Hähnchen, Avocado und pinke Zwiebeln daraufgeben, mit Joghurt und Koriander servieren."
+        {
+          "text": "Zwiebel in feine Streifen schneiden, mit Essig, Zucker, Salz und etwas Wasser kurz aufkochen und ziehen lassen.",
+          "zutaten": [
+            "rote Zwiebel",
+            "Essig, für die Zwiebeln",
+            "Zucker, für die Zwiebeln"
+          ]
+        },
+        {
+          "text": "Reis nach Packungsangabe garen.",
+          "zutaten": [
+            "Jasminreis"
+          ]
+        },
+        {
+          "text": "Hähnchen in Hühnerbrühe bei niedriger Hitze gar ziehen lassen, danach mit zwei Gabeln zerzupfen.",
+          "zutaten": [
+            "veganer Chicken-Ersatz",
+            "Hühnerbrühe, natriumreduziert"
+          ]
+        },
+        {
+          "text": "Knoblauch, Chipotle-Paste und Kreuzkümmel in einem Topf kurz anschwitzen, gezupftes Hähnchen zurückgeben und mit etwas Brühe binden.",
+          "zutaten": [
+            "Knoblauchzehen",
+            "Chipotle-Paste",
+            "Kreuzkümmel, gemahlen"
+          ]
+        },
+        {
+          "text": "Bohnen erwärmen, Avocado in Scheiben schneiden.",
+          "zutaten": [
+            "schwarze Bohnen, abgetropft",
+            "Avocado"
+          ]
+        },
+        {
+          "text": "Reis und Bohnen in Schalen anrichten, Hähnchen, Avocado und pinke Zwiebeln daraufgeben, mit Joghurt und Koriander servieren.",
+          "zutaten": [
+            "Naturjoghurt",
+            "Koriander (nach Bedarf)"
+          ]
+        }
       ],
       "notiz": "Huehnchen durch veganen Chicken-Ersatz ersetzt (gleiches Produkt wie beim Sandwich im Bestand), mit Chipotle, Knoblauch und Kreuzkuemmel genauso wuerzen wie das Original. Natriumreduzierte Bruehe statt normaler. Naehrwerte nach dem Ersatz neu geschaetzt, nicht exakt nachgerechnet.",
       "quelle": "HelloFresh Rezept Nr. 43, angepasst und vegetarisch",
@@ -5450,10 +7203,35 @@
           }
         ],
         "schritte": [
-          "Zwiebeln in Essig, Wasser, Salz und Zucker einlegen.",
-          "Reis garen. Huehnchen in Bruehe pochieren, zerzupfen, mit Chipotle, Knoblauch und Kumin vollenden.",
-          "Gemuese schneiden, Avocado und Koriander vorbereiten.",
-          "Alles anrichten, mit eingelegten Zwiebeln, Joghurt und Koriander toppen."
+          {
+            "text": "Zwiebeln in Essig, Wasser, Salz und Zucker einlegen.",
+            "zutaten": [
+              "rote Zwiebel"
+            ]
+          },
+          {
+            "text": "Reis garen. Huehnchen in Bruehe pochieren, zerzupfen, mit Chipotle, Knoblauch und Kumin vollenden.",
+            "zutaten": [
+              "Jasminreis",
+              "Haehnchenbrustfilet in Lake",
+              "Huehnerbruehe",
+              "Chipotle Paste",
+              "Knoblauchzehen"
+            ]
+          },
+          {
+            "text": "Gemuese schneiden, Avocado und Koriander vorbereiten.",
+            "zutaten": [
+              "Avocado"
+            ]
+          },
+          {
+            "text": "Alles anrichten, mit eingelegten Zwiebeln, Joghurt und Koriander toppen.",
+            "zutaten": [
+              "schwarze Bohnen",
+              "Naturjoghurt"
+            ]
+          }
         ],
         "kcal": 866,
         "protein": 56,
@@ -5540,11 +7318,41 @@
         }
       ],
       "schritte": [
-        "Kartoffelscheiben mit etwas Öl und Rauchpaprika auf einem Blech verteilen, im Ofen bei 220°C 25 bis 30 Minuten rösten, bis sie knusprig sind.",
-        "Zwiebel und Knoblauch in einer Pfanne andünsten, Kräuterseitlinge zugeben und anbraten.",
-        "Spinat unterheben, bis er zusammenfällt, mit Sojasauce und Pfeffer abschmecken.",
-        "Für den Dip Sojajoghurt, wenig vegane Mayonnaise und gehackte Petersilie verrühren, mit Salz und Pfeffer würzen.",
-        "Kartoffeln, Pilzgemüse und Dip zusammen anrichten."
+        {
+          "text": "Kartoffelscheiben mit etwas Öl und Rauchpaprika auf einem Blech verteilen, im Ofen bei 220°C 25 bis 30 Minuten rösten, bis sie knusprig sind.",
+          "zutaten": [
+            "festkochende Kartoffeln, in Scheiben",
+            "Olivenöl",
+            "Rauchpaprika"
+          ]
+        },
+        {
+          "text": "Zwiebel und Knoblauch in einer Pfanne andünsten, Kräuterseitlinge zugeben und anbraten.",
+          "zutaten": [
+            "rote Zwiebel",
+            "Knoblauchzehe",
+            "Kräuterseitlinge"
+          ]
+        },
+        {
+          "text": "Spinat unterheben, bis er zusammenfällt, mit Sojasauce und Pfeffer abschmecken.",
+          "zutaten": [
+            "Babyspinat",
+            "Sojasauce, natriumreduziert"
+          ]
+        },
+        {
+          "text": "Für den Dip Sojajoghurt, wenig vegane Mayonnaise und gehackte Petersilie verrühren, mit Salz und Pfeffer würzen.",
+          "zutaten": [
+            "ungesüßter Sojajoghurt (für den Dip)",
+            "vegane Mayonnaise, sparsam",
+            "Petersilie, Salz, Pfeffer (nach Bedarf)"
+          ]
+        },
+        {
+          "text": "Kartoffeln, Pilzgemüse und Dip zusammen anrichten.",
+          "zutaten": []
+        }
       ],
       "notiz": "Salz im Original bei fast 5,3 g pro Portion, hauptsaechlich aus Fertigmayonnaise und Sojasauce. Sojasauce auf natriumreduziert umgestellt, vegane Mayonnaise stark reduziert und mit Sojajoghurt gestreckt. Bereits vegan, kein Fleisch-Eingriff noetig. Naehrwerte geschaetzt, aus dem Original abgeleitet.",
       "quelle": "HelloFresh Rezept Nr. 19, angepasst",
@@ -5612,11 +7420,39 @@
           }
         ],
         "schritte": [
-          "Kartoffelscheiben im Ofen backen.",
-          "Gemuese schneiden, Pilze und Zwiebel anbraten.",
-          "Fuer den Dip Petersilie mit Oatly Bio Cuisine und Mayo verruehren.",
-          "Sosse mit Smoky Paprika, Sojasosse und Pilzen vollenden, Spinat untermischen.",
-          "Kartoffeln, Pilzgemuese und Dip anrichten."
+          {
+            "text": "Kartoffelscheiben im Ofen backen.",
+            "zutaten": [
+              "festk. Kartoffeln"
+            ]
+          },
+          {
+            "text": "Gemuese schneiden, Pilze und Zwiebel anbraten.",
+            "zutaten": [
+              "Kraeuterseitling",
+              "rote Zwiebel",
+              "Knoblauchzehe"
+            ]
+          },
+          {
+            "text": "Fuer den Dip Petersilie mit Oatly Bio Cuisine und Mayo verruehren.",
+            "zutaten": [
+              "Oatly Bio Cuisine",
+              "vegane Mayonnaise"
+            ]
+          },
+          {
+            "text": "Sosse mit Smoky Paprika, Sojasosse und Pilzen vollenden, Spinat untermischen.",
+            "zutaten": [
+              "Gewuerzmischung Hello Smoky Paprika, Hello Patatas",
+              "Sojasosse",
+              "Babyspinat"
+            ]
+          },
+          {
+            "text": "Kartoffeln, Pilzgemuese und Dip anrichten.",
+            "zutaten": []
+          }
         ],
         "kcal": 637,
         "protein": 15,
@@ -5703,12 +7539,47 @@
         }
       ],
       "schritte": [
-        "Süßkartoffelwürfel im Ofen bei 220°C etwa 25 Minuten rösten.",
-        "Reis nach Packungsangabe garen.",
-        "Buschbohnen in Salzwasser bissfest garen.",
-        "Gurke in Stifte schneiden, Avocado in Scheiben.",
-        "Für das Dressing Sojasauce, Limettensaft und Ahornsirup verrühren.",
-        "Reis, Süßkartoffel, Bohnen, Gurke und Avocado anrichten, mit Dressing beträufeln, Sesam und Frühlingszwiebel darüber."
+        {
+          "text": "Süßkartoffelwürfel im Ofen bei 220°C etwa 25 Minuten rösten.",
+          "zutaten": [
+            "Süßkartoffel, gewürfelt"
+          ]
+        },
+        {
+          "text": "Reis nach Packungsangabe garen.",
+          "zutaten": [
+            "Jasminreis"
+          ]
+        },
+        {
+          "text": "Buschbohnen in Salzwasser bissfest garen.",
+          "zutaten": [
+            "Buschbohnen"
+          ]
+        },
+        {
+          "text": "Gurke in Stifte schneiden, Avocado in Scheiben.",
+          "zutaten": [
+            "Gurke",
+            "Avocado"
+          ]
+        },
+        {
+          "text": "Für das Dressing Sojasauce, Limettensaft und Ahornsirup verrühren.",
+          "zutaten": [
+            "Sojasauce, natriumreduziert",
+            "Limettensaft",
+            "Ahornsirup, statt Zucker"
+          ]
+        },
+        {
+          "text": "Reis, Süßkartoffel, Bohnen, Gurke und Avocado anrichten, mit Dressing beträufeln, Sesam und Frühlingszwiebel darüber.",
+          "zutaten": [
+            "Sesam",
+            "milde Chilisauce, sparsam statt Sweet-Chili-Soße",
+            "Frühlingszwiebel, Chili (nach Bedarf)"
+          ]
+        }
       ],
       "notiz": "Groesster Punkt hier ist der Zucker, im Original fast 40 g pro Portion, vor allem aus der Sweet-Chili-Sosse und der Kokosmilch. Sweet-Chili-Sosse durch eine sparsame milde Chilisosse plus Limette und wenig Ahornsirup ersetzt, Kokosmilch komplett gestrichen. Naehrwerte geschaetzt, Zuckerwert der angepassten Fassung nicht exakt nachgerechnet.",
       "quelle": "HelloFresh Rezept Nr. 3, angepasst",
@@ -5780,10 +7651,35 @@
           }
         ],
         "schritte": [
-          "Reis kochen, Suesskartoffel im Ofen backen.",
-          "Fuer das Dressing Sojasosse mit Zucker und Limette verruehren.",
-          "Bohnen zubereiten, Gurke schneiden.",
-          "Alles anrichten, mit Dressing, Sweet-Chili-Sosse und Sesam toppen."
+          {
+            "text": "Reis kochen, Suesskartoffel im Ofen backen.",
+            "zutaten": [
+              "Jasminreis",
+              "Suesskartoffel"
+            ]
+          },
+          {
+            "text": "Fuer das Dressing Sojasosse mit Zucker und Limette verruehren.",
+            "zutaten": [
+              "Sojasosse",
+              "Limette"
+            ]
+          },
+          {
+            "text": "Bohnen zubereiten, Gurke schneiden.",
+            "zutaten": [
+              "Buschbohnen",
+              "Gurke",
+              "Avocado"
+            ]
+          },
+          {
+            "text": "Alles anrichten, mit Dressing, Sweet-Chili-Sosse und Sesam toppen.",
+            "zutaten": [
+              "Kokosmilch",
+              "Sweet-Chili-Sosse, Sesam, Fruehlingszwiebel, rote Chilischote"
+            ]
+          }
         ],
         "kcal": 1001,
         "protein": 16,
@@ -5858,12 +7754,45 @@
         }
       ],
       "schritte": [
-        "Ravioli nach Packungsangabe in Salzwasser garen.",
-        "Zwiebel andünsten, Champignons zugeben und braten, bis das Wasser verkocht ist.",
-        "Mit Gemüsebrühe ablöschen, Thymian zugeben, kurz einköcheln lassen.",
-        "Magerquark glattrühren und unterrühren, nicht mehr kochen lassen, damit er nicht flockt.",
-        "Vollkorn-Semmelbrösel in einer Pfanne mit etwas Hartkäse goldbraun rösten.",
-        "Ravioli unter die Soße heben, mit Käse-Brösel und Petersilie bestreuen."
+        {
+          "text": "Ravioli nach Packungsangabe in Salzwasser garen.",
+          "zutaten": [
+            "Ravioli mit Pilzfüllung"
+          ]
+        },
+        {
+          "text": "Zwiebel andünsten, Champignons zugeben und braten, bis das Wasser verkocht ist.",
+          "zutaten": [
+            "rote Zwiebel",
+            "Champignons"
+          ]
+        },
+        {
+          "text": "Mit Gemüsebrühe ablöschen, Thymian zugeben, kurz einköcheln lassen.",
+          "zutaten": [
+            "Gemüsebrühe",
+            "Thymian, getrocknet"
+          ]
+        },
+        {
+          "text": "Magerquark glattrühren und unterrühren, nicht mehr kochen lassen, damit er nicht flockt.",
+          "zutaten": [
+            "Magerquark, glattgerührt (statt Crème fraîche)"
+          ]
+        },
+        {
+          "text": "Vollkorn-Semmelbrösel in einer Pfanne mit etwas Hartkäse goldbraun rösten.",
+          "zutaten": [
+            "Semmelbrösel, Vollkorn",
+            "geriebener Hartkäse, sparsam"
+          ]
+        },
+        {
+          "text": "Ravioli unter die Soße heben, mit Käse-Brösel und Petersilie bestreuen.",
+          "zutaten": [
+            "Petersilie, Salz, Pfeffer (nach Bedarf)"
+          ]
+        }
       ],
       "notiz": "Groesster Punkt ist gesaettigtes Fett, im Original ueber 20 g pro Portion aus Creme fraiche und Kaese. Creme fraiche komplett durch Magerquark ersetzt, Kaesemenge deutlich reduziert. Ravioli sind Fertigprodukt aus Weissmehl, deshalb bleibt das Gericht eine Ausnahme, auch nach der Anpassung. Naehrwerte geschaetzt.",
       "quelle": "HelloFresh Rezept Nr. 6, angepasst",
@@ -5926,11 +7855,38 @@
           }
         ],
         "schritte": [
-          "Kaesebroesel in einer Pfanne mit Semmelbroesel und Petersilie rösten.",
-          "Zwiebel und Champignons anbraten.",
-          "Ravioli in Salzwasser garen.",
-          "Sosse aus Creme fraiche, Gemuesebruehe, Thymian und Pfeffer vollenden.",
-          "Ravioli mit Champignongemuese anrichten, mit Kaesebroeseln toppen."
+          {
+            "text": "Kaesebroesel in einer Pfanne mit Semmelbroesel und Petersilie rösten.",
+            "zutaten": [
+              "geriebener Hartkaese",
+              "Semmelbroesel"
+            ]
+          },
+          {
+            "text": "Zwiebel und Champignons anbraten.",
+            "zutaten": [
+              "rote Zwiebel",
+              "Champignons"
+            ]
+          },
+          {
+            "text": "Ravioli in Salzwasser garen.",
+            "zutaten": [
+              "Ravioli mit Pilzfuellung"
+            ]
+          },
+          {
+            "text": "Sosse aus Creme fraiche, Gemuesebruehe, Thymian und Pfeffer vollenden.",
+            "zutaten": [
+              "Creme fraiche",
+              "Gemuesebruehe",
+              "Thymian"
+            ]
+          },
+          {
+            "text": "Ravioli mit Champignongemuese anrichten, mit Kaesebroeseln toppen.",
+            "zutaten": []
+          }
         ],
         "kcal": 843,
         "protein": 30,
@@ -6018,11 +7974,40 @@
         }
       ],
       "schritte": [
-        "Hähnchen mit Paprikagewürz würzen, in einer Pfanne durchbraten.",
-        "Salat, Tomate klein schneiden, Mais abtropfen lassen.",
-        "Dressing aus Joghurt, wenig Mayonnaise, Salz und Pfeffer verrühren.",
-        "Salat, Tomate und Mais mit dem Dressing mischen.",
-        "Avocado in Scheiben schneiden, Hähnchen und Avocado auf den Salat legen, mit Käse und Frühlingszwiebel bestreuen."
+        {
+          "text": "Hähnchen mit Paprikagewürz würzen, in einer Pfanne durchbraten.",
+          "zutaten": [
+            "veganer Chicken-Ersatz",
+            "Paprikagewürz"
+          ]
+        },
+        {
+          "text": "Salat, Tomate klein schneiden, Mais abtropfen lassen.",
+          "zutaten": [
+            "Romana-Salatherz",
+            "Tomate",
+            "Mais, klein bemessen"
+          ]
+        },
+        {
+          "text": "Dressing aus Joghurt, wenig Mayonnaise, Salz und Pfeffer verrühren.",
+          "zutaten": [
+            "Naturjoghurt, statt Mayonnaise",
+            "Mayonnaise, sparsam"
+          ]
+        },
+        {
+          "text": "Salat, Tomate und Mais mit dem Dressing mischen.",
+          "zutaten": []
+        },
+        {
+          "text": "Avocado in Scheiben schneiden, Hähnchen und Avocado auf den Salat legen, mit Käse und Frühlingszwiebel bestreuen.",
+          "zutaten": [
+            "Avocado",
+            "Hartkäse, gerieben",
+            "Frühlingszwiebel"
+          ]
+        }
       ],
       "notiz": "Huehnchen durch veganen Chicken-Ersatz ersetzt. Mais nach der neuen Vorgabe in kleiner Menge, Mayonnaise ueberwiegend durch Joghurt ersetzt. Naehrwerte nach dem Ersatz neu geschaetzt.",
       "quelle": "HelloFresh Rezept Nr. 19, angepasst und vegetarisch",
@@ -6090,10 +8075,35 @@
           }
         ],
         "schritte": [
-          "Haehnchen wuerzen und braten.",
-          "Gemuese und Mais vorbereiten.",
-          "Dressing aus Joghurt und Mayonnaise anruehren, mit Salat und Mais mischen.",
-          "Avocado schneiden, alles anrichten und mit Kaese und Fruehlingszwiebel toppen."
+          {
+            "text": "Haehnchen wuerzen und braten.",
+            "zutaten": [
+              "Haehnchenbrustfilet",
+              "Gewuerzmischung Hello Paprika, Fruehlingszwiebel"
+            ]
+          },
+          {
+            "text": "Gemuese und Mais vorbereiten.",
+            "zutaten": [
+              "Salatherz (Romana)",
+              "Tomate",
+              "Mais"
+            ]
+          },
+          {
+            "text": "Dressing aus Joghurt und Mayonnaise anruehren, mit Salat und Mais mischen.",
+            "zutaten": [
+              "Joghurt",
+              "Mayonnaise"
+            ]
+          },
+          {
+            "text": "Avocado schneiden, alles anrichten und mit Kaese und Fruehlingszwiebel toppen.",
+            "zutaten": [
+              "Avocado",
+              "Hartkaese, gerieben"
+            ]
+          }
         ],
         "kcal": 567,
         "protein": 43,
@@ -6180,11 +8190,41 @@
         }
       ],
       "schritte": [
-        "Ofen auf 220°C vorheizen. Paprika und Zwiebel in Stücke schneiden, mit Kichererbsen, Öl und Gewürzen mischen und 20 Minuten rösten.",
-        "Für das Tzatziki geriebene Gurke ausdrücken, mit Joghurt, gepresstem Knoblauch, Salz und Pfeffer verrühren.",
-        "Tomate würfeln, Tortillas kurz erwärmen.",
-        "Ofengemüse und Kichererbsen auf die Tortillas verteilen, mit Tomate, Feta und Tzatziki toppen.",
-        "Mit Zitronensaft beträufeln."
+        {
+          "text": "Ofen auf 220°C vorheizen. Paprika und Zwiebel in Stücke schneiden, mit Kichererbsen, Öl und Gewürzen mischen und 20 Minuten rösten.",
+          "zutaten": [
+            "rote Paprika",
+            "rote Zwiebel",
+            "Kichererbsen, abgetropft",
+            "Gewürzmischung (Oregano, Paprika, Knoblauch)"
+          ]
+        },
+        {
+          "text": "Für das Tzatziki geriebene Gurke ausdrücken, mit Joghurt, gepresstem Knoblauch, Salz und Pfeffer verrühren.",
+          "zutaten": [
+            "Salatgurke, gerieben (für Tzatziki)",
+            "griechischer Joghurt (2%)",
+            "Knoblauchzehe",
+            "Zitrone, Salz, Pfeffer (nach Bedarf)"
+          ]
+        },
+        {
+          "text": "Tomate würfeln, Tortillas kurz erwärmen.",
+          "zutaten": [
+            "Tomate",
+            "Vollkorn-Tortillas"
+          ]
+        },
+        {
+          "text": "Ofengemüse und Kichererbsen auf die Tortillas verteilen, mit Tomate, Feta und Tzatziki toppen.",
+          "zutaten": [
+            "Feta, sparsam gebröckelt"
+          ]
+        },
+        {
+          "text": "Mit Zitronensaft beträufeln.",
+          "zutaten": []
+        }
       ],
       "notiz": "Salz im Original bei fast 5,9 g pro Portion, kommt vermutlich aus Fertigwuerzmischung, Ketchup und Oliven. Ketchup und Oliven aus dem Original gestrichen, Fertigwuerzmischung durch eigene Gewuerze ersetzt, Weizen-Wraps auf Vollkorn umgestellt, Hirtenkaese durch Feta in kleinerer Menge ersetzt. Naehrwerte geschaetzt.",
       "quelle": "HelloFresh Rezept Nr. 34, angepasst",
@@ -6262,10 +8302,37 @@
           }
         ],
         "schritte": [
-          "Gemuese und Kichererbsen im Ofen backen.",
-          "Salat aus Gurke, Tomate, Fruehlingszwiebel und Oliven anmachen.",
-          "Dips aus Hirtenkaese-Sahnejoghurt und Ketchup-Gurke ruehren.",
-          "Wraps mit Dips, Gemuese und Salat belegen."
+          {
+            "text": "Gemuese und Kichererbsen im Ofen backen.",
+            "zutaten": [
+              "rote Paprika",
+              "rote Zwiebel",
+              "Kichererbsen",
+              "Gewuerzmischung Hello Buon Appetito, Zitrone"
+            ]
+          },
+          {
+            "text": "Salat aus Gurke, Tomate, Fruehlingszwiebel und Oliven anmachen.",
+            "zutaten": [
+              "Gurke",
+              "Tomate",
+              "gruene Oliven"
+            ]
+          },
+          {
+            "text": "Dips aus Hirtenkaese-Sahnejoghurt und Ketchup-Gurke ruehren.",
+            "zutaten": [
+              "Hirtenkaese",
+              "Sahnejoghurt",
+              "Ketchup"
+            ]
+          },
+          {
+            "text": "Wraps mit Dips, Gemuese und Salat belegen.",
+            "zutaten": [
+              "Tortilla-Wraps, klein"
+            ]
+          }
         ],
         "kcal": 901,
         "protein": 38,
@@ -6342,11 +8409,40 @@
         }
       ],
       "schritte": [
-        "Kichererbsen mit Paprikagewürz und etwas Öl im Ofen bei 200°C rund 20 Minuten rösten.",
-        "Halloumi in einer Pfanne ohne zusätzliches Fett von beiden Seiten goldbraun braten.",
-        "Salat und Gurkenstreifen mischen.",
-        "Für das Dressing Buttermilch, Zitronensaft, Salz und Pfeffer verrühren.",
-        "Salat, geröstete Kichererbsen, Halloumi und Avocado anrichten, mit Dressing beträufeln."
+        {
+          "text": "Kichererbsen mit Paprikagewürz und etwas Öl im Ofen bei 200°C rund 20 Minuten rösten.",
+          "zutaten": [
+            "Kichererbsen, abgetropft",
+            "Paprikagewürz"
+          ]
+        },
+        {
+          "text": "Halloumi in einer Pfanne ohne zusätzliches Fett von beiden Seiten goldbraun braten.",
+          "zutaten": [
+            "Halloumi, in Scheiben"
+          ]
+        },
+        {
+          "text": "Salat und Gurkenstreifen mischen.",
+          "zutaten": [
+            "Salatherz, gemischt",
+            "Gurke, in Streifen (statt Karotte)"
+          ]
+        },
+        {
+          "text": "Für das Dressing Buttermilch, Zitronensaft, Salz und Pfeffer verrühren.",
+          "zutaten": [
+            "Buttermilch",
+            "Zitronensaft",
+            "Petersilie, Salz, Pfeffer (nach Bedarf)"
+          ]
+        },
+        {
+          "text": "Salat, geröstete Kichererbsen, Halloumi und Avocado anrichten, mit Dressing beträufeln.",
+          "zutaten": [
+            "Avocado"
+          ]
+        }
       ],
       "notiz": "Karotte im Original ersetzt, Person 1 mag keine Karotten. Salz und gesaettigtes Fett im Original hoch (fast 19 g gesaettigtes Fett pro Portion), das kommt fast komplett vom Halloumi selbst, nicht sinnvoll weiter reduzierbar ohne die Halloumi-Menge zu kuerzen. Naehrwerte geschaetzt.",
       "quelle": "HelloFresh Rezept Nr. 23, angepasst",
@@ -6409,10 +8505,34 @@
           }
         ],
         "schritte": [
-          "Salat vorbereiten, Karotte raspeln.",
-          "Kichererbsen mit Gewuerzmischung anbraten.",
-          "Halloumi anbraten.",
-          "Avocado schneiden, alles mit dem Dressing anrichten."
+          {
+            "text": "Salat vorbereiten, Karotte raspeln.",
+            "zutaten": [
+              "Pfluecksalat",
+              "Karotte",
+              "Gurke"
+            ]
+          },
+          {
+            "text": "Kichererbsen mit Gewuerzmischung anbraten.",
+            "zutaten": [
+              "Kichererbsen",
+              "Gewuerzmischung Hello Piri Piri, Petersilie"
+            ]
+          },
+          {
+            "text": "Halloumi anbraten.",
+            "zutaten": [
+              "Halloumi"
+            ]
+          },
+          {
+            "text": "Avocado schneiden, alles mit dem Dressing anrichten.",
+            "zutaten": [
+              "Avocado",
+              "Buttermilch-Zitronen-Dressing"
+            ]
+          }
         ],
         "kcal": 868,
         "protein": 38,
@@ -6504,12 +8624,53 @@
         }
       ],
       "schritte": [
-        "Kartoffeln schälen, vierteln und in Salzwasser garen.",
-        "Hackfleisch mit fein gewürfelter Zwiebel, Semmelbröseln, Milch, Piment, Salz und Pfeffer verkneten, zu kleinen Bällchen formen.",
-        "Bällchen in einer Pfanne rundherum braten.",
-        "Champignons und restliche Zwiebel in derselben Pfanne anbraten, mit Milch ablöschen, mit etwas angerührter Speisestärke leicht binden.",
-        "Bällchen in die Soße geben, kurz ziehen lassen.",
-        "Kartoffeln mit Petersilie und etwas Öl schwenken, mit Salat und Preiselbeeren zu den Bällchen servieren."
+        {
+          "text": "Kartoffeln schälen, vierteln und in Salzwasser garen.",
+          "zutaten": [
+            "festkochende Kartoffeln"
+          ]
+        },
+        {
+          "text": "Hackfleisch mit fein gewürfelter Zwiebel, Semmelbröseln, Milch, Piment, Salz und Pfeffer verkneten, zu kleinen Bällchen formen.",
+          "zutaten": [
+            "Veggie-Hack",
+            {
+              "name": "Zwiebel",
+              "anteil": 0.5
+            },
+            "Semmelbrösel, Vollkorn",
+            "Milch",
+            "Piment, gemahlen",
+            "Petersilie, Salz, Pfeffer (nach Bedarf)"
+          ]
+        },
+        {
+          "text": "Bällchen in einer Pfanne rundherum braten.",
+          "zutaten": []
+        },
+        {
+          "text": "Champignons und restliche Zwiebel in derselben Pfanne anbraten, mit Milch ablöschen, mit etwas angerührter Speisestärke leicht binden.",
+          "zutaten": [
+            "Champignons",
+            {
+              "name": "Zwiebel",
+              "anteil": 0.5
+            },
+            "Milch, statt Kochsahne (für die Soße)",
+            "Speisestärke, zum Binden"
+          ]
+        },
+        {
+          "text": "Bällchen in die Soße geben, kurz ziehen lassen.",
+          "zutaten": []
+        },
+        {
+          "text": "Kartoffeln mit Petersilie und etwas Öl schwenken, mit Salat und Preiselbeeren zu den Bällchen servieren.",
+          "zutaten": [
+            "Salatherz",
+            "Wildpreiselbeeren, ungesüßt oder sparsam gezuckert"
+          ]
+        }
       ],
       "notiz": "Hackfleisch durch Veggie-Hack ersetzt, Baellchen mit Semmelbroesel, Milch und Piment binden wie im Original. Kochsahne durch Milch mit etwas Staerke ersetzt, keine zugesetzte Butter. Wildpreiselbeermarmelade in kleiner Menge oder ungesuesst. Naehrwerte nach dem Fleisch-Tausch neu geschaetzt, gilt weiterhin als Ausnahme wegen der cremigen Sosse und der Marmelade.",
       "quelle": "HelloFresh Rezept Nr. 12, angepasst und vegetarisch",
@@ -6587,10 +8748,37 @@
           }
         ],
         "schritte": [
-          "Kartoffeln kochen, Salat und Champignons schneiden.",
-          "Baellchen formen und anbraten.",
-          "Sosse aus Zwiebel, Champignons und Kochsahne herstellen.",
-          "Kartoffeln mit Butter und Petersilie vermengen, mit Salat, Baellchen, Sosse und Preiselbeeren anrichten."
+          {
+            "text": "Kartoffeln kochen, Salat und Champignons schneiden.",
+            "zutaten": [
+              "festk. Kartoffeln",
+              "Salatherz (Romana)",
+              "Champignons"
+            ]
+          },
+          {
+            "text": "Baellchen formen und anbraten.",
+            "zutaten": [
+              "gemischtes Hackfleisch",
+              "Semmelbroesel",
+              "Milch",
+              "gemahlener Piment"
+            ]
+          },
+          {
+            "text": "Sosse aus Zwiebel, Champignons und Kochsahne herstellen.",
+            "zutaten": [
+              "Zwiebel",
+              "Kochsahne"
+            ]
+          },
+          {
+            "text": "Kartoffeln mit Butter und Petersilie vermengen, mit Salat, Baellchen, Sosse und Preiselbeeren anrichten.",
+            "zutaten": [
+              "Butter, Petersilie",
+              "Wildpreiselbeermarmelade"
+            ]
+          }
         ],
         "kcal": 842,
         "protein": 37,
@@ -6739,16 +8927,86 @@
         }
       ],
       "schritte": [
-        "Backofen auf 180 °C Umluft vorheizen. Tortillas in Dreiecke schneiden, mit 1 TL Öl vermengen, auf einem Blech 8 bis 10 Minuten knusprig backen, dabei einmal wenden. Danach Ofen auf Grillfunktion 200 °C stellen.",
-        "Cheddar in den Mixtopf geben, 10 Sek./Stufe 8 zerkleinern und umfüllen.",
-        "Zwiebeln und Knoblauch in den Mixtopf geben, 3 Sek./Stufe 5 zerkleinern, mit dem Spatel nach unten schieben.",
-        "1 EL Öl zugeben und 8 Min./120 °C/Sanftrührstufe dünsten.",
-        "Putenhack zugeben und 4 Min./120 °C/Linkslauf/Sanftrührstufe anbraten.",
-        "Tomaten, Tomatenmark, Lorbeerblatt, Kurkuma, Paprika, Oregano, Kreuzkümmel und Nelkenpulver in den Mixtopf geben, Gareinsatz einhängen, Kidneybohnen einwiegen und 10 Min./100 °C/Linkslauf/Sanftrührstufe kochen. Gareinsatz mit dem Spatel herausnehmen, Bohnen umfüllen.",
-        "Backkakao zugeben, 3 Min./100 °C/Linkslauf/Sanftrührstufe verrühren, Lorbeerblatt herausnehmen.",
-        "Bohnen zurück in den Mixtopf geben und mit dem Spatel unterheben. Mit Limettensaft (eine halbe Limette) abschmecken, Salz nur, wenn es wirklich fehlt.",
-        "Chili in eine Auflaufform füllen, die Tortilla-Chips darauf verteilen, Jalapeño-Ringe und Cheddar darüber geben und 3 bis 5 Minuten bei 200 °C unter dem Grill überbacken.",
-        "Avocado mit dem Saft der anderen Limettenhälfte zerdrücken. Nachos mit Guacamole, Joghurt und Gurkensticks servieren."
+        {
+          "text": "Backofen auf 180 °C Umluft vorheizen. Tortillas in Dreiecke schneiden, mit 1 TL Öl vermengen, auf einem Blech 8 bis 10 Minuten knusprig backen, dabei einmal wenden. Danach Ofen auf Grillfunktion 200 °C stellen.",
+          "zutaten": [
+            "Vollkorn-Tortillas (für die Chips)",
+            "Olivenöl (für die Chips)"
+          ]
+        },
+        {
+          "text": "Cheddar in den Mixtopf geben, 10 Sek./Stufe 8 zerkleinern und umfüllen.",
+          "zutaten": [
+            "Cheddar, in Stücken"
+          ]
+        },
+        {
+          "text": "Zwiebeln und Knoblauch in den Mixtopf geben, 3 Sek./Stufe 5 zerkleinern, mit dem Spatel nach unten schieben.",
+          "zutaten": [
+            "Zwiebeln, halbiert",
+            "Knoblauchzehen"
+          ]
+        },
+        {
+          "text": "1 EL Öl zugeben und 8 Min./120 °C/Sanftrührstufe dünsten.",
+          "zutaten": [
+            "Olivenöl"
+          ]
+        },
+        {
+          "text": "Putenhack zugeben und 4 Min./120 °C/Linkslauf/Sanftrührstufe anbraten.",
+          "zutaten": [
+            "Putenhackfleisch"
+          ]
+        },
+        {
+          "text": "Tomaten, Tomatenmark, Lorbeerblatt, Kurkuma, Paprika, Oregano, Kreuzkümmel und Nelkenpulver in den Mixtopf geben, Gareinsatz einhängen, Kidneybohnen einwiegen und 10 Min./100 °C/Linkslauf/Sanftrührstufe kochen. Gareinsatz mit dem Spatel herausnehmen, Bohnen umfüllen.",
+          "zutaten": [
+            "stückige Tomaten",
+            "Tomatenmark",
+            "Lorbeerblatt, getrocknet",
+            "Kurkuma, gemahlen (1 Prise)",
+            "Paprika edelsüß (1 Prise)",
+            "Oregano, getrocknet",
+            "Kreuzkümmel, gemahlen",
+            "Nelkenpulver (1 Prise)",
+            "Kidneybohnen, abgetropft"
+          ]
+        },
+        {
+          "text": "Backkakao zugeben, 3 Min./100 °C/Linkslauf/Sanftrührstufe verrühren, Lorbeerblatt herausnehmen.",
+          "zutaten": [
+            "Backkakao, ungesüßt"
+          ]
+        },
+        {
+          "text": "Bohnen zurück in den Mixtopf geben und mit dem Spatel unterheben. Mit Limettensaft (eine halbe Limette) abschmecken, Salz nur, wenn es wirklich fehlt.",
+          "zutaten": [
+            {
+              "name": "Limette, Saft",
+              "anteil": 0.5
+            },
+            "Salz (höchstens 1 Prise, erst am Ende abschmecken)"
+          ]
+        },
+        {
+          "text": "Chili in eine Auflaufform füllen, die Tortilla-Chips darauf verteilen, Jalapeño-Ringe und Cheddar darüber geben und 3 bis 5 Minuten bei 200 °C unter dem Grill überbacken.",
+          "zutaten": [
+            "frische Jalapeño"
+          ]
+        },
+        {
+          "text": "Avocado mit dem Saft der anderen Limettenhälfte zerdrücken. Nachos mit Guacamole, Joghurt und Gurkensticks servieren.",
+          "zutaten": [
+            "Avocado (Guacamole)",
+            {
+              "name": "Limette, Saft",
+              "anteil": 0.5
+            },
+            "Naturjoghurt",
+            "Gurke, in Sticks"
+          ]
+        }
       ],
       "notiz": "Original hat 6 Portionen, hier auf 3 halbiert (2 Erwachsene, 1 Kind). Rinderhack durch Putenhack ersetzt, weil rotes Fleisch in den Gesundheitsvorgaben als Risikofaktor steht. Kidneybohnen von 100 auf 240 g pro 3 Portionen erhöht, damit Hülsenfrüchte der Hauptträger sind, dafür stückige Tomaten auf 200 g erhöht. Fertige Tortilla-Chips (Vorratsfach-Verbot) durch selbstgebackene Vollkorn-Chips ersetzt, Schokolade durch Backkakao, Zucker gestrichen. Cheddar von 100 auf 60 g pro 3 Portionen, Salz stark reduziert, Säure über Limette statt Salz. Jalapeños aus dem Glas durch frische ersetzt (weniger Salz). Thermomix-Zeiten und Stufen stammen aus dem Original und wurden für die halbe Menge nicht am Gerät geprüft. Nährwerte geschätzt aus der Zutatenliste, nicht exakt nachgerechnet.",
       "quelle": "Thermomix-Rezeptplattform (App), Chili-Cheese-Nachos, Screenshots vom 20.09.2026, angepasst",
@@ -6868,13 +9126,60 @@
           }
         ],
         "schritte": [
-          "Cheddar in den Mixtopf geben, 10 Sek./Stufe 8 zerkleinern und umfüllen.",
-          "Zwiebeln und Knoblauch in den Mixtopf geben, 3 Sek./Stufe 5 zerkleinern, mit dem Spatel nach unten schieben.",
-          "Öl zugeben und 8 Min./120 °C/Sanftrührstufe dünsten.",
-          "Hackfleisch zugeben und 4 Min./120 °C/Linkslauf/Sanftrührstufe anbraten. In dieser Zeit den Backofen mit Grillfunktion auf 200 °C vorheizen.",
-          "Tomaten, Tomatenmark, Zucker, Salz, Lorbeerblatt, Kurkuma, Paprika, Oregano, Kreuzkümmel und Nelkenpulver in den Mixtopf geben, Gareinsatz einhängen, Kidneybohnen einwiegen und 10 Min./100 °C/Linkslauf/Sanftrührstufe kochen. Gareinsatz herausnehmen, Bohnen umfüllen.",
-          "Schokolade zugeben, 3 Min./100 °C/Linkslauf/Sanftrührstufe verrühren, Lorbeerblatt herausnehmen.",
-          "Bohnen zurück in den Mixtopf geben und unterheben. Chili in eine Auflaufform füllen, Tortilla-Chips darauf verteilen, Jalapeños auflegen, Käse darüberstreuen und 3 bis 5 Minuten bei 200 °C überbacken. Servieren."
+          {
+            "text": "Cheddar in den Mixtopf geben, 10 Sek./Stufe 8 zerkleinern und umfüllen.",
+            "zutaten": [
+              "Cheddar, in Stücken"
+            ]
+          },
+          {
+            "text": "Zwiebeln und Knoblauch in den Mixtopf geben, 3 Sek./Stufe 5 zerkleinern, mit dem Spatel nach unten schieben.",
+            "zutaten": [
+              "Zwiebeln, halbiert",
+              "Knoblauchzehen"
+            ]
+          },
+          {
+            "text": "Öl zugeben und 8 Min./120 °C/Sanftrührstufe dünsten.",
+            "zutaten": [
+              "Öl"
+            ]
+          },
+          {
+            "text": "Hackfleisch zugeben und 4 Min./120 °C/Linkslauf/Sanftrührstufe anbraten. In dieser Zeit den Backofen mit Grillfunktion auf 200 °C vorheizen.",
+            "zutaten": [
+              "Rinderhackfleisch"
+            ]
+          },
+          {
+            "text": "Tomaten, Tomatenmark, Zucker, Salz, Lorbeerblatt, Kurkuma, Paprika, Oregano, Kreuzkümmel und Nelkenpulver in den Mixtopf geben, Gareinsatz einhängen, Kidneybohnen einwiegen und 10 Min./100 °C/Linkslauf/Sanftrührstufe kochen. Gareinsatz herausnehmen, Bohnen umfüllen.",
+            "zutaten": [
+              "stückige Tomaten",
+              "Tomatenmark",
+              "Zucker",
+              "Salz",
+              "Lorbeerblatt, getrocknet",
+              "Kurkuma, gemahlen (1 Prise)",
+              "Paprika edelsüß (1 Prise)",
+              "Oregano, getrocknet",
+              "Kreuzkümmel, gemahlen",
+              "Nelkenpulver (1 Prise)",
+              "Kidneybohnen, abgetropft"
+            ]
+          },
+          {
+            "text": "Schokolade zugeben, 3 Min./100 °C/Linkslauf/Sanftrührstufe verrühren, Lorbeerblatt herausnehmen.",
+            "zutaten": [
+              "Zartbitter-Schokolade (50 % Kakao)"
+            ]
+          },
+          {
+            "text": "Bohnen zurück in den Mixtopf geben und unterheben. Chili in eine Auflaufform füllen, Tortilla-Chips darauf verteilen, Jalapeños auflegen, Käse darüberstreuen und 3 bis 5 Minuten bei 200 °C überbacken. Servieren.",
+            "zutaten": [
+              "Tortilla-Chips",
+              "Jalapeño, konserviert, abgetropft"
+            ]
+          }
         ],
         "tipp": "Dazu passen Crème fraîche, Guacamole oder eine würzige Tomatensalsa.",
         "zeit": "15 Min. aktiv, 40 Min. gesamt",
@@ -6987,13 +9292,53 @@
         }
       ],
       "schritte": [
-        "Eisbergsalat in den Mixtopf geben, 2 Sek./Stufe 4.5 zerkleinern und umfüllen.",
-        "Joghurt, Limettenschale, Limettensaft, Pfeffer, 1 Prise Salz und Rauchpaprika in einer Schüssel verrühren.",
-        "Putenschnitzel rundum mit Paprika, Pfeffer und wenig Salz würzen, im Varoma-Behälter verteilen und den Varoma schließen.",
-        "400 g Wasser in den Mixtopf geben, Gareinsatz einhängen, Eier hineingeben, Varoma aufsetzen und 15 Min./Varoma/Stufe 1 garen. In dieser Zeit den Toast toasten.",
-        "Gareinsatz mit dem Spatel herausnehmen, Eier kalt abschrecken, pellen und in Scheiben schneiden.",
-        "Untere Toastscheibe mit etwas Creme bestreichen, mit 4 Gurkenscheiben, Eisbergsalat, Putenschnitzel und Tomate belegen. Zweite Scheibe auflegen, wieder mit Creme bestreichen und mit Salat, Avocado und Ei belegen. Dritte Scheibe obenauf.",
-        "Mit einem Spieß oder Zahnstocher fixieren, diagonal halbieren und sofort servieren."
+        {
+          "text": "Eisbergsalat in den Mixtopf geben, 2 Sek./Stufe 4.5 zerkleinern und umfüllen.",
+          "zutaten": [
+            "Eisbergsalat, in Stücken"
+          ]
+        },
+        {
+          "text": "Joghurt, Limettenschale, Limettensaft, Pfeffer, 1 Prise Salz und Rauchpaprika in einer Schüssel verrühren.",
+          "zutaten": [
+            "Naturjoghurt (statt Salatcreme)",
+            "Limettenschale, unbehandelt, gerieben",
+            "Limettensaft",
+            "Rauchpaprika (1 Prise)",
+            "Salz (1 Prise) und Pfeffer"
+          ]
+        },
+        {
+          "text": "Putenschnitzel rundum mit Paprika, Pfeffer und wenig Salz würzen, im Varoma-Behälter verteilen und den Varoma schließen.",
+          "zutaten": [
+            "Putenschnitzel (à ca. 80 g)",
+            "Paprika rosenscharf, zum Würzen"
+          ]
+        },
+        {
+          "text": "400 g Wasser in den Mixtopf geben, Gareinsatz einhängen, Eier hineingeben, Varoma aufsetzen und 15 Min./Varoma/Stufe 1 garen. In dieser Zeit den Toast toasten.",
+          "zutaten": [
+            "Wasser (für den Varoma)",
+            "Eier",
+            "Vollkorn-Sandwichtoast, getoastet"
+          ]
+        },
+        {
+          "text": "Gareinsatz mit dem Spatel herausnehmen, Eier kalt abschrecken, pellen und in Scheiben schneiden.",
+          "zutaten": []
+        },
+        {
+          "text": "Untere Toastscheibe mit etwas Creme bestreichen, mit 4 Gurkenscheiben, Eisbergsalat, Putenschnitzel und Tomate belegen. Zweite Scheibe auflegen, wieder mit Creme bestreichen und mit Salat, Avocado und Ei belegen. Dritte Scheibe obenauf.",
+          "zutaten": [
+            "Salatgurke (ca. 2 mm)",
+            "Tomate (ca. 5 mm)",
+            "Avocado, in dünnen Scheiben"
+          ]
+        },
+        {
+          "text": "Mit einem Spieß oder Zahnstocher fixieren, diagonal halbieren und sofort servieren.",
+          "zutaten": []
+        }
       ],
       "notiz": "Original hat 4 Portionen, hier auf 3 Sandwiches gerechnet (2 Erwachsene, 1 Kind, Kind isst ein halbes). Bacon gestrichen (verarbeitetes Fleisch, viel Salz), Salatcreme aus dem Glas durch Joghurtcreme ersetzt, Weißbrot-Toast durch Vollkorn-Toast. Das Fleisch ist Pute und bleibt drin. Nährwerte geschätzt, nicht exakt nachgerechnet.",
       "quelle": "Thermomix-Rezeptplattform (App), Club Sandwich, Screenshots vom 20.09.2026, angepasst",
@@ -7087,13 +9432,53 @@
           }
         ],
         "schritte": [
-          "Eisbergsalat in den Mixtopf geben, 2 Sek./Stufe 4.5 zerkleinern und umfüllen.",
-          "Salatcreme, Limettenschale, Salz und Pfeffer in den Mixtopf geben, 10 Sek./Stufe 3 verrühren und umfüllen.",
-          "Putenschnitzel rundum kräftig mit Salz, Pfeffer und Paprika würzen, im Varoma-Behälter verteilen und den Varoma schließen.",
-          "Wasser in den Mixtopf geben, Gareinsatz einhängen, Eier hineingeben, Varoma aufsetzen und 15 Min./Varoma/Stufe 1 garen. Währenddessen den Bacon ohne Fett in einer Pfanne knusprig braten und auf Küchenpapier abtropfen lassen.",
-          "Gareinsatz mit dem Spatel entnehmen, Eier kalt abschrecken, pellen und in Scheiben schneiden.",
-          "Eine Toastscheibe mit ½ EL Limettencreme bestreichen und mit 4 Gurkenscheiben, etwas Eisbergsalat, Putenschnitzel und einer Tomatenscheibe belegen. Zweite Scheibe auflegen, wieder mit ½ EL Creme bestreichen und mit Eisbergsalat, Avocado und Ei belegen. Mit einer dritten Scheibe abschließen.",
-          "Je zwei Baconstreifen auf einen Schaschlikspieß stecken und durch zwei gegenüberliegende Ecken des Sandwichs führen, um es zu fixieren. Drei weitere Sandwiches genauso bauen und sofort servieren."
+          {
+            "text": "Eisbergsalat in den Mixtopf geben, 2 Sek./Stufe 4.5 zerkleinern und umfüllen.",
+            "zutaten": [
+              "Eisbergsalat, in Stücken"
+            ]
+          },
+          {
+            "text": "Salatcreme, Limettenschale, Salz und Pfeffer in den Mixtopf geben, 10 Sek./Stufe 3 verrühren und umfüllen.",
+            "zutaten": [
+              "Salatcreme",
+              "Limettenschale, unbehandelt, gerieben",
+              "Salz, plus etwas mehr zum Würzen",
+              "Pfeffer (3 Prisen, plus etwas mehr zum Würzen)"
+            ]
+          },
+          {
+            "text": "Putenschnitzel rundum kräftig mit Salz, Pfeffer und Paprika würzen, im Varoma-Behälter verteilen und den Varoma schließen.",
+            "zutaten": [
+              "Putenschnitzel (à ca. 80 g)",
+              "Paprika rosenscharf, zum Würzen"
+            ]
+          },
+          {
+            "text": "Wasser in den Mixtopf geben, Gareinsatz einhängen, Eier hineingeben, Varoma aufsetzen und 15 Min./Varoma/Stufe 1 garen. Währenddessen den Bacon ohne Fett in einer Pfanne knusprig braten und auf Küchenpapier abtropfen lassen.",
+            "zutaten": [
+              "Wasser, plus etwas mehr zum Abschrecken",
+              "Eier",
+              "Bacon"
+            ]
+          },
+          {
+            "text": "Gareinsatz mit dem Spatel entnehmen, Eier kalt abschrecken, pellen und in Scheiben schneiden.",
+            "zutaten": []
+          },
+          {
+            "text": "Eine Toastscheibe mit ½ EL Limettencreme bestreichen und mit 4 Gurkenscheiben, etwas Eisbergsalat, Putenschnitzel und einer Tomatenscheibe belegen. Zweite Scheibe auflegen, wieder mit ½ EL Creme bestreichen und mit Eisbergsalat, Avocado und Ei belegen. Mit einer dritten Scheibe abschließen.",
+            "zutaten": [
+              "Sandwichtoast, getoastet",
+              "Salatgurke (ca. 2 mm)",
+              "Tomate (ca. 5 mm)",
+              "Avocado, in dünnen Scheiben"
+            ]
+          },
+          {
+            "text": "Je zwei Baconstreifen auf einen Schaschlikspieß stecken und durch zwei gegenüberliegende Ecken des Sandwichs führen, um es zu fixieren. Drei weitere Sandwiches genauso bauen und sofort servieren.",
+            "zutaten": []
+          }
         ],
         "tipp": "Die Putenschnitzel lassen sich horizontal halbieren, dann liegen sie gleichmäßiger auf dem Sandwich. Ein Rezept für den Sandwichtoast gibt es auf der Plattform.",
         "zeit": "30 Min. aktiv, 1 Std. gesamt",
@@ -7231,12 +9616,55 @@
         }
       ],
       "schritte": [
-        "Cashewkerne in den Mixtopf geben, 3 Sek./Stufe 7 zerkleinern und umfüllen.",
-        "Korianderblätter in den Mixtopf geben, 3 Sek./Stufe 8 zerkleinern und umfüllen.",
-        "Zwiebeln, Knoblauch, Chili und Ingwer in den Mixtopf geben, 5 Sek./Stufe 5 zerkleinern und mit dem Spatel nach unten schieben.",
-        "Kreuzkümmel, Kurkuma, Kardamom, gemahlenen Koriander, Tomatenmark und Olivenöl zugeben und 4 Min./120 °C/Stufe 2 dünsten.",
-        "Wasser, Kokosmilch, die zerkleinerten Cashewkerne und Salz zugeben, Gareinsatz einhängen, Hähnchenwürfel einwiegen und 12 Min./Varoma/Stufe 1 garen. Gareinsatz mit dem Spatel herausnehmen. Den Reis parallel im Reiskocher garen.",
-        "Erbsen, Kichererbsen und Hähnchenwürfel in den Mixtopf geben und 7 Min./100 °C/Sanftrührstufe erhitzen. Abschmecken, mit dem zerkleinerten Koriander bestreuen und mit dem Reis servieren."
+        {
+          "text": "Cashewkerne in den Mixtopf geben, 3 Sek./Stufe 7 zerkleinern und umfüllen.",
+          "zutaten": [
+            "Cashewkerne"
+          ]
+        },
+        {
+          "text": "Korianderblätter in den Mixtopf geben, 3 Sek./Stufe 8 zerkleinern und umfüllen.",
+          "zutaten": [
+            "Koriander, abgezupft"
+          ]
+        },
+        {
+          "text": "Zwiebeln, Knoblauch, Chili und Ingwer in den Mixtopf geben, 5 Sek./Stufe 5 zerkleinern und mit dem Spatel nach unten schieben.",
+          "zutaten": [
+            "Zwiebeln, halbiert",
+            "Knoblauchzehen",
+            "rote Chilischote, frisch, nach Wunsch entkernt",
+            "Ingwer, frisch, in dünnen Scheiben"
+          ]
+        },
+        {
+          "text": "Kreuzkümmel, Kurkuma, Kardamom, gemahlenen Koriander, Tomatenmark und Olivenöl zugeben und 4 Min./120 °C/Stufe 2 dünsten.",
+          "zutaten": [
+            "Kreuzkümmel, gemahlen",
+            "Kurkuma",
+            "Kardamom",
+            "Koriander, gemahlen",
+            "Tomatenmark",
+            "Olivenöl (statt Ghee)"
+          ]
+        },
+        {
+          "text": "Wasser, Kokosmilch, die zerkleinerten Cashewkerne und Salz zugeben, Gareinsatz einhängen, Hähnchenwürfel einwiegen und 12 Min./Varoma/Stufe 1 garen. Gareinsatz mit dem Spatel herausnehmen. Den Reis parallel im Reiskocher garen.",
+          "zutaten": [
+            "Wasser",
+            "Kokosmilch",
+            "Salz",
+            "Hähnchenbrust, in Würfeln (2 cm)",
+            "Vollkornreis, trocken (Beilage)"
+          ]
+        },
+        {
+          "text": "Erbsen, Kichererbsen und Hähnchenwürfel in den Mixtopf geben und 7 Min./100 °C/Sanftrührstufe erhitzen. Abschmecken, mit dem zerkleinerten Koriander bestreuen und mit dem Reis servieren.",
+          "zutaten": [
+            "Erbsen, TK, aufgetaut",
+            "Kichererbsen, abgetropft"
+          ]
+        }
       ],
       "notiz": "Die Cashewkerne bleiben wie im Original. Ghee (30 g) durch 1 EL Olivenöl, Kokosmilch von 400 auf 200 g halbiert (gesättigte Fette), dafür Wasser unverändert. Hähnchen von 600 auf 450 g gesenkt, dafür 240 g Kichererbsen als Hülsenfrucht. Vollkornreis als Beilage ergänzt, deshalb steigen die Kohlenhydrate gegenüber dem Original. Nährwerte geschätzt, nicht exakt nachgerechnet.",
       "quelle": "Thermomix-Rezeptplattform (App), Chicken Korma, Screenshots vom 20.09.2026, angepasst",
@@ -7345,12 +9773,53 @@
           }
         ],
         "schritte": [
-          "Cashewkerne in den Mixtopf geben, 3 Sek./Stufe 7 zerkleinern und umfüllen.",
-          "Korianderblätter in den Mixtopf geben, 3 Sek./Stufe 8 zerkleinern und umfüllen.",
-          "Zwiebeln, Knoblauch, Chili und Ingwer in den Mixtopf geben, 5 Sek./Stufe 5 zerkleinern und mit dem Spatel nach unten schieben.",
-          "Kreuzkümmel, Kurkuma, Kardamom, gemahlenen Koriander, Tomatenmark und Ghee zugeben und 4 Min./120 °C/Stufe 2 dünsten.",
-          "Wasser, Kokosmilch, Salz und die zerkleinerten Cashewkerne zugeben, Gareinsatz einhängen, Hähnchenwürfel einwiegen und 12 Min./Varoma/Stufe 1 garen. Gareinsatz mit dem Spatel herausnehmen.",
-          "Erbsen und Hähnchenwürfel in den Mixtopf geben und 7 Min./100 °C/Sanftrührstufe erhitzen. Abschmecken, mit dem zerkleinerten Koriander bestreuen und z. B. mit Naan oder Reis servieren."
+          {
+            "text": "Cashewkerne in den Mixtopf geben, 3 Sek./Stufe 7 zerkleinern und umfüllen.",
+            "zutaten": [
+              "Cashewkerne"
+            ]
+          },
+          {
+            "text": "Korianderblätter in den Mixtopf geben, 3 Sek./Stufe 8 zerkleinern und umfüllen.",
+            "zutaten": [
+              "Koriander, abgezupft"
+            ]
+          },
+          {
+            "text": "Zwiebeln, Knoblauch, Chili und Ingwer in den Mixtopf geben, 5 Sek./Stufe 5 zerkleinern und mit dem Spatel nach unten schieben.",
+            "zutaten": [
+              "Zwiebeln, halbiert",
+              "Knoblauchzehen",
+              "rote Chilischote, frisch, nach Wunsch entkernt",
+              "Ingwer, frisch, in dünnen Scheiben"
+            ]
+          },
+          {
+            "text": "Kreuzkümmel, Kurkuma, Kardamom, gemahlenen Koriander, Tomatenmark und Ghee zugeben und 4 Min./120 °C/Stufe 2 dünsten.",
+            "zutaten": [
+              "Kreuzkümmel (Cumin), gemahlen",
+              "Kurkuma",
+              "Kardamom",
+              "Koriander, gemahlen",
+              "Tomatenmark",
+              "Ghee (Alternative: 30 g Butterschmalz)"
+            ]
+          },
+          {
+            "text": "Wasser, Kokosmilch, Salz und die zerkleinerten Cashewkerne zugeben, Gareinsatz einhängen, Hähnchenwürfel einwiegen und 12 Min./Varoma/Stufe 1 garen. Gareinsatz mit dem Spatel herausnehmen.",
+            "zutaten": [
+              "Wasser",
+              "Kokosmilch",
+              "Salz",
+              "Hähnchenbrust, in Würfeln (2 cm)"
+            ]
+          },
+          {
+            "text": "Erbsen und Hähnchenwürfel in den Mixtopf geben und 7 Min./100 °C/Sanftrührstufe erhitzen. Abschmecken, mit dem zerkleinerten Koriander bestreuen und z. B. mit Naan oder Reis servieren.",
+            "zutaten": [
+              "Erbsen, TK, aufgetaut"
+            ]
+          }
         ],
         "tipp": "Ein Korma ist ein reichhaltiges Gericht, das typischerweise mit Sahne, Joghurt oder Kokosmilch und gemahlenen Nüssen zubereitet wird. Ein Naan-Rezept gibt es auf der Plattform.",
         "zeit": "20 Min. aktiv, 45 Min. gesamt",
@@ -7477,11 +9946,55 @@
         }
       ],
       "schritte": [
-        "Öl und Zwiebel in den Mixtopf geben und 2 Min. 30 Sek./120 °C/Sanftrührstufe erhitzen.",
-        "250 g Putenwürfel zugeben, gleichmäßig im Mixtopf verteilen, Programm Anbraten starten und danach umfüllen.",
-        "Wasser, Tomatenmark, Salz, Pfeffer, Thymian, Oregano, Gewürzpaste und Reis in den Mixtopf geben, mit dem Spatel umrühren und 15 Min./100 °C/Linkslauf/Stufe 1 garen.",
-        "Paprika, Zucchini und die restlichen 250 g Putenwürfel zugeben, mit dem Spatel umrühren und 10 Min./100 °C/Linkslauf/Stufe 1 garen.",
-        "Cherrytomaten, das angebratene Fleisch und Balsamico zugeben, mit dem Spatel umrühren und 2 Min./100 °C/Linkslauf/Stufe 1 garen. In eine große Schüssel umfüllen, abschmecken, Feta und Petersilie darüberstreuen und heiß servieren."
+        {
+          "text": "Öl und Zwiebel in den Mixtopf geben und 2 Min. 30 Sek./120 °C/Sanftrührstufe erhitzen.",
+          "zutaten": [
+            "Olivenöl",
+            "Zwiebel, in Spalten"
+          ]
+        },
+        {
+          "text": "250 g Putenwürfel zugeben, gleichmäßig im Mixtopf verteilen, Programm Anbraten starten und danach umfüllen.",
+          "zutaten": [
+            {
+              "name": "Putenschnitzel, in Würfeln (3 cm), trocken getupft",
+              "anteil": 0.5
+            }
+          ]
+        },
+        {
+          "text": "Wasser, Tomatenmark, Salz, Pfeffer, Thymian, Oregano, Gewürzpaste und Reis in den Mixtopf geben, mit dem Spatel umrühren und 15 Min./100 °C/Linkslauf/Stufe 1 garen.",
+          "zutaten": [
+            "Wasser",
+            "Tomatenmark",
+            "Salz",
+            "Pfeffer",
+            "Thymian, getrocknet",
+            "Oregano, getrocknet",
+            "Gewürzpaste für Gemüsebrühe, gehäuft (Alternative: 1 Würfel Brühe, natriumreduziert)",
+            "Reis, parboiled (Garzeit 15 bis 20 Min.)"
+          ]
+        },
+        {
+          "text": "Paprika, Zucchini und die restlichen 250 g Putenwürfel zugeben, mit dem Spatel umrühren und 10 Min./100 °C/Linkslauf/Stufe 1 garen.",
+          "zutaten": [
+            "Paprika, gemischt, in Stücken",
+            "Zucchini, in Würfeln (statt Möhren)",
+            {
+              "name": "Putenschnitzel, in Würfeln (3 cm), trocken getupft",
+              "anteil": 0.5
+            }
+          ]
+        },
+        {
+          "text": "Cherrytomaten, das angebratene Fleisch und Balsamico zugeben, mit dem Spatel umrühren und 2 Min./100 °C/Linkslauf/Stufe 1 garen. In eine große Schüssel umfüllen, abschmecken, Feta und Petersilie darüberstreuen und heiß servieren.",
+          "zutaten": [
+            "Cherrytomaten, halbiert",
+            "Balsamico, hell",
+            "Feta, zerkrümelt",
+            "Petersilie, gehackt"
+          ]
+        }
       ],
       "notiz": "Möhren (150 g) durch Zucchini ersetzt, weil Person 1 keine Karotten mag, Paprika von 200 auf 100 g gesenkt (Profil: Paprika selten und klein), dafür Zucchini auf 300 g, die Zucchini kommen erst in Schritt 4 dazu, damit sie nicht zerkochen. Salz von 1 TL auf ¼ TL, Gewürzpaste halbiert, Feta von 200 auf 100 g: das Original ist mit Salz, Paste und Feta das salzlastigste dieser Gerichte. Der Reis bleibt parboiled, weil Vollkornreis in 15 Minuten nicht gar wird (nicht getestet). Nährwerte geschätzt, nicht exakt nachgerechnet.",
       "quelle": "Thermomix-Rezeptplattform (App), Mediterrane Reispfanne mit Pute, Screenshots vom 20.09.2026, angepasst",
@@ -7590,11 +10103,55 @@
           }
         ],
         "schritte": [
-          "Öl und Zwiebel in den Mixtopf geben und 2 Min. 30 Sek./120 °C/Sanftrührstufe erhitzen.",
-          "250 g Putenwürfel zugeben, gleichmäßig im Mixtopf verteilen, Anbraten starten und danach umfüllen.",
-          "Wasser, Möhren, Tomatenmark, Salz, Pfeffer, Thymian, Oregano, Gewürzpaste und Reis in den Mixtopf geben, mit dem Spatel umrühren und 15 Min./100 °C/Linkslauf/Stufe 1 garen.",
-          "Paprika und weitere 250 g Putenwürfel zugeben, mit dem Spatel umrühren und 10 Min./100 °C/Linkslauf/Stufe 1 garen.",
-          "Tomaten, das angebratene Fleisch und Essig zugeben, mit dem Spatel umrühren und 2 Min./100 °C/Linkslauf/Stufe 1 garen. In eine große Schüssel umfüllen, abschmecken, mit Feta und Petersilie bestreuen und heiß servieren."
+          {
+            "text": "Öl und Zwiebel in den Mixtopf geben und 2 Min. 30 Sek./120 °C/Sanftrührstufe erhitzen.",
+            "zutaten": [
+              "Öl",
+              "Zwiebel, in Spalten"
+            ]
+          },
+          {
+            "text": "250 g Putenwürfel zugeben, gleichmäßig im Mixtopf verteilen, Anbraten starten und danach umfüllen.",
+            "zutaten": [
+              {
+                "name": "Putenschnitzel, in Würfeln (3 cm), trocken getupft",
+                "anteil": 0.5
+              }
+            ]
+          },
+          {
+            "text": "Wasser, Möhren, Tomatenmark, Salz, Pfeffer, Thymian, Oregano, Gewürzpaste und Reis in den Mixtopf geben, mit dem Spatel umrühren und 15 Min./100 °C/Linkslauf/Stufe 1 garen.",
+            "zutaten": [
+              "Wasser",
+              "Möhren, in Scheiben (5 mm)",
+              "Tomatenmark",
+              "Salz",
+              "Pfeffer",
+              "Thymian, getrocknet",
+              "Oregano, getrocknet",
+              "Gewürzpaste für Gemüsebrühe, selbst gemacht, gehäuft (Alternative: 2 Würfel Gemüsebrühe für je 0,5 l)",
+              "Reis, parboiled (Garzeit 15 bis 20 Min.)"
+            ]
+          },
+          {
+            "text": "Paprika und weitere 250 g Putenwürfel zugeben, mit dem Spatel umrühren und 10 Min./100 °C/Linkslauf/Stufe 1 garen.",
+            "zutaten": [
+              "Paprika, gemischt, in Stücken",
+              {
+                "name": "Putenschnitzel, in Würfeln (3 cm), trocken getupft",
+                "anteil": 0.5
+              }
+            ]
+          },
+          {
+            "text": "Tomaten, das angebratene Fleisch und Essig zugeben, mit dem Spatel umrühren und 2 Min./100 °C/Linkslauf/Stufe 1 garen. In eine große Schüssel umfüllen, abschmecken, mit Feta und Petersilie bestreuen und heiß servieren.",
+            "zutaten": [
+              "Cherrytomaten, halbiert",
+              "Balsamico, hell",
+              "Feta, zerkrümelt",
+              "Petersilie, gehackt, zum Bestreuen"
+            ]
+          }
         ],
         "tipp": null,
         "zeit": "20 Min. aktiv, 1 Std. gesamt",
@@ -7722,18 +10279,94 @@
         }
       ],
       "schritte": [
-        "Backofen auf 200 °C Ober- und Unterhitze vorheizen, einen Rost mit Backpapier belegen.",
-        "130 g Wasser, Milch und Germ in den Mixtopf geben und 3 Min./37 °C/Stufe 2 erwärmen.",
-        "Beide Mehle, 15 g Olivenöl und 1 TL Salz zugeben und 10 Min. im Teigknetmodus kneten. Teig umfüllen und zugedeckt an einem warmen Ort 30 Minuten gehen lassen. Mixtopf spülen.",
-        "Die Haut der Melanzani rundherum mit einer Gabel einstechen, auf den Rost legen und 1 Stunde bei 200 °C backen.",
-        "Eine Schüssel auf den Mixtopfdeckel stellen. Zucchini und Champignons einwiegen, mit 1 Prise Salz, 1 Prise Pfeffer und 1 TL Öl mischen und im Varoma-Behälter und Einlegeboden verteilen.",
-        "500 g Wasser (ohne Salz) in den Mixtopf geben, Varoma aufsetzen und 15 Min./Varoma/Stufe 1 garen. Varoma zur Seite stellen, Mixtopf leeren.",
-        "Zwei Backbleche mit Backpapier belegen. Den Teig auf einer bemehlten Fläche in 6 Stücke teilen, zu Kugeln formen und zugedeckt 10 Minuten ruhen lassen.",
-        "Wenn die Melanzani fertig sind, herausnehmen und den Ofen auf 250 °C stellen. Melanzani kalt abschrecken und abkühlen lassen.",
-        "Teigkugeln mit eingeölten Händen zu Fladen drücken und nacheinander 6 bis 8 Minuten bei 250 °C backen. Währenddessen die Halloumischeiben mit 1 TL Öl in der Pfanne goldbraun braten.",
-        "Petersilie und Knoblauch in den Mixtopf geben, 3 Sek./Stufe 7 zerkleinern und nach unten schieben.",
-        "Melanzani häuten, das Fruchtfleisch grob schneiden. 10 g Öl, Frischkäse, Melanzani, Zitronensaft, ¼ TL Salz und 2 Prisen Pfeffer in den Mixtopf geben, 20 Sek./Stufe 4 zerkleinern, nach unten schieben.",
-        "Noch einmal 10 Sek./Stufe 4 mischen, abschmecken. Pitas halbieren und mit Melanzanipüree, Salatblatt, Gemüse und Halloumi füllen. Sofort servieren."
+        {
+          "text": "Backofen auf 200 °C Ober- und Unterhitze vorheizen, einen Rost mit Backpapier belegen.",
+          "zutaten": []
+        },
+        {
+          "text": "130 g Wasser, Milch und Germ in den Mixtopf geben und 3 Min./37 °C/Stufe 2 erwärmen.",
+          "zutaten": [
+            {
+              "name": "Wasser (130 g Teig, 500 g Varoma)",
+              "anteil": 0.2063
+            },
+            "Milch",
+            "frische Germ (Hefe)"
+          ]
+        },
+        {
+          "text": "Beide Mehle, 15 g Olivenöl und 1 TL Salz zugeben und 10 Min. im Teigknetmodus kneten. Teig umfüllen und zugedeckt an einem warmen Ort 30 Minuten gehen lassen. Mixtopf spülen.",
+          "zutaten": [
+            "Weizenmehl, glatt, plus etwas zum Bemehlen",
+            "Weizenvollkornmehl",
+            {
+              "name": "Olivenöl, plus 1 TL zum Braten",
+              "anteil": 0.5
+            },
+            "Salz (Teig 1 TL, Creme ¼ TL, Gemüse 1 Prise)"
+          ]
+        },
+        {
+          "text": "Die Haut der Melanzani rundherum mit einer Gabel einstechen, auf den Rost legen und 1 Stunde bei 200 °C backen.",
+          "zutaten": [
+            "Melanzani (à 250 bis 300 g)"
+          ]
+        },
+        {
+          "text": "Eine Schüssel auf den Mixtopfdeckel stellen. Zucchini und Champignons einwiegen, mit 1 Prise Salz, 1 Prise Pfeffer und 1 TL Öl mischen und im Varoma-Behälter und Einlegeboden verteilen.",
+          "zutaten": [
+            "Zucchini, in dünnen Scheiben (ca. 5 mm)",
+            "Champignons, in dünnen Scheiben (ca. 5 mm)",
+            "Pfeffer, frisch gemahlen (3 Prisen)"
+          ]
+        },
+        {
+          "text": "500 g Wasser (ohne Salz) in den Mixtopf geben, Varoma aufsetzen und 15 Min./Varoma/Stufe 1 garen. Varoma zur Seite stellen, Mixtopf leeren.",
+          "zutaten": [
+            {
+              "name": "Wasser (130 g Teig, 500 g Varoma)",
+              "anteil": 0.7937
+            }
+          ]
+        },
+        {
+          "text": "Zwei Backbleche mit Backpapier belegen. Den Teig auf einer bemehlten Fläche in 6 Stücke teilen, zu Kugeln formen und zugedeckt 10 Minuten ruhen lassen.",
+          "zutaten": []
+        },
+        {
+          "text": "Wenn die Melanzani fertig sind, herausnehmen und den Ofen auf 250 °C stellen. Melanzani kalt abschrecken und abkühlen lassen.",
+          "zutaten": []
+        },
+        {
+          "text": "Teigkugeln mit eingeölten Händen zu Fladen drücken und nacheinander 6 bis 8 Minuten bei 250 °C backen. Währenddessen die Halloumischeiben mit 1 TL Öl in der Pfanne goldbraun braten.",
+          "zutaten": [
+            "Halloumi, in 6 Scheiben geschnitten"
+          ]
+        },
+        {
+          "text": "Petersilie und Knoblauch in den Mixtopf geben, 3 Sek./Stufe 7 zerkleinern und nach unten schieben.",
+          "zutaten": [
+            "Petersilie, Blättchen abgezupft",
+            "Knoblauchzehen, halbiert"
+          ]
+        },
+        {
+          "text": "Melanzani häuten, das Fruchtfleisch grob schneiden. 10 g Öl, Frischkäse, Melanzani, Zitronensaft, ¼ TL Salz und 2 Prisen Pfeffer in den Mixtopf geben, 20 Sek./Stufe 4 zerkleinern, nach unten schieben.",
+          "zutaten": [
+            {
+              "name": "Olivenöl, plus 1 TL zum Braten",
+              "anteil": 0.3333
+            },
+            "Frischkäse",
+            "Zitronensaft"
+          ]
+        },
+        {
+          "text": "Noch einmal 10 Sek./Stufe 4 mischen, abschmecken. Pitas halbieren und mit Melanzanipüree, Salatblatt, Gemüse und Halloumi füllen. Sofort servieren.",
+          "zutaten": [
+            "grüne Salatblätter"
+          ]
+        }
       ],
       "notiz": "Original hat 6 Stücke, hier als 3 Portionen zu je 2 Pitas geführt (meine Annahme, so bleiben die Mengen unverändert). Weißmehl zur Hälfte durch Vollkorn ersetzt, Zucker in der Hefe gestrichen, Salz von 3¼ auf 1¼ TL gesenkt (das Salz im Varoma-Wasser fällt ganz weg), Halloumi von 300 auf 200 g, die gelbe Paprika (100 g) ist durch 100 g mehr Zucchini ersetzt (Profil: Paprika selten). Trotzdem salzig, deshalb das Tag salzig: höchstens zwei salzlastige Gerichte pro Woche. Der Vollkornteig wird fester und geht evtl. weniger auf, nicht getestet. Nährwerte geschätzt, nicht exakt nachgerechnet.",
       "quelle": "Thermomix-Rezeptplattform (App), Halloumi-Pitas mit Melanzanicreme, Screenshots vom 20.09.2026, angepasst",
@@ -7847,18 +10480,95 @@
           }
         ],
         "schritte": [
-          "Backofen auf 200 °C Ober- und Unterhitze vorheizen, einen Rost mit Backpapier belegen.",
-          "130 g Wasser, Milch, Germ und Zucker in den Mixtopf geben und 3 Min./37 °C/Stufe 2 erwärmen.",
-          "Mehl, 15 g Olivenöl und 1½ TL Salz zugeben und 10 Min. im Teigknetmodus kneten. Teig umfüllen und zugedeckt an einem warmen Ort 30 Minuten gehen lassen. Mixtopf spülen.",
-          "Die Haut der Melanzani rundherum mit einer Gabel einstechen, auf den Rost legen und 1 Stunde bei 200 °C backen.",
-          "Eine Schüssel auf den Mixtopfdeckel stellen. Zucchini, Paprika und Champignons einwiegen, mit ¼ TL Salz, 1 Prise Pfeffer und 1 EL Öl mischen und im Varoma-Behälter und Einlegeboden verteilen.",
-          "500 g Wasser und 1 TL Salz in den Mixtopf geben, Varoma aufsetzen und 15 Min./Varoma/Stufe 1 garen. Varoma zur Seite stellen, Mixtopf leeren.",
-          "Zwei Backbleche mit Backpapier belegen. Den Teig auf einer bemehlten Fläche in 6 Stücke teilen, zu Kugeln formen und zugedeckt 10 Minuten ruhen lassen. Melanzani fertig backen.",
-          "Melanzani aus dem Ofen nehmen und den Ofen auf 250 °C stellen. Melanzani unter kaltem Wasser abschrecken und abkühlen lassen.",
-          "Teigkugeln mit eingeölten Händen zu Fladen drücken und nacheinander 6 bis 8 Minuten bei 250 °C backen. Währenddessen die Halloumischeiben in einer Pfanne mit etwas Öl goldbraun braten.",
-          "Petersilie und Knoblauch in den Mixtopf geben, 3 Sek./Stufe 7 zerkleinern und nach unten schieben.",
-          "Melanzani häuten, das Fruchtfleisch grob schneiden. 10 g Olivenöl, Frischkäse, Melanzani, Zitronensaft, ½ TL Salz und 2 Prisen Pfeffer in den Mixtopf geben, 20 Sek./Stufe 4 zerkleinern, nach unten schieben.",
-          "Noch einmal 10 Sek./Stufe 4 mischen, abschmecken. Pitas halbieren und mit Melanzanipüree, Salatblatt, gegartem Gemüse und gebratenem Halloumi füllen. Sofort servieren."
+          {
+            "text": "Backofen auf 200 °C Ober- und Unterhitze vorheizen, einen Rost mit Backpapier belegen.",
+            "zutaten": []
+          },
+          {
+            "text": "130 g Wasser, Milch, Germ und Zucker in den Mixtopf geben und 3 Min./37 °C/Stufe 2 erwärmen.",
+            "zutaten": [
+              {
+                "name": "Wasser",
+                "anteil": 0.2063
+              },
+              "Milch",
+              "frische Germ (Hefe)",
+              "Zucker"
+            ]
+          },
+          {
+            "text": "Mehl, 15 g Olivenöl und 1½ TL Salz zugeben und 10 Min. im Teigknetmodus kneten. Teig umfüllen und zugedeckt an einem warmen Ort 30 Minuten gehen lassen. Mixtopf spülen.",
+            "zutaten": [
+              "Weizenmehl, glatt, plus etwas zum Bemehlen",
+              {
+                "name": "Olivenöl, plus etwas mehr",
+                "anteil": 0.6
+              },
+              "Salz"
+            ]
+          },
+          {
+            "text": "Die Haut der Melanzani rundherum mit einer Gabel einstechen, auf den Rost legen und 1 Stunde bei 200 °C backen.",
+            "zutaten": [
+              "Melanzani (à 250 bis 300 g)"
+            ]
+          },
+          {
+            "text": "Eine Schüssel auf den Mixtopfdeckel stellen. Zucchini, Paprika und Champignons einwiegen, mit ¼ TL Salz, 1 Prise Pfeffer und 1 EL Öl mischen und im Varoma-Behälter und Einlegeboden verteilen.",
+            "zutaten": [
+              "Zucchini, in dünnen Scheiben (ca. 5 mm)",
+              "gelbe Paprika, in dünnen Streifen (ca. 5 mm)",
+              "Champignons, frisch, in dünnen Scheiben (ca. 5 mm)",
+              "Pfeffer, frisch gemahlen (3 Prisen)"
+            ]
+          },
+          {
+            "text": "500 g Wasser und 1 TL Salz in den Mixtopf geben, Varoma aufsetzen und 15 Min./Varoma/Stufe 1 garen. Varoma zur Seite stellen, Mixtopf leeren.",
+            "zutaten": [
+              {
+                "name": "Wasser",
+                "anteil": 0.7937
+              }
+            ]
+          },
+          {
+            "text": "Zwei Backbleche mit Backpapier belegen. Den Teig auf einer bemehlten Fläche in 6 Stücke teilen, zu Kugeln formen und zugedeckt 10 Minuten ruhen lassen. Melanzani fertig backen.",
+            "zutaten": []
+          },
+          {
+            "text": "Melanzani aus dem Ofen nehmen und den Ofen auf 250 °C stellen. Melanzani unter kaltem Wasser abschrecken und abkühlen lassen.",
+            "zutaten": []
+          },
+          {
+            "text": "Teigkugeln mit eingeölten Händen zu Fladen drücken und nacheinander 6 bis 8 Minuten bei 250 °C backen. Währenddessen die Halloumischeiben in einer Pfanne mit etwas Öl goldbraun braten.",
+            "zutaten": [
+              "Halloumi, in 6 Scheiben geschnitten"
+            ]
+          },
+          {
+            "text": "Petersilie und Knoblauch in den Mixtopf geben, 3 Sek./Stufe 7 zerkleinern und nach unten schieben.",
+            "zutaten": [
+              "Petersilie, Blättchen abgezupft",
+              "Knoblauchzehen, halbiert"
+            ]
+          },
+          {
+            "text": "Melanzani häuten, das Fruchtfleisch grob schneiden. 10 g Olivenöl, Frischkäse, Melanzani, Zitronensaft, ½ TL Salz und 2 Prisen Pfeffer in den Mixtopf geben, 20 Sek./Stufe 4 zerkleinern, nach unten schieben.",
+            "zutaten": [
+              {
+                "name": "Olivenöl, plus etwas mehr",
+                "anteil": 0.4
+              },
+              "Frischkäse",
+              "Zitronensaft"
+            ]
+          },
+          {
+            "text": "Noch einmal 10 Sek./Stufe 4 mischen, abschmecken. Pitas halbieren und mit Melanzanipüree, Salatblatt, gegartem Gemüse und gebratenem Halloumi füllen. Sofort servieren.",
+            "zutaten": [
+              "grüne Salatblätter"
+            ]
+          }
         ],
         "tipp": null,
         "zeit": "1 Std. 15 Min. aktiv, 1 Std. 45 Min. gesamt",
@@ -7966,10 +10676,37 @@
         }
       ],
       "schritte": [
-        "Parmesan, Gouda und Knoblauch in den Mixtopf geben, 5 Sek./Stufe 10 zerkleinern und die Hälfte davon umfüllen.",
-        "Spinat, Frischkäse, Quark, Salz, Pfeffer und Muskat in den Mixtopf geben und 10 Sek./Stufe 2 vermischen.",
-        "Backofen auf 220 °C vorheizen, ein Backblech mit Backpapier belegen.",
-        "Die beiden Blätterteigplatten mit den kurzen Seiten überlappend auf eine bemehlte Fläche legen und über die Nahtstelle rollen, damit sie verbunden sind. Die Platte dünn mit Ei bestreichen, dann mit der Spinatmischung bestreichen. Die kurze Seite in etwa 15 Streifen zu je 3 cm teilen. Einen Streifen zur Schnecke aufrollen und in die Mitte des Blechs setzen, die übrigen Streifen mit der Füllung nach innen locker darum wickeln. Mit dem restlichen Käse bestreuen, 20 bis 25 Minuten bei 220 °C backen und sofort servieren."
+        {
+          "text": "Parmesan, Gouda und Knoblauch in den Mixtopf geben, 5 Sek./Stufe 10 zerkleinern und die Hälfte davon umfüllen.",
+          "zutaten": [
+            "Parmesan, in Stücken",
+            "Gouda, in Stücken",
+            "Knoblauchzehen"
+          ]
+        },
+        {
+          "text": "Spinat, Frischkäse, Quark, Salz, Pfeffer und Muskat in den Mixtopf geben und 10 Sek./Stufe 2 vermischen.",
+          "zutaten": [
+            "Spinat, gehackt, TK, aufgetaut und gut ausgedrückt (dafür ca. 600 g TK-Spinat)",
+            "Kräuterfrischkäse",
+            "Magerquark (ersetzt die Hälfte des Frischkäses)",
+            "Salz",
+            "Pfeffer",
+            "Muskat"
+          ]
+        },
+        {
+          "text": "Backofen auf 220 °C vorheizen, ein Backblech mit Backpapier belegen.",
+          "zutaten": []
+        },
+        {
+          "text": "Die beiden Blätterteigplatten mit den kurzen Seiten überlappend auf eine bemehlte Fläche legen und über die Nahtstelle rollen, damit sie verbunden sind. Die Platte dünn mit Ei bestreichen, dann mit der Spinatmischung bestreichen. Die kurze Seite in etwa 15 Streifen zu je 3 cm teilen. Einen Streifen zur Schnecke aufrollen und in die Mitte des Blechs setzen, die übrigen Streifen mit der Füllung nach innen locker darum wickeln. Mit dem restlichen Käse bestreuen, 20 bis 25 Minuten bei 220 °C backen und sofort servieren.",
+          "zutaten": [
+            "Mehl, zum Bearbeiten",
+            "Blätterteig aus dem Kühlregal (je 1 Platte, ca. 24 x 40 cm, 270 g)",
+            "Ei, verquirlt (zum Bestreichen)"
+          ]
+        }
       ],
       "notiz": "Blätterteig ist ein stark verarbeitetes Produkt und Weißmehl, deshalb bleibt das Gericht Ausnahme (höchstens eins pro Woche). Umgebaut ist nur die Füllung: Käse von 150 auf 100 g, Kräuterfrischkäse zur Hälfte durch Magerquark, Salz halbiert. Das bringt wenig, weil der Teig das meiste Fett trägt, siehe leichter. Nährwerte geschätzt, nicht exakt nachgerechnet.",
       "quelle": "Thermomix-Rezeptplattform (App), Spinat-Frischkäse-Schnecke, Screenshots vom 20.09.2026, angepasst",
@@ -8048,10 +10785,36 @@
           }
         ],
         "schritte": [
-          "Parmesan, Gouda und Knoblauch in den Mixtopf geben, 5 Sek./Stufe 10 zerkleinern und die Hälfte davon umfüllen.",
-          "Spinat, Frischkäse, Salz, Pfeffer und Muskat in den Mixtopf geben und 10 Sek./Stufe 2 vermischen.",
-          "Backofen auf 220 °C vorheizen, ein Backblech mit Backpapier belegen.",
-          "Die beiden Blätterteigplatten mit den kurzen Seiten überlappend auf eine bemehlte Fläche legen und mit dem Nudelholz über die Nahtstelle rollen. Die Platte dünn mit Ei bestreichen, dann mit der Frischkäse-Spinat-Mischung bestreichen. Die kurze Seite in etwa 15 Streifen zu je 3 cm teilen. Einen Streifen wie eine Schnecke aufrollen und in die Mitte des Blechs setzen, die restlichen Streifen mit der Füllung nach innen locker darum wickeln, bis eine große Schnecke entsteht. Mit dem restlichen zerkleinerten Käse bestreuen, 20 bis 25 Minuten bei 220 °C backen und sofort servieren."
+          {
+            "text": "Parmesan, Gouda und Knoblauch in den Mixtopf geben, 5 Sek./Stufe 10 zerkleinern und die Hälfte davon umfüllen.",
+            "zutaten": [
+              "Parmesan, in Stücken",
+              "Gouda, in Stücken",
+              "Knoblauchzehen"
+            ]
+          },
+          {
+            "text": "Spinat, Frischkäse, Salz, Pfeffer und Muskat in den Mixtopf geben und 10 Sek./Stufe 2 vermischen.",
+            "zutaten": [
+              "Spinat, gehackt, TK, aufgetaut und gut ausgedrückt",
+              "Kräuterfrischkäse",
+              "Salz",
+              "Pfeffer",
+              "Muskat"
+            ]
+          },
+          {
+            "text": "Backofen auf 220 °C vorheizen, ein Backblech mit Backpapier belegen.",
+            "zutaten": []
+          },
+          {
+            "text": "Die beiden Blätterteigplatten mit den kurzen Seiten überlappend auf eine bemehlte Fläche legen und mit dem Nudelholz über die Nahtstelle rollen. Die Platte dünn mit Ei bestreichen, dann mit der Frischkäse-Spinat-Mischung bestreichen. Die kurze Seite in etwa 15 Streifen zu je 3 cm teilen. Einen Streifen wie eine Schnecke aufrollen und in die Mitte des Blechs setzen, die restlichen Streifen mit der Füllung nach innen locker darum wickeln, bis eine große Schnecke entsteht. Mit dem restlichen zerkleinerten Käse bestreuen, 20 bis 25 Minuten bei 220 °C backen und sofort servieren.",
+            "zutaten": [
+              "Mehl, zum Bearbeiten",
+              "Blätterteig aus dem Kühlregal (je 1 Platte, ca. 24 x 40 cm, 270 g)",
+              "Ei, verquirlt"
+            ]
+          }
         ],
         "tipp": "Für 300 g aufgetauten, ausgedrückten Spinat braucht man etwa 600 g TK-Spinat.",
         "zeit": "25 Min. aktiv, 50 Min. gesamt",
@@ -8230,13 +10993,66 @@
         }
       ],
       "schritte": [
-        "Backofen auf 220 °C vorheizen, ein Backblech mit Backpapier belegen.",
-        "Alle Gewürze der Marinade, Harissa, Öl, Zitronensaft und Zitronenschale in den Mixtopf geben, 6 Sek./Stufe 4 verrühren und in eine Schüssel umfüllen.",
-        "Austernpilze vierteln und in Streifen schneiden. Mit den abgetropften Kichererbsen in die Marinade geben, vermischen, auf das Blech geben und etwa 15 Minuten bei 220 °C backen. In dieser Zeit den Mixtopf spülen.",
-        "Für die Sauce Knoblauch, Petersilie und Minze in den Mixtopf geben, 5 Sek./Stufe 8 zerkleinern und nach unten schieben.",
-        "Soja-Joghurt, Tahin, Öl, Zitronensaft und Salz zugeben, 5 Sek./Stufe 3 verrühren, umfüllen und den Mixtopf spülen.",
-        "Zwiebel, Gurke und Salat in den Mixtopf geben und 2 Sek./Stufe 4.5 zerkleinern.",
-        "Tortillas 2 bis 3 Minuten im Ofen bei 220 °C erwärmen. Mit Pilzen und Kichererbsen, Gemüse und Sauce füllen und aufrollen (Zusammenbau von mir ergänzt, im Original nicht zu sehen)."
+        {
+          "text": "Backofen auf 220 °C vorheizen, ein Backblech mit Backpapier belegen.",
+          "zutaten": []
+        },
+        {
+          "text": "Alle Gewürze der Marinade, Harissa, Öl, Zitronensaft und Zitronenschale in den Mixtopf geben, 6 Sek./Stufe 4 verrühren und in eine Schüssel umfüllen.",
+          "zutaten": [
+            "Paprika, geräuchert, gemahlen (Marinade)",
+            "Knoblauch, granuliert (Marinade)",
+            "Kreuzkümmel, gemahlen (Marinade)",
+            "Koriander, gemahlen (Marinade)",
+            "Zwiebelpulver (Marinade)",
+            "Zimt (Marinade)",
+            "Paprika, süß (Marinade)",
+            "Ingwer, gemahlen (Marinade)",
+            "Salz (Marinade)",
+            "Pfeffer (Marinade)",
+            "Harissa-Paste (Marinade)",
+            "pflanzliches Öl (Marinade)",
+            "Zitrone (10 g Saft, 5 g Schale dünn abgerieben)"
+          ]
+        },
+        {
+          "text": "Austernpilze vierteln und in Streifen schneiden. Mit den abgetropften Kichererbsen in die Marinade geben, vermischen, auf das Blech geben und etwa 15 Minuten bei 220 °C backen. In dieser Zeit den Mixtopf spülen.",
+          "zutaten": [
+            "Austernpilze, frisch",
+            "Kichererbsen, abgetropft (ergänzt)"
+          ]
+        },
+        {
+          "text": "Für die Sauce Knoblauch, Petersilie und Minze in den Mixtopf geben, 5 Sek./Stufe 8 zerkleinern und nach unten schieben.",
+          "zutaten": [
+            "Knoblauchzehe (Sauce)",
+            "Petersilie, frisch, abgezupft (Sauce)",
+            "Minze, frisch, abgezupft (Sauce)"
+          ]
+        },
+        {
+          "text": "Soja-Joghurt, Tahin, Öl, Zitronensaft und Salz zugeben, 5 Sek./Stufe 3 verrühren, umfüllen und den Mixtopf spülen.",
+          "zutaten": [
+            "Soja-Joghurtalternative, natur, ungesüßt (Sauce)",
+            "Tahin (Sauce)",
+            "pflanzliches Öl (Sauce)",
+            "Salz (Sauce)"
+          ]
+        },
+        {
+          "text": "Zwiebel, Gurke und Salat in den Mixtopf geben und 2 Sek./Stufe 4.5 zerkleinern.",
+          "zutaten": [
+            "rote Zwiebel, halbiert",
+            "Gurke, entkernt, in Stücken (2 bis 3 cm)",
+            "Eisbergsalat, in Stücken (8 bis 10 cm)"
+          ]
+        },
+        {
+          "text": "Tortillas 2 bis 3 Minuten im Ofen bei 220 °C erwärmen. Mit Pilzen und Kichererbsen, Gemüse und Sauce füllen und aufrollen (Zusammenbau von mir ergänzt, im Original nicht zu sehen).",
+          "zutaten": [
+            "Vollkorn-Tortillas, groß (Ø 30 cm)"
+          ]
+        }
       ],
       "notiz": "Vegan im Original, deshalb kein Fleisch-Ersatz nötig. Ahornsirup (40 g in der Marinade, 5 g in der Sauce) gestrichen: kein zugesetzter Zucker im Abendessen. Salz halbiert, Weizen- auf Vollkorn-Tortillas, rote Paprika (100 g) durch 50 g mehr Gurke ersetzt (Profil: Paprika selten). Die Marinade hat ohne Sirup weniger Karamell, nicht getestet. Eiweiß im Original niedrig (Pilze tragen kaum Protein), deshalb 240 g Kichererbsen auf dem Blech mitgebacken, das ist ungetestet. Der Soja-Joghurt bleibt, deshalb SOJA-CHECK. Nährwerte geschätzt, nicht exakt nachgerechnet.",
       "quelle": "Thermomix-Rezeptplattform (App), Veganes Austernpilz-Schawarma, Screenshots vom 20.09.2026, angepasst",
@@ -8400,13 +11216,68 @@
           }
         ],
         "schritte": [
-          "Backofen auf 220 °C vorheizen und ein Backblech mit Backpapier belegen.",
-          "Alle Gewürze der Marinade, Harissa-Paste, Öl, Zitronensaft, Zitronenschale und Ahornsirup in den Mixtopf geben, 6 Sek./Stufe 4 verrühren und in eine Schüssel umfüllen.",
-          "Die Pilze vierteln und in Streifen schneiden, in die Schüssel zur Marinade geben, vermischen, auf das Backblech geben und etwa 15 Minuten bei 220 °C backen. In dieser Zeit den Mixtopf spülen.",
-          "Für die Joghurt-Minz-Sauce Knoblauch, Petersilie und Minze in den Mixtopf geben, 5 Sek./Stufe 8 zerkleinern und nach unten schieben.",
-          "Joghurt, Tahin, Ahornsirup, Öl, Zitronensaft und Salz zugeben, 5 Sek./Stufe 3 verrühren, umfüllen und den Mixtopf spülen.",
-          "Zwiebel, Gurke, Paprika und Salat in den Mixtopf geben und 2 Sek./Stufe 4.5 zerkleinern.",
-          "Tortillas 2 bis 3 Minuten im Backofen bei 220 °C erwärmen, gleichmäßig ... (Satzende im Screenshot abgeschnitten, Schritt 7 ist laut Leonart der letzte)."
+          {
+            "text": "Backofen auf 220 °C vorheizen und ein Backblech mit Backpapier belegen.",
+            "zutaten": []
+          },
+          {
+            "text": "Alle Gewürze der Marinade, Harissa-Paste, Öl, Zitronensaft, Zitronenschale und Ahornsirup in den Mixtopf geben, 6 Sek./Stufe 4 verrühren und in eine Schüssel umfüllen.",
+            "zutaten": [
+              "Paprika, geräuchert, gemahlen (Marinade)",
+              "Knoblauch, granuliert (Marinade)",
+              "Kreuzkümmel, gemahlen (Marinade)",
+              "Koriander, gemahlen (Marinade)",
+              "Zwiebelpulver (Marinade)",
+              "Zimt (Marinade)",
+              "Paprika, süß (Marinade)",
+              "Ingwer, gemahlen (Marinade)",
+              "Salz (Marinade)",
+              "Pfeffer (Marinade)",
+              "Harissa-Paste (Marinade)",
+              "pflanzliches Öl (Marinade)",
+              "Zitrone (10 g Saft, 5 g Schale dünn abgerieben)",
+              "Ahornsirup (Marinade)"
+            ]
+          },
+          {
+            "text": "Die Pilze vierteln und in Streifen schneiden, in die Schüssel zur Marinade geben, vermischen, auf das Backblech geben und etwa 15 Minuten bei 220 °C backen. In dieser Zeit den Mixtopf spülen.",
+            "zutaten": [
+              "Austernpilze, frisch"
+            ]
+          },
+          {
+            "text": "Für die Joghurt-Minz-Sauce Knoblauch, Petersilie und Minze in den Mixtopf geben, 5 Sek./Stufe 8 zerkleinern und nach unten schieben.",
+            "zutaten": [
+              "Knoblauchzehe (Sauce)",
+              "Petersilie, frisch, abgezupft (Sauce)",
+              "Minze, frisch, abgezupft (Sauce)"
+            ]
+          },
+          {
+            "text": "Joghurt, Tahin, Ahornsirup, Öl, Zitronensaft und Salz zugeben, 5 Sek./Stufe 3 verrühren, umfüllen und den Mixtopf spülen.",
+            "zutaten": [
+              "Soja-Joghurtalternative, natur (Sauce)",
+              "Tahini (Sauce)",
+              "Ahornsirup (Sauce)",
+              "pflanzliches Öl (Sauce)",
+              "Salz (Sauce)"
+            ]
+          },
+          {
+            "text": "Zwiebel, Gurke, Paprika und Salat in den Mixtopf geben und 2 Sek./Stufe 4.5 zerkleinern.",
+            "zutaten": [
+              "rote Zwiebel, halbiert",
+              "Gurke, entkernt, in Stücken (2 bis 3 cm)",
+              "rote Paprika, in Stücken (2 bis 3 cm)",
+              "Eisbergsalat, in Stücken (8 bis 10 cm)"
+            ]
+          },
+          {
+            "text": "Tortillas 2 bis 3 Minuten im Backofen bei 220 °C erwärmen, gleichmäßig ... (Satzende im Screenshot abgeschnitten, Schritt 7 ist laut Leonart der letzte).",
+            "zutaten": [
+              "Weizentortillas, groß (Ø 30 cm)"
+            ]
+          }
         ],
         "tipp": null,
         "zeit": "35 Min. aktiv, 45 Min. gesamt",

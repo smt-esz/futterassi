@@ -1,6 +1,6 @@
 // Bei jedem Deploy mit neuem App-Code diese Versionsnummer erhöhen.
 // Sonst bleibt die alte, gecachte Version aktiv.
-const CACHE_NAME = "futterassi-v26";
+const CACHE_NAME = "futterassi-v27";
 
 // Muss zum gleichnamigen Wert in app.js passen. Zwei Stellen, mehr nicht.
 const DATA_FILE = "rezepte.json";
@@ -43,6 +43,14 @@ self.addEventListener("fetch", (e) => {
 
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // Schriften und Fremdes laufen ungefiltert durch
+
+  // Versionsangabe: nur Netz, nie Cache. Sonst sähe die App nie, dass es
+  // etwas Neues gibt.
+  if (url.pathname.endsWith("version.json")) {
+    e.respondWith(fetch(req, { cache: "no-store" }).catch(() =>
+      new Response(JSON.stringify({ fehler: "offline" }), { status: 503, headers: { "Content-Type": "application/json" } })));
+    return;
+  }
 
   // Rezeptdaten: erst Netz, damit eine neue rezepte.json sofort ankommt,
   // sonst Cache. Nur gültige Antworten wandern in den Cache, ein 404 nicht.
