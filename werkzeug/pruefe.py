@@ -17,6 +17,13 @@ STATUS = {"kandidat", "stamm", "raus"}
 EINORDNUNG = {"alltag", "abstriche", "genuss"}
 PFLICHT = ["id", "name", "basis", "typ", "tags", "zutaten", "schritte", "kcal", "protein", "fett", "status"]
 
+# rezepte.json ist öffentlich. Diese Felder und Formulierungen gehören ins Profil.
+PERSOENLICH = ["urteil", "gekocht_am", "favorit", "kind_isst", "notiz_eigen"]
+PERSOENLICH_TEXT = re.compile(r"\bPerson \d|\bArzt|\bGesundheits|\blaut (?:Profil|Vorgabe)|\bProfil:|\bbei euch\b|[Ff]ürs Kind\b")
+TAGS = {"vegetarisch", "vegan", "High Protein", "Low Carb", "SÄTTIGUNG", "SPORT", "schnell", "einfrierbar", "salzig",
+        "salzig-herzhaft", "verarbeitet", "breiig", "warm", "süß", "ballaststoffreich", "ohne Kochen", "Frühstück",
+        "Resteverwertung", "Ausnahme", "Ooni"}
+
 fehler, hinweise = [], []
 
 
@@ -109,6 +116,15 @@ def main():
         for f in PFLICHT:
             if f not in r:
                 fehler.append(f"{rid}: Pflichtfeld {f} fehlt")
+        for f in PERSOENLICH:
+            if f in r:
+                fehler.append(f"{rid}: {f} ist persönlich und gehört ins Profil, nicht in die öffentliche Datei")
+        fremd = [t for t in r.get("tags") or [] if t not in TAGS]
+        if fremd:
+            fehler.append(f"{rid}: Tag {', '.join(map(str, fremd))} ist nicht neutral oder unbekannt. Persönliche Tags gehören als tags_dazu ins Profil")
+        fund = PERSOENLICH_TEXT.search(json.dumps(r, ensure_ascii=False))
+        if fund:
+            fehler.append(f"{rid}: Text enthält {fund.group(0)!r}, bitte neutral formulieren")
         if not re.fullmatch(r"[a-z0-9_-]+", str(rid)):
             fehler.append(f"{rid}: id nur aus a-z, 0-9, - und _")
         if r.get("typ") not in TYPEN:

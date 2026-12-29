@@ -1,10 +1,27 @@
 # Futterassi: Anleitung für Claude
 
-Rezept- und Wochenplan-App (PWA) für die Familie Schmitt. GitHub Pages liefert `main` aus:
+Rezept- und Wochenplan-App (PWA). GitHub Pages liefert `main` aus:
 https://smt-esz.github.io/futterassi/. Kein Build, alle Dateien liegen flach im Root.
 
 `rezepte.json` im Repo ist die einzige Quelle der Rezepte. Sie wird hier gepflegt, nicht mehr in einem anderen Chat neu erzeugt.
 Nie die ganze Datei neu schreiben, sondern nur die betroffenen Einträge ändern.
+
+## Datenschutz: das Repo ist öffentlich
+
+Ins Repo kommt nur das neutrale Gerüst. Namen, Gesundheitliches, Vorlieben und Abneigungen, Bewertungen, Kochdaten und wer
+was gegessen hat gehören ins Profil. Das Profil liegt nur in der App auf dem Gerät und als Datei beim Nutzer. Das gilt auch
+für Notizen, Commit-Nachrichten, Tests und diese Anleitung. `pruefe.py` fängt einen Teil davon ab, ersetzt aber das Hinsehen nicht.
+
+- Braucht eine Aufgabe die persönlichen Vorgaben (Umbau eines Rezepts, Einordnung), den Nutzer um die Profildatei bitten.
+- Persönliches zu einem Rezept bekommt der Nutzer als kleine Profildatei zum Einlesen (App, Daten, Mein Profil). Die Datei
+  außerhalb des Repos ablegen und direkt schicken, nie committen. Einlesen ergänzt, es löscht nichts:
+
+      { "typ": "futterassi-profil", "version": 1,
+        "rezepte": { "<id>": { "tags_dazu": ["..."], "notiz": "...", "status": "stamm" } } }
+
+- Felder je Rezept im Profil: `urteil`, `gekocht_am`, `favorit`, `kind_isst`, `notiz_eigen`, `status`, `tags_dazu`, dazu
+  `notiz`, `notizen`, `varianten`, `leichter`, `quelle`. Diese fünf Texte ersetzen in der App den neutralen Text aus `rezepte.json`.
+- Auf oberster Ebene: `rahmen` (Vorgaben als Text), `filter` (persönliche Tags als Filter im Katalog), `personen`, `vorrat`.
 
 ## Ablauf bei jeder Änderung
 
@@ -21,7 +38,7 @@ Nie die ganze Datei neu schreiben, sondern nur die betroffenen Einträge ändern
 ## Neues Rezept anlegen
 
 Der Nutzer schickt einen Link, ein Foto oder nur eine Idee. Daraus wird ein Eintrag in `rezepte` mit diesen Feldern.
-Unklares (Portionen, Gerät, ob für das Kind) lieber nachfragen als raten.
+Unklares (Portionen, Gerät) lieber nachfragen als raten.
 
 | Feld | Inhalt |
 |---|---|
@@ -29,8 +46,8 @@ Unklares (Portionen, Gerät, ob für das Kind) lieber nachfragen als raten.
 | `name` | Anzeigename |
 | `basis` | Portionen, für die die Mengen gelten (meist 2) |
 | `typ` | `abendessen`, `mittag`, `fruehstueck`, `snack`, `beilage` oder `basis` |
-| `status` | neue Rezepte: `kandidat`. Später `stamm` oder `raus` |
-| `tags` | aus: vegetarisch, vegan, High Protein, Low Carb, LEBER, BLUTDRUCK, SÄTTIGUNG, SPORT, SOJA-CHECK, schnell, einfrierbar, salzig, verarbeitet, Kind, breiig (für Brei-Gerichte wie Porridge, Risotto, Stampf) |
+| `status` | im Repo immer `kandidat`. `stamm` oder `raus` steht im Profil |
+| `tags` | aus: vegetarisch, vegan, High Protein, Low Carb, SÄTTIGUNG, SPORT, schnell, einfrierbar, salzig, verarbeitet, breiig (für Brei-Gerichte wie Porridge, Risotto, Stampf) |
 | `zutaten` | Liste `{ "menge": Zahl oder null, "einheit": "g", "name": "..." }`, Einheiten: g, ml, Stück, EL, TL, Bund, Scheiben oder leer |
 | `schritte` | Liste aus `{ "text": "...", "zutaten": [...] }`. In `zutaten` stehen die Namen der Zutaten, die in genau diesem Schritt abgemessen oder zugegeben werden, so wie sie in `zutaten` des Rezepts heißen. Wird nur ein Teil gebraucht: `{ "name": "Zwiebel", "anteil": 0.5 }`. Leere Liste, wenn der Schritt keine Zutat braucht. Jede Zutat taucht beim ersten Gebrauch auf, nicht bei jedem Umrühren. Minutenangaben im Text ("10 Min.") werden im Kochmodus zum Timer |
 | `kcal`, `protein`, `fett` | pro Portion, Zahl, oder `null`, solange der Abgleich im Projekt aussteht. Dazu `kohlenhydrate`, `salz_g` wenn bekannt |
@@ -43,11 +60,9 @@ Unklares (Portionen, Gerät, ob für das Kind) lieber nachfragen als raten.
 | `original` | nur wenn das Rezept umgebaut wurde: Zutaten, Schritte und Nährwerte der Vorlage |
 | `beilagen` | nur bei Hauptgerichten, optional: `{ "standard": [ids], "alternativ": [ids] }`. Die ids zeigen auf Rezepte mit `typ` `beilage`. Standard kommt beim Einplanen automatisch mit, Alternativen stehen beim Tauschen oben. Fehlt eine passende Beilage, als eigenes Rezept mit `typ` `beilage` anlegen |
 | `saison` | Liste der Monate, in denen das Rezept passt, 1 = Januar, sonst `null`. Die App schlägt es dann vor |
-| `urteil` | aus der App: `Highlight`, `kommt wieder`, `war ok`, `fliegt raus` |
-| `favorit`, `rest`, `varianten`, `gekocht_am`, `portionen_real`, `kind_isst` | neu: `false` oder `null` |
+| `rest`, `varianten`, `portionen_real` | neu: `null` |
 
-Gesundheitsrahmen der Familie, Stand der bestehenden Rezepte: Leber (LEBER), Blutdruck und Salz (BLUTDRUCK), Sättigung,
-Sport, Soja im Blick (SOJA-CHECK). Nicht verbieten, sondern über `einordnung` sichtbar machen.
+Persönliche Vorgaben nicht hier festhalten, sie stehen im Profil. Nicht verbieten, sondern über `einordnung` sichtbar machen.
 
 ## Nährwerte
 
@@ -66,5 +81,5 @@ Wird er hier eingefügt:
 Das Skript übernimmt nur Felder, die die App ändern darf, setzt `stand` auf heute und prüft die Datei.
 Sobald die neue Datei auf `main` liegt und die App neu geöffnet wird, räumt die App die eingespielten Änderungen auf dem Gerät von selbst weg.
 
-Meldet das Skript "ACHTUNG", wird ein eigenes Urteil aus dem Chat (zum Beispiel "fantastisch") überschrieben: nachfragen.
-Steht im Block ein Urteil wie "fliegt raus", nachfragen, ob `status` auf `raus` soll. Das macht das Skript nicht allein.
+Der Block enthält nur Rezeptänderungen (Zutaten, Schritte, Basis, gemessene Portionen). Bewertungen und Notizen bleiben im
+Profil in der App. Kommen sie aus einer alten App-Version doch mit, überspringt das Skript sie.

@@ -7,6 +7,12 @@
    1. DESIGN TOKENS
    --------------------------------------------------------- */
 
+/* Schriften liegen im Repo (SIL Open Font License, siehe SCHRIFTEN.txt).
+   So geht beim Öffnen nichts an Google, und offline sind sie auch da. */
+@font-face { font-family: "Bricolage Grotesque"; src: url("schrift-bricolage.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("schrift-plexmono-500.woff2") format("woff2"); font-weight: 400 550; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("schrift-plexmono-700.woff2") format("woff2"); font-weight: 551 800; font-display: swap; }
+
 :root {
   /* Core palette */
   --bg: #F4F3EE;
@@ -25,8 +31,6 @@
   --cat-vegan: #187A68;
   --cat-protein: #7A4E00;
   --cat-lowcarb: #5B4AA8;
-  --cat-liver: #8C3045;
-  --cat-bloodpressure: #B42318;
   --cat-saturation: #C56A00;
   --cat-sport: #1769AA;
 
@@ -52,6 +56,7 @@
   --text-lg: 19px; --text-xl: 26px; --text-2xl: 34px; --text-3xl: 44px;
 
   --touch: 48px;
+  --fuss: calc(62px + env(safe-area-inset-bottom));
 }
 
 * { box-sizing: border-box; }
@@ -83,7 +88,7 @@ p { line-height: 1.55; }
 
 /* Oberes Safe-Area-Polster sitzt in der Topbar, hier nur normaler Abstand.
    Sonst entsteht auf dem iPhone unter der Topbar ein toter Streifen. */
-.app { width: min(100%, 760px); margin: 0 auto; padding: 16px 16px max(24px, env(safe-area-inset-bottom)); }
+.app { width: min(100%, 760px); margin: 0 auto; padding: 16px 16px calc(var(--fuss) + 24px); }
 .section { margin-bottom: var(--space-7); }
 
 .search { position: relative; margin-bottom: var(--space-4); }
@@ -292,7 +297,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
   z-index: 20;
   background: var(--text);
   color: #fff;
-  padding: max(12px, env(safe-area-inset-top)) 16px 0;
+  padding: max(12px, env(safe-area-inset-top)) 16px 2px;
 }
 
 .topbar .brand {
@@ -303,19 +308,26 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
   padding-bottom: 10px;
 }
 
-.topbar .tabs { display: flex; gap: 4px; }
-.topbar .tab {
-  flex: 1;
-  background: transparent;
-  border: none;
-  color: rgba(255,255,255,.6);
-  padding: 10px 4px 12px;
-  font-family: var(--font-body);
-  font-size: 14px;
-  font-weight: 700;
-  border-bottom: 3px solid transparent;
+/* Navigation unten, mit dem Daumen erreichbar. Overlays und Kochmodus liegen darüber. */
+.fussleiste {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+  display: flex; justify-content: center;
+  padding: 0 8px env(safe-area-inset-bottom);
+  background: var(--surface); border-top: 1px solid var(--line);
 }
-.topbar .tab.active { color: #fff; border-bottom-color: var(--accent); }
+.fussleiste .tab {
+  flex: 1; max-width: 180px; height: 61px; padding: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  border: 0; border-top: 3px solid transparent; background: none;
+  color: var(--muted); font-size: 12px; font-weight: 700;
+}
+.fussleiste .tab.active { color: var(--text); border-top-color: var(--accent); }
+.fussleiste svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.fussleiste .tab.active svg { stroke: var(--accent); }
+
+.profil-datei { position: relative; overflow: hidden; cursor: pointer; }
+.profil-datei input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.profil-datei:focus-within { outline: 3px solid rgba(15,118,110,.45); outline-offset: 2px; }
 
 /* ---------------------------------------------------------
    6. iPhone / iPad Feinschliff
@@ -590,7 +602,7 @@ input.day-label {
 
 .timer-bar {
   position: fixed; z-index: 900;
-  left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom));
+  left: 12px; right: 12px; bottom: calc(var(--fuss) + 10px);
   display: flex; align-items: center; justify-content: space-between; gap: 14px;
   padding: 12px 14px 12px 20px;
   border-radius: var(--radius-lg); background: var(--text); color: #F7F7F2;
@@ -697,7 +709,7 @@ body.timer-an .overlay { padding-bottom: 96px; }
 
 .toast {
   position: fixed; z-index: 1200;
-  left: 16px; right: 16px; bottom: max(80px, calc(env(safe-area-inset-bottom) + 72px));
+  left: 16px; right: 16px; bottom: calc(var(--fuss) + 18px);
   margin: 0 auto; width: fit-content; max-width: calc(100% - 32px);
   padding: 14px 20px; border-radius: 999px;
   background: var(--text); color: #F7F7F2;
@@ -835,10 +847,13 @@ body.text-riesig .small-note, body.text-riesig .day-info, body.text-riesig .wb-i
 
 /* v25: Einkaufsliste und Saison */
 .badge.saison { background: #FFF1D6; color: #8A5A00; }
-.ek-zeile { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid rgba(0,0,0,0.06); }
+.ek-zeile { min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid rgba(0,0,0,0.06); }
 .ek-haken { flex: 1; display: flex; align-items: flex-start; gap: 10px; background: none; border: 0; padding: 10px 0; text-align: left; font: inherit; color: inherit; cursor: pointer; min-width: 0; }
 .ek-box { flex: none; width: 22px; height: 22px; border: 2px solid currentColor; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; line-height: 1; opacity: 0.7; }
 .ek-text { overflow-wrap: anywhere; }
+.ek-text small { display: block; color: var(--muted); }
+.ek-titel { display: block; margin: 24px 0 6px; }
+.ek-senden { margin-top: 18px; }
 .ek-zeile.da .ek-text { text-decoration: line-through; opacity: 0.5; }
 .ek-zeile.da .ek-box { background: var(--status-stamm, #2E7D4F); border-color: var(--status-stamm, #2E7D4F); color: #fff; opacity: 1; }
 .ek-vorrat { flex: none; font-size: 12px; white-space: nowrap; }

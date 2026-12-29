@@ -1,4 +1,12 @@
-# Futterassi App, v27, flache Struktur
+# Futterassi App, v29, flache Struktur
+
+## Neu in v29
+
+**Profil.** Alles Persönliche ist aus `rezepte.json` raus: Bewertungen, Kochdaten, Vorlieben, Vorgaben, persönliche Tags und Notizen. Es liegt im Profil auf dem Gerät (`localStorage`, Schlüssel `futterassi_profil_v1`). Unter Daten, Mein Profil, lässt sich eine Profildatei einlesen, sichern und vom Gerät löschen. Einlesen ergänzt nur: Wurde ein Gericht auf dem Gerät später gekocht als in der Datei, bleibt die Bewertung vom Gerät stehen. Angaben aus v28 ziehen beim ersten Start von selbst ins Profil um. Gilt vor allem, was weiter unten zu älteren Versionen anders steht.
+
+**Einkauf** ist ein eigener Reiter. Antippen, was im Haus ist, dann schreibt "in Erinnerungen schreiben" den Rest über den Kurzbefehl `Futterassi Einkauf` in die Erinnerungen, eine Zeile je Posten. Was übergeben ist, geht nicht doppelt raus. Ob der Kurzbefehl geklappt hat, erfährt die App nicht, dafür gibt es den Link zum Zurückholen. Die Einrichtung steht im Reiter selbst.
+
+**Navigation unten** und Schriften aus dem Repo statt von Google.
 
 ## Neu in v28
 
@@ -208,12 +216,11 @@ Keine Unterordner. Alle Dateien liegen im selben Verzeichnis, App-Code und Manif
 
 ## Rezepte aktualisieren
 
-Seit v25 in einer Claude-Code-Sitzung, siehe `CLAUDE.md`. `CACHE_NAME` in `service-worker.js` nur bei Änderungen an HTML, CSS oder JS um eins erhöhen, aktuell `futterassi-v27`, dazu `APP_VERSION` in `app.js` und `version.json`.
+Seit v25 in einer Claude-Code-Sitzung, siehe `CLAUDE.md`. `CACHE_NAME` in `service-worker.js` nur bei Änderungen an HTML, CSS oder JS um eins erhöhen, dazu `APP_VERSION` in `app.js` und `version.json`.
 
 Der Service Worker holt die Rezeptdaten immer zuerst aus dem Netz, eine neue Datei kommt also ohne Versionssprung an, sobald die App online geöffnet wird. Der Versionssprung ist nur für Änderungen an HTML, CSS oder JS nötig.
 
 ## Offene Punkte
 
 - Die Einkaufsliste sortiert alphabetisch, nicht nach Abteilungen im Laden.
-- Die Google-Schriften werden nicht mit gecacht. Beim ersten Start ohne Netz greift die Rückfallschrift des Systems, das Layout bleibt gleich.
 - Zwischen den Geräten wird nichts synchronisiert, das ist Absicht. Die Wochenplanung liegt in `localStorage` und gilt nur für das Gerät, auf dem sie eingegeben wurde.

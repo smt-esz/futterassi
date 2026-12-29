@@ -1,7 +1,7 @@
 {
   "name": "Futterassi",
   "short_name": "Futterassi",
-  "description": "Rezeptkatalog, Kochmodus und Wochenplanung für die Familie Schmitt",
+  "description": "Rezeptkatalog, Kochmodus und Wochenplanung",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

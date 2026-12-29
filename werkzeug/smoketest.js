@@ -62,20 +62,52 @@ const pruefe = (ok, text) => { if (!ok) fehler.push(text); else console.log("ok:
   });
   await page.click('.tab[data-view="planung"]');
   await page.waitForTimeout(300);
-  const liste = page.locator("details.einkauf");
-  pruefe(await liste.count() === 1, "Einkaufsliste erscheint in der Planung");
-  if (await liste.count()) {
-    await liste.locator("summary").click();
-    const vorher = await page.evaluate(() => einkaufsText().split("\n").length);
-    await liste.locator(".ek-haken").first().click();
-    const nachher = await page.evaluate(() => einkaufsText().split("\n").length);
-    pruefe(nachher === vorher - 1, "Abhaken nimmt einen Posten aus dem Kopiertext");
-  }
+  await page.click('.tab[data-view="einkauf"]');
+  await page.waitForTimeout(300);
+  pruefe(await page.locator(".einkauf .ek-haken").count() > 3, "Reiter Einkauf zeigt die Zutaten der Woche");
+  const vorher = await page.evaluate(() => einkaufsText().split("\n").length);
+  await page.locator(".ek-haken").first().click();
+  const nachher = await page.evaluate(() => einkaufsText().split("\n").length);
+  pruefe(nachher === vorher - 1, "Abhaken nimmt einen Posten aus dem Kopiertext");
+  await page.click(".ek-senden");
+  await page.waitForTimeout(200);
+  const gesendet = await page.evaluate(() => Object.keys(einkauf.gesendet).length);
+  pruefe(gesendet === nachher - 1, `Übergeben werden nur fehlende Posten (${gesendet})`);
+  pruefe(await page.locator(".ek-senden").isDisabled(), "Nichts geht doppelt in die Erinnerungen");
+  await page.click(".ek-zurueck");
+  pruefe(!(await page.locator(".ek-senden").isDisabled()), "Zurückholen macht die Posten wieder offen");
 
   await page.click('.tab[data-view="daten"]');
   await page.waitForTimeout(300);
   pruefe(await page.locator("text=Datenstand").count() > 0, "Reiter Daten lädt");
   pruefe(await page.locator(".haushalt").count() === 1, "Karte Haushalt ist da");
+
+  // Profil: Datei über den Dateiwähler einlesen, Persönliches kommt nur von dort.
+  const profilTest = { typ: "futterassi-profil", version: 1, rahmen: "Testvorgabe", filter: ["TESTTAG"], personen: [],
+    rezepte: { sandwich: { urteil: "kommt wieder", gekocht_am: "2026-01-02", tags_dazu: ["TESTTAG"], notiz: "Nur im Profil", unbekannt: 1 },
+      kritharaki: { urteil: "war ok", gekocht_am: "2026-01-02" } } };
+  await page.evaluate(() => patchSetzen("kritharaki", { gekocht_am: "2026-05-05", urteil: "Highlight" }));
+  await page.setInputFiles(".profil-datei input", { name: "p.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(profilTest)) });
+  await page.waitForTimeout(300);
+  const pr = await page.evaluate(() => {
+    const r = rezeptMitId("sandwich");
+    const roh = ROH_RECIPES.find(x => x.id === "sandwich");
+    return { urteil: r.urteil, tag: r.tags.includes("TESTTAG"), notiz: r.notiz, geaendert: !!r._geaendert,
+      rohSauber: roh.urteil === undefined && !roh.tags.includes("TESTTAG"), filter: filterTags().includes("TESTTAG"),
+      neuer: rezeptMitId("kritharaki").urteil, unbekannt: "unbekannt" in profil.rezepte.sandwich,
+      export: exportJson().includes("Nur im Profil") || repoBlock().includes("Highlight"), datei: JSON.parse(profilDatei()).rezepte.sandwich.urteil };
+  });
+  pruefe(pr.urteil === "kommt wieder" && pr.tag && pr.notiz === "Nur im Profil" && pr.filter && pr.datei === "kommt wieder", "Profildatei wird eingelesen und wieder ausgegeben");
+  pruefe(pr.rohSauber && !pr.geaendert && !pr.export && !pr.unbekannt, "Persönliches landet nicht in Rezeptdaten oder Export");
+  pruefe(pr.neuer === "Highlight", "Neuere Bewertung auf dem Gerät bleibt beim Einlesen stehen");
+  await page.evaluate(() => {
+    localStorage.setItem("futterassi_patch_v1", JSON.stringify({ falafelwrap: { urteil: "war ok", basis: 4, _stempel: "1" } }));
+  });
+  await page.reload();
+  await page.waitForSelector(".tab");
+  await page.waitForTimeout(300);
+  const um = await page.evaluate(() => ({ p: profil.rezepte.falafelwrap, a: patches.falafelwrap, s: profil.rezepte.sandwich, r: rezeptMitId("falafelwrap") }));
+  pruefe(um.p.urteil === "war ok" && um.a.basis === 4 && um.a.urteil === undefined && um.s && um.r.urteil === "war ok", "Angaben aus Version 28 ziehen ins Profil um");
 
   // Beilagen: Steak Pie mit Stampf und Erbsen, eine Person mag nichts Breiiges.
   const ab = await page.evaluate(() => {

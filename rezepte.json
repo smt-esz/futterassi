@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-22",
+  "stand": "2026-12-30",
   "rezepte": [
     {
       "id": "sandwich",
@@ -7,14 +7,11 @@
       "basis": 2,
       "portionen_real": 2,
       "typ": "abendessen",
-      "favorit": true,
       "rest": null,
       "tags": [
         "vegetarisch",
         "High Protein",
         "schnell",
-        "Favorit",
-        "SOJA-CHECK",
         "Ausnahme"
       ],
       "geraete": "Pfanne oder OptiGrill",
@@ -93,7 +90,7 @@
           ]
         }
       ],
-      "notiz": "Stark verarbeitet (veganer Bacon, Chicken-Ersatz), Weißmehl-Toast. Kein LEBER.",
+      "notiz": "Stark verarbeitet (veganer Bacon, Chicken-Ersatz), Weißmehl-Toast.",
       "ausnahme": true,
       "leichter": "Vollkorntoast statt Weißbrot. Veganen Bacon weglassen, Chicken-Ersatz auf 200 g runter, dafür mehr Avocado und Salat. Käse auf 80 g.",
       "varianten": null,
@@ -104,11 +101,8 @@
         "einfrierbar": false
       },
       "fett": 45,
-      "status": "stamm",
-      "gekocht_am": "2026-08-22",
-      "urteil": "kommt wieder",
+      "status": "kandidat",
       "saison": null,
-      "kind_isst": false,
       "einordnung": "genuss",
       "abweichungen": [
         "verarbeitet (Ersatzprodukte)",
@@ -121,13 +115,10 @@
       "basis": 2,
       "portionen_real": 4,
       "typ": "abendessen",
-      "favorit": true,
       "rest": "½ Salatgurke",
       "tags": [
         "vegetarisch",
         "High Protein",
-        "Favorit",
-        "BLUTDRUCK",
         "SPORT"
       ],
       "geraete": "Topf für die Nudeln",
@@ -253,7 +244,7 @@
           "zutaten": []
         }
       ],
-      "notiz": "Feta auf 100 g, Oliven auf 50 g, Joghurt auf 2 Prozent. Orzo bleibt Weißmehl, deshalb kein LEBER.",
+      "notiz": "Feta auf 100 g, Oliven auf 50 g, Joghurt auf 2 Prozent. Orzo bleibt Weißmehl.",
       "ausnahme": false,
       "leichter": null,
       "varianten": null,
@@ -264,11 +255,8 @@
         "einfrierbar": false
       },
       "fett": 30,
-      "status": "stamm",
-      "gekocht_am": "2026-11-10",
-      "urteil": "kommt wieder",
-      "saison": null,
-      "kind_isst": false
+      "status": "kandidat",
+      "saison": null
     },
     {
       "id": "falafelwrap",
@@ -276,7 +264,6 @@
       "basis": 2,
       "portionen_real": null,
       "typ": "abendessen",
-      "favorit": false,
       "rest": "½ Salatgurke",
       "tags": [
         "vegetarisch",
@@ -353,7 +340,7 @@
           ]
         }
       ],
-      "notiz": "Fertig-Falafel und Weißmehl-Wrap. Mit selbstgemachten Falafel und Vollkorn-Wrap wäre LEBER drin.",
+      "notiz": "Fertig-Falafel und Weißmehl-Wrap. Mit selbstgemachten Falafel und Vollkorn-Wrap wird es leichter.",
       "ausnahme": false,
       "leichter": null,
       "varianten": null,
@@ -365,8 +352,6 @@
       },
       "fett": 24,
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
       "saison": null
     },
     {
@@ -375,13 +360,11 @@
       "basis": 2,
       "portionen_real": null,
       "typ": "abendessen",
-      "favorit": true,
       "rest": null,
       "tags": [
         "vegetarisch",
         "Low Carb",
-        "ohne Kochen",
-        "Favorit"
+        "ohne Kochen"
       ],
       "geraete": "keine besonderen",
       "zeit": "10 Min. aktiv",
@@ -447,7 +430,7 @@
           ]
         }
       ],
-      "notiz": "Viel Fruchtzucker, dazu Feta. Als Beilage okay, nicht als Leber-Gericht.",
+      "notiz": "Viel Fruchtzucker, dazu Feta. Gut als Beilage.",
       "ausnahme": false,
       "leichter": null,
       "varianten": null,
@@ -458,9 +441,7 @@
         "einfrierbar": false
       },
       "fett": 22,
-      "status": "stamm",
-      "gekocht_am": "2026-07",
-      "urteil": "kommt wieder",
+      "status": "kandidat",
       "saison": [
         6,
         7,
@@ -474,15 +455,12 @@
       "basis": 2,
       "portionen_real": null,
       "typ": "abendessen",
-      "favorit": false,
       "rest": null,
       "tags": [
         "vegetarisch",
         "High Protein",
         "ohne Kochen",
         "schnell",
-        "LEBER",
-        "BLUTDRUCK",
         "SÄTTIGUNG"
       ],
       "geraete": "keine besonderen",
@@ -577,8 +555,6 @@
       },
       "fett": 14,
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
       "saison": null
     },
     {
@@ -587,17 +563,13 @@
       "basis": 2,
       "portionen_real": null,
       "typ": "abendessen",
-      "favorit": false,
       "rest": null,
       "tags": [
         "vegan",
         "vegetarisch",
         "High Protein",
         "schnell",
-        "LEBER",
-        "SÄTTIGUNG",
-        "SOJA-CHECK",
-        "BLUTDRUCK"
+        "SÄTTIGUNG"
       ],
       "geraete": "OptiGrill, Holzspieße",
       "zeit": "15 Min. aktiv, 8 Min. Grillzeit",
@@ -706,7 +678,7 @@
           "zutaten": []
         }
       ],
-      "notiz": "Erdnussmus durch Tahin ersetzt, salzreduzierte Sojasauce. Damit auch blutdruckfreundlich.",
+      "notiz": "Erdnussmus durch Tahin ersetzt, salzreduzierte Sojasauce.",
       "ausnahme": false,
       "leichter": null,
       "varianten": null,
@@ -718,8 +690,6 @@
       },
       "fett": 33,
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
       "saison": null
     },
     {
@@ -728,7 +698,6 @@
       "basis": 2,
       "portionen_real": null,
       "typ": "abendessen",
-      "favorit": false,
       "rest": null,
       "tags": [
         "vegan",
@@ -736,7 +705,6 @@
         "High Protein",
         "schnell",
         "SÄTTIGUNG",
-        "SOJA-CHECK",
         "SPORT"
       ],
       "geraete": "keine besonderen",
@@ -832,7 +800,7 @@
           ]
         }
       ],
-      "notiz": "Erdnussmus durch Tahin ersetzt. Glasnudeln bleiben raffiniert, deshalb kein LEBER.",
+      "notiz": "Erdnussmus durch Tahin ersetzt. Glasnudeln bleiben raffiniert.",
       "ausnahme": false,
       "leichter": null,
       "varianten": null,
@@ -844,8 +812,6 @@
       },
       "fett": 27,
       "status": "kandidat",
-      "gekocht_am": "2026-09-11",
-      "urteil": null,
       "saison": null
     },
     {
@@ -854,15 +820,12 @@
       "basis": 2,
       "portionen_real": null,
       "typ": "abendessen",
-      "favorit": false,
       "rest": null,
       "tags": [
         "vegetarisch",
         "High Protein",
         "schnell",
-        "LEBER",
-        "SÄTTIGUNG",
-        "BLUTDRUCK"
+        "SÄTTIGUNG"
       ],
       "geraete": "Topf für die Linsen",
       "zeit": "10 Min. aktiv, 20 Min. Kochzeit",
@@ -957,8 +920,6 @@
       },
       "fett": 24,
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
       "saison": null
     },
     {
@@ -967,13 +928,11 @@
       "basis": 2,
       "portionen_real": null,
       "typ": "abendessen",
-      "favorit": false,
       "rest": null,
       "tags": [
         "vegetarisch",
         "High Protein",
         "schnell",
-        "SOJA-CHECK",
         "SPORT"
       ],
       "geraete": "Backofen",
@@ -1092,8 +1051,6 @@
       },
       "fett": 18,
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
       "saison": null
     },
     {
@@ -1102,17 +1059,13 @@
       "basis": 2,
       "portionen_real": null,
       "typ": "abendessen",
-      "favorit": false,
       "rest": null,
       "tags": [
         "vegetarisch",
         "High Protein",
         "warm",
         "schnell",
-        "LEBER",
-        "BLUTDRUCK",
-        "SÄTTIGUNG",
-        "SCHILDDRÜSE"
+        "SÄTTIGUNG"
       ],
       "geraete": "Pfanne mit Deckel",
       "zeit": "10 Min. aktiv, 15 Min. Kochzeit",
@@ -1211,7 +1164,7 @@
           ]
         }
       ],
-      "notiz": "Eier bringen etwas Jod und Selen, deshalb SCHILDDRÜSE, aber schwach.",
+      "notiz": "Eier bringen etwas Jod und Selen.",
       "ausnahme": false,
       "leichter": null,
       "varianten": null,
@@ -1223,8 +1176,6 @@
       },
       "fett": 33,
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
       "saison": null
     },
     {
@@ -1233,13 +1184,11 @@
       "basis": 2,
       "portionen_real": null,
       "typ": "abendessen",
-      "favorit": false,
       "rest": null,
       "tags": [
         "vegan",
         "vegetarisch",
         "warm",
-        "LEBER",
         "SÄTTIGUNG",
         "High Protein"
       ],
@@ -1359,8 +1308,6 @@
       },
       "fett": 24,
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
       "saison": null
     },
     {
@@ -1369,7 +1316,6 @@
       "basis": 2,
       "portionen_real": null,
       "typ": "abendessen",
-      "favorit": false,
       "rest": null,
       "tags": [
         "vegan",
@@ -1377,8 +1323,6 @@
         "High Protein",
         "einfrierbar",
         "Resteverwertung",
-        "LEBER",
-        "BLUTDRUCK",
         "SÄTTIGUNG",
         "SPORT"
       ],
@@ -1458,8 +1402,8 @@
           ]
         }
       ],
-      "notiz": "Kokosmilch ist der Schwachpunkt. Mit 100 ml statt 200 ml oder light sauber leberfreundlich.",
-      "varianten": "Person 2 kann Brokkoli oder Blumenkohl mitkochen, dafür eine kleine Portion abteilen. Grundgericht bleibt ohne.",
+      "notiz": "Kokosmilch ist der Schwachpunkt. Mit 100 ml statt 200 ml oder light deutlich leichter.",
+      "varianten": "Brokkoli oder Blumenkohl lassen sich in einer abgeteilten Portion mitkochen.",
       "ausnahme": false,
       "leichter": null,
       "prep": {
@@ -1470,8 +1414,6 @@
       },
       "fett": 24,
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
       "saison": null
     },
     {
@@ -1480,7 +1422,6 @@
       "basis": 2,
       "portionen_real": null,
       "typ": "abendessen",
-      "favorit": false,
       "rest": null,
       "tags": [
         "vegetarisch",
@@ -1585,8 +1526,6 @@
       },
       "fett": 15,
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
       "saison": null
     },
     {
@@ -1595,14 +1534,12 @@
       "basis": 2,
       "portionen_real": 4,
       "typ": "fruehstueck",
-      "favorit": true,
       "rest": null,
       "tags": [
         "vegetarisch",
         "High Protein",
         "Frühstück",
         "schnell",
-        "Favorit",
         "Ausnahme"
       ],
       "geraete": "keine besonderen",
@@ -1662,16 +1599,13 @@
         "einfrierbar": false
       },
       "fett": 10,
-      "status": "stamm",
-      "gekocht_am": "2026-09-10",
-      "urteil": "kommt wieder",
+      "status": "kandidat",
       "saison": null,
       "einordnung": "genuss",
       "abweichungen": [
         "Zucker",
         "Schokolade"
-      ],
-      "kind_isst": true
+      ]
     },
     {
       "id": "flammkuchen",
@@ -1679,7 +1613,6 @@
       "basis": 3,
       "portionen_real": null,
       "typ": "abendessen",
-      "favorit": false,
       "rest": null,
       "tags": [
         "vegetarisch",
@@ -1760,7 +1693,7 @@
           "zutaten": []
         }
       ],
-      "notiz": "Weißmehl, Schmand, saure Sahne. Bleibt als Familiengericht, nicht als Leber-Gericht.",
+      "notiz": "Weißmehl, Schmand, saure Sahne.",
       "ausnahme": true,
       "leichter": "Teig zur Hälfte aus Vollkornmehl. Statt 200 g Schmand plus 200 g saure Sahne: 150 g Skyr mit 100 g Schmand verrühren. Belag mit Champignons, Zwiebeln, Zucchini, Käse sparsam.",
       "varianten": null,
@@ -1772,15 +1705,12 @@
       },
       "fett": 35,
       "status": "kandidat",
-      "gekocht_am": "2026-11-14",
-      "urteil": "kommt wieder",
       "saison": null,
       "einordnung": "genuss",
       "abweichungen": [
         "Schmand und saure Sahne (Fett)",
         "Weißmehl"
-      ],
-      "kind_isst": false
+      ]
     },
     {
       "id": "halloumi",
@@ -1788,15 +1718,13 @@
       "basis": 2,
       "portionen_real": null,
       "typ": "abendessen",
-      "favorit": false,
       "rest": "½ Salatgurke",
       "tags": [
         "vegetarisch",
         "High Protein",
         "Low Carb",
         "schnell",
-        "SÄTTIGUNG",
-        "BLUTDRUCK"
+        "SÄTTIGUNG"
       ],
       "geraete": "OptiGrill oder Grillpfanne",
       "zeit": "15 Min. aktiv",
@@ -1899,9 +1827,7 @@
         "einfrierbar": false
       },
       "fett": 36,
-      "status": "stamm",
-      "gekocht_am": "2026-08-05",
-      "urteil": "sehr gut",
+      "status": "kandidat",
       "saison": null
     },
     {
@@ -1910,15 +1836,12 @@
       "basis": 2,
       "portionen_real": null,
       "typ": "abendessen",
-      "favorit": false,
       "rest": null,
       "tags": [
         "vegetarisch",
         "High Protein",
         "warm",
-        "LEBER",
-        "SÄTTIGUNG",
-        "BLUTDRUCK"
+        "SÄTTIGUNG"
       ],
       "geraete": "Topf, optional Backofen",
       "zeit": "15 Min. aktiv, 25 Min. Schmoren",
@@ -2037,8 +1960,6 @@
       },
       "fett": 24,
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
       "saison": null
     },
     {
@@ -2047,15 +1968,12 @@
       "basis": 2,
       "portionen_real": 4,
       "typ": "abendessen",
-      "favorit": false,
       "rest": "½ Salatgurke",
       "tags": [
         "vegetarisch",
         "High Protein",
         "schnell",
         "SÄTTIGUNG",
-        "LEBER",
-        "BLUTDRUCK",
         "SPORT"
       ],
       "geraete": "Wasserkocher oder Topf",
@@ -2157,7 +2075,7 @@
           ]
         }
       ],
-      "notiz": "Vollkorn-Couscous, Feta auf 100 g. Damit leber- und blutdruckfreundlich.",
+      "notiz": "Vollkorn-Couscous, Feta auf 100 g.",
       "ausnahme": false,
       "leichter": null,
       "varianten": null,
@@ -2169,10 +2087,7 @@
       },
       "fett": 27,
       "status": "kandidat",
-      "gekocht_am": "2026-08-26",
-      "urteil": "kommt wieder",
-      "saison": null,
-      "kind_isst": false
+      "saison": null
     },
     {
       "id": "ofengnocchi",
@@ -2180,12 +2095,10 @@
       "basis": 2,
       "portionen_real": null,
       "typ": "abendessen",
-      "favorit": false,
       "rest": null,
       "tags": [
         "vegetarisch",
         "warm",
-        "Kind",
         "Ausnahme",
         "SPORT"
       ],
@@ -2291,10 +2204,10 @@
           ]
         }
       ],
-      "notiz": "Gnocchi, Mozzarella, Gouda. Kindgericht, nicht leberfreundlich.",
+      "notiz": "Gnocchi, Mozzarella, Gouda.",
       "ausnahme": true,
       "leichter": "Gnocchi zur Hälfte durch Kichererbsen aus der Dose ersetzen. Geriebenen Käse weglassen, nur Mozzarella.",
-      "varianten": "Person 2 mag Brokkoli: eine Handvoll Röschen in eine Ecke des Blechs, separat servieren. Person 1 bekommt die Ecke ohne.",
+      "varianten": "Mit Brokkoli: eine Handvoll Röschen in eine Ecke des Blechs, separat servieren.",
       "prep": {
         "geeignet": false,
         "haltbar_tage": null,
@@ -2303,8 +2216,6 @@
       },
       "fett": 33,
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
       "saison": null,
       "einordnung": "genuss",
       "abweichungen": [
@@ -2318,13 +2229,11 @@
       "basis": 2,
       "portionen_real": null,
       "typ": "abendessen",
-      "favorit": false,
       "rest": null,
       "tags": [
         "vegetarisch",
         "High Protein",
         "schnell",
-        "Kind",
         "SÄTTIGUNG"
       ],
       "geraete": "Pfanne, Reibe",
@@ -2415,7 +2324,7 @@
           ]
         },
         {
-          "text": "Puffer mit dem Dip servieren. Zum Dippen mag das auch der Kleine.",
+          "text": "Puffer mit dem Dip servieren.",
           "zutaten": []
         }
       ],
@@ -2431,8 +2340,6 @@
       },
       "fett": 30,
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
       "saison": null
     },
     {
@@ -2441,11 +2348,9 @@
       "basis": 2,
       "portionen_real": null,
       "typ": "abendessen",
-      "favorit": false,
       "rest": null,
       "tags": [
         "vegetarisch",
-        "Kind",
         "schnell",
         "Ausnahme"
       ],
@@ -2531,7 +2436,7 @@
           ]
         },
         {
-          "text": "Jeder belegt sein Brötchen selbst. Für den Kleinen mild halten, Senf und Schärfe erst auf die Erwachsenenportion.",
+          "text": "Jeder belegt sein Brötchen selbst. Für Kinder mild halten, Senf und Schärfe erst auf die Erwachsenenportion.",
           "zutaten": []
         }
       ],
@@ -2547,8 +2452,6 @@
       },
       "fett": 27,
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
       "saison": null,
       "einordnung": "genuss",
       "abweichungen": [
@@ -2563,14 +2466,12 @@
       "basis": 2,
       "portionen_real": 2,
       "typ": "fruehstueck",
-      "favorit": false,
       "rest": null,
       "tags": [
         "vegetarisch",
         "High Protein",
         "Frühstück",
-        "schnell",
-        "LEBER"
+        "schnell"
       ],
       "geraete": "keine besonderen",
       "zeit": "10 Min. aktiv",
@@ -2635,10 +2536,7 @@
       },
       "fett": 6,
       "status": "kandidat",
-      "gekocht_am": "2026-11-11",
-      "urteil": "kommt wieder",
-      "saison": null,
-      "kind_isst": false
+      "saison": null
     },
     {
       "id": "linsenbolo",
@@ -2646,7 +2544,6 @@
       "basis": 6,
       "portionen_real": null,
       "typ": "mittag",
-      "favorit": false,
       "rest": null,
       "ausnahme": false,
       "tags": [
@@ -2655,8 +2552,6 @@
         "High Protein",
         "warm",
         "einfrierbar",
-        "LEBER",
-        "BLUTDRUCK",
         "SÄTTIGUNG",
         "SPORT"
       ],
@@ -2791,8 +2686,6 @@
       ],
       "fett": 12,
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
       "saison": null
     },
     {
@@ -2801,7 +2694,6 @@
       "basis": 6,
       "portionen_real": 4,
       "typ": "mittag",
-      "favorit": false,
       "rest": null,
       "ausnahme": false,
       "tags": [
@@ -2810,8 +2702,6 @@
         "High Protein",
         "warm",
         "einfrierbar",
-        "LEBER",
-        "BLUTDRUCK",
         "SÄTTIGUNG",
         "SPORT"
       ],
@@ -2826,7 +2716,7 @@
         "einfrierbar": true
       },
       "notiz": "Wird beim Stehen besser. Kokosmilch bewusst nur 200 ml auf sechs Portionen, das hält die gesättigten Fette unten.",
-      "varianten": "Person 2 kann sich Blumenkohl mitkochen, eine kleine Portion abteilen.",
+      "varianten": "Blumenkohl lässt sich in einer abgeteilten Portion mitkochen.",
       "leichter": null,
       "zutaten": [
         {
@@ -2957,10 +2847,7 @@
       ],
       "fett": 14,
       "status": "kandidat",
-      "gekocht_am": "2026-08-27",
-      "urteil": "kommt wieder",
-      "saison": null,
-      "kind_isst": false
+      "saison": null
     },
     {
       "id": "bulgurbowl",
@@ -2968,15 +2855,12 @@
       "basis": 6,
       "portionen_real": null,
       "typ": "mittag",
-      "favorit": false,
       "rest": null,
       "ausnahme": false,
       "tags": [
         "vegan",
         "vegetarisch",
         "High Protein",
-        "LEBER",
-        "BLUTDRUCK",
         "SÄTTIGUNG",
         "SPORT"
       ],
@@ -3126,8 +3010,6 @@
       ],
       "fett": 16,
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
       "saison": null
     },
     {
@@ -3136,7 +3018,6 @@
       "basis": 6,
       "portionen_real": null,
       "typ": "mittag",
-      "favorit": false,
       "rest": null,
       "ausnahme": false,
       "tags": [
@@ -3145,7 +3026,6 @@
         "High Protein",
         "warm",
         "SÄTTIGUNG",
-        "SOJA-CHECK",
         "SPORT"
       ],
       "geraete": "Wok, Reiskocher",
@@ -3289,8 +3169,6 @@
       ],
       "fett": 18,
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
       "saison": null
     },
     {
@@ -3299,14 +3177,11 @@
       "basis": 1,
       "portionen_real": null,
       "typ": "snack",
-      "favorit": true,
       "rest": null,
       "tags": [
         "vegan",
         "vegetarisch",
         "High Protein",
-        "LEBER",
-        "BLUTDRUCK",
         "SÄTTIGUNG",
         "salzig-herzhaft"
       ],
@@ -3371,7 +3246,7 @@
           "zutaten": []
         }
       ],
-      "notiz": "Nährwerte geschätzt. Leonart kennt und mag das Rezept.",
+      "notiz": "Nährwerte geschätzt.",
       "ausnahme": false,
       "leichter": null,
       "varianten": null,
@@ -3381,9 +3256,7 @@
         "aufwaermen": null,
         "einfrierbar": false
       },
-      "status": "stamm",
-      "gekocht_am": "2026-07",
-      "urteil": "kommt wieder",
+      "status": "kandidat",
       "saison": null
     },
     {
@@ -3392,7 +3265,6 @@
       "basis": 1,
       "portionen_real": null,
       "typ": "snack",
-      "favorit": false,
       "rest": null,
       "tags": [
         "vegan",
@@ -3454,9 +3326,7 @@
         "aufwaermen": null,
         "einfrierbar": false
       },
-      "status": "stamm",
-      "gekocht_am": "2026-08",
-      "urteil": "kommt wieder, fester Abendsnack",
+      "status": "kandidat",
       "saison": null
     },
     {
@@ -3465,14 +3335,12 @@
       "basis": 1,
       "portionen_real": null,
       "typ": "snack",
-      "favorit": false,
       "rest": null,
       "tags": [
         "vegan",
         "vegetarisch",
         "High Protein",
         "SÄTTIGUNG",
-        "SOJA-CHECK",
         "salzig-herzhaft"
       ],
       "geraete": "Topf",
@@ -3517,8 +3385,6 @@
         "einfrierbar": false
       },
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
       "saison": null
     },
     {
@@ -3527,7 +3393,6 @@
       "basis": 1,
       "portionen_real": null,
       "typ": "snack",
-      "favorit": false,
       "rest": null,
       "tags": [
         "vegetarisch",
@@ -3594,8 +3459,6 @@
         "einfrierbar": false
       },
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
       "saison": null
     },
     {
@@ -3604,7 +3467,6 @@
       "basis": 1,
       "portionen_real": null,
       "typ": "snack",
-      "favorit": false,
       "rest": null,
       "tags": [
         "vegetarisch",
@@ -3671,8 +3533,6 @@
         "einfrierbar": false
       },
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
       "saison": null
     },
     {
@@ -3681,12 +3541,10 @@
       "basis": 1,
       "portionen_real": null,
       "typ": "snack",
-      "favorit": false,
       "rest": null,
       "tags": [
         "vegetarisch",
         "High Protein",
-        "LEBER",
         "süß"
       ],
       "geraete": "keine besonderen",
@@ -3737,8 +3595,6 @@
         "einfrierbar": false
       },
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
       "saison": null
     },
     {
@@ -3747,7 +3603,6 @@
       "basis": 1,
       "portionen_real": null,
       "typ": "snack",
-      "favorit": false,
       "rest": null,
       "tags": [
         "vegan",
@@ -3787,8 +3642,6 @@
         "einfrierbar": false
       },
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
       "saison": null
     },
     {
@@ -3797,7 +3650,6 @@
       "basis": 1,
       "portionen_real": null,
       "typ": "snack",
-      "favorit": false,
       "rest": null,
       "tags": [
         "vegan",
@@ -3824,7 +3676,7 @@
           ]
         }
       ],
-      "notiz": "Nährwerte geschätzt. Fruchtzucker, aber ganzes Obst ist laut Vorgaben erlaubt.",
+      "notiz": "Nährwerte geschätzt. Enthält Fruchtzucker.",
       "ausnahme": false,
       "leichter": null,
       "varianten": null,
@@ -3835,8 +3687,6 @@
         "einfrierbar": false
       },
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
       "saison": [
         6,
         7,
@@ -3850,7 +3700,6 @@
       "basis": 1,
       "portionen_real": null,
       "typ": "snack",
-      "favorit": false,
       "rest": null,
       "tags": [
         "vegetarisch",
@@ -3884,7 +3733,7 @@
           ]
         }
       ],
-      "notiz": "Von Leonart abgelehnt, bleibt in der Datei, damit es nicht erneut vorgeschlagen wird.",
+      "notiz": null,
       "ausnahme": false,
       "leichter": null,
       "varianten": null,
@@ -3894,9 +3743,7 @@
         "aufwaermen": null,
         "einfrierbar": false
       },
-      "status": "raus",
-      "gekocht_am": null,
-      "urteil": "mag Leonart nicht",
+      "status": "kandidat",
       "saison": null
     },
     {
@@ -3905,14 +3752,12 @@
       "basis": 2,
       "portionen_real": 2,
       "typ": "fruehstueck",
-      "favorit": false,
       "rest": null,
       "tags": [
         "vegetarisch",
         "High Protein",
         "Frühstück",
         "schnell",
-        "LEBER",
         "SÄTTIGUNG",
         "SPORT",
         "breiig"
@@ -3999,10 +3844,7 @@
       },
       "fett": 11,
       "status": "kandidat",
-      "gekocht_am": "2026-08-27",
-      "urteil": "kommt wieder",
-      "saison": null,
-      "kind_isst": false
+      "saison": null
     },
     {
       "id": "huettenkaesebowl",
@@ -4010,15 +3852,12 @@
       "basis": 2,
       "portionen_real": 2,
       "typ": "fruehstueck",
-      "favorit": false,
       "rest": "1/2 Salatgurke",
       "tags": [
         "vegetarisch",
         "High Protein",
         "Frühstück",
         "schnell",
-        "LEBER",
-        "BLUTDRUCK",
         "SÄTTIGUNG"
       ],
       "geraete": "keine besonderen",
@@ -4115,10 +3954,7 @@
       },
       "fett": 17,
       "status": "kandidat",
-      "gekocht_am": "2026-11-10",
-      "urteil": "kommt wieder",
-      "saison": null,
-      "kind_isst": false
+      "saison": null
     },
     {
       "id": "fava",
@@ -4126,7 +3962,6 @@
       "basis": 2,
       "portionen_real": null,
       "typ": "mittag",
-      "favorit": false,
       "rest": null,
       "tags": [
         "vegan",
@@ -4134,8 +3969,6 @@
         "High Protein",
         "warm",
         "einfrierbar",
-        "LEBER",
-        "BLUTDRUCK",
         "SÄTTIGUNG",
         "ballaststoffreich",
         "breiig"
@@ -4247,7 +4080,7 @@
       "notiz": "Nährwerte sind Schätzung auf Basis von Trockengewicht, nicht einzeln verifiziert. Salzarm, das Salz kommt erst am Ende und in kleiner Menge, die Säure trägt den Geschmack. Griechisches Standardgericht, hier ohne Kapern und ohne Oliven gebaut, um die Salzlast unten zu halten. Rest wird im Kühlschrank fest, vor dem Essen mit etwas heißem Wasser aufschlagen.",
       "ausnahme": false,
       "leichter": null,
-      "varianten": "Für Person 1 unproblematisch, keine Karotten, kein Kohl. Fürs Kind eine Portion ohne rohe Zwiebel obendrauf, mit Brotstreifen zum Dippen.",
+      "varianten": "Für Kinder eine Portion ohne rohe Zwiebel obendrauf, mit Brotstreifen zum Dippen.",
       "prep": {
         "geeignet": true,
         "haltbar_tage": 4,
@@ -4256,8 +4089,6 @@
       },
       "quelle": "Klassische griechische Küche (Fava Santorinis), eigene Fassung",
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
       "saison": null
     },
     {
@@ -4266,15 +4097,12 @@
       "basis": 2,
       "portionen_real": null,
       "typ": "mittag",
-      "favorit": false,
       "rest": null,
       "tags": [
         "vegan",
         "vegetarisch",
         "warm",
         "einfrierbar",
-        "LEBER",
-        "BLUTDRUCK",
         "SÄTTIGUNG",
         "ballaststoffreich"
       ],
@@ -4385,7 +4213,7 @@
       "notiz": "Nährwerte sind Schätzung. Protein liegt bei etwa 12 g pro Portion, das ist für dieses Projekt eher niedrig, deshalb kein High-Protein-Tag. Als Mittagessen mit einem Becher Skyr dazu oder mit Vollkornbrot ergänzen. Salzarm gebaut, die Säure der Tomate und das Kraut tragen den Geschmack.",
       "ausnahme": false,
       "leichter": null,
-      "varianten": "Für Person 1 unproblematisch. Fürs Kind Kartoffeln und Bohnen vor dem Servieren separat auf den Teller, Sauce daneben statt darüber.",
+      "varianten": "Für Kinder Kartoffeln und Bohnen vor dem Servieren separat auf den Teller, Sauce daneben statt darüber.",
       "prep": {
         "geeignet": true,
         "haltbar_tage": 4,
@@ -4394,8 +4222,6 @@
       },
       "quelle": "Klassische griechische Küche (Fasolakia lathera), eigene Fassung mit weißen Bohnen als Proteinträger",
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
       "saison": [
         6,
         7,
@@ -4409,15 +4235,12 @@
       "basis": 2,
       "portionen_real": null,
       "typ": "mittag",
-      "favorit": false,
       "rest": null,
       "tags": [
         "vegan",
         "vegetarisch",
         "warm",
         "einfrierbar",
-        "LEBER",
-        "BLUTDRUCK",
         "SÄTTIGUNG",
         "SPORT",
         "ballaststoffreich"
@@ -4560,7 +4383,7 @@
       "notiz": "Nährwerte sind Schätzung. Klassisch ist nur Reis in der Füllung, die roten Linsen sind hier ergänzt, um Protein und Ballaststoffe zu heben. Ofenzeit und Temperatur sind Erfahrungswerte, keine Angabe aus einer Originalquelle. Lange Ofenzeit, deshalb eher ein Sonntag-Prep-Gericht als ein Feierabendessen.",
       "ausnahme": false,
       "leichter": null,
-      "varianten": "Person 1: keine Karotten, kein Kohl, hier beides nicht enthalten. Minze weglassen, wenn sie nicht gemocht wird, dann Petersilie verdoppeln. Fürs Kind eine Paprika ohne Minze füllen.",
+      "varianten": "Minze weglassen, wenn sie nicht gemocht wird, dann Petersilie verdoppeln. Für Kinder eine Paprika ohne Minze füllen.",
       "prep": {
         "geeignet": true,
         "haltbar_tage": 4,
@@ -4569,8 +4392,6 @@
       },
       "quelle": "Klassische griechische Küche (Gemista), eigene Fassung mit roten Linsen",
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
       "saison": [
         7,
         8,
@@ -4582,16 +4403,12 @@
       "name": "Ofenlachs mit Brokkoli, Zitrone und Tahin-Sauce",
       "basis": 2,
       "typ": "abendessen",
-      "favorit": false,
       "rest": null,
       "tags": [
         "High Protein",
         "Low Carb",
         "schnell",
-        "LEBER",
-        "BLUTDRUCK",
-        "SÄTTIGUNG",
-        "SCHILDDRÜSE"
+        "SÄTTIGUNG"
       ],
       "geraete": "Backofen, Topf",
       "zeit": "12 Min. aktiv, 18 Min. Ofenzeit",
@@ -4685,7 +4502,7 @@
           ]
         }
       ],
-      "notiz": "Nährwerte geschätzt. Bislang das einzige Gericht im Bestand mit einer echten Jodquelle, deshalb SCHILDDRÜSE. Nach Kochtest: TK-Brokkoli separat blanchiert statt im Ofen mitgeröstet, behält so Biss. Urteil: fantastisch. Portionsdefinition am 18.08.2026 von 3 auf 2 umgestellt, Zutatenmengen unverändert, Nährwerte pro Portion entsprechend hochgerechnet.",
+      "notiz": "Nährwerte geschätzt. Lachs ist eine echte Jodquelle. Nach Kochtest: TK-Brokkoli separat blanchiert statt im Ofen mitgeröstet, behält so Biss. Portionsdefinition am 18.08.2026 von 3 auf 2 umgestellt, Zutatenmengen unverändert, Nährwerte pro Portion entsprechend hochgerechnet.",
       "ausnahme": false,
       "leichter": null,
       "varianten": null,
@@ -4695,27 +4512,21 @@
         "aufwaermen": null,
         "einfrierbar": false
       },
-      "status": "stamm",
-      "gekocht_am": "2026-12-02",
-      "urteil": "kommt wieder",
+      "status": "kandidat",
       "saison": null,
-      "portionen_real": 1.5,
-      "kind_isst": false
+      "portionen_real": 1.5
     },
     {
       "id": "linsensuppe_zitrone",
       "name": "Rote-Linsen-Suppe mit Zitrone und Kreuzkümmel",
       "basis": 2,
       "typ": "abendessen",
-      "favorit": false,
       "rest": "kleine Menge Suppe",
       "tags": [
         "vegan",
         "vegetarisch",
         "High Protein",
         "schnell",
-        "LEBER",
-        "BLUTDRUCK",
         "SÄTTIGUNG",
         "ballaststoffreich"
       ],
@@ -4813,8 +4624,6 @@
         "einfrierbar": true
       },
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
       "saison": null,
       "portionen_real": null
     },
@@ -4823,13 +4632,11 @@
       "name": "Ofenfeta mit Kirschtomaten und Kichererbsen",
       "basis": 2,
       "typ": "abendessen",
-      "favorit": false,
       "rest": null,
       "tags": [
         "vegetarisch",
         "High Protein",
         "schnell",
-        "LEBER",
         "SÄTTIGUNG",
         "salzig"
       ],
@@ -4916,30 +4723,23 @@
         "aufwaermen": null,
         "einfrierbar": false
       },
-      "status": "stamm",
-      "gekocht_am": "2026-09-23",
-      "urteil": "kommt wieder",
+      "status": "kandidat",
       "saison": null,
-      "portionen_real": 4,
-      "kind_isst": false
+      "portionen_real": 4
     },
     {
       "id": "tofu_wok_reis",
       "name": "Räuchertofu-Wok mit Paprika, Brokkoli und Reis",
       "basis": 2,
       "typ": "abendessen",
-      "favorit": false,
       "rest": null,
       "tags": [
         "vegan",
         "vegetarisch",
         "High Protein",
         "schnell",
-        "LEBER",
-        "BLUTDRUCK",
         "SÄTTIGUNG",
-        "SPORT",
-        "SOJA-CHECK"
+        "SPORT"
       ],
       "geraete": "Wok, Reiskocher",
       "zeit": "15 Min. aktiv, 10 Min. Reiskocher parallel",
@@ -5038,7 +4838,7 @@
       "notiz": "Nährwerte geschätzt. Salzreduzierte Sojasauce, Räuchertofu bringt Umami ohne viel zusätzliches Salz. Portionsdefinition am 18.08.2026 von 3 auf 2 umgestellt, Zutatenmengen unverändert, Nährwerte pro Portion entsprechend hochgerechnet.",
       "ausnahme": false,
       "leichter": null,
-      "varianten": "Person 1 mag keine Karotte, dann Karotte weglassen oder durch mehr Paprika ersetzen.",
+      "varianten": "Karotte lässt sich weglassen oder durch mehr Paprika ersetzen.",
       "prep": {
         "geeignet": true,
         "haltbar_tage": 2,
@@ -5046,8 +4846,6 @@
         "einfrierbar": false
       },
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
       "saison": null,
       "portionen_real": null
     },
@@ -5056,16 +4854,12 @@
       "name": "Garnelenpfanne mit Fenchel, Orange und Chili",
       "basis": 2,
       "typ": "abendessen",
-      "favorit": false,
       "rest": null,
       "tags": [
         "High Protein",
         "Low Carb",
         "schnell",
-        "LEBER",
-        "BLUTDRUCK",
-        "SÄTTIGUNG",
-        "SCHILDDRÜSE"
+        "SÄTTIGUNG"
       ],
       "geraete": "Pfanne",
       "zeit": "15 Min. aktiv",
@@ -5137,7 +4931,7 @@
           ]
         }
       ],
-      "notiz": "Nährwerte geschätzt. Garnelen sind wie Lachs eine echte Jodquelle, deshalb SCHILDDRÜSE. Portionsdefinition am 18.08.2026 von 3 auf 2 umgestellt, Zutatenmengen unverändert, Nährwerte pro Portion entsprechend hochgerechnet.",
+      "notiz": "Nährwerte geschätzt. Garnelen sind wie Lachs eine echte Jodquelle. Portionsdefinition am 18.08.2026 von 3 auf 2 umgestellt, Zutatenmengen unverändert, Nährwerte pro Portion entsprechend hochgerechnet.",
       "ausnahme": false,
       "leichter": null,
       "varianten": null,
@@ -5148,8 +4942,6 @@
         "einfrierbar": false
       },
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
       "saison": null,
       "portionen_real": null
     },
@@ -5158,14 +4950,12 @@
       "name": "Kräuter-Omelett mit Ziegenfrischkäse und Tomaten",
       "basis": 2,
       "typ": "abendessen",
-      "favorit": false,
       "rest": null,
       "tags": [
         "vegetarisch",
         "High Protein",
         "Low Carb",
         "schnell",
-        "LEBER",
         "SÄTTIGUNG"
       ],
       "geraete": "Pfanne",
@@ -5248,8 +5038,6 @@
         "einfrierbar": false
       },
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
       "saison": null,
       "portionen_real": null
     },
@@ -5259,13 +5047,10 @@
       "basis": 15,
       "portionen_real": null,
       "typ": "basis",
-      "favorit": false,
       "rest": null,
       "tags": [
         "vegan",
         "Frühstück",
-        "LEBER",
-        "BLUTDRUCK",
         "SÄTTIGUNG",
         "SPORT"
       ],
@@ -5382,8 +5167,8 @@
         }
       ],
       "notiz": "Salz bei 1,4 Prozent aufs Mehl statt der üblichen 1,7 bis 1,9. Roggenanteil 27 Prozent, das ist der Kompromiss zwischen Volumen und Geschmack. Saaten als Brühstück, sonst ziehen sie dem Teig Wasser aus der Krume. Nährwerte je Scheibe sind geschätzt.",
-      "quelle": "Eigenbau für Leonarts Weizen- und Roggensauerteig, Chat vom 13.08.2026",
-      "notizen": "Mehlmengen, Hydration, Salzanteil, Gare- und Backzeiten sind ergänzt. Leonarts bisherige Führung ist nicht dokumentiert, die Zeiten sind Richtwerte und hängen von der Triebkraft des Anstellguts ab.",
+      "quelle": "Eigenbau für Weizen- und Roggensauerteig",
+      "notizen": "Mehlmengen, Hydration, Salzanteil, Gare- und Backzeiten sind ergänzt. Die Zeiten sind Richtwerte und hängen von der Triebkraft des Anstellguts ab.",
       "ausnahme": false,
       "leichter": null,
       "varianten": null,
@@ -5395,8 +5180,6 @@
       },
       "fett": 2,
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
       "saison": null
     },
     {
@@ -5405,12 +5188,10 @@
       "basis": 14,
       "portionen_real": null,
       "typ": "basis",
-      "favorit": false,
       "rest": null,
       "tags": [
         "vegan",
         "Frühstück",
-        "LEBER",
         "SÄTTIGUNG",
         "SPORT"
       ],
@@ -5513,8 +5294,8 @@
           "zutaten": []
         }
       ],
-      "notiz": "Das im Arztpapier gemeinte grobe Vollkornbrot, 100 Prozent Roggenvollkorn. Wird nicht luftig, das liegt am fehlenden Klebergerüst des Roggens und nicht am Rezept. Salz 1,7 Prozent aufs Mehl, bei reinem Roggen bricht der Geschmack darunter ein. Nährwerte je Scheibe geschätzt.",
-      "quelle": "Eigenbau für Leonarts Roggensauerteig, Chat vom 13.08.2026",
+      "notiz": "Grobes Vollkornbrot, 100 Prozent Roggenvollkorn. Wird nicht luftig, das liegt am fehlenden Klebergerüst des Roggens und nicht am Rezept. Salz 1,7 Prozent aufs Mehl, bei reinem Roggen bricht der Geschmack darunter ein. Nährwerte je Scheibe geschätzt.",
+      "quelle": "Eigenbau für Roggensauerteig",
       "notizen": "Versäuerungsgrad, Hydration, Salzanteil, Gare- und Backzeiten sind ergänzt. Zeiten sind Richtwerte und hängen von Triebkraft und Raumtemperatur ab.",
       "ausnahme": false,
       "leichter": null,
@@ -5527,8 +5308,6 @@
       },
       "fett": 3,
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
       "saison": null
     },
     {
@@ -5537,15 +5316,12 @@
       "basis": 15,
       "portionen_real": null,
       "typ": "basis",
-      "favorit": false,
       "rest": "Rest Magerquark",
       "tags": [
         "vegetarisch",
         "High Protein",
         "Frühstück",
-        "LEBER",
-        "SÄTTIGUNG",
-        "SOJA-CHECK"
+        "SÄTTIGUNG"
       ],
       "geraete": "Küchenmaschine mit Knethaken, Kastenform",
       "zeit": "30 Min. aktiv, 2 Tage gesamt",
@@ -5658,7 +5434,7 @@
           "zutaten": []
         }
       ],
-      "notiz": "Kein Eiweißbrot im Handelssinne, die kommen nur über Nussmehle und Sojaprotein-Isolat auf ihre Werte. Hier ungefähr 7 g Eiweiß je Scheibe statt 4 g beim Grundrezept. Lupinen- und Sojamehl sind nicht im Vorrat und müssen zugekauft werden. Nährwerte geschätzt, Packungsangaben des Mehls prüfen.",
+      "notiz": "Kein Eiweißbrot im Handelssinne, die kommen nur über Nussmehle und Sojaprotein-Isolat auf ihre Werte. Hier ungefähr 7 g Eiweiß je Scheibe statt 4 g beim Grundrezept. Lupinen- und Sojamehl muss man meist extra kaufen. Nährwerte geschätzt, Packungsangaben des Mehls prüfen.",
       "quelle": "Eigenbau, Eiweißvariante des groben Roggenvollkornbrots, Chat vom 13.08.2026",
       "notizen": "Mengen, Wasseranteil, abgesenkte Backtemperatur und die längere Stückgare sind ergänzt.",
       "ausnahme": false,
@@ -5672,8 +5448,6 @@
       },
       "fett": 4,
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
       "saison": null
     },
     {
@@ -5682,13 +5456,11 @@
       "basis": 2,
       "portionen_real": null,
       "typ": "abendessen",
-      "favorit": false,
       "rest": null,
       "tags": [
         "vegetarisch",
         "High Protein",
         "SÄTTIGUNG",
-        "SOJA-CHECK",
         "SPORT"
       ],
       "geraete": "Pfanne, Mixer oder Thermomix, Backofen, Auflaufform",
@@ -5814,7 +5586,7 @@
       ],
       "notiz": "Ausgangsrichtung ist Tex-Mex, nicht mediterran, passt aber als gelegentliches Comfort-Food-Gericht. Enchiladasauce und Taco-Gewürz auf Natriumgehalt prüfen, das ist der Hebel bei Bluthochdruck. Nährwerte geschätzt, mit YAZIO zu prüfen.",
       "quelle": "proteindeficientvegan.com, High Protein Black Bean & TVP Enchiladas, angepasst",
-      "notizen": "Cashew-Queso durch Tofu-Käse-Sauce ersetzt, Nüsse sind bei euch als Zutat ausgeschlossen. Portionsmenge von 4 auf 2 halbiert, Tortillas auf Vollkorn umgestellt, der zusätzliche geriebene Käse-Belag aus dem Original wurde gestrichen.",
+      "notizen": "Cashew-Queso durch Tofu-Käse-Sauce ersetzt, damit nussfrei. Portionsmenge von 4 auf 2 halbiert, Tortillas auf Vollkorn umgestellt, der zusätzliche geriebene Käse-Belag aus dem Original wurde gestrichen.",
       "ausnahme": false,
       "leichter": null,
       "varianten": null,
@@ -5826,8 +5598,6 @@
       },
       "fett": 9,
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
       "saison": null
     },
     {
@@ -5836,11 +5606,9 @@
       "basis": 4,
       "portionen_real": null,
       "typ": "basis",
-      "favorit": false,
       "rest": null,
       "tags": [
         "vegetarisch",
-        "SOJA-CHECK",
         "SÄTTIGUNG"
       ],
       "geraete": "Pfanne",
@@ -5928,8 +5696,6 @@
       },
       "fett": 0,
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
       "saison": null
     },
     {
@@ -5938,12 +5704,10 @@
       "basis": 3,
       "portionen_real": null,
       "typ": "mittag",
-      "favorit": false,
       "rest": null,
       "tags": [
         "vegetarisch",
         "High Protein",
-        "SOJA-CHECK",
         "SÄTTIGUNG"
       ],
       "geraete": "Topf, Mixer oder Thermomix, Pfanne",
@@ -6117,8 +5881,6 @@
       },
       "fett": 5,
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
       "saison": [
         6,
         7,
@@ -6131,13 +5893,11 @@
       "basis": 3,
       "portionen_real": null,
       "typ": "abendessen",
-      "favorit": false,
       "rest": null,
       "tags": [
         "vegetarisch",
         "High Protein",
         "SÄTTIGUNG",
-        "SOJA-CHECK",
         "SPORT",
         "breiig"
       ],
@@ -6296,7 +6056,7 @@
           "zutaten": []
         }
       ],
-      "notiz": "Das Original enthält keine Möhren, sondern Champignons, Erbsen und Mais, die befürchtete Möhren-Frage stellt sich hier nicht. Salz kommt aus Brühe, Sojasauce und Worcestershiresauce zusammen, beim Nachsalzen zurückhaltend sein. Veganer Käse ist optional. Nährwerte aus der Quelle übernommen, nicht selbst nachgerechnet.",
+      "notiz": "Das Original enthält keine Möhren, sondern Champignons, Erbsen und Mais. Salz kommt aus Brühe, Sojasauce und Worcestershiresauce zusammen, beim Nachsalzen zurückhaltend sein. Veganer Käse ist optional. Nährwerte aus der Quelle übernommen, nicht selbst nachgerechnet.",
       "quelle": "proteindeficientvegan.com, High Protein Vegan Shepherd's Pie, angepasst",
       "notizen": "Von 8 auf 3 Portionen heruntergerechnet. Sojasauce auf natriumreduziert umgestellt. Sonst inhaltlich unverändert übernommen.",
       "ausnahme": false,
@@ -6310,8 +6070,6 @@
       },
       "fett": 5,
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
       "saison": null
     },
     {
@@ -6320,13 +6078,11 @@
       "basis": 2,
       "portionen_real": null,
       "typ": "abendessen",
-      "favorit": false,
       "rest": null,
       "tags": [
         "vegetarisch",
         "High Protein",
         "SÄTTIGUNG",
-        "SOJA-CHECK",
         "schnell",
         "SPORT"
       ],
@@ -6438,8 +6194,6 @@
       },
       "fett": 11,
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
       "saison": null
     },
     {
@@ -6448,13 +6202,11 @@
       "basis": 3,
       "portionen_real": null,
       "typ": "abendessen",
-      "favorit": false,
       "rest": null,
       "tags": [
         "vegetarisch",
         "High Protein",
         "SÄTTIGUNG",
-        "SOJA-CHECK",
         "SPORT"
       ],
       "geraete": "Topf",
@@ -6591,7 +6343,7 @@
           ]
         }
       ],
-      "notiz": "Eigenbau, kein Vorbild übernommen. Mais bewusst in kleiner Menge nach der neuen Vorgabe. Keine Möhren drin, ließen sich in kleiner Menge mitkochen, Person 1 mag sie geschmacklich aber grundsätzlich nicht. Richtung ist Tex-Mex, nicht mediterran, das ist hier bewusst so, weil explizit Comfort Food gewünscht war. Nährwerte geschätzt, mit YAZIO zu prüfen.",
+      "notiz": "Eigenbau, kein Vorbild übernommen. Mais bewusst in kleiner Menge. Keine Möhren drin, ließen sich in kleiner Menge mitkochen. Richtung ist Tex-Mex, nicht mediterran, das ist hier bewusst so. Nährwerte geschätzt, mit YAZIO zu prüfen.",
       "quelle": "Eigenbau, TVP-Chili nach Comfort-Food-Wunsch aus dem Chat vom 05.09.2026",
       "notizen": "Komplett neu zusammengestellt, keine Zutatenliste oder Mengen von einer fremden Quelle übernommen. Gewürzmengen sind Einschätzungen, beim ersten Kochen nachschmecken.",
       "ausnahme": false,
@@ -6605,8 +6357,6 @@
       },
       "fett": 6,
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
       "saison": null
     },
     {
@@ -6615,13 +6365,11 @@
       "basis": 2,
       "portionen_real": null,
       "typ": "abendessen",
-      "favorit": false,
       "rest": null,
       "tags": [
         "vegetarisch",
         "High Protein",
         "SÄTTIGUNG",
-        "SOJA-CHECK",
         "SPORT"
       ],
       "geraete": "Pfanne, Mixer oder Thermomix, Topf für die Nudeln",
@@ -6771,8 +6519,6 @@
       },
       "fett": 10,
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
       "saison": null
     },
     {
@@ -6781,13 +6527,11 @@
       "basis": 2,
       "portionen_real": null,
       "typ": "abendessen",
-      "favorit": false,
       "rest": null,
       "tags": [
         "High Protein",
         "SÄTTIGUNG",
-        "vegetarisch",
-        "SOJA-CHECK"
+        "vegetarisch"
       ],
       "geraete": "Pfanne, Backofen mit Grillfunktion, Auflaufform",
       "zeit": "15 bis 25 Min.",
@@ -6913,8 +6657,6 @@
       },
       "fett": 26,
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
       "saison": null,
       "original": {
         "zutaten": [
@@ -7015,14 +6757,12 @@
       "basis": 2,
       "portionen_real": null,
       "typ": "abendessen",
-      "favorit": false,
       "rest": null,
       "tags": [
         "High Protein",
         "SÄTTIGUNG",
         "SPORT",
-        "vegetarisch",
-        "SOJA-CHECK"
+        "vegetarisch"
       ],
       "geraete": "Topf, Pfanne",
       "zeit": "30 bis 40 Min.",
@@ -7154,8 +6894,6 @@
       },
       "fett": 35,
       "status": "kandidat",
-      "gekocht_am": "2026-11-11",
-      "urteil": "kommt wieder",
       "saison": null,
       "original": {
         "zutaten": [
@@ -7243,8 +6981,7 @@
         "zucker": 7.3,
         "salz": 2.28,
         "quelle": "HelloFresh Rezept Nr. 43, Chipotle Chicken Tinga Bowl mit pinken Zwiebeln dazu Avocado und Reis mit schwarzen Bohnen"
-      },
-      "kind_isst": false
+      }
     },
     {
       "id": "roestkartoffelnkraeuterseitling",
@@ -7252,7 +6989,6 @@
       "basis": 2,
       "portionen_real": null,
       "typ": "abendessen",
-      "favorit": false,
       "rest": null,
       "tags": [
         "vegan",
@@ -7371,8 +7107,6 @@
       },
       "fett": 20,
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
       "saison": null,
       "original": {
         "zutaten": [
@@ -7472,13 +7206,11 @@
       "basis": 2,
       "portionen_real": null,
       "typ": "abendessen",
-      "favorit": false,
       "rest": null,
       "tags": [
         "vegan",
         "vegetarisch",
-        "SÄTTIGUNG",
-        "SOJA-CHECK"
+        "SÄTTIGUNG"
       ],
       "geraete": "Backofen, Topf, Pfanne",
       "zeit": "35 bis 45 Min.",
@@ -7586,7 +7318,7 @@
       ],
       "notiz": "Groesster Punkt hier ist der Zucker, im Original fast 40 g pro Portion, vor allem aus der Sweet-Chili-Sosse und der Kokosmilch. Sweet-Chili-Sosse durch eine sparsame milde Chilisosse plus Limette und wenig Ahornsirup ersetzt, Kokosmilch komplett gestrichen. Naehrwerte geschaetzt, Zuckerwert der angepassten Fassung nicht exakt nachgerechnet.",
       "quelle": "HelloFresh Rezept Nr. 3, angepasst",
-      "notizen": "Sweet-Chili-Sosse und Kokosmilch aus dem Original gestrichen, Dressing komplett neu mit Sojasauce, Limette und wenig Ahornsirup gebaut. Das ist der groesste Eingriff in dieser Session, weil der Original-Zuckerwert deutlich ueber der Vorgabe lag.",
+      "notizen": "Sweet-Chili-Sosse und Kokosmilch aus dem Original gestrichen, Dressing komplett neu mit Sojasauce, Limette und wenig Ahornsirup gebaut. Das senkt den Zucker deutlich.",
       "ausnahme": false,
       "leichter": null,
       "varianten": null,
@@ -7598,8 +7330,6 @@
       },
       "fett": 18,
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
       "saison": [
         6,
         7,
@@ -7699,7 +7429,6 @@
       "basis": 2,
       "portionen_real": 3,
       "typ": "abendessen",
-      "favorit": false,
       "rest": null,
       "tags": [
         "vegetarisch",
@@ -7811,8 +7540,6 @@
       },
       "fett": 20,
       "status": "kandidat",
-      "gekocht_am": "2026-09-08",
-      "urteil": "kommt wieder",
       "saison": null,
       "original": {
         "zutaten": [
@@ -7903,8 +7630,7 @@
       "abweichungen": [
         "Sahnesauce",
         "Weißmehl (Ravioli)"
-      ],
-      "kind_isst": false
+      ]
     },
     {
       "id": "americanbowlhaehnchen",
@@ -7912,13 +7638,11 @@
       "basis": 2,
       "portionen_real": 2.5,
       "typ": "abendessen",
-      "favorit": false,
       "rest": null,
       "tags": [
         "High Protein",
         "Low Carb",
-        "vegetarisch",
-        "SOJA-CHECK"
+        "vegetarisch"
       ],
       "geraete": "Pfanne",
       "zeit": "20 bis 30 Min.",
@@ -8012,7 +7736,7 @@
           ]
         }
       ],
-      "notiz": "Huehnchen durch veganen Chicken-Ersatz ersetzt. Mais nach der neuen Vorgabe in kleiner Menge, Mayonnaise ueberwiegend durch Joghurt ersetzt. Naehrwerte nach dem Ersatz neu geschaetzt.",
+      "notiz": "Huehnchen durch veganen Chicken-Ersatz ersetzt. Mais in kleiner Menge, Mayonnaise ueberwiegend durch Joghurt ersetzt. Naehrwerte nach dem Ersatz neu geschaetzt.",
       "quelle": "HelloFresh Rezept Nr. 19, angepasst und vegetarisch",
       "notizen": "Huehnerbrustfilet durch veganen Chicken-Ersatz ersetzt, Mais-Menge reduziert, Mayonnaise ueberwiegend durch Joghurt ersetzt.",
       "ausnahme": false,
@@ -8026,8 +7750,6 @@
       },
       "fett": 24,
       "status": "kandidat",
-      "gekocht_am": "2026-11-09",
-      "urteil": "kommt wieder",
       "saison": null,
       "original": {
         "zutaten": [
@@ -8115,8 +7837,7 @@
         "zucker": 3,
         "salz": 2.4,
         "quelle": "HelloFresh Rezept Nr. 19, American Bowl mit Haehnchen und Avocado"
-      },
-      "kind_isst": false
+      }
     },
     {
       "id": "griechischetacos",
@@ -8124,7 +7845,6 @@
       "basis": 2,
       "portionen_real": 4,
       "typ": "abendessen",
-      "favorit": false,
       "rest": null,
       "tags": [
         "vegetarisch",
@@ -8243,8 +7963,6 @@
       },
       "fett": 24,
       "status": "kandidat",
-      "gekocht_am": "2026-11-30",
-      "urteil": "kommt wieder",
       "saison": null,
       "original": {
         "zutaten": [
@@ -8344,8 +8062,7 @@
         "zucker": 22.3,
         "salz": 5.91,
         "quelle": "HelloFresh Rezept Nr. 34, Griechische Tacos mit Kichererbsen und Zaziki"
-      },
-      "kind_isst": false
+      }
     },
     {
       "id": "halloumibowlroest",
@@ -8353,7 +8070,6 @@
       "basis": 2,
       "portionen_real": 2,
       "typ": "abendessen",
-      "favorit": false,
       "rest": null,
       "tags": [
         "vegetarisch",
@@ -8447,11 +8163,11 @@
           ]
         }
       ],
-      "notiz": "Karotte im Original ersetzt, Person 1 mag keine Karotten. Salz und gesaettigtes Fett im Original hoch (fast 19 g gesaettigtes Fett pro Portion), das kommt fast komplett vom Halloumi selbst, nicht sinnvoll weiter reduzierbar ohne die Halloumi-Menge zu kuerzen. Naehrwerte geschaetzt.",
+      "notiz": "Karotte im Original ersetzt. Salz und gesaettigtes Fett im Original hoch (fast 19 g gesaettigtes Fett pro Portion), das kommt fast komplett vom Halloumi selbst, nicht sinnvoll weiter reduzierbar ohne die Halloumi-Menge zu kuerzen. Naehrwerte geschaetzt.",
       "quelle": "HelloFresh Rezept Nr. 23, angepasst",
-      "notizen": "Karotte durch Gurkenstreifen ersetzt (Person 1 mag keine Karotten). Sonst nah am Original, Halloumi bringt naturgemaess viel gesaettigtes Fett und Salz mit, das laesst sich nur durch weniger Halloumi senken, nicht wegkuerzen.",
+      "notizen": "Karotte durch Gurkenstreifen ersetzt. Sonst nah am Original, Halloumi bringt naturgemaess viel gesaettigtes Fett und Salz mit, das laesst sich nur durch weniger Halloumi senken, nicht wegkuerzen.",
       "ausnahme": false,
-      "leichter": "Halloumi auf 150 g reduzieren, wenn die Salz- und Fettlast der Woche schon hoch ist.",
+      "leichter": "Halloumi auf 150 g reduzieren.",
       "varianten": null,
       "prep": {
         "geeignet": false,
@@ -8461,8 +8177,6 @@
       },
       "fett": 40,
       "status": "kandidat",
-      "gekocht_am": "2026-12-03",
-      "urteil": "kommt wieder",
       "saison": null,
       "original": {
         "zutaten": [
@@ -8544,8 +8258,7 @@
         "zucker": 2.4,
         "salz": 4.75,
         "quelle": "HelloFresh Rezept Nr. 23, Halloumi Bowl mit Roest-Kichererbsen und Avocado"
-      },
-      "kind_isst": false
+      }
     },
     {
       "id": "koettbullar",
@@ -8553,12 +8266,10 @@
       "basis": 2,
       "portionen_real": null,
       "typ": "abendessen",
-      "favorit": false,
       "rest": null,
       "tags": [
         "High Protein",
-        "vegetarisch",
-        "SOJA-CHECK"
+        "vegetarisch"
       ],
       "geraete": "Pfanne, Topf",
       "zeit": "30 bis 40 Min.",
@@ -8689,8 +8400,6 @@
       },
       "fett": 18,
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
       "saison": null,
       "original": {
         "zutaten": [
@@ -8803,7 +8512,6 @@
       "basis": 3,
       "portionen_real": null,
       "typ": "abendessen",
-      "favorit": false,
       "rest": null,
       "tags": [
         "SÄTTIGUNG"
@@ -9011,12 +8719,12 @@
           ]
         }
       ],
-      "notiz": "Original hat 6 Portionen, hier auf 3 halbiert (2 Erwachsene, 1 Kind). Rinderhack durch Putenhack ersetzt, weil rotes Fleisch in den Gesundheitsvorgaben als Risikofaktor steht. Kidneybohnen von 100 auf 240 g pro 3 Portionen erhöht, damit Hülsenfrüchte der Hauptträger sind, dafür stückige Tomaten auf 200 g erhöht. Fertige Tortilla-Chips (Vorratsfach-Verbot) durch selbstgebackene Vollkorn-Chips ersetzt, Schokolade durch Backkakao, Zucker gestrichen. Cheddar von 100 auf 60 g pro 3 Portionen, Salz stark reduziert, Säure über Limette statt Salz. Jalapeños aus dem Glas durch frische ersetzt (weniger Salz). Thermomix-Zeiten und Stufen stammen aus dem Original und wurden für die halbe Menge nicht am Gerät geprüft. Nährwerte geschätzt aus der Zutatenliste, nicht exakt nachgerechnet.",
+      "notiz": "Original hat 6 Portionen, hier auf 3 halbiert. Rinderhack durch Putenhack ersetzt. Kidneybohnen von 100 auf 240 g pro 3 Portionen erhöht, damit Hülsenfrüchte der Hauptträger sind, dafür stückige Tomaten auf 200 g erhöht. Fertige Tortilla-Chips durch selbstgebackene Vollkorn-Chips ersetzt, Schokolade durch Backkakao, Zucker gestrichen. Cheddar von 100 auf 60 g pro 3 Portionen, Salz stark reduziert, Säure über Limette statt Salz. Jalapeños aus dem Glas durch frische ersetzt (weniger Salz). Thermomix-Zeiten und Stufen stammen aus dem Original und wurden für die halbe Menge nicht am Gerät geprüft. Nährwerte geschätzt aus der Zutatenliste, nicht exakt nachgerechnet.",
       "quelle": "Thermomix-Rezeptplattform (App), Chili-Cheese-Nachos, Screenshots vom 20.09.2026, angepasst",
       "notizen": "Nicht im Original und von mir ergänzt: Backen der Vollkorn-Chips (8 bis 10 Min. bei 180 °C Umluft, 1 TL Öl, Richtwert, im Blick behalten), Limettensaft, Guacamole-Menge, Joghurt statt Crème fraîche (das Original nennt Crème fraîche, Guacamole oder Salsa nur als Tipp), Gurkensticks. Geändert: Rinderhack 200 g auf Putenhack 100 g, Kidneybohnen 200 g auf 240 g, Cheddar 200 g auf 60 g, Salz 1 TL auf höchstens 1 Prise, Zucker 1 TL gestrichen, Zartbitterschokolade 15 g auf 1 TL Backkakao, Tortilla-Chips 200 g auf 2 Vollkorn-Tortillas, Jalapeño 50 g aus dem Glas auf 1 frische. Das Symbol bei den Rührstufen im Screenshot ist als Sanftrührstufe und Linkslauf gelesen, bitte am Gerät gegenprüfen.",
       "ausnahme": false,
       "leichter": null,
-      "varianten": "Fleischfrei: Putenhack durch 30 bis 35 g TVP (trocken) ersetzen, in heißem Wasser quellen lassen (Packungsangabe geht vor, Menge ist ein Richtwert und nicht getestet), ausdrücken und in Schritt 5 wie das Hack zugeben. Alternativ Veggie-Hack, der zählt laut Prüfliste als verarbeitet. Jalapeño nur auf die Erwachsenenportionen, die Sauce selbst ist ohne Chili. Person 1: keine Karotten, kein Kohl, beides nicht enthalten.",
+      "varianten": "Fleischfrei: Putenhack durch 30 bis 35 g TVP (trocken) ersetzen, in heißem Wasser quellen lassen (Packungsangabe geht vor, Menge ist ein Richtwert und nicht getestet), ausdrücken und in Schritt 5 wie das Hack zugeben. Alternativ Veggie-Hack, der zählt als verarbeitet. Jalapeño nur auf die Erwachsenenportionen, die Sauce selbst ist ohne Chili.",
       "prep": {
         "geeignet": false,
         "haltbar_tage": null,
@@ -9025,8 +8733,6 @@
       },
       "fett": 25,
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
       "saison": null,
       "original": {
         "name": "Chili-Cheese-Nachos",
@@ -9212,7 +8918,6 @@
       "basis": 3,
       "portionen_real": null,
       "typ": "abendessen",
-      "favorit": false,
       "rest": null,
       "tags": [
         "High Protein"
@@ -9343,12 +9048,12 @@
           "zutaten": []
         }
       ],
-      "notiz": "Original hat 4 Portionen, hier auf 3 Sandwiches gerechnet (2 Erwachsene, 1 Kind, Kind isst ein halbes). Bacon gestrichen (verarbeitetes Fleisch, viel Salz), Salatcreme aus dem Glas durch Joghurtcreme ersetzt, Weißbrot-Toast durch Vollkorn-Toast. Das Fleisch ist Pute und bleibt drin. Nährwerte geschätzt, nicht exakt nachgerechnet.",
+      "notiz": "Original hat 4 Portionen, hier auf 3 Sandwiches gerechnet. Bacon gestrichen (verarbeitetes Fleisch, viel Salz), Salatcreme aus dem Glas durch Joghurtcreme ersetzt, Weißbrot-Toast durch Vollkorn-Toast. Das Fleisch ist Pute und bleibt drin. Nährwerte geschätzt, nicht exakt nachgerechnet.",
       "quelle": "Thermomix-Rezeptplattform (App), Club Sandwich, Screenshots vom 20.09.2026, angepasst",
       "notizen": "Nicht im Original und von mir ergänzt: Joghurtcreme mit Limettensaft und Rauchpaprika als Ersatz für Salatcreme und den Bacon-Geschmack, Menge der Creme (60 g statt 200 g Salatcreme, weil das Rezept nur etwa 60 g verbraucht und so kein Rest bleibt). Geändert: Bacon 8 Scheiben gestrichen, Salz stark reduziert, Weißbrot-Toast auf Vollkorn, Portionen von 4 auf 3 Sandwiches. Die Creme wird von Hand verrührt, nicht im Thermomix, weil 60 g dafür zu wenig sind.",
       "ausnahme": false,
       "leichter": null,
-      "varianten": "Fleischfrei: pro Sandwich eine Scheibe fester Tofu (ca. 80 g, gut abgetupft), mit Paprika würzen und in der Pfanne oder im OptiGrill bräunen, statt die Pute in den Varoma zu legen. Die Eier garen unverändert. Alternativ veganer Chicken-Ersatz, der zählt laut Prüfliste als verarbeitet. Person 1: keine Karotten, kein Kohl, beides nicht enthalten.",
+      "varianten": "Fleischfrei: pro Sandwich eine Scheibe fester Tofu (ca. 80 g, gut abgetupft), mit Paprika würzen und in der Pfanne oder im OptiGrill bräunen, statt die Pute in den Varoma zu legen. Die Eier garen unverändert. Alternativ veganer Chicken-Ersatz, der zählt als verarbeitet.",
       "prep": {
         "geeignet": false,
         "haltbar_tage": null,
@@ -9356,8 +9061,6 @@
         "einfrierbar": false
       },
       "status": "kandidat",
-      "gekocht_am": "2026-09-24",
-      "urteil": "kommt wieder",
       "saison": null,
       "original": {
         "name": "Club Sandwich",
@@ -9509,7 +9212,6 @@
       "basis": 4,
       "portionen_real": null,
       "typ": "abendessen",
-      "favorit": false,
       "rest": null,
       "tags": [
         "High Protein",
@@ -9682,8 +9384,6 @@
         "einfrierbar": true
       },
       "status": "kandidat",
-      "gekocht_am": "2026-09-22",
-      "urteil": "kommt wieder",
       "saison": null,
       "original": {
         "name": "Chicken Korma",
@@ -9849,12 +9549,10 @@
       "basis": 4,
       "portionen_real": 3,
       "typ": "abendessen",
-      "favorit": false,
       "rest": null,
       "tags": [
         "High Protein",
-        "SÄTTIGUNG",
-        "LEBER"
+        "SÄTTIGUNG"
       ],
       "geraete": "Thermomix TM7",
       "zeit": "20 Min. aktiv, 1 Std. gesamt",
@@ -9999,12 +9697,12 @@
           ]
         }
       ],
-      "notiz": "Möhren (150 g) durch Zucchini ersetzt, weil Person 1 keine Karotten mag, Paprika von 200 auf 100 g gesenkt (Profil: Paprika selten und klein), dafür Zucchini auf 300 g, die Zucchini kommen erst in Schritt 4 dazu, damit sie nicht zerkochen. Salz von 1 TL auf ¼ TL, Gewürzpaste halbiert, Feta von 200 auf 100 g: das Original ist mit Salz, Paste und Feta das salzlastigste dieser Gerichte. Der Reis bleibt parboiled, weil Vollkornreis in 15 Minuten nicht gar wird (nicht getestet). Nährwerte geschätzt, nicht exakt nachgerechnet.",
+      "notiz": "Möhren (150 g) durch Zucchini ersetzt, Paprika von 200 auf 100 g gesenkt, dafür Zucchini auf 300 g, die Zucchini kommen erst in Schritt 4 dazu, damit sie nicht zerkochen. Salz von 1 TL auf ¼ TL, Gewürzpaste halbiert, Feta von 200 auf 100 g: das Original ist mit Salz, Paste und Feta das salzlastigste dieser Gerichte. Der Reis bleibt parboiled, weil Vollkornreis in 15 Minuten nicht gar wird (nicht getestet). Nährwerte geschätzt, nicht exakt nachgerechnet.",
       "quelle": "Thermomix-Rezeptplattform (App), Mediterrane Reispfanne mit Pute, Screenshots vom 20.09.2026, angepasst",
       "notizen": "Geändert: Möhren 150 g auf Zucchini 300 g, Paprika 200 auf 100 g (Schritt 4 statt 3), Salz 1 TL auf ¼ TL, Gewürzpaste 2 geh. TL auf 1 geh. TL, Feta 200 auf 100 g, Öl 20 auf 15 g. Zwiebel steht im Original mit 20 g, so im Screenshot gelesen. Reis aufgewärmt: schnell abkühlen lassen und nicht lange aufheben, Haltbarkeit von 2 Tagen ist mein vorsichtiger Ansatz, bitte selbst prüfen. Feta erst beim Servieren darüber.",
       "ausnahme": false,
       "leichter": null,
-      "varianten": "Fleischfrei: Pute durch 300 g Räuchertofu (gewürfelt, in Schritt 2 wie die Pute anbraten) oder 400 g Kichererbsen (abgetropft, in Schritt 4 statt der zweiten Putenhälfte) ersetzen, nicht getestet. Person 2 mag Möhren: 150 g Möhren in Scheiben wie im Original in Schritt 3 mitgaren.",
+      "varianten": "Fleischfrei: Pute durch 300 g Räuchertofu (gewürfelt, in Schritt 2 wie die Pute anbraten) oder 400 g Kichererbsen (abgetropft, in Schritt 4 statt der zweiten Putenhälfte) ersetzen, nicht getestet. Mit Möhren: 150 g Möhren in Scheiben wie im Original in Schritt 3 mitgaren.",
       "prep": {
         "geeignet": true,
         "haltbar_tage": 2,
@@ -10012,8 +9710,6 @@
         "einfrierbar": false
       },
       "status": "kandidat",
-      "gekocht_am": "2026-12-01",
-      "urteil": "kommt wieder",
       "saison": null,
       "original": {
         "name": "Mediterrane Reispfanne mit Pute",
@@ -10172,8 +9868,7 @@
         ]
       },
       "einordnung": "alltag",
-      "abweichungen": [],
-      "kind_isst": false
+      "abweichungen": []
     },
     {
       "id": "halloumipitas",
@@ -10181,7 +9876,6 @@
       "basis": 3,
       "portionen_real": null,
       "typ": "abendessen",
-      "favorit": false,
       "rest": null,
       "tags": [
         "vegetarisch",
@@ -10371,12 +10065,12 @@
           ]
         }
       ],
-      "notiz": "Original hat 6 Stücke, hier als 3 Portionen zu je 2 Pitas geführt (meine Annahme, so bleiben die Mengen unverändert). Weißmehl zur Hälfte durch Vollkorn ersetzt, Zucker in der Hefe gestrichen, Salz von 3¼ auf 1¼ TL gesenkt (das Salz im Varoma-Wasser fällt ganz weg), Halloumi von 300 auf 200 g, die gelbe Paprika (100 g) ist durch 100 g mehr Zucchini ersetzt (Profil: Paprika selten). Trotzdem salzig, deshalb das Tag salzig: höchstens zwei salzlastige Gerichte pro Woche. Der Vollkornteig wird fester und geht evtl. weniger auf, nicht getestet. Nährwerte geschätzt, nicht exakt nachgerechnet.",
+      "notiz": "Original hat 6 Stücke, hier als 3 Portionen zu je 2 Pitas geführt (meine Annahme, so bleiben die Mengen unverändert). Weißmehl zur Hälfte durch Vollkorn ersetzt, Zucker in der Hefe gestrichen, Salz von 3¼ auf 1¼ TL gesenkt (das Salz im Varoma-Wasser fällt ganz weg), Halloumi von 300 auf 200 g, die gelbe Paprika (100 g) ist durch 100 g mehr Zucchini ersetzt. Trotzdem salzig, deshalb das Tag salzig. Der Vollkornteig wird fester und geht evtl. weniger auf, nicht getestet. Nährwerte geschätzt, nicht exakt nachgerechnet.",
       "quelle": "Thermomix-Rezeptplattform (App), Halloumi-Pitas mit Melanzanicreme, Screenshots vom 20.09.2026, angepasst",
       "notizen": "Geändert: Weizenmehl 340 g auf 170 g Mehl plus 170 g Vollkorn, Zucker ¾ TL gestrichen, Salz 3¼ TL auf 1¼ TL, Halloumi 300 auf 200 g (dadurch dünnere Scheiben), gelbe Paprika 100 g gestrichen und Zucchini 200 auf 300 g, Öl 25 g plus 1 TL Braten. Im Original steht in Schritt 5 ohne Mengenangabe 1 EL Öl für das Gemüse, hier 1 TL.",
       "ausnahme": false,
       "leichter": null,
-      "varianten": "Wer die Salzlast der Woche schon hoch hat: Halloumi auf 150 g reduzieren. Person 1: keine Karotten, kein Kohl, beides nicht enthalten. Fürs Kind ein halbes Pita ohne Halloumi-Rand, dazu Gemüse separat.",
+      "varianten": "Weniger Salz: Halloumi auf 150 g reduzieren. Für Kinder ein halbes Pita ohne Halloumi-Rand, dazu Gemüse separat.",
       "prep": {
         "geeignet": false,
         "haltbar_tage": null,
@@ -10384,8 +10078,6 @@
         "einfrierbar": false
       },
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
       "saison": null,
       "original": {
         "name": "Halloumi-Pitas mit Melanzanicreme",
@@ -10603,7 +10295,6 @@
       "basis": 4,
       "portionen_real": null,
       "typ": "abendessen",
-      "favorit": false,
       "rest": null,
       "tags": [
         "vegetarisch",
@@ -10711,9 +10402,9 @@
           ]
         }
       ],
-      "notiz": "Blätterteig ist ein stark verarbeitetes Produkt und Weißmehl, deshalb bleibt das Gericht Ausnahme (höchstens eins pro Woche). Umgebaut ist nur die Füllung: Käse von 150 auf 100 g, Kräuterfrischkäse zur Hälfte durch Magerquark, Salz halbiert. Das bringt wenig, weil der Teig das meiste Fett trägt, siehe leichter. Nährwerte geschätzt, nicht exakt nachgerechnet.",
+      "notiz": "Blätterteig ist ein stark verarbeitetes Produkt und Weißmehl, deshalb bleibt das Gericht Ausnahme. Umgebaut ist nur die Füllung: Käse von 150 auf 100 g, Kräuterfrischkäse zur Hälfte durch Magerquark, Salz halbiert. Das bringt wenig, weil der Teig das meiste Fett trägt, siehe leichter. Nährwerte geschätzt, nicht exakt nachgerechnet.",
       "quelle": "Thermomix-Rezeptplattform (App), Spinat-Frischkäse-Schnecke, Screenshots vom 20.09.2026, angepasst",
-      "notizen": "Geändert: Parmesan 75 auf 50 g, Gouda 75 auf 50 g, Kräuterfrischkäse 150 auf 100 g plus 100 g Magerquark, Salz 1 TL auf ½ TL. Von mir ergänzt: Quark. Die vier Original-Schritte sind in Schritt 4 zusammengefasst wie in der Quelle. Ei: 1 Stück, verquirlt, laut Leonart (im Screenshot abgeschnitten).",
+      "notizen": "Geändert: Parmesan 75 auf 50 g, Gouda 75 auf 50 g, Kräuterfrischkäse 150 auf 100 g plus 100 g Magerquark, Salz 1 TL auf ½ TL. Von mir ergänzt: Quark. Die vier Original-Schritte sind in Schritt 4 zusammengefasst wie in der Quelle. Ei: 1 Stück, verquirlt (im Screenshot abgeschnitten, ergänzt).",
       "ausnahme": true,
       "leichter": "Die Füllung ist oben schon leichter gebaut, der Blätterteig bleibt aber das Problem. Noch leichter geht es nur über einen anderen Teig (z. B. Quark-Öl-Teig mit Vollkorn), das wäre ein neues Rezept und ist nicht getestet. Kleiner Hebel: Käse auf dem Blech ganz weglassen und nur in der Füllung nutzen.",
       "varianten": null,
@@ -10724,8 +10415,6 @@
         "einfrierbar": false
       },
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
       "saison": null,
       "original": {
         "name": "Spinat-Frischkäse-Schnecke",
@@ -10849,14 +10538,11 @@
       "basis": 4,
       "portionen_real": null,
       "typ": "abendessen",
-      "favorit": false,
       "rest": null,
       "tags": [
         "vegan",
         "vegetarisch",
-        "SÄTTIGUNG",
-        "LEBER",
-        "SOJA-CHECK"
+        "SÄTTIGUNG"
       ],
       "geraete": "Thermomix TM7, Backofen, Backblech",
       "zeit": "35 Min. aktiv, 45 Min. gesamt",
@@ -11057,12 +10743,12 @@
           ]
         }
       ],
-      "notiz": "Vegan im Original, deshalb kein Fleisch-Ersatz nötig. Ahornsirup (40 g in der Marinade, 5 g in der Sauce) gestrichen: kein zugesetzter Zucker im Abendessen. Salz halbiert, Weizen- auf Vollkorn-Tortillas, rote Paprika (100 g) durch 50 g mehr Gurke ersetzt (Profil: Paprika selten). Die Marinade hat ohne Sirup weniger Karamell, nicht getestet. Eiweiß im Original niedrig (Pilze tragen kaum Protein), deshalb 240 g Kichererbsen auf dem Blech mitgebacken, das ist ungetestet. Der Soja-Joghurt bleibt, deshalb SOJA-CHECK. Nährwerte geschätzt, nicht exakt nachgerechnet.",
+      "notiz": "Vegan im Original, deshalb kein Fleisch-Ersatz nötig. Ahornsirup (40 g in der Marinade, 5 g in der Sauce) gestrichen. Salz halbiert, Weizen- auf Vollkorn-Tortillas, rote Paprika (100 g) durch 50 g mehr Gurke ersetzt. Die Marinade hat ohne Sirup weniger Karamell, nicht getestet. Eiweiß im Original niedrig (Pilze tragen kaum Protein), deshalb 240 g Kichererbsen auf dem Blech mitgebacken, das ist ungetestet. Nährwerte geschätzt, nicht exakt nachgerechnet.",
       "quelle": "Thermomix-Rezeptplattform (App), Veganes Austernpilz-Schawarma, Screenshots vom 20.09.2026, angepasst",
-      "notizen": "Mengen laut Leonart ergänzt: Harissa-Paste 20 g, Öl der Marinade 35 g. Die halbe Zitrone (10 g Saft, 5 g Schale) gilt für das ganze Rezept, das Original teilt sie nicht auf Marinade und Sauce auf, ich rechne mit etwa je 5 g Saft. Schritt 7 ist der letzte, sein Satzende ist im Screenshot abgeschnitten, der Zusammenbau der Wraps ist von mir ergänzt. Von mir ergänzt außerdem: Kichererbsen. Geändert: Ahornsirup 40 g und 5 g gestrichen, Salz 1 TL auf ½ TL (Marinade) und ½ TL auf ¼ TL (Sauce), Weizentortillas auf Vollkorn, rote Paprika 100 g gestrichen und Gurke 80 auf 130 g.",
+      "notizen": "Mengen ergänzt: Harissa-Paste 20 g, Öl der Marinade 35 g. Die halbe Zitrone (10 g Saft, 5 g Schale) gilt für das ganze Rezept, das Original teilt sie nicht auf Marinade und Sauce auf, ich rechne mit etwa je 5 g Saft. Schritt 7 ist der letzte, sein Satzende ist im Screenshot abgeschnitten, der Zusammenbau der Wraps ist von mir ergänzt. Von mir ergänzt außerdem: Kichererbsen. Geändert: Ahornsirup 40 g und 5 g gestrichen, Salz 1 TL auf ½ TL (Marinade) und ½ TL auf ¼ TL (Sauce), Weizentortillas auf Vollkorn, rote Paprika 100 g gestrichen und Gurke 80 auf 130 g.",
       "ausnahme": false,
       "leichter": null,
-      "varianten": "Person 1: keine Karotten, kein Kohl, beides nicht enthalten. Fürs Kind Zwiebel im Gemüse weglassen und die Sauce separat zum Dippen geben.",
+      "varianten": "Für Kinder Zwiebel im Gemüse weglassen und die Sauce separat zum Dippen geben.",
       "prep": {
         "geeignet": false,
         "haltbar_tage": null,
@@ -11070,8 +10756,6 @@
         "einfrierbar": false
       },
       "status": "kandidat",
-      "gekocht_am": "2026-11-16",
-      "urteil": "kommt wieder",
       "saison": null,
       "original": {
         "name": "Veganes Austernpilz-Schawarma",
@@ -11276,7 +10960,7 @@
             ]
           },
           {
-            "text": "Tortillas 2 bis 3 Minuten im Backofen bei 220 °C erwärmen, gleichmäßig ... (Satzende im Screenshot abgeschnitten, Schritt 7 ist laut Leonart der letzte).",
+            "text": "Tortillas 2 bis 3 Minuten im Backofen bei 220 °C erwärmen, gleichmäßig ... (Satzende im Screenshot abgeschnitten, Schritt 7 ist der letzte).",
             "zutaten": [
               "Weizentortillas, groß (Ø 30 cm)"
             ]
@@ -11291,7 +10975,7 @@
         "zucker": 13.2,
         "salz": 3.4,
         "naehrwerte_hinweis": "Geschätzt aus der Zutatenliste, pro Portion. Die Quelle nennt keine Nährwerte.",
-        "fehlt": "Satzende von Schritt 7 nach \"gleichmäßig\" (Screenshot endet dort). Mengen von Harissa (20 g), Öl (35 g) und die halbe Zitrone gesamt (10 g Saft, 5 g Schale) laut Leonart ergänzt.",
+        "fehlt": "Satzende von Schritt 7 nach \"gleichmäßig\" (Screenshot endet dort). Mengen von Harissa (20 g), Öl (35 g) und die halbe Zitrone gesamt (10 g Saft, 5 g Schale) ergänzt.",
         "quelle": "Thermomix-Rezeptplattform (App), Veganes Austernpilz-Schawarma, 4 Portionen, nur TM7 und TM6, Bewertung 4,4 (16), Screenshots vom 20.09.2026",
         "einordnung": "abstriche",
         "abweichungen": [
@@ -11308,7 +10992,6 @@
       "basis": 2,
       "portionen_real": null,
       "typ": "mittag",
-      "favorit": false,
       "rest": null,
       "ausnahme": false,
       "tags": [
@@ -11474,9 +11157,6 @@
         }
       ],
       "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
-      "kind_isst": null,
       "beilagen": {
         "standard": [
           "kartoffelstampf",
@@ -11493,7 +11173,6 @@
       "basis": 2,
       "portionen_real": null,
       "typ": "beilage",
-      "favorit": false,
       "rest": null,
       "ausnahme": false,
       "tags": [
@@ -11562,10 +11241,7 @@
           ]
         }
       ],
-      "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
-      "kind_isst": null
+      "status": "kandidat"
     },
     {
       "id": "salzkartoffeln",
@@ -11573,7 +11249,6 @@
       "basis": 2,
       "portionen_real": null,
       "typ": "beilage",
-      "favorit": false,
       "rest": null,
       "ausnahme": false,
       "tags": [
@@ -11629,10 +11304,7 @@
           "zutaten": []
         }
       ],
-      "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
-      "kind_isst": null
+      "status": "kandidat"
     },
     {
       "id": "erbsen",
@@ -11640,7 +11312,6 @@
       "basis": 2,
       "portionen_real": null,
       "typ": "beilage",
-      "favorit": false,
       "rest": null,
       "ausnahme": false,
       "tags": [
@@ -11698,10 +11369,7 @@
           ]
         }
       ],
-      "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
-      "kind_isst": null
+      "status": "kandidat"
     },
     {
       "id": "reis",
@@ -11709,7 +11377,6 @@
       "basis": 2,
       "portionen_real": null,
       "typ": "beilage",
-      "favorit": false,
       "rest": null,
       "ausnahme": false,
       "tags": [
@@ -11771,10 +11438,7 @@
           "zutaten": []
         }
       ],
-      "status": "kandidat",
-      "gekocht_am": null,
-      "urteil": null,
-      "kind_isst": null
+      "status": "kandidat"
     }
   ]
 }

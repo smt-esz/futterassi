@@ -8,13 +8,13 @@ const VERSION_FILE = "version.json";
 
 // Version dieses App-Codes. Muss zu version.json und CACHE_NAME im Service
 // Worker passen, werkzeug/pruefe.py vergleicht die drei.
-const APP_VERSION = 28;
+const APP_VERSION = 29;
 
-const FILTER_TAGS = ["vegetarisch", "vegan", "High Protein", "Low Carb", "LEBER", "BLUTDRUCK", "SÄTTIGUNG", "SPORT", "Alltag", "Genuss"];
+const FILTER_TAGS = ["vegetarisch", "vegan", "High Protein", "Low Carb", "SÄTTIGUNG", "SPORT", "Alltag", "Genuss"];
 const TYP_LABEL = { abendessen: "Abendessen", mittag: "Mittag", fruehstueck: "Frühstück", snack: "Snack", beilage: "Beilage", basis: "Basis" };
 const TYP_RANG = { abendessen: 0, mittag: 1, snack: 2, fruehstueck: 3, beilage: 4, basis: 5 };
 const PREP_ZIEL = 10;
-const STANDARD_PORTIONEN = 2;   // zwei Erwachsene, das Kind kommt über 2,5 dazu
+const STANDARD_PORTIONEN = 2;
 const SCHNELL_GRENZE = 20;   // Minuten von Anfang bis Teller, für den Notfall-Filter
 
 const WOCHENTAG_KURZ = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
@@ -46,16 +46,31 @@ const LS_TIMER = "futterassi_timer_v1";
 const LS_ARCHIV = "futterassi_archiv_v1";
 const LS_EINKAUF = "futterassi_einkauf_v1";
 const LS_HAUSHALT = "futterassi_haushalt_v1";
+const LS_PROFIL = "futterassi_profil_v1";
 
 // Name des Kurzbefehls auf dem iPhone, an den der Timer übergeben wird.
 const SHORTCUT_NAME = "Küchentimer";
+// Kurzbefehl, der die Einkaufsliste in die Erinnerungen schreibt, eine Zeile je Posten.
+const SHORTCUT_EINKAUF = "Futterassi Einkauf";
 
 // Felder, die in der App geändert werden dürfen. Alles andere bleibt so, wie es
-// aus rezepte.json kommt. notiz_eigen ist das einzige neue Feld.
-const PATCH_FELDER = ["zutaten", "schritte", "basis", "notiz_eigen", "gekocht_am", "urteil", "favorit", "portionen_real", "kind_isst", "_stempel"];
+// aus rezepte.json kommt.
+const PATCH_FELDER = ["zutaten", "schritte", "basis", "portionen_real", "_stand"];
+
+// Persönliches. Liegt nur im Profil auf dem Gerät und nie in rezepte.json,
+// denn die ist öffentlich lesbar. Die Textfelder ersetzen den neutralen Text
+// aus der Datei, tags_dazu kommt zu den Tags des Rezepts hinzu.
+const PROFIL_FELDER = {
+  urteil: "string", gekocht_am: "string", gekocht_davor: "string", favorit: "boolean", kind_isst: "boolean",
+  notiz_eigen: "string", status: "string", notiz: "string", notizen: "string",
+  varianten: "string", leichter: "string", quelle: "string", tags_dazu: "liste"
+};
+// Diese Felder gehören zu einem Kochtermin und werden beim Einlesen zusammen betrachtet.
+const KOCH_FELDER = ["gekocht_am", "gekocht_davor", "urteil", "kind_isst"];
 
 let ROH_RECIPES = [];   // exakt so, wie sie aus rezepte.json kommen
 let RECIPES = [];       // mit den lokalen Änderungen darübergelegt
+let profil = loadProfil();
 let patches = loadPatches();
 let ui = loadUi();
 let plan = loadPlan();
@@ -84,14 +99,13 @@ function loadUi() {
     const raw = JSON.parse(localStorage.getItem(LS_UI));
     if (!raw || typeof raw !== "object") return d;
     return {
-      view: ["planung", "daten"].includes(raw.view) ? raw.view : "katalog",
+      view: ["planung", "einkauf", "daten"].includes(raw.view) ? raw.view : "katalog",
       search: typeof raw.search === "string" ? raw.search : "",
-      tags: Array.isArray(raw.tags) ? raw.tags.filter(t => FILTER_TAGS.includes(t)) : [],
+      tags: Array.isArray(raw.tags) ? raw.tags.filter(t => filterTags().includes(t)) : [],
       typen: Array.isArray(raw.typen) ? raw.typen.filter(t => typeof t === "string") : [],
       showRaus: raw.showRaus === true,
       schnell: raw.schnell === true,
       kind: raw.kind === true,
-      einkaufOffen: raw.einkaufOffen === true,
       saison: raw.saison === true,
       textgroesse: ["normal", "gross", "riesig"].includes(raw.textgroesse) ? raw.textgroesse : "normal",
       planAnsicht: raw.planAnsicht === "woche" ? "woche" : "planen"
@@ -180,6 +194,144 @@ function loadPatches() {
   return sauber;
 }
 
+// ---------- PROFIL ----------
+
+function profilLeer() {
+  return { rahmen: "", filter: [], rezepte: {} };
+}
+
+function textListe(x) {
+  return Array.isArray(x) ? x.filter(t => typeof t === "string" && t.trim()).map(t => t.slice(0, 60)) : [];
+}
+
+function profilEintragSauber(x) {
+  const aus = {};
+  if (!x || typeof x !== "object") return aus;
+  Object.keys(PROFIL_FELDER).forEach(f => {
+    const art = PROFIL_FELDER[f];
+    if (art === "liste") {
+      const l = textListe(x[f]);
+      if (l.length) aus[f] = l;
+    } else if (typeof x[f] === art && x[f] !== "") {
+      if (f === "status" && !["stamm", "kandidat", "raus"].includes(x[f])) return;
+      aus[f] = x[f];
+    }
+  });
+  return aus;
+}
+
+function profilSauber(raw) {
+  const p = profilLeer();
+  if (!raw || typeof raw !== "object") return p;
+  p.rahmen = typeof raw.rahmen === "string" ? raw.rahmen.slice(0, 4000) : "";
+  p.filter = textListe(raw.filter);
+  if (raw.rezepte && typeof raw.rezepte === "object") {
+    Object.keys(raw.rezepte).forEach(id => {
+      if (!/^[a-z0-9_-]+$/.test(id) || id === "__proto__") return;
+      const e = profilEintragSauber(raw.rezepte[id]);
+      if (Object.keys(e).length) p.rezepte[id] = e;
+    });
+  }
+  return p;
+}
+
+function loadProfil() {
+  let p = profilLeer();
+  try {
+    p = profilSauber(JSON.parse(localStorage.getItem(LS_PROFIL)));
+  } catch (e) {
+    /* leeres Profil */
+  }
+  // Bis Version 28 lagen persönliche Angaben bei den Rezeptänderungen.
+  // Sie ziehen einmal ins Profil um, danach räumt loadPatches sie dort weg.
+  try {
+    const alt = JSON.parse(localStorage.getItem(LS_PATCH));
+    let umgezogen = false;
+    Object.keys(alt || {}).forEach(id => {
+      const e = profilEintragSauber(alt[id]);
+      if (!Object.keys(e).length) return;
+      p.rezepte[id] = Object.assign({}, p.rezepte[id], e);
+      Object.keys(PROFIL_FELDER).forEach(f => delete alt[id][f]);
+      umgezogen = true;
+    });
+    if (umgezogen) {
+      // Erst das Profil sichern, dann die alte Stelle leeren.
+      localStorage.setItem(LS_PROFIL, JSON.stringify(p));
+      localStorage.setItem(LS_PATCH, JSON.stringify(alt));
+    }
+  } catch (e) {
+    /* nichts umzuziehen */
+  }
+  return p;
+}
+
+function saveProfil() {
+  speichern(LS_PROFIL, profil);
+}
+
+function profilSetzen(id, felder) {
+  const neu = Object.assign({}, profil.rezepte[id], felder);
+  const sauber = profilEintragSauber(neu);
+  if (Object.keys(sauber).length) profil.rezepte[id] = sauber;
+  else delete profil.rezepte[id];
+  saveProfil();
+  RECIPES = mergeRecipes();
+}
+
+function filterTags() {
+  return FILTER_TAGS.concat(profil.filter.filter(t => !FILTER_TAGS.includes(t)));
+}
+
+function profilDatei() {
+  return JSON.stringify({
+    typ: "futterassi-profil",
+    version: 1,
+    erstellt: heuteIso(),
+    rahmen: profil.rahmen,
+    filter: profil.filter,
+    personen: haushalt.personen,
+    vorrat: Object.keys(einkauf.vorrat),
+    rezepte: profil.rezepte
+  }, null, 2);
+}
+
+// Legt eine Profildatei über das, was schon da ist. Es wird nie etwas gelöscht.
+// Ist ein Gericht hier später gekocht worden als in der Datei, bleibt die
+// eigene Bewertung stehen. Eine eigene Notiz auf dem Gerät bleibt immer.
+function profilEinlesen(text) {
+  let daten;
+  try {
+    daten = JSON.parse(text);
+  } catch (e) {
+    return { ok: false, text: "Das ist kein gültiges JSON, nichts geändert." };
+  }
+  if (!daten || daten.typ !== "futterassi-profil") return { ok: false, text: "Das ist keine Futterassi-Profildatei, nichts geändert." };
+  const neu = profilSauber(daten);
+  Object.keys(neu.rezepte).forEach(id => {
+    const hier = profil.rezepte[id] || {};
+    const datei = neu.rezepte[id];
+    const zusammen = Object.assign({}, hier, datei);
+    if (hier.gekocht_am && (!datei.gekocht_am || hier.gekocht_am > datei.gekocht_am)) {
+      KOCH_FELDER.forEach(f => { if (hier[f] !== undefined) zusammen[f] = hier[f]; });
+    }
+    if (hier.notiz_eigen) zusammen.notiz_eigen = hier.notiz_eigen;
+    profil.rezepte[id] = zusammen;
+  });
+  if (neu.rahmen) profil.rahmen = neu.rahmen;
+  profil.filter = [...new Set(profil.filter.concat(neu.filter))];
+  saveProfil();
+
+  if (Array.isArray(daten.personen) && !haushalt.personen.length) {
+    speichern(LS_HAUSHALT, { personen: daten.personen });
+    haushalt = loadHaushalt();
+  }
+  textListe(daten.vorrat).forEach(k => { einkauf.vorrat[k] = true; });
+  saveEinkauf();
+  RECIPES = mergeRecipes();
+  if (speicherDefekt) return { ok: false, text: "Das Gerät konnte das Profil nicht dauerhaft speichern." };
+  return { ok: true, text: `Profil eingelesen, Angaben zu ${Object.keys(neu.rezepte).length} Rezepten.` };
+}
+
 function loadArchiv() {
   let raw = null;
   try {
@@ -194,17 +346,25 @@ function loadArchiv() {
 // Einkaufsliste: haben gilt nur für die aktuelle Planung und wird beim Leeren
 // zurückgesetzt, vorrat bleibt dauerhaft (Salz, Öl, Gewürze).
 function loadEinkauf() {
-  const d = { haben: {}, vorrat: {} };
+  const d = { haben: {}, vorrat: {}, gesendet: {} };
   try {
     const raw = JSON.parse(localStorage.getItem(LS_EINKAUF));
     if (!raw || typeof raw !== "object") return d;
     return {
       haben: raw.haben && typeof raw.haben === "object" ? raw.haben : {},
-      vorrat: raw.vorrat && typeof raw.vorrat === "object" ? raw.vorrat : {}
+      vorrat: raw.vorrat && typeof raw.vorrat === "object" ? raw.vorrat : {},
+      gesendet: raw.gesendet && typeof raw.gesendet === "object" ? raw.gesendet : {}
     };
   } catch (e) {
     return d;
   }
+}
+
+// Was im Haus ist und was schon in den Erinnerungen steht, gilt nur für eine Planung.
+function einkaufNeueWoche() {
+  einkauf.haben = {};
+  einkauf.gesendet = {};
+  saveEinkauf();
 }
 
 function saveEinkauf() {
@@ -245,21 +405,30 @@ function savePatches() {
 function mergeRecipes() {
   return ROH_RECIPES.map(r => {
     const p = patches[r.id];
-    if (!p || !Object.keys(p).length) return r;
-    return Object.assign({}, r, p, { _geaendert: true });
+    const eigen = profil.rezepte[r.id];
+    let aus = r;
+    if (eigen) {
+      aus = Object.assign({}, r, eigen);
+      if (eigen.tags_dazu) aus.tags = [...new Set((r.tags || []).concat(eigen.tags_dazu))];
+    }
+    if (p && Object.keys(p).length) aus = Object.assign({}, aus, p, { _geaendert: true });
+    return aus;
   });
 }
 
 function patchSetzen(id, felder) {
   const alt = patches[id] || {};
+  const persoenlich = {};
+  Object.keys(felder).forEach(f => { if (f in PROFIL_FELDER) persoenlich[f] = felder[f]; });
+  if (Object.keys(persoenlich).length) profilSetzen(id, persoenlich);
   const neu = Object.assign({}, alt, felder);
   Object.keys(neu).forEach(k => {
     if (neu[k] === undefined || !PATCH_FELDER.includes(k)) delete neu[k];
   });
   const roh = ROH_RECIPES.find(r => r.id === id);
-  const echteFelder = Object.keys(neu).filter(f => f !== "_stempel");
+  const echteFelder = Object.keys(neu).filter(f => f !== "_stand");
   if (echteFelder.length) {
-    if (roh) neu._stempel = feldStempel(roh, echteFelder);
+    if (roh) neu._stand = feldStempel(roh, echteFelder);
     patches[id] = neu;
   } else {
     delete patches[id];
@@ -277,7 +446,7 @@ function patchLoeschen(id) {
 // Fingerabdruck der Originalfelder, die eine Anpassung überschreibt. Ändert
 // der Chat später genau dieses Feld, fällt es beim nächsten Laden auf.
 function feldStempel(rezept, felder) {
-  const teile = felder.filter(f => f !== "urteil" && f !== "gekocht_am").map(f => `${f}:${JSON.stringify(rezept[f])}`);
+  const teile = felder.map(f => `${f}:${JSON.stringify(rezept[f])}`);
   let hash = 0;
   const text = teile.join("|");
   for (let i = 0; i < text.length; i++) {
@@ -292,9 +461,9 @@ function pruefePatchDrift() {
     const roh = ROH_RECIPES.find(r => r.id === id);
     const p = patches[id];
     if (!roh || !p) return;
-    const felder = Object.keys(p).filter(f => f !== "_stempel");
+    const felder = Object.keys(p).filter(f => f !== "_stand");
     const jetzt = feldStempel(roh, felder);
-    if (p._stempel && p._stempel !== jetzt) driftHinweis.push(roh.name);
+    if (p._stand && p._stand !== jetzt) driftHinweis.push(roh.name);
   });
 }
 
@@ -308,17 +477,17 @@ function aufraeumenAngekommen() {
     const roh = ROH_RECIPES.find(r => r.id === id);
     const p = patches[id];
     if (!roh || !p) return;
-    const felder = Object.keys(p).filter(f => f !== "_stempel");
+    const felder = Object.keys(p).filter(f => f !== "_stand");
     const gleich = felder.filter(f => JSON.stringify(roh[f]) === JSON.stringify(p[f]));
     if (!gleich.length) return;
     gleich.forEach(f => delete p[f]);
     geaendert = true;
     angekommen.push(roh.name);
-    const rest = Object.keys(p).filter(f => f !== "_stempel");
+    const rest = Object.keys(p).filter(f => f !== "_stand");
     if (!rest.length) delete patches[id];
     // Der Fingerabdruck galt für alle Felder zusammen. Für die übrigen wird er
     // neu genommen, sonst meldet die Drift-Prüfung einen Fehlalarm.
-    else p._stempel = feldStempel(roh, rest);
+    else p._stand = feldStempel(roh, rest);
   });
   if (geaendert) savePatches();
 }
@@ -348,7 +517,7 @@ async function init() {
       ui.view = btn.dataset.view;
       saveUi();
       render();
-      window.scrollTo(0, 0);
+      seiteNachOben();
     });
   });
 
@@ -490,6 +659,56 @@ function renderHaushaltKarte() {
   return karte;
 }
 
+// Das Persönliche in der App: einlesen, sichern, löschen.
+function renderProfilKarte() {
+  const karte = document.createElement("div");
+  karte.className = "day-card profil";
+  karte.style.marginBottom = "18px";
+  const anzahl = Object.keys(profil.rezepte).length;
+  karte.innerHTML = `
+    <span class="label">Mein Profil</span>
+    <p style="margin:0"><strong>${anzahl ? `Eigene Angaben zu ${anzahl} Rezepten` : "Noch kein Profil auf diesem Gerät"}</strong></p>
+    <p class="small-note" style="margin:0">Bewertungen, eigene Notizen, Vorlieben und Vorgaben. Das liegt nur auf diesem Gerät, die Rezepte im Netz wissen davon nichts. Für ein zweites Gerät die Datei hier sichern und dort einlesen.</p>
+    ${profil.rahmen ? `<details><summary class="small-note" style="margin:0">Vorgaben anzeigen</summary><p class="small-note" style="margin:8px 0 0">${escapeHtml(profil.rahmen)}</p></details>` : ""}
+    <label class="btn ${anzahl ? "secondary" : "primary"} full profil-datei">Profildatei einlesen<input type="file" accept=".json,application/json"></label>
+    <button type="button" class="btn secondary full" data-act="profil-sichern"${anzahl ? "" : " disabled"}>Profil als Datei sichern</button>
+    ${anzahl ? `<button type="button" class="linkbtn" data-act="profil-weg">Profil von diesem Gerät löschen</button>` : ""}
+  `;
+  karte.querySelector("input").addEventListener("change", async e => {
+    const datei = e.target.files && e.target.files[0];
+    if (!datei) return;
+    let ergebnis;
+    try {
+      ergebnis = profilEinlesen(await datei.text());
+    } catch (err) {
+      ergebnis = { ok: false, text: "Die Datei ließ sich nicht lesen." };
+    }
+    render();
+    if (ergebnis.ok) meldung(ergebnis.text);
+    else alert(ergebnis.text);
+  });
+  karte.querySelector('[data-act="profil-sichern"]').addEventListener("click", () => {
+    const name = `futterassi-profil-${heuteIso()}.json`;
+    const datei = typeof File === "function" ? new File([profilDatei()], name, { type: "application/json" }) : null;
+    if (datei && navigator.canShare && navigator.canShare({ files: [datei] })) {
+      navigator.share({ files: [datei] }).catch(e => { if (!e || e.name !== "AbortError") datenDownload(name, profilDatei(), "application/json"); });
+    } else datenDownload(name, profilDatei(), "application/json");
+  });
+  const weg = karte.querySelector('[data-act="profil-weg"]');
+  if (weg) weg.addEventListener("click", () => {
+    if (!confirm("Bewertungen, eigene Notizen, Vorgaben und Personen von diesem Gerät löschen? Sichere vorher die Datei, wenn du sie behalten willst. Die Planung bleibt.")) return;
+    profil = profilLeer();
+    saveProfil();
+    haushalt = { personen: [] };
+    saveHaushalt();
+    ui.tags = ui.tags.filter(t => filterTags().includes(t));
+    saveUi();
+    RECIPES = mergeRecipes();
+    render();
+  });
+  return karte;
+}
+
 function renderVersionKarte() {
   const karte = document.createElement("div");
   karte.className = "day-card";
@@ -616,6 +835,12 @@ function pruefePlanBezuege() {
     : "";
 }
 
+// Gescrollt wird wegen overflow-x der body, nicht das Fenster.
+function seiteNachOben() {
+  document.body.scrollTop = 0;
+  document.documentElement.scrollTop = 0;
+}
+
 function textgroesseAnwenden() {
   document.body.classList.toggle("text-gross", ui.textgroesse === "gross");
   document.body.classList.toggle("text-riesig", ui.textgroesse === "riesig");
@@ -626,7 +851,7 @@ function render() {
   document.querySelectorAll(".tab").forEach(b => {
     const aktiv = b.dataset.view === ui.view;
     b.classList.toggle("active", aktiv);
-    b.setAttribute("aria-selected", aktiv ? "true" : "false");
+    b.setAttribute("aria-current", aktiv ? "page" : "false");
   });
   const app = document.getElementById("app");
   app.innerHTML = "";
@@ -639,6 +864,7 @@ function render() {
   if (updateDa()) app.appendChild(renderUpdateBanner());
   if (geteilterPlan) app.appendChild(renderGeteilt());
   else if (ui.view === "planung") app.appendChild(renderPlanung());
+  else if (ui.view === "einkauf") app.appendChild(renderEinkauf());
   else if (ui.view === "daten") app.appendChild(renderDaten());
   else app.appendChild(renderKatalog());
 }
@@ -692,7 +918,7 @@ function renderKatalog() {
         ui.typen = ui.typen.includes(t) ? ui.typen.filter(x => x !== t) : ui.typen.concat(t);
       }));
     });
-    FILTER_TAGS.forEach(tag => {
+    filterTags().forEach(tag => {
       chipbar.appendChild(chip(tag, ui.tags.includes(tag), () => {
         ui.tags = ui.tags.includes(tag) ? ui.tags.filter(x => x !== tag) : ui.tags.concat(tag);
       }));
@@ -1090,7 +1316,7 @@ function slotAnsicht(slot) {
   return variantenAnsicht(r, slotOriginal(slot) ? "original" : "angepasst");
 }
 
-// Einordnung: Wo steht ein Gericht zu den Gesundheitsvorgaben? Kein Verbot,
+// Einordnung: Wie alltagstauglich ist ein Gericht? Kein Verbot,
 // nur Sichtbarkeit. Stufen: alltag, abstriche, genuss. Steht im Rezept
 // einordnung und abweichungen (Liste kurzer Stichworte), gilt das. Sonst wird
 // abgeleitet: ausnahme ergibt genuss, die Tags salzig und verarbeitet ergeben
@@ -1534,7 +1760,7 @@ function editorSpeichern() {
   if (!gleich(zutaten, roh.zutaten || [])) felder.zutaten = zutaten;
   if (!gleich(editor.schritte, roh.schritte || [])) felder.schritte = editor.schritte;
   if (editor.basis !== (roh.basis || 2)) felder.basis = editor.basis;
-  if (editor.notiz_eigen !== (roh.notiz_eigen || "")) felder.notiz_eigen = editor.notiz_eigen || undefined;
+  if (editor.notiz_eigen) felder.notiz_eigen = editor.notiz_eigen;
 
   // Felder, die jetzt wieder dem Original entsprechen, fallen aus dem Patch.
   const alt = patches[editor.id] || {};
@@ -1542,7 +1768,7 @@ function editorSpeichern() {
   ["zutaten", "schritte", "basis", "notiz_eigen"].forEach(f => {
     zusammen[f] = felder[f] !== undefined ? felder[f] : undefined;
   });
-  ["gekocht_am", "urteil", "favorit"].forEach(f => {
+  ["portionen_real"].forEach(f => {
     if (alt[f] !== undefined) zusammen[f] = alt[f];
   });
 
@@ -2534,7 +2760,7 @@ function renderPlanung() {
       ui.planAnsicht = b.dataset.ansicht;
       saveUi();
       render();
-      window.scrollTo(0, 0);
+      seiteNachOben();
     });
   });
   wrap.appendChild(um);
@@ -2993,7 +3219,10 @@ function renderMahlzeit(datum, kategorie, tag) {
   const gekochtBtn = auf.querySelector('[data-act="gekocht"]');
   if (gekochtBtn) {
     gekochtBtn.addEventListener("click", () => {
-      patchSetzen(r.id, { gekocht_am: istGekochtSlot(datum, r) ? undefined : datum });
+      const eigen = profil.rezepte[r.id] || {};
+      // Beim Zurücknehmen kommt das Datum davor wieder, nicht einfach nichts.
+      if (istGekochtSlot(datum, r)) patchSetzen(r.id, { gekocht_am: eigen.gekocht_davor, gekocht_davor: undefined });
+      else patchSetzen(r.id, { gekocht_am: datum, gekocht_davor: eigen.gekocht_am });
       render();
     });
   }
@@ -3093,7 +3322,7 @@ function renderBeilagenBlock(block, datum, kat, slot) {
 
 function istGekochtSlot(datum, r) {
   if (!r) return false;
-  const p = patches[r.id];
+  const p = profil.rezepte[r.id];
   return !!(p && p.gekocht_am === datum);
 }
 
@@ -3221,7 +3450,7 @@ function renderWochenuebersicht() {
       ui.view = "katalog";
       saveUi();
       render();
-      window.scrollTo(0, 0);
+      seiteNachOben();
     });
     rbox.appendChild(suchen);
     wrap.appendChild(rbox);
@@ -3423,7 +3652,7 @@ function drawAbschluss() {
         </div>
         <button type="button" class="back" aria-label="Schließen">&times;</button>
       </div>
-      <p class="small-note">Kurz durchgehen, dann wird die Planung geleert und landet im Archiv. Die Urteile schreibt die App in deine Rezepte, im Reiter Daten steht danach der Rückblick für den Chat.</p>
+      <p class="small-note">Kurz durchgehen, dann wird die Planung geleert und landet im Archiv. Die Urteile stehen danach in deinem Profil.</p>
 
       <div class="ab-liste">
         ${abschluss.gerichte.map((g, i) => `
@@ -3515,8 +3744,7 @@ function drawAbschluss() {
 function planLeeren() {
   plan = { tage: [] };
   savePlan();
-  einkauf.haben = {};
-  saveEinkauf();
+  einkaufNeueWoche();
   gewaehltesDatum = null;
   offenerSlot = null;
   pruefePlanBezuege();
@@ -3691,6 +3919,7 @@ function renderGeteilt() {
     if (plan.tage.length && !confirm("Deine eigene Planung auf diesem Gerät ersetzen?")) return;
     plan = { tage: geteilterPlan.tage };
     savePlan();
+    einkaufNeueWoche();
     geteilterPlan = null;
     pruefePlanBezuege();
     render();
@@ -3948,12 +4177,20 @@ function renderKopiertext() {
   linkBtn.addEventListener("click", () => copyToClipboard(teilenLink(), linkBtn, "Link zur Woche kopieren"));
   wrap.appendChild(linkBtn);
 
-  if (einkaufsPosten().length) wrap.appendChild(renderEinkauf());
+  if (einkaufsPosten().length) {
+    const ek = document.createElement("button");
+    ek.type = "button";
+    ek.className = "btn secondary full";
+    ek.style.marginTop = "8px";
+    ek.textContent = "Zur Einkaufsliste";
+    ek.addEventListener("click", () => { ui.view = "einkauf"; saveUi(); render(); seiteNachOben(); });
+    wrap.appendChild(ek);
+  }
 
   return wrap;
 }
 
-// Kurzfassung für die Partnerin, ohne die Chat-Formalitäten.
+// Kurzfassung zum Verschicken, ohne die Chat-Formalitäten.
 function wochenText() {
   const zeilen = [];
   let letzterTag = "";
@@ -4019,7 +4256,7 @@ function wochenHinweise() {
   if (mitSalz.length) {
     const tage = new Set(gerichte.map(x => x.tag.datum)).size || 1;
     const proTag = mitSalz.reduce((a, x) => a + salzWert(x.r), 0) / tage;
-    hinweise.push(`Salz aus den geplanten Gerichten: im Schnitt ${salzText(proTag)} pro Tag und Person, ohne Frühstück und Brotzeit. Einen Zielwert gibt keine Projektdatei vor, den setzt ihr mit dem Arzt.`);
+    hinweise.push(`Salz aus den geplanten Gerichten: im Schnitt ${salzText(proTag)} pro Tag und Person, ohne Frühstück und Brotzeit.`);
   }
 
   const heute = new Date();
@@ -4121,36 +4358,55 @@ function einkaufsText() {
   return [kopf + ", bitte in die Erinnerungen-Liste übernehmen:"].concat(fehlt.map(p => `- ${p.text}`)).join("\n");
 }
 
-// Liste zum Abhaken. Antippen = ist im Haus. "Immer da" schiebt eine Zutat in
+// Eine Zeile je Posten, ohne Kopf und Aufzählungszeichen. Der Kurzbefehl macht
+// aus jeder Zeile eine Erinnerung.
+function anErinnerungenGeben(posten) {
+  const text = posten.map(p => p.text).join("\n");
+  posten.forEach(p => { einkauf.gesendet[p.key] = p.text; });
+  saveEinkauf();
+  window.location.href = `shortcuts://run-shortcut?name=${encodeURIComponent(SHORTCUT_EINKAUF)}&input=text&text=${encodeURIComponent(text)}`;
+}
+
+// Liste zum Durchgehen. Antippen = ist im Haus. "Immer da" schiebt eine Zutat in
 // den Grundvorrat, der in jeder Woche automatisch abgehakt ist.
 function renderEinkauf() {
-  const det = document.createElement("details");
-  det.className = "klapp einkauf";
-  det.style.marginTop = "14px";
-  if (ui.einkaufOffen) det.open = true;
-  det.addEventListener("toggle", () => { ui.einkaufOffen = det.open; saveUi(); });
-
-  const summary = document.createElement("summary");
-  det.appendChild(summary);
-  const inhalt = document.createElement("div");
-  inhalt.className = "klapp-inhalt";
-  det.appendChild(inhalt);
+  const wrap = document.createElement("div");
+  wrap.className = "section einkauf";
 
   const zeichne = () => {
+    wrap.innerHTML = "";
     const posten = einkaufsPosten();
+    if (!posten.length) {
+      wrap.innerHTML = `<h2>Einkauf</h2><p class="small-note">Noch nichts geplant. Sobald Gerichte in der Woche stehen, sammelt die App hier alle Zutaten.</p>`;
+      return;
+    }
+    // Steht der Posten mit genau dieser Menge schon in den Erinnerungen? Ändert
+    // sich die Menge, taucht er wieder unter "Fehlt" auf.
+    const uebergeben = p => einkauf.gesendet[p.key] === p.text;
     const vorrat = posten.filter(p => einkauf.vorrat[p.key]);
     const rest = posten.filter(p => !einkauf.vorrat[p.key]);
-    const fehlt = rest.filter(p => !einkauf.haben[p.key]);
-    summary.textContent = `Einkaufsliste, ${fehlt.length} von ${posten.length} fehlen`;
-    inhalt.innerHTML = `<p class="small-note" style="margin-top:0">Antippen, was schon im Haus ist. "Immer da" merkt sich Grundvorrat wie Salz oder Öl für alle Wochen. Kopiert werden nur die fehlenden Posten.</p>`;
+    const drin = rest.filter(p => !einkauf.haben[p.key] && uebergeben(p));
+    const offen = rest.filter(p => einkauf.haben[p.key] || !uebergeben(p));
+    const fehlt = offen.filter(p => !einkauf.haben[p.key]);
 
+    const kopf = document.createElement("div");
+    kopf.innerHTML = `<h2>Einkauf</h2>
+      <p class="small-note">${fehlt.length} von ${posten.length} fehlen. Tipp an, was schon im Haus ist. "Immer da" merkt sich Grundvorrat wie Salz oder Öl.</p>`;
+    wrap.appendChild(kopf);
+
+    const titel = text => {
+      const l = document.createElement("span");
+      l.className = "label ek-titel";
+      l.textContent = text;
+      wrap.appendChild(l);
+    };
     const zeile = (p, imVorrat) => {
       const z = document.createElement("div");
       const da = imVorrat || !!einkauf.haben[p.key];
       z.className = "ek-zeile" + (da ? " da" : "");
       z.innerHTML = `
         <button type="button" class="ek-haken" aria-pressed="${da}">
-          <span class="ek-box">${da ? "✓" : ""}</span><span class="ek-text">${escapeHtml(p.text)}</span>
+          <span class="ek-box">${da ? "✓" : ""}</span><span class="ek-text">${escapeHtml(p.text)}${einkauf.gesendet[p.key] && !uebergeben(p) ? `<small>In den Erinnerungen steht noch: ${escapeHtml(einkauf.gesendet[p.key])}</small>` : ""}</span>
         </button>
         <button type="button" class="linkbtn ek-vorrat">${imVorrat ? "nicht immer" : "immer da"}</button>`;
       z.querySelector(".ek-haken").addEventListener("click", () => {
@@ -4164,27 +4420,58 @@ function renderEinkauf() {
       });
       return z;
     };
-    rest.forEach(p => inhalt.appendChild(zeile(p, false)));
+    offen.forEach(p => wrap.appendChild(zeile(p, false)));
+
+    const los = document.createElement("button");
+    los.type = "button";
+    los.className = "btn primary full ek-senden";
+    los.disabled = !fehlt.length;
+    los.textContent = fehlt.length ? `${fehlt.length} Posten in Erinnerungen schreiben` : "Alles da oder übergeben";
+    los.addEventListener("click", () => { anErinnerungenGeben(fehlt); zeichne(); });
+    wrap.appendChild(los);
+
+    const kopieren = document.createElement("button");
+    kopieren.type = "button";
+    kopieren.className = "btn secondary full";
+    kopieren.style.marginTop = "8px";
+    kopieren.textContent = "Für Claude kopieren";
+    kopieren.addEventListener("click", () => copyToClipboard(einkaufsText(), kopieren, "Für Claude kopieren"));
+    wrap.appendChild(kopieren);
+
+    if (drin.length) {
+      titel("An Erinnerungen übergeben");
+      const ul = document.createElement("p");
+      ul.className = "small-note";
+      ul.style.marginTop = "0";
+      ul.textContent = drin.map(p => p.text).join(", ");
+      wrap.appendChild(ul);
+      const zurueck = document.createElement("button");
+      zurueck.type = "button";
+      zurueck.className = "linkbtn ek-zurueck";
+      zurueck.textContent = "Hat nicht geklappt, zurück auf die Liste";
+      zurueck.addEventListener("click", () => { einkauf.gesendet = {}; saveEinkauf(); zeichne(); });
+      wrap.appendChild(zurueck);
+    }
     if (vorrat.length) {
-      const l = document.createElement("span");
-      l.className = "label";
-      l.style.display = "block";
-      l.style.margin = "14px 0 6px";
-      l.textContent = "Grundvorrat, immer da";
-      inhalt.appendChild(l);
-      vorrat.forEach(p => inhalt.appendChild(zeile(p, true)));
+      titel("Grundvorrat, immer da");
+      vorrat.forEach(p => wrap.appendChild(zeile(p, true)));
     }
 
-    const kopf = document.createElement("button");
-    kopf.type = "button";
-    kopf.className = "btn primary full";
-    kopf.style.marginTop = "12px";
-    kopf.textContent = `Fehlende ${fehlt.length} Posten kopieren`;
-    kopf.addEventListener("click", () => copyToClipboard(einkaufsText(), kopf, kopf.textContent));
-    inhalt.appendChild(kopf);
+    const hilfe = document.createElement("details");
+    hilfe.className = "klapp";
+    hilfe.style.marginTop = "18px";
+    hilfe.innerHTML = `<summary>Kurzbefehl einrichten</summary><div class="klapp-inhalt">
+      <p class="small-note" style="margin-top:0">Einmalig auf dem iPhone, in der App Kurzbefehle. Die Namen der Aktionen können je nach iOS-Version leicht abweichen.</p>
+      <ol class="small-note" style="padding-left:20px;margin:0">
+        <li>Neuer Kurzbefehl, Name genau: <strong>${escapeHtml(SHORTCUT_EINKAUF)}</strong></li>
+        <li>Aktion "Text teilen", Eingabe: Kurzbefehl-Eingabe, Trennzeichen: Neue Zeilen.</li>
+        <li>Aktion "Mit jedem wiederholen", Eingabe: das Ergebnis davon.</li>
+        <li>In die Wiederholung: "Neue Erinnerung hinzufügen", Text: Wiederholungsobjekt, Liste: eure Einkaufsliste.</li>
+      </ol></div>`;
+    wrap.appendChild(hilfe);
   };
   zeichne();
-  return det;
+  return wrap;
 }
 
 // ---------- DATEN-REITER ----------
@@ -4211,6 +4498,7 @@ function renderDaten() {
     wrap.appendChild(ok);
   }
 
+  wrap.appendChild(renderProfilKarte());
   wrap.appendChild(renderVersionKarte());
   if (geaendert.length) wrap.appendChild(repoKarte(geaendert));
 
@@ -4252,9 +4540,7 @@ function renderDaten() {
     if (p.zutaten) felder.push("Zutaten");
     if (p.schritte) felder.push("Schritte");
     if (p.basis) felder.push("Basis");
-    if (p.notiz_eigen) felder.push("eigene Notiz");
-    if (p.gekocht_am) felder.push("gekocht am");
-    if (p.urteil) felder.push("Urteil");
+    if (p.portionen_real != null) felder.push("gemessene Portionen");
     if (driftHinweis.includes(r.name)) felder.push("Original geändert");
 
     const karte = document.createElement("div");
@@ -4324,6 +4610,7 @@ function renderDaten() {
       if (plan.tage.length && !confirm("Aktuelle Planung ersetzen?")) return;
       plan = { tage: JSON.parse(JSON.stringify(eintrag.tage || [])) };
       savePlan();
+      einkaufNeueWoche();
       plan = loadPlan();
       pruefePlanBezuege();
       ui.view = "planung";
@@ -4348,11 +4635,11 @@ function renderDaten() {
   label2.textContent = "Rückblick";
   wrap.appendChild(label2);
 
-  const gekocht = RECIPES.filter(r => patches[r.id] && patches[r.id].gekocht_am);
+  const gekocht = kuerzlichGekocht();
   if (!gekocht.length) {
     const leer = document.createElement("p");
     leer.className = "small-note";
-    leer.textContent = "Noch nichts als gekocht markiert. Das geht in der Planung auf der Tageskarte.";
+    leer.textContent = "In den letzten drei Wochen nichts als gekocht markiert. Das geht in der Planung auf der Tageskarte.";
     wrap.appendChild(leer);
   }
 
@@ -4382,7 +4669,7 @@ function renderDaten() {
 
   if (gekocht.length) {
     wrap.appendChild(textBlock("Rückblick für den Chat", rueckblickText(),
-      "Der Chat trägt gekocht_am und urteil in rezepte.json nach und entscheidet mit dir über stamm oder raus."));
+      "Nur zum Besprechen. Gespeichert sind die Urteile in deinem Profil auf diesem Gerät."));
   }
 
   // Export
@@ -4474,9 +4761,9 @@ function renderDaten() {
   sich.className = "day-card";
   sich.innerHTML = `
     <p class="small-note" style="margin-top:0">
-      Wochenplanung und eigene Anpassungen liegen im Speicher des Browsers.
+      Wochenplanung, Profil und eigene Anpassungen liegen im Speicher des Browsers.
       Löschst du die App vom Homescreen oder räumt Safari auf, sind sie weg.
-      Die Sicherung enthält beides, nicht die Rezepte selbst.
+      Die Sicherung enthält alles davon, nur nicht die Rezepte selbst.
     </p>
   `;
 
@@ -4532,7 +4819,10 @@ function sicherungJson() {
     erstellt: heuteIso(),
     plan,
     patches,
-    archiv
+    archiv,
+    profil,
+    haushalt,
+    vorrat: einkauf.vorrat
   }, null, 2);
 }
 
@@ -4545,8 +4835,19 @@ function sicherungEinlesen(text) {
   }
   if (!daten || daten.typ !== "futterassi-sicherung") return "Das sieht nicht nach einer Futterassi-Sicherung aus, nichts geändert.";
 
+  if (daten.profil && typeof daten.profil === "object") speichern(LS_PROFIL, daten.profil);
+  if (daten.haushalt && typeof daten.haushalt === "object") {
+    speichern(LS_HAUSHALT, daten.haushalt);
+    haushalt = loadHaushalt();
+  }
+  if (daten.vorrat && typeof daten.vorrat === "object") {
+    einkauf.vorrat = daten.vorrat;
+    saveEinkauf();
+  }
   if (daten.patches && typeof daten.patches === "object") {
     speichern(LS_PATCH, daten.patches);
+    // Alte Sicherungen haben die persönlichen Angaben noch in den Patches.
+    profil = loadProfil();
     patches = loadPatches();
     RECIPES = mergeRecipes();
     pruefePatchDrift();
@@ -4603,7 +4904,7 @@ function exportJson() {
     const p = patches[r.id];
     if (!p || !Object.keys(p).length) return r;
     const sauber = Object.assign({}, p);
-    delete sauber._stempel;
+    delete sauber._stand;
     return Object.assign({}, r, sauber);
   });
   const inhalt = DATEI_WRAPPER ? { stand: heuteIso(), rezepte: daten } : daten;
@@ -4649,7 +4950,7 @@ function repoBlock() {
   const rezepte = {};
   Object.keys(patches).forEach(id => {
     const p = Object.assign({}, patches[id]);
-    delete p._stempel;
+    delete p._stand;
     if (Object.keys(p).length) rezepte[id] = p;
   });
   return "FUTTERASSI-AENDERUNGEN v1\n" + JSON.stringify({ stand: heuteIso(), rezepte }, null, 1);
@@ -4670,19 +4971,19 @@ function aenderungsText() {
       zeilen.push("Schritte neu:");
       p.schritte.forEach((x, i) => zeilen.push(`  ${i + 1}. ${schrittText(x)}`));
     }
-    if (p.notiz_eigen) zeilen.push(`notiz_eigen: ${p.notiz_eigen}`);
-    if (p.gekocht_am) zeilen.push(`gekocht_am: ${p.gekocht_am}`);
-    if (p.urteil) zeilen.push(`urteil: ${p.urteil}`);
     if (p.portionen_real != null) zeilen.push(`portionen_real: ${p.portionen_real}`);
-    if (typeof p.kind_isst === "boolean") zeilen.push(`kind_isst: ${p.kind_isst ? "ja" : "nein"}`);
-    if (typeof p.favorit === "boolean") zeilen.push(`favorit: ${p.favorit ? "ja" : "nein"}`);
   });
   return zeilen.join("\n");
 }
 
+function kuerzlichGekocht() {
+  const ab = isoVon(plusTage(new Date(), -21));
+  return RECIPES.filter(r => istIso(r.gekocht_am) && r.gekocht_am >= ab);
+}
+
 function rueckblickText() {
   const zeilen = ["Rückblick"];
-  RECIPES.filter(r => patches[r.id] && patches[r.id].gekocht_am).forEach(r => {
+  kuerzlichGekocht().forEach(r => {
     zeilen.push(`${r.name}: gekocht am ${r.gekocht_am}${r.urteil ? `, ${r.urteil}` : ", noch kein Urteil"}`);
   });
   return zeilen.join("\n");
