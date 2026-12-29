@@ -75,6 +75,55 @@ const pruefe = (ok, text) => { if (!ok) fehler.push(text); else console.log("ok:
   await page.click('.tab[data-view="daten"]');
   await page.waitForTimeout(300);
   pruefe(await page.locator("text=Datenstand").count() > 0, "Reiter Daten lädt");
+  pruefe(await page.locator(".haushalt").count() === 1, "Karte Haushalt ist da");
+
+  // Beilagen: Steak Pie mit Stampf und Erbsen, eine Person mag nichts Breiiges.
+  const ab = await page.evaluate(() => {
+    haushalt = { personen: [{ name: "Test", mag_nicht: "Paprika, breiig" }] };
+    saveHaushalt();
+    return {
+      gemista: abneigungenVon(rezeptMitId("gemista"), haushalt.personen[0]).join(","),
+      linsenbolo: abneigungenVon(rezeptMitId("linsenbolo"), haushalt.personen[0]).join(","),
+      stampf: abneigungenVon(rezeptMitId("kartoffelstampf"), haushalt.personen[0]).join(",")
+    };
+  });
+  pruefe(ab.gemista === "Paprika", "Paprika als Gemüse wird erkannt");
+  pruefe(ab.linsenbolo === "", "Paprikapulver zählt nicht als Paprika");
+  pruefe(ab.stampf === "breiig", "Stampf zählt als breiig");
+
+  await page.evaluate(() => {
+    const heute = heuteIso();
+    plan = { tage: [{ datum: heute, mahlzeiten: { mittag: { art: "rezept", recipeId: "steak_pie", portionen: 2.5 } } }] };
+    savePlan();
+    plan = loadPlan();
+    offenerSlot = { datum: heute, kat: "mittag" };
+    ui.view = "planung";
+    render();
+  });
+  await page.waitForTimeout(300);
+  pruefe(await page.locator(".beilage-zeile").count() === 2, "Steak Pie bringt zwei Beilagen mit");
+  const tausch = page.locator("[data-tausch]");
+  pruefe(await tausch.count() === 1, "Tauschen wird für die Person angeboten");
+  if (await tausch.count()) await tausch.first().click();
+  await page.waitForTimeout(300);
+  const nachTausch = await page.evaluate(() => {
+    const slot = plan.tage[0].mahlzeiten.mittag;
+    return {
+      liste: slotBeilagen(slot).map(b => `${b.id}:${b.portionen}`).join(" "),
+      einkauf: einkaufsText(),
+      code: JSON.stringify(planAusCode(planCode()).tage[0].mahlzeiten.mittag.beilagen)
+    };
+  });
+  pruefe(nachTausch.liste === "kartoffelstampf:1.5 salzkartoffeln:1 erbsen:2.5", `Tauschen teilt die Beilage auf (${nachTausch.liste})`);
+  pruefe(/Kartoffeln, festkochend/.test(nachTausch.einkauf) && /Erbsen/.test(nachTausch.einkauf), "Einkaufsliste rechnet Beilagen mit");
+  pruefe(nachTausch.code.includes("salzkartoffeln"), "Geteilter Plan trägt die Beilagen mit");
+  pruefe(await page.locator("[data-tausch]").count() === 0, "Nach dem Tauschen kein Tauschknopf mehr");
+
+  await page.locator('[data-act="kochen"]').first().click();
+  await page.waitForTimeout(300);
+  pruefe(await page.locator(".koch-gruppe").count() === 3, "Kochmodus zeigt drei Beilagen-Überschriften");
+  const kochSchritte = await page.evaluate(() => cook.recipe.schritte.length);
+  pruefe(kochSchritte === 10 + 3 + 3 + 2, `Kochmodus hängt die Beilagen-Schritte an (${kochSchritte})`);
 
   await browser.close();
   if (fehler.length) {

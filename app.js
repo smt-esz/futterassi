@@ -8,11 +8,11 @@ const VERSION_FILE = "version.json";
 
 // Version dieses App-Codes. Muss zu version.json und CACHE_NAME im Service
 // Worker passen, werkzeug/pruefe.py vergleicht die drei.
-const APP_VERSION = 27;
+const APP_VERSION = 28;
 
 const FILTER_TAGS = ["vegetarisch", "vegan", "High Protein", "Low Carb", "LEBER", "BLUTDRUCK", "SÄTTIGUNG", "SPORT", "Alltag", "Genuss"];
-const TYP_LABEL = { abendessen: "Abendessen", mittag: "Mittag", fruehstueck: "Frühstück", snack: "Snack", basis: "Basis" };
-const TYP_RANG = { abendessen: 0, mittag: 1, snack: 2, fruehstueck: 3, basis: 4 };
+const TYP_LABEL = { abendessen: "Abendessen", mittag: "Mittag", fruehstueck: "Frühstück", snack: "Snack", beilage: "Beilage", basis: "Basis" };
+const TYP_RANG = { abendessen: 0, mittag: 1, snack: 2, fruehstueck: 3, beilage: 4, basis: 5 };
 const PREP_ZIEL = 10;
 const STANDARD_PORTIONEN = 2;   // zwei Erwachsene, das Kind kommt über 2,5 dazu
 const SCHNELL_GRENZE = 20;   // Minuten von Anfang bis Teller, für den Notfall-Filter
@@ -45,6 +45,7 @@ const LS_PATCH = "futterassi_patch_v1";
 const LS_TIMER = "futterassi_timer_v1";
 const LS_ARCHIV = "futterassi_archiv_v1";
 const LS_EINKAUF = "futterassi_einkauf_v1";
+const LS_HAUSHALT = "futterassi_haushalt_v1";
 
 // Name des Kurzbefehls auf dem iPhone, an den der Timer übergeben wird.
 const SHORTCUT_NAME = "Küchentimer";
@@ -67,6 +68,7 @@ let planHinweis = "";
 let geteilterPlan = null;
 let archiv = loadArchiv();
 let einkauf = loadEinkauf();
+let haushalt = loadHaushalt();
 let abschluss = null;   // { gerichte: [...], notiz }
 let dateiStand = "";
 let DATEI_WRAPPER = false;
@@ -119,7 +121,8 @@ function loadPlan() {
       recipeId,
       portionen: portionenNormal(x.portionen),
       notiz: typeof x.notiz === "string" ? x.notiz : "",
-      fassung: x.fassung === "original" ? "original" : ""
+      fassung: x.fassung === "original" ? "original" : "",
+      beilagen: art === "rezept" ? beilagenNormal(x.beilagen) : null
     };
   };
 
@@ -206,6 +209,26 @@ function loadEinkauf() {
 
 function saveEinkauf() {
   speichern(LS_EINKAUF, einkauf);
+}
+
+// Wer mitisst und was er nicht mag. Bleibt auf dem Gerät, die Namen gehören
+// nicht in rezepte.json, die öffentlich lesbar ist.
+function loadHaushalt() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(LS_HAUSHALT));
+    const personen = raw && Array.isArray(raw.personen) ? raw.personen : [];
+    return {
+      personen: personen
+        .filter(p => p && typeof p === "object")
+        .map(p => ({ name: String(p.name || "").slice(0, 40), mag_nicht: String(p.mag_nicht || "").slice(0, 200) }))
+    };
+  } catch (e) {
+    return { personen: [] };
+  }
+}
+
+function saveHaushalt() {
+  speichern(LS_HAUSHALT, haushalt);
 }
 
 function saveArchiv() {
@@ -432,6 +455,39 @@ function renderUpdateBanner() {
   const btn = box.querySelector("button");
   btn.addEventListener("click", () => appAktualisieren(btn));
   return box;
+}
+
+// Wer mag was nicht. Die App versteckt nichts, sie zeigt nur Hinweise an
+// Rezepten und Beilagen und bietet beim Planen das Tauschen an.
+function renderHaushaltKarte() {
+  const karte = document.createElement("div");
+  karte.className = "day-card haushalt";
+  karte.style.marginBottom = "18px";
+  karte.innerHTML = `
+    <p class="small-note" style="margin-top:0">Was jemand nicht mag, zeigt die App als Hinweis an Rezepten und Beilagen. Wörter werden in den Zutaten gesucht, Gewürze wie Paprikapulver zählen nicht. „breiig“ meint Gerichte mit diesem Stichwort, etwa Porridge oder Kartoffelstampf. Bleibt nur auf diesem Gerät.</p>
+    ${haushalt.personen.map((p, i) => `<div class="haushalt-person" data-i="${i}">
+      <input type="text" class="hh-name" value="${escapeAttr(p.name)}" placeholder="Name" aria-label="Name">
+      <input type="text" class="hh-mag" value="${escapeAttr(p.mag_nicht)}" placeholder="mag nicht, z. B. Paprika, breiig" aria-label="Mag nicht">
+      <button type="button" class="chip" data-weg="${i}" aria-label="Person entfernen">Entfernen</button>
+    </div>`).join("")}
+    <button type="button" class="chip" data-act="person-dazu">+ Person</button>
+  `;
+  karte.querySelectorAll(".haushalt-person").forEach(z => {
+    const p = haushalt.personen[Number(z.dataset.i)];
+    z.querySelector(".hh-name").addEventListener("change", e => { p.name = e.target.value.trim().slice(0, 40); saveHaushalt(); });
+    z.querySelector(".hh-mag").addEventListener("change", e => { p.mag_nicht = e.target.value.trim().slice(0, 200); saveHaushalt(); });
+  });
+  karte.querySelectorAll("[data-weg]").forEach(b => b.addEventListener("click", () => {
+    haushalt.personen.splice(Number(b.dataset.weg), 1);
+    saveHaushalt();
+    render();
+  }));
+  karte.querySelector('[data-act="person-dazu"]').addEventListener("click", () => {
+    haushalt.personen.push({ name: `Person ${haushalt.personen.length + 1}`, mag_nicht: "" });
+    saveHaushalt();
+    render();
+  });
+  return karte;
 }
 
 function renderVersionKarte() {
@@ -820,6 +876,8 @@ function renderCard(r) {
   else if (r.urteil === "kommt wieder") badges.push(`<span class="badge gut">KOMMT WIEDER</span>`);
   if (inSaison(r)) badges.push(`<span class="badge saison">SAISON</span>`);
   if (r.prep && r.prep.geeignet) badges.push(`<span class="badge">PREP</span>`);
+  const ab = abneigungen(r);
+  if (ab.length) badges.push(`<span class="badge abneigung" title="${escapeAttr(abneigungText(ab))}">${escapeHtml(abneigungText(ab))}</span>`);
 
   const metrics = [];
   if (r.kcal) metrics.push(`<span class="metric"><strong>${escapeHtml(r.kcal)}</strong>&nbsp;kcal</span>`);
@@ -956,7 +1014,7 @@ function drawPlanSheet() {
     b.addEventListener("click", () => { planSheet.fassung = b.dataset.fassung; drawPlanSheet(); });
   });
   el.querySelector("#sheet-ok").addEventListener("click", () => {
-    slotSetzen(planSheet.datum, planSheet.kat, { art: "rezept", recipeId: planSheet.recipeId, portionen: null, notiz: "", fassung: planSheet.fassung || "" });
+    slotSetzen(planSheet.datum, planSheet.kat, { art: "rezept", recipeId: planSheet.recipeId, portionen: null, notiz: "", fassung: planSheet.fassung || "", beilagen: null });
     const wohin = `${tagLabel(planSheet.datum)}, ${katLabel(planSheet.kat)}`;
     kalenderAnker = isoVon(montagVon(dateVon(planSheet.datum)));
     gewaehltesDatum = planSheet.datum;
@@ -1158,6 +1216,8 @@ function drawDetail() {
     ${naehrwertZeile(r)}
 
     ${einordnungBox(r, { leichter: true })}
+    ${abneigungen(r).length ? `<div class="warn-abneigung" style="margin-bottom:10px">Mag nicht alle: ${escapeHtml(abneigungText(abneigungen(r)))}</div>` : ""}
+    ${beilagenZeileDetail(r)}
     ${r.varianten ? `<div class="note-box" style="margin-bottom:10px"><strong>Varianten</strong><p>${escapeHtml(r.varianten)}</p></div>` : ""}
     ${r.notiz_eigen ? `<div class="note-box eigen" style="margin-bottom:10px"><strong>Meine Notiz</strong><p>${escapeHtml(r.notiz_eigen)}</p></div>` : ""}
 
@@ -1208,6 +1268,7 @@ function drawDetail() {
     detail.variante = "angepasst";
     editorOeffnen(r.id);
   });
+  overlay.querySelectorAll("[data-beilage]").forEach(b => b.addEventListener("click", () => openDetail(b.dataset.beilage)));
   overlay.querySelector("#btn-plan").addEventListener("click", () => planSheetOeffnen(r.id, undefined, undefined, detail.variante));
 
   overlay.querySelectorAll(".portion-control button").forEach(b => {
@@ -1231,6 +1292,18 @@ function drawDetail() {
   });
 
   drawZutaten();
+}
+
+function beilagenZeileDetail(r) {
+  const v = beilagenVorschlag(r);
+  if (!v.standard.length && !v.alternativ.length) return "";
+  const knopf = id => `<button type="button" class="chip" data-beilage="${escapeAttr(id)}">${escapeHtml(rezeptMitId(id).name)}</button>`;
+  return `<div class="beilagen-detail">
+    <span class="label">Dazu</span>
+    <div class="mahlzeit-chips">${v.standard.map(knopf).join("")}</div>
+    ${v.alternativ.length ? `<span class="label">Oder stattdessen</span><div class="mahlzeit-chips">${v.alternativ.map(knopf).join("")}</div>` : ""}
+    <p class="small-note" style="margin:4px 0 0">Im Plan lassen sich Beilagen tauschen und aufteilen. Der Kochmodus aus dem Plan kocht sie mit.</p>
+  </div>`;
 }
 
 function naehrwertZeile(r) {
@@ -1516,7 +1589,7 @@ const LS_KOCH = "futterassi_koch_v1";
 const KOCH_MERKEN_STUNDEN = 12;
 
 function kochSchluessel(r) {
-  return `${r.id}|${r._variante || ""}`;
+  return `${r.id}|${r._variante || ""}|${r._beilagenKey || ""}`;
 }
 
 function kochStandLaden(r) {
@@ -1595,6 +1668,14 @@ function kochMenge(z, factor, anteil) {
   return menge;
 }
 
+// Beim Kochen mit Beilagen bekommt jede Beilage in der Zutatenliste eine Überschrift.
+function kochGruppenKopf(r, idx) {
+  const zl = r.zutaten || [];
+  const g = zl[idx] && zl[idx].gruppe;
+  if (!g || (idx > 0 && zl[idx - 1] && zl[idx - 1].gruppe === g)) return "";
+  return `<p class="koch-gruppe">${escapeHtml(g)}</p>`;
+}
+
 function kochZutatZeile(z, factor, key, haken, anteil) {
   const teil = anteil && anteil < 1 && z.menge != null;
   const menge = zutatLine(z, factor * (teil ? anteil : 1), true);
@@ -1617,8 +1698,8 @@ function drawCook() {
 
   let inhalt;
   if (cook.ansicht === "zutaten") {
-    inhalt = `<div class="cook-scroll"><div class="koch-liste">${(r.zutaten || []).map(z =>
-      `<div class="koch-zutat statisch"><span class="koch-name">${escapeHtml(z && z.name)}</span><span class="koch-menge">${escapeHtml(zutatLine(z, factor, true))}</span></div>`).join("")}</div></div>`;
+    inhalt = `<div class="cook-scroll"><div class="koch-liste">${(r.zutaten || []).map((z, idx) =>
+      kochGruppenKopf(r, idx) + `<div class="koch-zutat statisch"><span class="koch-name">${escapeHtml(z && z.name)}</span><span class="koch-menge">${escapeHtml(zutatLine(z, factor, true))}</span></div>`).join("")}</div></div>`;
   } else if (cook.ansicht === "uebersicht") {
     inhalt = `<div class="cook-scroll"><ol class="koch-uebersicht">
       <li><button type="button" data-sprung="-1" class="${vorbereitung ? "aktiv" : ""}"><span class="koch-nr">0</span><span>Vorbereiten</span></button></li>
@@ -1631,7 +1712,7 @@ function drawCook() {
     inhalt = `<div class="cook-scroll">
       <p class="koch-kopf">Vorbereiten</p>
       <p class="koch-hinweis">Alles bereitstellen und abhaken. ${offen ? `Noch ${offen} von ${zl.length}.` : "Alles da."}</p>
-      <div class="koch-liste">${zl.map((z, idx) => kochZutatZeile(z, factor, String(idx), cook.bereit.has(String(idx)))).join("")}</div>
+      <div class="koch-liste">${zl.map((z, idx) => kochGruppenKopf(r, idx) + kochZutatZeile(z, factor, String(idx), cook.bereit.has(String(idx)))).join("")}</div>
       ${gesamt ? `<p class="koch-naechster"><span>Danach</span>${escapeHtml(schrittText(steps[0]))}</p>` : ""}
     </div>`;
   } else {
@@ -2176,7 +2257,7 @@ function portionenText(n) {
 }
 
 function leererSlot() {
-  return { art: "rezept", recipeId: "", portionen: null, notiz: "", fassung: "" };
+  return { art: "rezept", recipeId: "", portionen: null, notiz: "", fassung: "", beilagen: null };
 }
 
 function slotGefuellt(slot) {
@@ -2201,6 +2282,150 @@ function slotGericht(slot) {
 function slotPortionen(slot) {
   if (!slot) return STANDARD_PORTIONEN;
   return slot.portionen || STANDARD_PORTIONEN;
+}
+
+// ---------- BEILAGEN ----------
+
+// Beilagen sind eigene Rezepte mit typ "beilage". Ein Hauptgericht schlägt in
+// rezepte.json vor: beilagen.standard kommt automatisch mit, beilagen.alternativ
+// steht beim Tauschen oben. Im Plan hat jede Beilage eigene Portionen, so kann
+// eine Beilage geteilt werden: 1,5 Stampf und 1 Salzkartoffeln.
+function beilagenNormal(wert) {
+  if (!Array.isArray(wert)) return null;
+  return wert
+    .filter(b => b && typeof b.id === "string" && b.id)
+    .map(b => ({ id: b.id, portionen: portionenNormal(b.portionen) || 1 }))
+    .slice(0, 6);
+}
+
+function alleBeilagen() {
+  return RECIPES.filter(r => r.typ === "beilage" && r.status !== "raus")
+    .sort((a, b) => a.name.localeCompare(b.name, "de"));
+}
+
+function beilagenVorschlag(r) {
+  const b = r && r.beilagen && typeof r.beilagen === "object" ? r.beilagen : {};
+  const ids = liste => (Array.isArray(liste) ? liste : []).filter(id => {
+    const x = rezeptMitId(id);
+    return x && x.typ === "beilage";
+  });
+  return { standard: ids(b.standard), alternativ: ids(b.alternativ) };
+}
+
+// Ohne eigene Wahl im Plan gelten die Standardbeilagen des Rezepts, für so
+// viele Portionen wie das Hauptgericht.
+function slotBeilagen(slot) {
+  if (!slot || slot.art !== "rezept") return [];
+  if (Array.isArray(slot.beilagen)) return slot.beilagen.filter(b => rezeptMitId(b.id));
+  const r = rezeptMitId(slot.recipeId);
+  return beilagenVorschlag(r).standard.map(id => ({ id, portionen: slotPortionen(slot) }));
+}
+
+function beilagenKurz(slot) {
+  const liste = slotBeilagen(slot);
+  if (!liste.length) return "";
+  const alle = slotPortionen(slot);
+  return liste.map(b => {
+    const x = rezeptMitId(b.id);
+    return x.name + (b.portionen !== alle ? ` ${portionenText(b.portionen)}` : "");
+  }).join(", ");
+}
+
+// Für eine Person, die eine Beilage nicht mag, wird eine Portion abgezweigt und
+// durch die erste passende Alternative ersetzt.
+function beilageTauschen(slot, index, person) {
+  const liste = slotBeilagen(slot).map(b => Object.assign({}, b));
+  const alt = liste[index];
+  if (!alt) return liste;
+  const r = rezeptMitId(slot.recipeId);
+  const vorschlag = beilagenVorschlag(r);
+  const kandidaten = vorschlag.alternativ.concat(alleBeilagen().map(x => x.id))
+    .filter((id, i, a) => a.indexOf(id) === i)
+    .filter(id => id !== alt.id && !liste.some(b => b.id === id))
+    .filter(id => !person || !abneigungenVon(rezeptMitId(id), person).length);
+  const ersatz = kandidaten[0];
+  if (!ersatz) return liste;
+  if (alt.portionen > 1) {
+    alt.portionen = portionenNormal(alt.portionen - 1);
+    liste.splice(index + 1, 0, { id: ersatz, portionen: 1 });
+  } else {
+    liste[index] = { id: ersatz, portionen: alt.portionen };
+  }
+  return liste;
+}
+
+// ---------- HAUSHALT UND ABNEIGUNGEN ----------
+
+// "mag nicht" ist eine Liste aus Wörtern. Ein Wort, das als Tag an Rezepten
+// vorkommt (zum Beispiel breiig), wird mit den Tags verglichen, alles andere
+// mit den Zutaten. Gewürze zählen nicht: Paprikapulver ist keine Paprika.
+const GEWUERZ_MERKMAL = /pulver|gewürz|gemahlen|edelsüß|rosenscharf|geräuchert|rauch|prise/i;
+
+function abneigungsWorte(person) {
+  return String(person && person.mag_nicht || "")
+    .split(/[,;\n]+/).map(w => w.trim()).filter(Boolean);
+}
+
+function istGewuerz(z) {
+  return GEWUERZ_MERKMAL.test(z.name || "") || ["TL", "EL"].includes(z.einheit);
+}
+
+function abneigungenVon(r, person) {
+  if (!r) return [];
+  const tags = (r.tags || []).map(t => String(t).toLowerCase());
+  const treffer = [];
+  abneigungsWorte(person).forEach(wort => {
+    const w = wort.toLowerCase();
+    if (tags.includes(w)) { treffer.push(wort); return; }
+    const sicher = w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const re = new RegExp("(^|[^a-zäöüß])" + sicher, "i");
+    if ((r.zutaten || []).some(z => z && z.name && !istGewuerz(z) && re.test(z.name))) treffer.push(wort);
+  });
+  return treffer;
+}
+
+// [{ person, was: ["Paprika"] }] für alle, die etwas an diesem Rezept nicht mögen.
+function abneigungen(r) {
+  return haushalt.personen
+    .map(p => ({ person: p, was: abneigungenVon(r, p) }))
+    .filter(x => x.was.length);
+}
+
+function abneigungText(liste) {
+  return liste.map(x => `${x.person.name || "jemand"}: ${x.was.join(", ")}`).join(" · ");
+}
+
+// ---------- KOCHEN MIT BEILAGEN ----------
+
+// Hauptgericht und Beilagen werden für den Kochmodus zu einem Rezept
+// zusammengelegt. Die Beilagen-Mengen werden so vorgerechnet, dass der
+// Portionsfaktor des Hauptgerichts sie wieder richtig macht. Ihre Schritte
+// kommen hinten dran, die Verweise zeigen per Index auf die neuen Zeilen.
+function kochRezeptMitBeilagen(r, portionen, beilagen) {
+  if (!r || !beilagen || !beilagen.length) return r;
+  const faktorHaupt = portionen / ergiebigkeit(r);
+  const zutaten = (r.zutaten || []).map(z => Object.assign({}, z));
+  const schritte = (r.schritte || []).slice();
+  beilagen.forEach(b => {
+    const x = rezeptMitId(b.id);
+    if (!x) return;
+    const faktor = (b.portionen / ergiebigkeit(x)) / faktorHaupt;
+    const versatz = zutaten.length;
+    const gruppe = `${x.name}, ${portionenText(b.portionen)} P`;
+    (x.zutaten || []).forEach(z => {
+      const kopie = Object.assign({}, z, { gruppe });
+      if (z.menge != null && !isNaN(Number(z.menge))) kopie.menge = Number(z.menge) * faktor;
+      zutaten.push(kopie);
+    });
+    (x.schritte || []).forEach(s => {
+      const refs = schrittZutatenMitAnteil(x, s).map(t => (t.anteil ? { ref: versatz + t.idx, anteil: t.anteil } : versatz + t.idx));
+      schritte.push({ text: `${x.name}: ${schrittText(s)}`, zutaten: refs });
+    });
+  });
+  return Object.assign({}, r, {
+    zutaten, schritte,
+    _beilagenKey: beilagen.map(b => `${b.id}:${b.portionen}`).join(",")
+  });
 }
 
 function tagObjekt(datum, anlegenWennFehlt) {
@@ -2415,7 +2640,7 @@ function kindIsstMit(r) {
 // Alles, was in dieser Planung schon steht, fällt raus.
 function planVorschlaege() {
   const drin = new Set(alleSlots().filter(e => e.slot.art === "rezept").map(e => e.slot.recipeId));
-  const frei = planbareRezepte().filter(r => !drin.has(r.id));
+  const frei = planbareRezepte().filter(r => !drin.has(r.id) && r.typ !== "beilage" && r.typ !== "basis");
 
   const tageSeit = r => {
     if (!istIso(r.gekocht_am)) return null;
@@ -2656,6 +2881,12 @@ function renderMahlzeit(datum, kategorie, tag) {
     hinweis.textContent = `hier ${portionenText(vk.gruppe.portionen)} Portionen kochen, deckt ${vk.gruppe.nutzung.length} Mahlzeiten`;
     zeile.appendChild(hinweis);
   }
+  if (gefuellt && r && !offen && beilagenKurz(slot)) {
+    const dazu = document.createElement("div");
+    dazu.className = "mahlzeit-beilagen";
+    dazu.textContent = `mit ${beilagenKurz(slot)}`;
+    zeile.appendChild(dazu);
+  }
 
   if (!offen) return zeile;
 
@@ -2692,11 +2923,14 @@ function renderMahlzeit(datum, kategorie, tag) {
       ].filter(Boolean).map(escapeHtml).join(" · ")}</div>` : ""}
       ${r && tag.sporttag && (r.tags || []).includes("Low Carb") ? `<div class="warn-lowcarb">Low Carb an einem Sporttag, laut Vorgabe eigentlich nicht vorgesehen.</div>` : ""}
       ${r && r.rest ? `<div class="day-rest">Bleibt übrig: ${escapeHtml(String(r.rest))}</div>` : ""}
+      ${r && abneigungen(r).length ? `<div class="warn-abneigung">Mag nicht alle: ${escapeHtml(abneigungText(abneigungen(r)))}</div>` : ""}
+      ${r ? `<div class="beilagen-block"></div>` : ""}
       <div class="mahlzeit-chips">
         <button type="button" class="chip" data-art="reste">Reste</button>
         <button type="button" class="chip" data-art="brotzeit">Brotzeit</button>
         ${r && rBasis && hatOriginal(rBasis) ? `<button type="button" class="chip${r._variante === "original" ? " active" : ""}" data-act="fassung">${r._variante === "original" ? "Original ✓" : "Original"}</button>` : ""}
         ${r ? `<button type="button" class="chip" data-act="open">Rezept öffnen</button>` : ""}
+        ${r ? `<button type="button" class="chip" data-act="kochen">Kochmodus</button>` : ""}
         ${r ? `<button type="button" class="chip${istGekochtSlot(datum, r) ? " active" : ""}" data-act="gekocht">${istGekochtSlot(datum, r) ? "gekocht ✓" : "gekocht"}</button>` : ""}
         ${gefuellt ? `<button type="button" class="chip" data-act="leeren">Leeren</button>` : ""}
       </div>
@@ -2704,7 +2938,7 @@ function renderMahlzeit(datum, kategorie, tag) {
 
     auf.querySelector("select").addEventListener("change", (e) => {
       if (!e.target.value) slotLeeren(datum, kat);
-      else slotSetzen(datum, kat, { art: "rezept", recipeId: e.target.value, portionen: null, notiz: "", fassung: "" });
+      else slotSetzen(datum, kat, { art: "rezept", recipeId: e.target.value, portionen: null, notiz: "", fassung: "", beilagen: null });
       render();
     });
     auf.querySelectorAll("[data-p]").forEach(b => {
@@ -2735,8 +2969,8 @@ function renderMahlzeit(datum, kategorie, tag) {
   auf.querySelectorAll("[data-art]").forEach(b => {
     b.addEventListener("click", () => {
       const neu = b.dataset.art;
-      if (neu === "rezept") slotSetzen(datum, kat, { art: "rezept", notiz: "", fassung: "" });
-      else slotSetzen(datum, kat, { art: neu, recipeId: "", portionen: null, fassung: "" });
+      if (neu === "rezept") slotSetzen(datum, kat, { art: "rezept", notiz: "", fassung: "", beilagen: null });
+      else slotSetzen(datum, kat, { art: neu, recipeId: "", portionen: null, fassung: "", beilagen: null });
       render();
     });
   });
@@ -2749,6 +2983,13 @@ function renderMahlzeit(datum, kategorie, tag) {
   }
   const openBtn = auf.querySelector('[data-act="open"]');
   if (openBtn) openBtn.addEventListener("click", () => openDetail(r.id));
+  const kochBtn = auf.querySelector('[data-act="kochen"]');
+  if (kochBtn) kochBtn.addEventListener("click", () => {
+    const menge = slotPortionen(slot);
+    openCookMode(kochRezeptMitBeilagen(r, menge, slotBeilagen(slot)), menge);
+  });
+  const block = auf.querySelector(".beilagen-block");
+  if (block) renderBeilagenBlock(block, datum, kat, slot);
   const gekochtBtn = auf.querySelector('[data-act="gekocht"]');
   if (gekochtBtn) {
     gekochtBtn.addEventListener("click", () => {
@@ -2767,6 +3008,87 @@ function renderMahlzeit(datum, kategorie, tag) {
 
   zeile.appendChild(auf);
   return zeile;
+}
+
+// Beilagen einer Mahlzeit: jede Zeile mit Auswahl zum Tauschen und eigenen
+// Portionen. Auf 0 gesetzt fliegt sie raus. Mag jemand aus dem Haushalt eine
+// Beilage nicht, gibt es einen Knopf, der für diese Person eine Portion tauscht.
+function renderBeilagenBlock(block, datum, kat, slot) {
+  const r = rezeptMitId(slot.recipeId);
+  const liste = slotBeilagen(slot);
+  const vorschlag = beilagenVorschlag(r);
+  const alle = alleBeilagen();
+  const eigen = Array.isArray(slot.beilagen);
+  const setzen = neu => { slotSetzen(datum, kat, { beilagen: beilagenNormal(neu) }); render(); };
+
+  const optionen = (aktuell) => {
+    const oben = vorschlag.standard.concat(vorschlag.alternativ).filter((id, i, a) => a.indexOf(id) === i);
+    const rest = alle.map(x => x.id).filter(id => !oben.includes(id));
+    const opt = id => `<option value="${escapeAttr(id)}"${id === aktuell ? " selected" : ""}>${escapeHtml(rezeptMitId(id).name)}</option>`;
+    return (oben.length ? `<optgroup label="Passt dazu">${oben.map(opt).join("")}</optgroup>` : "") +
+      (rest.length ? `<optgroup label="Weitere Beilagen">${rest.map(opt).join("")}</optgroup>` : "");
+  };
+
+  const hinweise = [];
+  liste.forEach((b, i) => {
+    abneigungen(rezeptMitId(b.id)).forEach(x => {
+      // Steht schon eine zusätzliche Beilage da, die diese Person mag, ist
+      // vermutlich schon getauscht. Dann kein Knopf mehr.
+      const ersatzDa = liste.some(y => !vorschlag.standard.includes(y.id) && !abneigungenVon(rezeptMitId(y.id), x.person).length);
+      if (!ersatzDa) hinweise.push({ i, person: x.person, was: x.was });
+    });
+  });
+
+  if (!liste.length && !alle.length) { block.remove(); return; }
+  block.innerHTML = `
+    <span class="label" style="display:block;margin:12px 0 6px">Beilagen</span>
+    ${liste.map((b, i) => {
+      const x = rezeptMitId(b.id);
+      const ab = abneigungen(x);
+      return `<div class="beilage-zeile" data-i="${i}">
+        <select aria-label="Beilage tauschen">${optionen(b.id)}</select>
+        <div class="stepper">
+          <button type="button" data-bp="-0.5" aria-label="Weniger Portionen">−</button>
+          <span class="val">${escapeHtml(portionenText(b.portionen))}</span>
+          <button type="button" data-bp="0.5" aria-label="Mehr Portionen">+</button>
+        </div>
+        ${ab.length ? `<div class="beilage-ab">${escapeHtml(abneigungText(ab))}</div>` : ""}
+      </div>`;
+    }).join("")}
+    ${hinweise.map(h => `<button type="button" class="chip tauschen" data-tausch="${h.i}" data-person="${escapeAttr(h.person.name)}">${escapeHtml(rezeptMitId(liste[h.i].id).name)} für ${escapeHtml(h.person.name || "eine Person")} tauschen</button>`).join("")}
+    <div class="beilage-dazu">
+      <select aria-label="Beilage dazunehmen">
+        <option value="">+ Beilage dazu</option>
+        ${optionen("")}
+      </select>
+      ${eigen ? `<button type="button" class="chip" data-act="beilagen-zurueck">Vorschlag des Rezepts</button>` : ""}
+    </div>
+  `;
+
+  block.querySelectorAll(".beilage-zeile").forEach(z => {
+    const i = Number(z.dataset.i);
+    z.querySelector("select").addEventListener("change", e => {
+      const neu = liste.map(b => Object.assign({}, b));
+      neu[i].id = e.target.value;
+      setzen(neu);
+    });
+    z.querySelectorAll("[data-bp]").forEach(btn => btn.addEventListener("click", () => {
+      const neu = liste.map(b => Object.assign({}, b));
+      const wert = neu[i].portionen + parseFloat(btn.dataset.bp);
+      if (wert <= 0) neu.splice(i, 1); else neu[i].portionen = wert;
+      setzen(neu);
+    }));
+  });
+  block.querySelectorAll("[data-tausch]").forEach(btn => btn.addEventListener("click", () => {
+    const person = haushalt.personen.find(p => p.name === btn.dataset.person) || null;
+    setzen(beilageTauschen(slot, Number(btn.dataset.tausch), person));
+  }));
+  block.querySelector(".beilage-dazu select").addEventListener("change", e => {
+    if (!e.target.value) return;
+    setzen(liste.concat([{ id: e.target.value, portionen: slotPortionen(slot) }]));
+  });
+  const zurueck = block.querySelector('[data-act="beilagen-zurueck"]');
+  if (zurueck) zurueck.addEventListener("click", () => { slotSetzen(datum, kat, { beilagen: null }); render(); });
 }
 
 function istGekochtSlot(datum, r) {
@@ -2853,7 +3175,8 @@ function renderWochenuebersicht() {
   slots.forEach(({ tag, kat, slot }) => {
     let g = gruppen.find(x => x.datum === tag.datum);
     if (!g) { g = { datum: tag.datum, zeilen: [], kcal: 0, protein: 0, salz: 0, hatSalz: false, sport: tag.sporttag }; gruppen.push(g); }
-    g.zeilen.push(`${katLabel(kat)}: ${slotGericht(slot)}`);
+    const dazu = beilagenKurz(slot);
+    g.zeilen.push(`${katLabel(kat)}: ${slotGericht(slot)}${dazu ? ` mit ${dazu}` : ""}`);
     const r = slot.art === "rezept" ? slotAnsicht(slot) : null;
     if (r) {
       g.kcal += Number(r.kcal) || 0;
@@ -3007,6 +3330,7 @@ function renderWochenblattKarte(tag, kat, slot, quelle) {
       <span class="wb-name">${escapeHtml(r.name)}${r._variante === "original" ? " (Original)" : ""}</span>
     </div>
     <div class="wb-infos">${infos.map(escapeHtml).join(" · ")}</div>
+    ${beilagenKurz(slot) ? `<div class="mahlzeit-beilagen">mit ${escapeHtml(beilagenKurz(slot))}</div>` : ""}
     ${vk && vk.gruppe.nutzung.length > 1 ? `<div class="mahlzeit-vk">${vk.kochtag
       ? `hier ${escapeHtml(portionenText(vk.gruppe.portionen))} Portionen kochen, deckt ${vk.gruppe.nutzung.length} Mahlzeiten`
       : `vorgekocht am ${escapeHtml(tagLabel(vk.gruppe.kochtag))}${vk.info.lagerung === "einfrieren" ? ", aus dem Gefrierfach" : ""}`}</div>` : ""}
@@ -3029,7 +3353,7 @@ function renderWochenblattKarte(tag, kat, slot, quelle) {
   karte.querySelector('[data-act="detail"]').addEventListener("click", () => openDetail(r.id));
   karte.querySelector('[data-act="kochen"]').addEventListener("click", () => {
     const menge = vk && vk.kochtag ? vk.gruppe.portionen : portionen;
-    openCookMode(r, menge);
+    openCookMode(kochRezeptMitBeilagen(r, menge, slotBeilagen(slot)), menge);
   });
 
   return karte;
@@ -3279,7 +3603,9 @@ function planCode(quelle) {
       KATEGORIE_KEYS.map((k, i) => {
         const slot = tag.mahlzeiten[k];
         if (!slotGefuellt(slot)) return null;
-        return [i, ART_CODE.indexOf(slot.art), slot.art === "rezept" ? slot.recipeId : (slot.notiz || ""), slot.portionen || 0, slot.fassung === "original" ? 1 : 0];
+        const m = [i, ART_CODE.indexOf(slot.art), slot.art === "rezept" ? slot.recipeId : (slot.notiz || ""), slot.portionen || 0, slot.fassung === "original" ? 1 : 0];
+        if (slot.art === "rezept" && Array.isArray(slot.beilagen)) m.push(slot.beilagen.map(b => [b.id, b.portionen]));
+        return m;
       }).filter(Boolean)
     ])
   };
@@ -3313,7 +3639,10 @@ function planAusCode(text) {
         recipeId: art === "rezept" ? String(m[2] || "") : "",
         portionen: portionenNormal(m[3]),
         notiz: art === "rezept" ? "" : String(m[2] || ""),
-        fassung: art === "rezept" && m[4] === 1 ? "original" : ""
+        fassung: art === "rezept" && m[4] === 1 ? "original" : "",
+        beilagen: art === "rezept" && Array.isArray(m[5])
+          ? beilagenNormal(m[5].filter(Array.isArray).map(b => ({ id: String(b[0] || ""), portionen: b[1] })))
+          : null
       };
     });
     tage.push({ datum: eintrag[0], sporttag: eintrag[1] === 1, mahlzeiten });
@@ -3633,7 +3962,8 @@ function wochenText() {
       zeilen.push(`${tagLabel(tag.datum)}${tag.sporttag ? " (Sport)" : ""}`);
       letzterTag = tag.datum;
     }
-    zeilen.push(`  ${katLabel(kat)}: ${slotGericht(slot)}`);
+    const dazu = beilagenKurz(slot);
+    zeilen.push(`  ${katLabel(kat)}: ${slotGericht(slot)}${dazu ? ` mit ${dazu}` : ""}`);
   });
   return zeilen.join("\n");
 }
@@ -3745,6 +4075,10 @@ function einkaufsPosten() {
     if (slot.art !== "rezept") return;
     const r = slotAnsicht(slot);
     if (r) addiere(r, slotPortionen(slot) / ergiebigkeit(r));
+    slotBeilagen(slot).forEach(b => {
+      const x = rezeptMitId(b.id);
+      if (x) addiere(x, b.portionen / ergiebigkeit(x));
+    });
   });
 
   const posten = [...summe.values()]
@@ -4091,6 +4425,15 @@ function renderDaten() {
   exp.appendChild(hinweis);
   wrap.appendChild(exp);
 
+
+  // Haushalt
+  const labelH = document.createElement("span");
+  labelH.className = "label";
+  labelH.style.display = "block";
+  labelH.style.margin = "24px 0 8px";
+  labelH.textContent = "Haushalt";
+  wrap.appendChild(labelH);
+  wrap.appendChild(renderHaushaltKarte());
 
   // Darstellung
   const labelD = document.createElement("span");

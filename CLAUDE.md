@@ -28,9 +28,9 @@ Unklares (Portionen, Gerät, ob für das Kind) lieber nachfragen als raten.
 | `id` | kurz, klein, `a-z 0-9 - _`, eindeutig, ändert sich nie wieder |
 | `name` | Anzeigename |
 | `basis` | Portionen, für die die Mengen gelten (meist 2) |
-| `typ` | `abendessen`, `mittag`, `fruehstueck`, `snack` oder `basis` |
+| `typ` | `abendessen`, `mittag`, `fruehstueck`, `snack`, `beilage` oder `basis` |
 | `status` | neue Rezepte: `kandidat`. Später `stamm` oder `raus` |
-| `tags` | aus: vegetarisch, vegan, High Protein, Low Carb, LEBER, BLUTDRUCK, SÄTTIGUNG, SPORT, SOJA-CHECK, schnell, einfrierbar, salzig, verarbeitet, Kind |
+| `tags` | aus: vegetarisch, vegan, High Protein, Low Carb, LEBER, BLUTDRUCK, SÄTTIGUNG, SPORT, SOJA-CHECK, schnell, einfrierbar, salzig, verarbeitet, Kind, breiig (für Brei-Gerichte wie Porridge, Risotto, Stampf) |
 | `zutaten` | Liste `{ "menge": Zahl oder null, "einheit": "g", "name": "..." }`, Einheiten: g, ml, Stück, EL, TL, Bund, Scheiben oder leer |
 | `schritte` | Liste aus `{ "text": "...", "zutaten": [...] }`. In `zutaten` stehen die Namen der Zutaten, die in genau diesem Schritt abgemessen oder zugegeben werden, so wie sie in `zutaten` des Rezepts heißen. Wird nur ein Teil gebraucht: `{ "name": "Zwiebel", "anteil": 0.5 }`. Leere Liste, wenn der Schritt keine Zutat braucht. Jede Zutat taucht beim ersten Gebrauch auf, nicht bei jedem Umrühren. Minutenangaben im Text ("10 Min.") werden im Kochmodus zum Timer |
 | `kcal`, `protein`, `fett` | pro Portion, Zahl, oder `null`, solange der Abgleich im Projekt aussteht. Dazu `kohlenhydrate`, `salz_g` wenn bekannt |
@@ -41,6 +41,7 @@ Unklares (Portionen, Gerät, ob für das Kind) lieber nachfragen als raten.
 | `einordnung`, `abweichungen` | `alltag`, `abstriche` oder `genuss`, dazu Stichworte wie `["Weißmehl", "Salz"]` |
 | `notiz`, `leichter`, `quelle` | Freitext, `quelle` mit Link, wenn es einen gibt |
 | `original` | nur wenn das Rezept umgebaut wurde: Zutaten, Schritte und Nährwerte der Vorlage |
+| `beilagen` | nur bei Hauptgerichten, optional: `{ "standard": [ids], "alternativ": [ids] }`. Die ids zeigen auf Rezepte mit `typ` `beilage`. Standard kommt beim Einplanen automatisch mit, Alternativen stehen beim Tauschen oben. Fehlt eine passende Beilage, als eigenes Rezept mit `typ` `beilage` anlegen |
 | `saison` | Liste der Monate, in denen das Rezept passt, 1 = Januar, sonst `null`. Die App schlägt es dann vor |
 | `urteil` | aus der App: `Highlight`, `kommt wieder`, `war ok`, `fliegt raus` |
 | `favorit`, `rest`, `varianten`, `gekocht_am`, `portionen_real`, `kind_isst` | neu: `false` oder `null` |

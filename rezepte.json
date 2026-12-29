@@ -3914,7 +3914,8 @@
         "schnell",
         "LEBER",
         "SÄTTIGUNG",
-        "SPORT"
+        "SPORT",
+        "breiig"
       ],
       "geraete": "keine besonderen",
       "zeit": "8 Min. aktiv am Vorabend",
@@ -4136,7 +4137,8 @@
         "LEBER",
         "BLUTDRUCK",
         "SÄTTIGUNG",
-        "ballaststoffreich"
+        "ballaststoffreich",
+        "breiig"
       ],
       "geraete": "Topf, alternativ Thermomix",
       "zeit": "10 Min. aktiv, 40 Min. Kochen",
@@ -6136,7 +6138,8 @@
         "High Protein",
         "SÄTTIGUNG",
         "SOJA-CHECK",
-        "SPORT"
+        "SPORT",
+        "breiig"
       ],
       "geraete": "Pfanne, Topf, Handrührer oder Küchenmaschine, Auflaufform, Backofen",
       "zeit": "35 Min. aktiv, 20 Min. Ofenzeit",
@@ -11334,7 +11337,7 @@
         "Blätterteig",
         "Salz"
       ],
-      "notiz": "Schottische Neujahrstradition (Ne'erday). Nur Blätterteig-Deckel, kein Boden. Füllung am 31.12. schmoren, am 1.1. nur Deckel drauf und backen. Ohne Worcestershire, dafür Senf. Dazu Kartoffelstampf und Erbsen. Mengen für eine kleine Form, ungefähr 600 bis 700 ml Füllung, noch nicht an der eigenen Form nachgemessen. Nährwerte: Abgleich im Projekt steht aus.",
+      "notiz": "Schottische Neujahrstradition (Ne'erday). Nur Blätterteig-Deckel, kein Boden. Füllung am 31.12. schmoren, am 1.1. nur Deckel drauf und backen. Ohne Worcestershire, dafür Senf. Mengen für eine kleine Form, ungefähr 600 bis 700 ml Füllung, noch nicht an der eigenen Form nachgemessen. Nährwerte: Abgleich im Projekt steht aus.",
       "varianten": null,
       "leichter": null,
       "quelle": "Mischung aus https://scottishscran.com/scottish-steak-pie-recipe/ , https://www.foodieexplorers.co.uk/scottish-steak-pie-recipe/ , https://www.craftbutchers.co.uk/traditional-steak-pie/ und https://www.bbc.co.uk/food/recipes/steakpie_85721",
@@ -11467,6 +11470,304 @@
         },
         {
           "text": "Deckel mit Eigelb bestreichen und 30 bis 35 Min. backen, bis er hoch aufgegangen und goldbraun ist. Vor dem Anschneiden 5 Min. stehen lassen.",
+          "zutaten": []
+        }
+      ],
+      "status": "kandidat",
+      "gekocht_am": null,
+      "urteil": null,
+      "kind_isst": null,
+      "beilagen": {
+        "standard": [
+          "kartoffelstampf",
+          "erbsen"
+        ],
+        "alternativ": [
+          "salzkartoffeln"
+        ]
+      }
+    },
+    {
+      "id": "kartoffelstampf",
+      "name": "Kartoffelstampf",
+      "basis": 2,
+      "portionen_real": null,
+      "typ": "beilage",
+      "favorit": false,
+      "rest": null,
+      "ausnahme": false,
+      "tags": [
+        "vegetarisch",
+        "breiig"
+      ],
+      "geraete": "Topf",
+      "zeit": "10 Min. aktiv, 25 Min. gesamt",
+      "zeit_aktiv": 10,
+      "zeit_gesamt": 25,
+      "kcal": null,
+      "protein": null,
+      "fett": null,
+      "prep": {
+        "geeignet": false,
+        "haltbar_tage": null,
+        "aufwaermen": null,
+        "einfrierbar": false
+      },
+      "einordnung": "alltag",
+      "abweichungen": [],
+      "notiz": "Klassische Beilage zu Steak Pie und Schmorgerichten. Mengen ohne Abgleich, Nährwerte stehen aus.",
+      "varianten": null,
+      "leichter": null,
+      "saison": null,
+      "zutaten": [
+        {
+          "menge": 500,
+          "einheit": "g",
+          "name": "Kartoffeln, mehligkochend"
+        },
+        {
+          "menge": 100,
+          "einheit": "ml",
+          "name": "Milch"
+        },
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "Butter"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Muskat, wenig Salz"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Kartoffeln schälen, in grobe Stücke schneiden und in Wasser 20 Min. weich kochen.",
+          "zutaten": [
+            "Kartoffeln, mehligkochend"
+          ]
+        },
+        {
+          "text": "Milch in einem kleinen Topf erwärmen, nicht kochen.",
+          "zutaten": [
+            "Milch"
+          ]
+        },
+        {
+          "text": "Kartoffeln abgießen und kurz ausdampfen lassen. Mit Milch und Butter stampfen, mit Muskat und wenig Salz abschmecken.",
+          "zutaten": [
+            "Butter",
+            "Muskat, wenig Salz"
+          ]
+        }
+      ],
+      "status": "kandidat",
+      "gekocht_am": null,
+      "urteil": null,
+      "kind_isst": null
+    },
+    {
+      "id": "salzkartoffeln",
+      "name": "Salzkartoffeln",
+      "basis": 2,
+      "portionen_real": null,
+      "typ": "beilage",
+      "favorit": false,
+      "rest": null,
+      "ausnahme": false,
+      "tags": [
+        "vegan",
+        "vegetarisch"
+      ],
+      "geraete": "Topf",
+      "zeit": "5 Min. aktiv, 25 Min. gesamt",
+      "zeit_aktiv": 5,
+      "zeit_gesamt": 25,
+      "kcal": null,
+      "protein": null,
+      "fett": null,
+      "prep": {
+        "geeignet": false,
+        "haltbar_tage": null,
+        "aufwaermen": null,
+        "einfrierbar": false
+      },
+      "einordnung": "alltag",
+      "abweichungen": [],
+      "notiz": "Ausweichbeilage, wenn jemand keinen Stampf mag. Nährwerte stehen aus.",
+      "varianten": null,
+      "leichter": null,
+      "saison": null,
+      "zutaten": [
+        {
+          "menge": 500,
+          "einheit": "g",
+          "name": "Kartoffeln, festkochend"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Salz, wenig"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Kartoffeln schälen und große halbieren oder vierteln.",
+          "zutaten": [
+            "Kartoffeln, festkochend"
+          ]
+        },
+        {
+          "text": "In leicht gesalzenem Wasser zugedeckt 20 Min. garen, bis ein Messer leicht hineingleitet.",
+          "zutaten": [
+            "Salz, wenig"
+          ]
+        },
+        {
+          "text": "Abgießen und im offenen Topf kurz ausdampfen lassen.",
+          "zutaten": []
+        }
+      ],
+      "status": "kandidat",
+      "gekocht_am": null,
+      "urteil": null,
+      "kind_isst": null
+    },
+    {
+      "id": "erbsen",
+      "name": "Erbsen mit Butter",
+      "basis": 2,
+      "portionen_real": null,
+      "typ": "beilage",
+      "favorit": false,
+      "rest": null,
+      "ausnahme": false,
+      "tags": [
+        "vegetarisch",
+        "schnell"
+      ],
+      "geraete": "Topf",
+      "zeit": "5 Min.",
+      "zeit_aktiv": 2,
+      "zeit_gesamt": 5,
+      "kcal": null,
+      "protein": null,
+      "fett": null,
+      "prep": {
+        "geeignet": false,
+        "haltbar_tage": null,
+        "aufwaermen": null,
+        "einfrierbar": false
+      },
+      "einordnung": "alltag",
+      "abweichungen": [],
+      "notiz": "Nährwerte stehen aus.",
+      "varianten": null,
+      "leichter": null,
+      "saison": null,
+      "zutaten": [
+        {
+          "menge": 250,
+          "einheit": "g",
+          "name": "Erbsen, TK"
+        },
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "Butter"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Pfeffer"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Erbsen in wenig kochendem Wasser 4 Min. garen.",
+          "zutaten": [
+            "Erbsen, TK"
+          ]
+        },
+        {
+          "text": "Abgießen, Butter unterschwenken und pfeffern.",
+          "zutaten": [
+            "Butter",
+            "Pfeffer"
+          ]
+        }
+      ],
+      "status": "kandidat",
+      "gekocht_am": null,
+      "urteil": null,
+      "kind_isst": null
+    },
+    {
+      "id": "reis",
+      "name": "Reis",
+      "basis": 2,
+      "portionen_real": null,
+      "typ": "beilage",
+      "favorit": false,
+      "rest": null,
+      "ausnahme": false,
+      "tags": [
+        "vegan",
+        "vegetarisch"
+      ],
+      "geraete": "Topf",
+      "zeit": "5 Min. aktiv, 20 Min. gesamt",
+      "zeit_aktiv": 5,
+      "zeit_gesamt": 20,
+      "kcal": null,
+      "protein": null,
+      "fett": null,
+      "prep": {
+        "geeignet": false,
+        "haltbar_tage": null,
+        "aufwaermen": null,
+        "einfrierbar": false
+      },
+      "einordnung": "alltag",
+      "abweichungen": [],
+      "notiz": "Geht auch im Reiskocher. Nährwerte stehen aus.",
+      "varianten": null,
+      "leichter": null,
+      "saison": null,
+      "zutaten": [
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Basmatireis"
+        },
+        {
+          "menge": 300,
+          "einheit": "ml",
+          "name": "Wasser"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Salz, wenig"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Reis in einem Sieb waschen, bis das Wasser klar ist.",
+          "zutaten": [
+            "Basmatireis"
+          ]
+        },
+        {
+          "text": "Mit dem Wasser und wenig Salz aufkochen, dann zugedeckt auf kleinster Stufe 12 Min. quellen lassen.",
+          "zutaten": [
+            "Wasser",
+            "Salz, wenig"
+          ]
+        },
+        {
+          "text": "Vom Herd nehmen und zugedeckt 5 Min. ruhen lassen, dann auflockern.",
           "zutaten": []
         }
       ],

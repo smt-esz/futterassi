@@ -12,7 +12,7 @@ from pathlib import Path
 
 PFAD = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent / "rezepte.json"
 
-TYPEN = {"abendessen", "mittag", "fruehstueck", "snack", "basis"}
+TYPEN = {"abendessen", "mittag", "fruehstueck", "snack", "beilage", "basis"}
 STATUS = {"kandidat", "stamm", "raus"}
 EINORDNUNG = {"alltag", "abstriche", "genuss"}
 PFLICHT = ["id", "name", "basis", "typ", "tags", "zutaten", "schritte", "kcal", "protein", "fett", "status"]
@@ -143,6 +143,21 @@ def main():
             else:
                 on = pruefe_zutaten(rid, o.get("zutaten"), "original.")
                 pruefe_schritte(rid, o.get("schritte"), on, len(o.get("zutaten") or []), "original.")
+
+        bl = r.get("beilagen")
+        if bl is not None:
+            if not isinstance(bl, dict):
+                fehler.append(f"{rid}: beilagen muss ein Objekt mit standard und alternativ sein")
+            else:
+                typ_von = {x.get("id"): x.get("typ") for x in rezepte if isinstance(x, dict)}
+                for teil in ("standard", "alternativ"):
+                    liste = bl.get(teil, [])
+                    if not isinstance(liste, list):
+                        fehler.append(f"{rid}: beilagen.{teil} muss eine Liste sein")
+                        continue
+                    for bid in liste:
+                        if typ_von.get(bid) != "beilage":
+                            fehler.append(f"{rid}: beilagen.{teil}: {bid!r} ist kein Rezept mit typ beilage")
 
         if any(r.get(f) is None for f in ("kcal", "protein", "fett")):
             hinweise.append(rid)

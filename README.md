@@ -1,5 +1,14 @@
 # Futterassi App, v27, flache Struktur
 
+## Neu in v28
+
+- Beilagen sind eigene Rezepte (`typ: beilage`): Kartoffelstampf, Salzkartoffeln, Erbsen mit Butter, Reis.
+- Hauptgerichte schlagen über `beilagen` in `rezepte.json` Standard- und Ausweichbeilagen vor.
+- Im Plan steht unter dem Gericht jede Beilage mit eigenen Portionen. Tauschen per Auswahl, aufteilen über die Portionen, „+ Beilage dazu“ für mehr.
+- Unter Daten, Haushalt, lässt sich eintragen, wer was nicht mag. Die App zeigt das als Hinweis an Rezepten und bietet im Plan an, eine Beilage für diese Person zu tauschen. Gewürze wie Paprikapulver zählen nicht, „breiig“ ist ein Stichwort an Gerichten.
+- Kochmodus aus dem Plan kocht die Beilagen mit, mit eigener Überschrift in der Zutatenliste und ihren Schritten am Ende.
+- Einkaufsliste und geteilter Plan rechnen die Beilagen mit.
+
 ## Neu in v27
 
 **Kochmodus neu.** Jeder Schritt aller 72 Rezepte (und der Originalfassungen) weiß jetzt, welche Zutaten in ihm abgemessen werden. Nichts wird mehr über Wortähnlichkeit geraten, "Oliven" zieht kein Olivenöl mehr mit. Teilmengen stehen dabei, etwa "0,5 Stück, von 1 Stück" bei der Zwiebel, die auf zwei Schritte verteilt wird. Fehlen die Verweise (neue Rezepte ohne Pflege, eigene Anpassungen), rät die App weiter, aber nur noch über ganze Wörter.
