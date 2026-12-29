@@ -11298,6 +11298,182 @@
       },
       "einordnung": "alltag",
       "abweichungen": []
+    },
+    {
+      "id": "steak_pie",
+      "name": "Scottish Steak Pie (Neujahr)",
+      "basis": 2,
+      "portionen_real": null,
+      "typ": "mittag",
+      "favorit": false,
+      "rest": null,
+      "ausnahme": false,
+      "tags": [
+        "High Protein",
+        "SÄTTIGUNG",
+        "salzig",
+        "verarbeitet",
+        "einfrierbar"
+      ],
+      "geraete": "Schwerer Topf mit Deckel, kleine Pie-Form, Backofen",
+      "zeit": "Am Vortag 20 Min. aktiv und 2 Std. schmoren, am Tag selbst 15 Min. aktiv und 35 Min. Ofen",
+      "zeit_aktiv": 35,
+      "zeit_gesamt": 195,
+      "kcal": null,
+      "protein": null,
+      "fett": null,
+      "prep": {
+        "geeignet": true,
+        "haltbar_tage": 3,
+        "aufwaermen": "Füllung kalt in die Form, mit frischem Deckel backen",
+        "einfrierbar": true
+      },
+      "einordnung": "genuss",
+      "abweichungen": [
+        "rotes Fleisch",
+        "Blätterteig",
+        "Salz"
+      ],
+      "notiz": "Schottische Neujahrstradition (Ne'erday). Nur Blätterteig-Deckel, kein Boden. Füllung am 31.12. schmoren, am 1.1. nur Deckel drauf und backen. Ohne Worcestershire, dafür Senf. Dazu Kartoffelstampf und Erbsen. Mengen für eine kleine Form, ungefähr 600 bis 700 ml Füllung, noch nicht an der eigenen Form nachgemessen. Nährwerte: Abgleich im Projekt steht aus.",
+      "varianten": null,
+      "leichter": null,
+      "quelle": "Mischung aus https://scottishscran.com/scottish-steak-pie-recipe/ , https://www.foodieexplorers.co.uk/scottish-steak-pie-recipe/ , https://www.craftbutchers.co.uk/traditional-steak-pie/ und https://www.bbc.co.uk/food/recipes/steakpie_85721",
+      "saison": [
+        12,
+        1
+      ],
+      "zutaten": [
+        {
+          "menge": 400,
+          "einheit": "g",
+          "name": "Rinderschmorfleisch (Schulter oder Wade)"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Mehl"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Öl"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stück",
+          "name": "Zwiebel"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stück",
+          "name": "Karotte, klein"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Tomatenmark"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Senf"
+        },
+        {
+          "menge": 300,
+          "einheit": "ml",
+          "name": "Rinderbrühe"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stück",
+          "name": "Lorbeerblatt"
+        },
+        {
+          "menge": 2,
+          "einheit": "Stück",
+          "name": "Thymianzweige (oder 1 TL getrocknet)"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Pfeffer"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stück",
+          "name": "Blätterteig, Rolle aus dem Kühlregal"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stück",
+          "name": "Eigelb"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Am 31.12.: Fleisch in 3 cm große Würfel schneiden, trocken tupfen, pfeffern und im Mehl wenden.",
+          "zutaten": [
+            "Rinderschmorfleisch (Schulter oder Wade)",
+            "Pfeffer",
+            "Mehl"
+          ]
+        },
+        {
+          "text": "Öl in einem schweren Topf stark erhitzen. Fleisch in zwei Portionen rundum braun anbraten und herausnehmen.",
+          "zutaten": [
+            "Öl"
+          ]
+        },
+        {
+          "text": "Zwiebel und Karotte würfeln und 5 Min. im Bratfett anschwitzen. Tomatenmark und Senf 1 Min. mitrösten.",
+          "zutaten": [
+            "Zwiebel",
+            "Karotte, klein",
+            "Tomatenmark",
+            "Senf"
+          ]
+        },
+        {
+          "text": "Mit der Brühe ablöschen und den Bratsatz vom Boden lösen. Fleisch, Lorbeer und Thymian dazugeben.",
+          "zutaten": [
+            "Rinderbrühe",
+            "Lorbeerblatt",
+            "Thymianzweige (oder 1 TL getrocknet)"
+          ]
+        },
+        {
+          "text": "Zugedeckt 2 Std. ganz leise köcheln, ab und zu umrühren. Das Fleisch soll zerfallen und die Soße dick sein. Ist sie zu dünn, die letzten 20 Min. ohne Deckel.",
+          "zutaten": []
+        },
+        {
+          "text": "Lorbeer und Thymianzweige herausnehmen, abschmecken, abkühlen lassen und über Nacht kalt stellen.",
+          "zutaten": []
+        },
+        {
+          "text": "Am 1.1.: Füllung 30 Min. vorher aus dem Kühlschrank nehmen. Ofen auf 200 °C Ober-/Unterhitze vorheizen.",
+          "zutaten": []
+        },
+        {
+          "text": "Füllung in die Form geben, etwa zu drei Vierteln voll. Rand der Form mit Eigelb bestreichen.",
+          "zutaten": [
+            "Eigelb"
+          ]
+        },
+        {
+          "text": "Blätterteig auflegen, Überstand abschneiden, am Rand andrücken, in der Mitte ein Dampfloch schneiden.",
+          "zutaten": [
+            "Blätterteig, Rolle aus dem Kühlregal"
+          ]
+        },
+        {
+          "text": "Deckel mit Eigelb bestreichen und 30 bis 35 Min. backen, bis er hoch aufgegangen und goldbraun ist. Vor dem Anschneiden 5 Min. stehen lassen.",
+          "zutaten": []
+        }
+      ],
+      "status": "kandidat",
+      "gekocht_am": null,
+      "urteil": null,
+      "kind_isst": null
     }
   ]
 }
