@@ -23,6 +23,7 @@ const ekKlappen = {};          // welche Klappen offen sind
 //   nachkauf  Schlüssel: true, Grundvorrat, der diesmal auf die Liste soll
 //   reicht    Schlüssel: true, große Menge Grundvorrat ist geprüft
 //   ab        Datum, ab dem der Plan zählt, gesetzt mit "Alles in die Einkaufsliste"
+//   bis       Datum, bis zu dem eingekauft wird, sonst null (alles Geplante)
 //   davor     Stand vor der letzten Übergabe oder dem Leeren, zum Zurückholen
 // Bleibt dauerhaft:
 //   vorrat    Schlüssel: true oder false, nur Abweichungen vom Verzeichnis
@@ -40,6 +41,7 @@ function einkaufSauber(raw) {
   ["haben", "menge", "gesendet", "nachkauf", "reicht", "vorrat", "geprueft", "gekauft", "abt"].forEach(k => { e[k] = Object.assign({}, obj(k)); });
   e.ausblenden = x.ausblenden === true;
   e.ab = /^\d{4}-\d{2}-\d{2}$/.test(x.ab) ? x.ab : null;
+  e.bis = /^\d{4}-\d{2}-\d{2}$/.test(x.bis) ? x.bis : null;
   e.davor = x.davor && typeof x.davor === "object" ? x.davor : null;
   e.abteilungen = abteilungenSauber(x.abteilungen, x.ordnung);
   const ids = e.abteilungen.map(a => a.id);
@@ -95,6 +97,7 @@ function einkaufNeueWoche() {
   einkauf.eigene = einkauf.eigene.filter(p => p.alle || !einkauf.gesendet["e:" + p.id]);
   ["haben", "menge", "gesendet", "nachkauf", "reicht"].forEach(k => { einkauf[k] = {}; });
   einkauf.ab = null;
+  einkauf.bis = null;
   einkauf.davor = null;
   saveEinkauf();
 }
@@ -231,7 +234,40 @@ function einkaufZaehlt({ tag, slot }, ab) {
   return slot.art === "rezept" && (!ab || tag.datum >= ab);
 }
 
-function einkaufSammeln() {
+// Ist der gewählte Tag vorbei, zählt wieder alles.
+function einkaufBis() {
+  return einkauf.bis && einkauf.bis >= heuteIso() ? einkauf.bis : null;
+}
+
+// Gerichte mit Vorarbeit brauchen ihre Zutaten schon am Tag davor.
+function einkaufTag({ tag, slot }) {
+  return vortagText(slot) ? isoVon(plusTage(dateVon(tag.datum), -1)) : tag.datum;
+}
+
+// Tage, bis zu denen man einkaufen kann. Der letzte fehlt, das wäre alles.
+function einkaufBisTage() {
+  const tage = [...new Set(alleSlots().filter(e => einkaufZaehlt(e, heuteIso())).map(e => e.tag.datum))].sort().slice(0, -1);
+  const bis = einkaufBis();
+  if (bis && !tage.includes(bis)) tage.push(bis);
+  return tage.sort();
+}
+
+// Was nach den geplanten Gerichten angebrochen übrig bleibt: halbe Gurke, Rest
+// vom Bund, offene Dose. Nur Frisches und Dosen, bei denen die Größe bekannt ist.
+function angebrochenes() {
+  return einkaufSammeln(heuteIso(), null).filter(p => {
+    const a = p.artikel;
+    if (p.vorrat || !a || a.vorrat || a.ohne || ["knoblauch", "ingwer"].includes(p.key)) return false;
+    const bund = a.pack && a.pack[0] === "Bund";
+    if (bund && !p.gramm) return true;
+    const je = a.pack ? a.pack[2] : a.st;
+    if (!je || !p.gramm || !(["obst", "kuehl"].includes(a.abt) || (a.pack && a.pack[0] === "Dose"))) return false;
+    if (!bund && je < (a.pack ? 100 : 150)) return false;
+    return p.n * je - p.gramm >= je * 0.25;
+  }).map(p => ({ key: p.key, name: p.name.split(",")[0] }));
+}
+
+function einkaufSammeln(ab = einkauf.ab, bis = einkaufBis()) {
   const artikel = new Map();
   const nimm = (name, z, faktor, quelle, portionen) => {
     if (KEIN_EINKAUF.test(einkaufNorm(name))) return;
@@ -256,7 +292,7 @@ function einkaufSammeln() {
     });
   };
 
-  alleSlots().filter(e => einkaufZaehlt(e, einkauf.ab)).forEach(({ tag, kat, slot }) => {
+  alleSlots().filter(e => einkaufZaehlt(e, ab) && (!bis || einkaufTag(e) <= bis)).forEach(({ tag, kat, slot }) => {
     const r = slotAnsicht(slot);
     const wann = tagLabel(tag.datum) + (["fruehstueck", "snack"].includes(kat) ? ` ${katLabel(kat)}` : "");
     if (r) addiere(r, slotPortionen(slot), wann);
@@ -273,6 +309,7 @@ function einkaufPosten({ a, summe, quellen }) {
   const p = { key: a.key, name: a.name, abt: abteilungFuer(a.key, a.name, a.abt, einkauf.abt[a.key]), abtHaus: a.abt, quellen: [...quellen.keys()], anteile: [...quellen.values()], einheit: "", n: null, zusatz: "", rest: "" };
   const vorrat = einkauf.vorrat[a.key];
   p.vorrat = vorrat === undefined ? !!a.vorrat : vorrat;
+  p.artikel = a;
   p.unbekannt = !!a.unbekannt;
   p.jeStueck = a.unbekannt ? null : einkaufGramm(a, "Stück");
 
@@ -381,6 +418,17 @@ function einkaufsPosten() {
       p.dazu = sent.text;
       p.nachLeeren = !!sent.weg;
     }
+    // Kräuter ohne Menge halten nicht bis zum nächsten Einkauf: Kommt ein Gericht
+    // dazu, stehen sie wieder auf der Liste.
+    const frisch = !!sent && !sent.weg && sent.n == null && p.n == null && p.abtHaus === "obst" && Array.isArray(sent.quellen)
+      && p.quellen.some(q => !sent.quellen.includes(q));
+    // Beim Nachkaufen steht nur da, wofür es jetzt ist, nicht das schon Besorgte.
+    p.fuerAlle = p.fuer;
+    if (sent && Array.isArray(sent.fuer) && (p.dazu || frisch)) {
+      const neu = p.fuer.filter(f => !sent.fuer.includes(f));
+      if (neu.length) p.fuer = neu;
+    }
+    if (frisch) sent = null;
     const hand = einkauf.menge[p.key];
     p.gerechnet = p.n;
     if (hand && hand.bedarf === p.n) {
@@ -457,7 +505,7 @@ function anErinnerungenGeben(posten) {
   posten.forEach(p => {
     // Gemerkt wird der gedeckte Bedarf, nicht die von Hand gewählte Menge.
     // Sonst käme ein bewusst gekürzter Posten gleich wieder.
-    einkauf.gesendet[p.key] = { text: p.dazu && !p.nachLeeren ? `${p.dazu}, ${p.titel}` : p.titel, n: p.bedarf, einheit: p.einheitPlan };
+    einkauf.gesendet[p.key] = { text: p.dazu && !p.nachLeeren ? `${p.dazu}, ${p.titel}` : p.titel, n: p.bedarf, einheit: p.einheitPlan, quellen: p.quellen, fuer: p.fuerAlle };
     delete einkauf.menge[p.key];
     delete einkauf.haben[p.key];
     if (p.eigen) p.eigen.zuletzt = heute;
@@ -477,6 +525,7 @@ function einkaufMerken(art) {
   const d = { art, davor: art === "leeren" ? kuerze(einkauf.davor, 4) : null };
   MERKEN.concat("eigene").forEach(k => { d[k] = JSON.parse(JSON.stringify(einkauf[k])); });
   d.ab = einkauf.ab;
+  d.bis = einkauf.bis;
   einkauf.davor = d;
 }
 
@@ -490,6 +539,7 @@ function einkaufZurueck() {
     const alt = Array.isArray(d.eigene) ? d.eigene : [];
     einkauf.eigene = alt.concat(einkauf.eigene.filter(e => !alt.some(a => a.id === e.id)));
     einkauf.ab = d.ab || null;
+    einkauf.bis = d.bis || null;
     einkauf.davor = d.davor || null;
   }
   saveEinkauf();
@@ -508,7 +558,7 @@ function einkaufWeg(posten) {
     } else if (p.vorrat) {
       einkauf.reicht[p.key] = true;
     } else {
-      einkauf.gesendet[p.key] = { text: p.titel, n: p.bedarf, einheit: p.einheitPlan, quellen: p.quellen, weg: true };
+      einkauf.gesendet[p.key] = { text: p.titel, n: p.bedarf, einheit: p.einheitPlan, quellen: p.quellen, fuer: p.fuerAlle, weg: true };
     }
   });
   saveEinkauf();
@@ -530,6 +580,7 @@ function einkaufAllesNeu() {
   Object.keys(einkauf.gesendet).forEach(k => { delete einkauf.nachkauf[k]; });
   ["gesendet", "haben", "menge"].forEach(k => { einkauf[k] = nurEigene(einkauf[k]); });
   einkauf.ab = heuteIso();
+  einkauf.bis = null;
   ekOffen = null;
   ekMeldung = "Alles ab heute steht auf der Liste";
   saveEinkauf();
@@ -810,6 +861,30 @@ function einkaufZeichnen(wrap, zeichne) {
     kopf.appendChild(balken);
   }
   wrap.appendChild(kopf);
+
+  const bisTage = einkaufBisTage();
+  if (bisTage.length) {
+    const wahl = document.createElement("label");
+    wahl.className = "ek-bis";
+    const bis = einkaufBis();
+    wahl.innerHTML = `<span>Einkaufen</span><select>
+      <option value="">für alles Geplante</option>
+      ${bisTage.map(t => `<option value="${t}"${t === bis ? " selected" : ""}>${t === heuteIso() ? "nur für heute" : `bis ${escapeHtml(tagLabel(t))}`}</option>`).join("")}
+    </select>`;
+    wahl.querySelector("select").addEventListener("change", e => {
+      einkauf.bis = e.target.value || null;
+      ekOffen = null;
+      saveEinkauf();
+      zeichne();
+    });
+    wrap.appendChild(wahl);
+    if (bis) {
+      const spaeter = document.createElement("p");
+      spaeter.className = "small-note ek-spaeter";
+      spaeter.textContent = "Was erst danach dran ist, wartet auf den nächsten Einkauf.";
+      wrap.appendChild(spaeter);
+    }
+  }
 
   const werkzeug = document.createElement("div");
   werkzeug.className = "ek-werkzeug";

@@ -529,6 +529,45 @@ const pruefe = (ok, text) => { if (!ok) fehler.push(text); else console.log("ok:
   pruefe(ganz === "Ganzes Brot15|Ganze Schnecke4|Ganze Form6", `Feste Mengen haben ihren Namen (${ganz})`);
   pruefe(await einplanen("joghurtbowl", true) === "joghurtbowl", "Ersetzen räumt die Mahlzeit vorher leer");
 
+  // Vortag, leere Mahlzeiten, Einkauf bis, Angebrochenes, Sortieren
+  const v44 = await page.evaluate(() => {
+    const vorher = [plan, einkauf, gewaehltesDatum, offenerSlot, ui.view, ui.sort], erg = {};
+    const am = (n, id, x) => ({ datum: isoVon(plusTage(new Date(), n)), sporttag: false, mahlzeiten: { abendessen: [Object.assign(leererSlot(), { recipeId: id }, x)] } });
+    const da = s => document.querySelector(s);
+    plan = { tage: [am(0, "kritharaki"), am(1, "steak_pie", { beilagen: [] }), am(3, "lasagne")] };
+    einkauf = einkaufSauber(null); gewaehltesDatum = offenerSlot = null; ui.view = "planung"; render();
+    const offen = !!da(".vortag") && !da(".vortag.fertig");
+    da("[data-vortag]").click();
+    erg.vortag = offen && !!da(".vortag.fertig") && loadPlan().tage[1].mahlzeiten.abendessen[0].vortagFertig === "steak_pie";
+    da("[data-vortag]").click();
+    erg.zurueck = !da(".vortag.fertig");
+    erg.leer = da(".tag-karte").querySelectorAll(".mahlzeit").length === 1 && da(".tag-karte").querySelectorAll(".mahlzeit-leere button").length === 3;
+    da('.mahlzeit-leere [data-kat="mittag"]').click();
+    erg.auf = offenerSlot.kat === "mittag" && !!da(".mahlzeit.offen .mahlzeit-mehr");
+    erg.rest = angebrochenes().some(a => a.key === "thymian") && planVorschlaege()[0].grund.startsWith("braucht Angebrochenes auf");
+
+    const post = k => einkaufsPosten().find(p => p.key === k);
+    const alles = post("karotte").n;
+    einkauf.bis = plan.tage[0].datum;
+    erg.vorarbeit = !!post("rind") && !post("lasagneplatten") && !angebrochenes().some(a => a.key === "tomaten");
+    einkauf.bis = plan.tage[1].datum;
+    erg.bis = post("karotte").n === 1 && !post("lasagneplatten") && alles > 1;
+    const p = einkaufsPosten().filter(x => x.zustand === "fehlt");
+    p.forEach(x => { einkauf.gesendet[x.key] = { text: x.titel, n: x.bedarf, einheit: x.einheitPlan, quellen: x.quellen, fuer: x.fuerAlle }; });
+    einkauf.bis = null;
+    const k = post("karotte");
+    erg.dazu = k.zustand === "fehlt" && k.n === alles - 1 && k.fuer.length === 1 && k.fuer[0].includes("Lasagne");
+    einkauf.bis = isoVon(plusTage(new Date(), -1));
+    erg.vorbei = einkaufBis() === null;
+
+    ui.sort = "zeit"; const z = filteredRecipes().map(gesamtMinuten).filter(x => x != null);
+    ui.sort = "eiweiss"; const e = filteredRecipes().map(r => Number(r.protein) || 0);
+    erg.sort = z.every((x, i) => !i || z[i - 1] <= x) && e.every((x, i) => !i || e[i - 1] >= x);
+    [plan, einkauf, gewaehltesDatum, offenerSlot, ui.view, ui.sort] = vorher; savePlan(); saveEinkauf(); saveUi(); render();
+    return Object.entries(erg).filter(x => !x[1]).map(x => x[0]).join();
+  });
+  pruefe(v44 === "", `Vortag, kurze Tage, Einkauf bis, Angebrochenes und Sortieren (${v44 || "alles gut"})`);
+
   // Karte Heute und vergangene Tage
   const heuteTest = await page.evaluate(() => {
     const vorher = plan;

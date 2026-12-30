@@ -47,6 +47,7 @@ Unklares (Portionen, Gerät) lieber nachfragen als raten.
 | `name` | Anzeigename |
 | `basis` | Portionen, für die die Mengen gelten (meist 2) |
 | `feste_menge` | optional, `true`, wenn das Gericht genau in eine Form passt (Lasagne, Pie), oder als Text, wie das Ganze heißt (`"Ganzes Brot"`). Prüfen bei allem aus einer Form, einem Laib oder einer Rolle. Dann wird immer die ganze Basis geplant und eingekauft |
+| `vortag` | optional, kurzer Satz, was am Tag davor zu tun ist (`"Abends Sauerteig ansetzen"`). Die App erinnert dann unter Heute daran |
 | `typ` | `abendessen`, `mittag`, `fruehstueck`, `snack`, `beilage` oder `basis` |
 | `status` | im Repo immer `kandidat`. `stamm` oder `raus` steht im Profil |
 | `tags` | aus: vegetarisch, vegan, High Protein, Low Carb, SÄTTIGUNG, SPORT, schnell, einfrierbar, salzig, verarbeitet, breiig (für Brei-Gerichte wie Porridge, Risotto, Stampf) |

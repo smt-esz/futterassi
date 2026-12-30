@@ -1,5 +1,13 @@
 # Futterassi App, v41, flache Struktur
 
+## Neu in v44
+
+- „Heute“ zeigt, was schon für morgen zu tun ist, zum Beispiel Sauerteig ansetzen (Feld `vortag` im Rezept), mit Knopf zum Abhaken.
+- Leere Mahlzeiten teilen sich in der Planung eine Zeile.
+- Einkauf: „bis“ zu einem Tag einkaufen, der Rest wartet. Beim nächsten Einkauf steht nur dabei, was neu dazukommt.
+- Vorschläge nennen zuerst Gerichte, die Angebrochenes aus der Woche aufbrauchen.
+- Katalog: sortieren nach Name, Zeit, lange nicht gekocht oder Eiweiß.
+
 ## Neu in v43
 
 - Suche im Katalog mit x zum Löschen.

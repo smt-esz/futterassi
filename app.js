@@ -8,7 +8,7 @@ const VERSION_FILE = "version.json";
 
 // Version dieses App-Codes. Muss zu version.json und CACHE_NAME im Service
 // Worker passen, werkzeug/pruefe.py vergleicht die drei.
-const APP_VERSION = 43;
+const APP_VERSION = 44;
 
 const FILTER_TAGS = ["vegetarisch", "vegan", "High Protein", "Low Carb", "SÄTTIGUNG", "SPORT", "Alltag", "Genuss"];
 const TYP_LABEL = { abendessen: "Abendessen", mittag: "Mittag", fruehstueck: "Frühstück", snack: "Snack", beilage: "Beilage", basis: "Basis" };
@@ -94,7 +94,7 @@ let angekommen = [];    // Namen der Rezepte, deren lokale Änderungen jetzt in 
 // ---------- Zustand laden und speichern ----------
 
 function loadUi() {
-  const d = { view: "katalog", search: "", tags: [], typen: [], showRaus: false, schnell: false, kind: false, saison: false, planAnsicht: "planen", start: "planung", textgroesse: "normal" };
+  const d = { view: "katalog", search: "", tags: [], typen: [], sort: "az", showRaus: false, schnell: false, kind: false, saison: false, planAnsicht: "planen", start: "planung", textgroesse: "normal" };
   try {
     const raw = JSON.parse(localStorage.getItem(LS_UI));
     if (!raw || typeof raw !== "object") return d;
@@ -103,6 +103,7 @@ function loadUi() {
       search: typeof raw.search === "string" ? raw.search : "",
       tags: Array.isArray(raw.tags) ? raw.tags.filter(t => filterTags().includes(t)) : [],
       typen: Array.isArray(raw.typen) ? raw.typen.filter(t => typeof t === "string") : [],
+      sort: ["az", "zeit", "lange", "eiweiss"].includes(raw.sort) ? raw.sort : "az",
       showRaus: raw.showRaus === true,
       schnell: raw.schnell === true,
       kind: raw.kind === true,
@@ -131,7 +132,7 @@ function loadPlan() {
     const art = ["reste", "brotzeit"].includes(x.art) ? x.art : "rezept";
     const recipeId = typeof x.recipeId === "string" ? x.recipeId : "";
     if (art === "rezept" && !recipeId) return null;
-    return {
+    const slot = {
       art,
       recipeId,
       portionen: portionenNormal(x.portionen),
@@ -139,6 +140,8 @@ function loadPlan() {
       fassung: x.fassung === "original" ? "original" : "",
       beilagen: art === "rezept" ? beilagenNormal(x.beilagen) : null
     };
+    if (recipeId && x.vortagFertig === recipeId) slot.vortagFertig = recipeId;
+    return slot;
   };
 
   // Neue Form: nach Tagen gruppiert, jede Mahlzeit ein Feld.
@@ -871,6 +874,7 @@ function render() {
 
 // Oben im Katalog stehen nur die vier Mahlzeiten, in der Reihenfolge des Tages.
 // Alles andere liegt nach Gruppen sortiert hinter dem Filterknopf.
+const SORTIERUNG = [["az", "A bis Z"], ["zeit", "Schnellste zuerst"], ["lange", "Lange nicht gekocht"], ["eiweiss", "Meistes Eiweiß"]];
 const KOPF_TYPEN = ["fruehstueck", "mittag", "abendessen", "snack"];
 const FILTER_NAMEN = { "SÄTTIGUNG": "macht satt", "SPORT": "Sport" };
 let filterOffen = false;
@@ -1021,8 +1025,14 @@ function renderKatalog() {
         saveUi();
         update();
       });
-      zeile.appendChild(reset);
+      tafel.appendChild(reset);
     }
+    const sort = document.createElement("select");
+    sort.className = "sortieren";
+    sort.setAttribute("aria-label", "Sortieren");
+    sort.innerHTML = SORTIERUNG.map(([k, t]) => `<option value="${k}"${ui.sort === k ? " selected" : ""}>${t}</option>`).join("");
+    sort.addEventListener("change", () => { ui.sort = sort.value; saveUi(); update(); });
+    zeile.appendChild(sort);
 
     grid.innerHTML = "";
     if (!liste.length) {
@@ -1097,7 +1107,19 @@ function filteredRecipes() {
       if (!ui.tags.every(t => t === "Alltag" ? stufe === "alltag" : t === "Genuss" ? stufe === "genuss" : rtags.includes(t))) return false;
     }
     return true;
-  }).sort((a, b) => imNamen(b) - imNamen(a) || a.name.localeCompare(b.name, "de"));
+  }).sort((a, b) => {
+    const name = a.name.localeCompare(b.name, "de");
+    // Fehlt der Wert, kommt das Rezept ans Ende.
+    const nach = (wert, richtung) => {
+      const x = wert(a), y = wert(b);
+      if (x == null || y == null) return (x == null) - (y == null) || name;
+      return (x < y ? -1 : x > y ? 1 : 0) * richtung || name;
+    };
+    if (ui.sort === "zeit") return nach(gesamtMinuten, 1);
+    if (ui.sort === "lange") return nach(r => istIso(r.gekocht_am) ? r.gekocht_am : null, 1);
+    if (ui.sort === "eiweiss") return nach(r => Number(r.protein) || null, -1);
+    return imNamen(b) - imNamen(a) || name;
+  });
 }
 
 // Der farbige Streifen an der Karte steht für die Mahlzeit, nicht für Tags.
@@ -1131,6 +1153,8 @@ function aktivMinuten(r) {
 
 function gesamtMinuten(r) {
   if (Number(r.zeit_gesamt) > 0) return Number(r.zeit_gesamt);
+  const tage = /(\d+)\s*Tage?\b/i.exec(String(r.zeit || ""));
+  if (tage) return Number(tage[1]) * 1440;
   const treffer = minutenListe(r.zeit);
   if (!treffer.length) return null;
   return treffer.reduce((a, t) => a + t.minuten, 0);
@@ -1197,6 +1221,7 @@ function renderCard(r) {
   if (r.protein) metrics.push(`<span class="metric"><strong>${escapeHtml(r.protein)}</strong>&nbsp;g Eiweiß</span>`);
   if (r.fett) metrics.push(`<span class="metric"><strong>${escapeHtml(r.fett)}</strong>&nbsp;g Fett</span>`);
   if (salzWert(r) != null) metrics.push(`<span class="metric"><strong>${escapeHtml(salzText(salzWert(r)))}</strong>&nbsp;Salz</span>`);
+  if (ui.sort === "lange" && istIso(r.gekocht_am)) metrics.push(`<span class="metric">zuletzt ${escapeHtml(tagLabel(r.gekocht_am))}</span>`);
   if (zeitText(r)) metrics.push(`<span class="metric">${escapeHtml(zeitText(r))}</span>`);
 
   card.innerHTML = `
@@ -3108,6 +3133,18 @@ function renderPlanung() {
 // ---------- HEUTE ----------
 
 // Was heute dran ist, mit direktem Weg in den Kochmodus, darunter ein Blick auf morgen.
+// Manche Gerichte brauchen Arbeit am Tag davor (Feld vortag im Rezept).
+// Gemerkt wird die id, damit ein getauschtes Gericht wieder offen ist.
+function vortagText(slot) {
+  const r = slotAnsicht(slot);
+  if (!r || !r.vortag || vorkochHinweis(slot).startsWith("vorgekocht")) return "";
+  return String(r.vortag);
+}
+
+function vortagFertig(slot) {
+  return !!slot.vortagFertig && slot.vortagFertig === slot.recipeId;
+}
+
 function renderHeute() {
   const heute = heuteIso();
   const morgen = isoVon(plusTage(new Date(), 1));
@@ -3115,6 +3152,7 @@ function renderHeute() {
   const jetzt = am(heute);
   const dann = am(morgen);
   if (!jetzt.length && !dann.length) return null;
+  const vorher = dann.filter(e => vortagText(e.slot) && !istGekochtSlot(heute, slotAnsicht(e.slot)));
 
   const karte = document.createElement("div");
   karte.className = "day-card heute-karte";
@@ -3131,9 +3169,24 @@ function renderHeute() {
         ${r && !vk.startsWith("vorgekocht") ? (fertig ? `<span class="heute-fertig">gekocht ✓</span>` : `<button type="button" class="chip" data-koch="${i}">Kochen</button>`) : ""}
       </div>`;
     }).join("")}
+    ${vorher.map(({ slot }, i) => `<div class="vortag${vortagFertig(slot) ? " fertig" : ""}">
+      <strong>Heute schon für morgen: ${escapeHtml(slotGericht(slot))}</strong>
+      <p>${escapeHtml(vortagText(slot))}</p>
+      <div>
+        ${vortagFertig(slot) ? "" : `<button type="button" class="chip" data-vortag-koch="${i}">Kochmodus</button>`}
+        <button type="button" class="chip" data-vortag="${i}">${vortagFertig(slot) ? "Erledigt ✓" : "Erledigt"}</button>
+      </div>
+    </div>`).join("")}
     ${dann.length ? `<p class="small-note" style="margin:4px 0 0"><strong>Morgen:</strong> ${escapeHtml(dann.map(e => slotText(e.slot)).join(" · "))}</p>` : ""}
   `;
   karte.querySelectorAll("[data-koch]").forEach(b => b.addEventListener("click", () => kochenAusPlan(jetzt[Number(b.dataset.koch)].slot)));
+  karte.querySelectorAll("[data-vortag-koch]").forEach(b => b.addEventListener("click", () => kochenAusPlan(vorher[Number(b.dataset.vortagKoch)].slot)));
+  karte.querySelectorAll("[data-vortag]").forEach(b => b.addEventListener("click", () => {
+    const slot = vorher[Number(b.dataset.vortag)].slot;
+    if (vortagFertig(slot)) delete slot.vortagFertig; else slot.vortagFertig = slot.recipeId;
+    savePlan();
+    render();
+  }));
   return karte;
 }
 
@@ -3174,13 +3227,23 @@ function planVorschlaege() {
     .sort((a, b) => a.name.localeCompare(b.name, "de"))
     .map(r => ({ rezept: r, grund: "noch nie gekocht" }));
 
-  const schonDrin = new Set(bewaehrt.slice(0, 3).concat(neue.slice(0, 2)).map(x => x.rezept.id));
+  // Zuerst, was Angebrochenes aus dieser Woche aufbraucht.
+  const offen = angebrochenes();
+  const reste = !offen.length ? [] : frei
+    .map(r => ({ r, was: offen.filter(a => (r.zutaten || []).some(z => z && z.name && (artikelFinden(z.name) || {}).key === a.key)) }))
+    .filter(x => x.was.length)
+    .sort((a, b) => b.was.length - a.was.length || GUTE_URTEILE.includes(b.r.urteil) - GUTE_URTEILE.includes(a.r.urteil) || a.r.name.localeCompare(b.r.name, "de"))
+    .slice(0, 2)
+    .map(x => ({ rezept: x.r, grund: `braucht Angebrochenes auf: ${x.was.map(a => a.name).join(" und ")}` }));
+  const nimm = (liste, n) => liste.filter(x => !reste.some(y => y.rezept.id === x.rezept.id)).slice(0, n);
+
+  const schonDrin = new Set(reste.concat(nimm(bewaehrt, 3), nimm(neue, 2)).map(x => x.rezept.id));
   const saison = frei
     .filter(r => inSaison(r) && !schonDrin.has(r.id))
     .sort((a, b) => a.name.localeCompare(b.name, "de"))
     .map(r => ({ rezept: r, grund: "hat gerade Saison" }));
 
-  return bewaehrt.slice(0, 3).concat(neue.slice(0, 2), saison.slice(0, 2));
+  return reste.concat(nimm(bewaehrt, 3), nimm(neue, 2), saison.slice(0, 2));
 }
 
 function renderVorschlaege() {
@@ -3249,7 +3312,7 @@ function renderKalender() {
         </button>`;
       }).join("")}
     </div>
-    <p class="small-note" style="margin:10px 2px 0">Tag antippen, die vier Mahlzeiten stehen darunter.</p>
+    <p class="small-note" style="margin:10px 2px 0">Tag antippen, darunter die Mahlzeiten füllen.</p>
   `;
 
   box.querySelectorAll(".kal-nav").forEach(b => {
@@ -3419,9 +3482,27 @@ function renderTagKarte(datum) {
   });
   card.appendChild(kopf);
 
+  // Leere Mahlzeiten teilen sich eine Zeile, so passen mehr Tage auf den Schirm.
+  const leer = [];
   KATEGORIEN.forEach(k => {
-    card.appendChild(renderMahlzeit(datum, k, tag));
+    const offen = !!offenerSlot && offenerSlot.datum === datum && offenerSlot.kat === k.key;
+    if (offen || mahlzeitSlots(tag, k.key).some(slotGefuellt)) card.appendChild(renderMahlzeit(datum, k, tag));
+    else leer.push(k);
   });
+  if (leer.length) {
+    const reihe = document.createElement("div");
+    reihe.className = "mahlzeit-leere";
+    leer.forEach(k => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.dataset.kat = k.key;
+      b.setAttribute("aria-label", `${k.label} planen`);
+      b.textContent = `+ ${k.label}`;
+      b.addEventListener("click", () => { offenerSlot = { datum, kat: k.key }; render(); });
+      reihe.appendChild(b);
+    });
+    card.appendChild(reihe);
+  }
 
   return card;
 }
@@ -3473,7 +3554,8 @@ function mahlzeitZeile(slot) {
   const vk = vorkochHinweis(slot);
   return `<span class="mahlzeit-teil">${escapeHtml(slotGericht(slot))}${r ? ` <span class="mahlzeit-menge">${escapeHtml(portionenText(slotPortionen(slot)))} P</span>` : ""}
     ${dazu ? `<span class="mahlzeit-dazu">mit ${escapeHtml(dazu)}</span>` : ""}
-    ${vk ? `<span class="mahlzeit-dazu vk">${escapeHtml(vk)}</span>` : ""}</span>`;
+    ${vk ? `<span class="mahlzeit-dazu vk">${escapeHtml(vk)}</span>` : ""}
+    ${vortagText(slot) ? `<span class="mahlzeit-dazu vk">Am Tag davor: ${escapeHtml(vortagText(slot))}${vortagFertig(slot) ? " ✓" : ""}</span>` : ""}</span>`;
 }
 
 function vorkochHinweis(slot, quelle) {

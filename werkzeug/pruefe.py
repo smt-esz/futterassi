@@ -136,6 +136,8 @@ def main():
             fehler.append(f"{rid}: einordnung {r['einordnung']!r} unbekannt")
         if not isinstance(r.get("feste_menge", False), (bool, str)):
             fehler.append(f"{rid}: feste_menge muss true oder ein kurzer Text sein")
+        if "vortag" in r and not (isinstance(r["vortag"], str) and r["vortag"].strip()):
+            fehler.append(f"{rid}: vortag muss ein kurzer Text sein")
         if "basis" in r and not zahl(r["basis"]):
             fehler.append(f"{rid}: basis muss eine Zahl sein")
         for f in ("kcal", "protein", "fett"):
