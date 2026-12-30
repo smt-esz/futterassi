@@ -1,4 +1,8 @@
-# Futterassi App, v34, flache Struktur
+# Futterassi App, v35, flache Struktur
+
+## Neu in v35
+
+- Die App beginnt mit der Planung und der Karte „Heute“. Unter Daten, Darstellung, lässt sich auf „Zuletzt offen“ umstellen. Bleibt sie über Nacht im Hintergrund, springt „Heute“ beim Zurückkommen auf den neuen Tag.
 
 ## Neu in v34
 

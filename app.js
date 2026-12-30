@@ -8,7 +8,7 @@ const VERSION_FILE = "version.json";
 
 // Version dieses App-Codes. Muss zu version.json und CACHE_NAME im Service
 // Worker passen, werkzeug/pruefe.py vergleicht die drei.
-const APP_VERSION = 34;
+const APP_VERSION = 35;
 
 const FILTER_TAGS = ["vegetarisch", "vegan", "High Protein", "Low Carb", "SÄTTIGUNG", "SPORT", "Alltag", "Genuss"];
 const TYP_LABEL = { abendessen: "Abendessen", mittag: "Mittag", fruehstueck: "Frühstück", snack: "Snack", beilage: "Beilage", basis: "Basis" };
@@ -94,7 +94,7 @@ let angekommen = [];    // Namen der Rezepte, deren lokale Änderungen jetzt in 
 // ---------- Zustand laden und speichern ----------
 
 function loadUi() {
-  const d = { view: "katalog", search: "", tags: [], typen: [], showRaus: false, schnell: false, kind: false, saison: false, planAnsicht: "planen", textgroesse: "normal" };
+  const d = { view: "katalog", search: "", tags: [], typen: [], showRaus: false, schnell: false, kind: false, saison: false, planAnsicht: "planen", start: "planung", textgroesse: "normal" };
   try {
     const raw = JSON.parse(localStorage.getItem(LS_UI));
     if (!raw || typeof raw !== "object") return d;
@@ -108,7 +108,8 @@ function loadUi() {
       kind: raw.kind === true,
       saison: raw.saison === true,
       textgroesse: ["normal", "gross", "riesig"].includes(raw.textgroesse) ? raw.textgroesse : "normal",
-      planAnsicht: raw.planAnsicht === "woche" ? "woche" : "planen"
+      planAnsicht: raw.planAnsicht === "woche" ? "woche" : "planen",
+      start: raw.start === "zuletzt" ? "zuletzt" : "planung"
     };
   } catch (e) {
     return d;
@@ -482,6 +483,30 @@ function savePlan() { speichern(LS_PLAN, plan); }
 
 // ---------- Start ----------
 
+// Die App beginnt mit der Planung und damit mit der Karte Heute, außer unter
+// Daten ist "Zuletzt offen" gewählt.
+function startAnsicht() {
+  if (ui.start !== "planung") return;
+  ui.view = "planung";
+  ui.planAnsicht = "planen";
+  saveUi();
+}
+
+// Bleibt die App über Nacht im Hintergrund, stimmt Heute nicht mehr. Dann wird
+// beim Zurückkommen neu gezeichnet, aber nie in ein offenes Rezept hinein.
+let gezeichneterTag = "";
+function neuerTagPruefen() {
+  if (document.visibilityState !== "visible" || !gezeichneterTag || gezeichneterTag === heuteIso()) return;
+  if (cook || detail || editor || abschluss || planSheet || ausbeute || geteilterPlan) return;
+  gezeichneterTag = heuteIso();
+  startAnsicht();
+  kalenderAnker = isoVon(montagVon(new Date()));
+  gewaehltesDatum = null;
+  offenerSlot = null;
+  render();
+  seiteNachOben();
+}
+
 async function init() {
   document.querySelectorAll(".tab").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -514,7 +539,9 @@ async function init() {
     navigator.serviceWorker.register(SW_FILE).catch(() => {});
   }
 
+  startAnsicht();
   geteiltenPlanLesen();
+  document.addEventListener("visibilitychange", neuerTagPruefen);
 
   // Ein aus der alten Form umgebauter Plan wird einmal in der neuen Form
   // festgeschrieben, damit nicht bei jedem Start neu umgebaut wird.
@@ -532,6 +559,7 @@ async function init() {
 
   const ok = await ladeDaten();
   if (ok) render();
+  gezeichneterTag = heuteIso();
 
   updatePruefen();
   document.addEventListener("visibilitychange", () => {
@@ -4843,7 +4871,19 @@ function renderDaten() {
       ${[["normal", "Normal"], ["gross", "Groß"], ["riesig", "Riesig"]].map(([k, t]) =>
         `<button type="button" data-groesse="${k}"${ui.textgroesse === k ? ' class="aktiv"' : ""}>${t}</button>`).join("")}
     </div>
+    <p class="small-note" style="margin:16px 0 8px">Womit die App beim Öffnen beginnt.</p>
+    <div class="segmented">
+      ${[["planung", "Heute und Planung"], ["zuletzt", "Zuletzt offen"]].map(([k, t]) =>
+        `<button type="button" data-start="${k}"${ui.start === k ? ' class="aktiv"' : ""}>${t}</button>`).join("")}
+    </div>
   `;
+  dar.querySelectorAll("[data-start]").forEach(b => {
+    b.addEventListener("click", () => {
+      ui.start = b.dataset.start;
+      saveUi();
+      render();
+    });
+  });
   dar.querySelectorAll("[data-groesse]").forEach(b => {
     b.addEventListener("click", () => {
       ui.textgroesse = b.dataset.groesse;

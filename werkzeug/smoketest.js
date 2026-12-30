@@ -12,8 +12,29 @@ const pruefe = (ok, text) => { if (!ok) fehler.push(text); else console.log("ok:
   const page = await browser.newPage();
   page.on("pageerror", e => fehler.push("JS-Fehler: " + e.message));
 
+  // Start: ohne Einstellung mit der Planung, sonst mit dem zuletzt offenen Reiter.
+  const reiter = () => page.evaluate(() => `${ui.view}/${ui.planAnsicht}`);
   await page.goto(URL);
+  await page.waitForSelector("[data-ansicht]", { timeout: 10000 });
+  const start = [await reiter()];
+  await page.evaluate(() => { ui.view = "einkauf"; ui.planAnsicht = "woche"; saveUi(); });
+  await page.reload();
+  await page.waitForSelector("[data-ansicht]");
+  start.push(await reiter());
+  start.push(await page.evaluate(() => {
+    ui.view = "einkauf"; render();
+    neuerTagPruefen();
+    const gleich = ui.view;
+    gezeichneterTag = "2020-01-01"; neuerTagPruefen();
+    return `${gleich}>${ui.view}`;
+  }));
+  await page.click('.tab[data-view="daten"]');
+  await page.click('[data-start="zuletzt"]');
+  await page.click('.tab[data-view="katalog"]');
+  await page.reload();
   await page.waitForSelector(".card", { timeout: 10000 });
+  start.push(await reiter());
+  pruefe(start.join() === "planung/planen,planung/planen,einkauf>planung,katalog/planen", `App beginnt mit der Planung, umstellbar (${start.join()})`);
   const karten = await page.locator(".card").count();
   pruefe(karten > 10, `Katalog zeigt ${karten} Karten`);
 
