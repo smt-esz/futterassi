@@ -140,6 +140,33 @@ const pruefe = (ok, text) => { if (!ok) fehler.push(text); else console.log("ok:
   await plane([[500, "g", "Mehl"]]);
   pruefe(await page.locator('.ek-frage[data-key="mehl"]').count() === 1, "Große Menge Mehl löst eine Nachfrage aus");
 
+  // Ausblenden und Leeren
+  await page.evaluate(() => { einkauf = einkaufSauber(null); });
+  await plane(TEST.concat([[30, "g", "Harissa-Paste"]]));
+  await zeile("feta").locator(".ek-haken").click();
+  await page.click(".ek-ausblenden");
+  pruefe(await zeile("feta").count() === 0 && await zeile("tomaten").count() === 1, "Abgehaktes lässt sich ausblenden");
+  await page.click(".ek-ausblenden");
+  pruefe(await zeile("feta").count() === 1, "Abgehaktes lässt sich wieder anzeigen");
+  await page.fill(".ek-neu input", "Batterien");
+  await page.click(".ek-neu button");
+  await page.click(".ek-senden");
+  await page.click(".ek-leeren");
+  const leer = () => page.evaluate(() => einkaufFehlt().length);
+  pruefe(await leer() === 0 && await page.locator(".ek-zeile, .ek-senden, .ek-zurueck").count() === 0, "Leeren räumt die ganze Liste ab");
+  await page.click(".ek-doch");
+  pruefe(await page.locator(".ek-zurueck").count() === 1 && (await text("feta")).startsWith("da|"), "Leeren lässt sich zurücknehmen");
+  await page.click(".ek-zurueck");
+  pruefe((await page.evaluate(() => einkaufsText())).includes("Batterien") && (await text("tomaten")).startsWith("fehlt"), "Danach geht auch die Übergabe noch zurück");
+  await zeile("eier").locator(".ek-menge").click();
+  await zeile("eier").getByLabel("mehr", { exact: true }).click();
+  await page.click(".ek-leeren");
+  await plane(TEST.concat([[30, "g", "Harissa-Paste"], [100, "g", "Feta"], [200, "g", "Halloumi"]]));
+  const danach = await page.evaluate(() => einkaufFehlt().map(p => p.text).join(" | "));
+  pruefe(danach === "Feta: 100 g dazu | Halloumi: 200 g", `Nach dem Leeren kommt nur neu Geplantes dazu (${danach})`);
+  await page.evaluate(() => { einkaufNeueWoche(); });
+  pruefe(await leer() > 5, "Neue Woche beginnt mit voller Liste");
+
   const alt = await page.evaluate(() => {
     const e = einkaufSauber({ haben: { "tomate": true }, vorrat: { "olivenöl": true, "sahnesteif": true }, gesendet: { "feta": "200 g Feta" } });
     return JSON.stringify([e.haben, e.vorrat, e.gesendet.feta.text, einkaufSauber(JSON.parse(JSON.stringify(e))).vorrat]);

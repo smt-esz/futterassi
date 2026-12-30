@@ -14,15 +14,17 @@ const ekKlappen = {};          // welche Klappen offen sind
 // Gilt für eine Planung und wird mit ihr geleert:
 //   haben     Schlüssel: Menge, die beim Abhaken gebraucht wurde (oder true)
 //   menge     Schlüssel: { n, bedarf }, von Hand geänderte Menge
-//   gesendet  Schlüssel: { text, n }, steht schon in den Erinnerungen
+//   gesendet  Schlüssel: { text, n }, steht schon in den Erinnerungen,
+//             oder mit weg: true, beim Leeren von der Liste genommen
 //   nachkauf  Schlüssel: true, Grundvorrat, der diesmal auf die Liste soll
 //   reicht    Schlüssel: true, große Menge Grundvorrat ist geprüft
-//   davor     Stand vor der letzten Übergabe, zum Zurückholen
+//   davor     Stand vor der letzten Übergabe oder dem Leeren, zum Zurückholen
 // Bleibt dauerhaft:
 //   vorrat    Schlüssel: true oder false, nur Abweichungen vom Verzeichnis
 //   geprueft  Schlüssel: Datum, an dem der Vorrat zuletzt gereicht hat
 //   gekauft   Schlüssel: Datum der letzten Übergabe
 //   abt       Schlüssel: Abteilung, wenn von Hand verschoben
+//   ausblenden  true, wenn Abgehaktes nicht angezeigt wird
 //   ordnung   Abteilungen in der Reihenfolge des eigenen Ladens
 //   eigene    [{ id, text, abt, alle, zuletzt }], alle = Tage, 0 = einmalig
 function einkaufSauber(raw) {
@@ -31,6 +33,7 @@ function einkaufSauber(raw) {
   const ids = ABTEILUNGEN.map(a => a[0]);
   const e = { v: 2 };
   ["haben", "menge", "gesendet", "nachkauf", "reicht", "vorrat", "geprueft", "gekauft", "abt"].forEach(k => { e[k] = Object.assign({}, obj(k)); });
+  e.ausblenden = x.ausblenden === true;
   e.davor = x.davor && typeof x.davor === "object" ? x.davor : null;
   const ordnung = (Array.isArray(x.ordnung) ? x.ordnung : []).filter((id, i, alle) => ids.includes(id) && alle.indexOf(id) === i);
   e.ordnung = ordnung.concat(ids.filter(id => !ordnung.includes(id)));
@@ -255,6 +258,7 @@ function eigenerFaellig(p) {
 //   da      abgehakt, ist im Haus
 //   drin    steht schon in den Erinnerungen
 //   vorrat  Grundvorrat, bleibt draußen
+//   weg     beim Leeren von der Liste genommen
 function einkaufsPosten() {
   const posten = einkaufSammeln();
   einkauf.eigene.forEach(e => {
@@ -266,12 +270,16 @@ function einkaufsPosten() {
 
   posten.forEach(p => {
     p.bedarf = p.n;
-    const sent = einkauf.gesendet[p.key];
+    p.einheitPlan = p.einheit;
+    let sent = einkauf.gesendet[p.key];
+    // Geleertes kommt nur wieder, wenn der Plan danach mehr oder anderes braucht.
+    if (sent && sent.weg && (sent.einheit !== p.einheit || (sent.n == null && p.quellen.some(q => !(sent.quellen || []).includes(q))))) sent = null;
     if (sent && sent.n != null && p.n != null && p.n > sent.n && sent.einheit === p.einheit) {
       // Die Planung ist nach der Übergabe gewachsen: nur der Unterschied fehlt.
       p.n = p.n - sent.n;
       p.zusatz = "";
       p.dazu = sent.text;
+      p.nachLeeren = !!sent.weg;
     }
     const hand = einkauf.menge[p.key];
     p.gerechnet = p.n;
@@ -286,7 +294,7 @@ function einkaufsPosten() {
 
     const haben = einkauf.haben[p.key];
     if (p.vorrat && !einkauf.nachkauf[p.key] && !sent) p.zustand = "vorrat";
-    else if (sent && !p.dazu) p.zustand = "drin";
+    else if (sent && !p.dazu) p.zustand = sent.weg ? "weg" : "drin";
     else if (haben === true || (haben != null && (p.bedarf == null || p.bedarf <= haben * 1.25))) p.zustand = "da";
     else {
       p.zustand = "fehlt";
@@ -339,17 +347,12 @@ function einkaufsText() {
 // aus jeder Zeile eine Erinnerung, die Reihenfolge ist die der Abteilungen.
 function anErinnerungenGeben(posten) {
   const text = posten.map(p => p.text.replace(/\s+/g, " ")).join("\n");
-  const kopie = x => JSON.parse(JSON.stringify(x));
-  einkauf.davor = {
-    gesendet: kopie(einkauf.gesendet), gekauft: kopie(einkauf.gekauft), geprueft: kopie(einkauf.geprueft),
-    menge: kopie(einkauf.menge), haben: kopie(einkauf.haben),
-    eigene: einkauf.eigene.reduce((o, e) => { o[e.id] = e.zuletzt; return o; }, {})
-  };
+  einkaufMerken("senden");
   const heute = heuteIso();
   posten.forEach(p => {
     // Gemerkt wird der gedeckte Bedarf, nicht die von Hand gewählte Menge.
     // Sonst käme ein bewusst gekürzter Posten gleich wieder.
-    einkauf.gesendet[p.key] = { text: p.dazu ? `${p.dazu}, ${p.text}` : p.text, n: p.bedarf, einheit: p.einheit };
+    einkauf.gesendet[p.key] = { text: p.dazu && !p.nachLeeren ? `${p.dazu}, ${p.text}` : p.text, n: p.bedarf, einheit: p.einheit };
     delete einkauf.menge[p.key];
     delete einkauf.haben[p.key];
     if (p.eigen) p.eigen.zuletzt = heute;
@@ -360,15 +363,47 @@ function anErinnerungenGeben(posten) {
   window.location.href = `shortcuts://run-shortcut?name=${encodeURIComponent(SHORTCUT_EINKAUF)}&input=text&text=${encodeURIComponent(text)}`;
 }
 
-function uebergabeZurueck() {
+const MERKEN = ["gesendet", "gekauft", "geprueft", "menge", "haben", "nachkauf", "reicht"];
+
+// Hält den Stand fest, bevor übergeben oder geleert wird.
+function einkaufMerken(art) {
+  const davor = einkauf.davor;
+  const d = { art, davor: art === "leeren" && davor && davor.art === "senden" ? davor : null };
+  MERKEN.concat("eigene").forEach(k => { d[k] = JSON.parse(JSON.stringify(einkauf[k])); });
+  einkauf.davor = d;
+}
+
+function einkaufZurueck() {
   const d = einkauf.davor;
   if (!d) {
     einkauf.gesendet = {};
   } else {
-    ["gesendet", "gekauft", "geprueft", "menge", "haben"].forEach(k => { einkauf[k] = d[k] || {}; });
-    einkauf.eigene.forEach(e => { if (d.eigene && e.id in d.eigene) e.zuletzt = d.eigene[e.id]; });
-    einkauf.davor = null;
+    MERKEN.forEach(k => { einkauf[k] = d[k] || {}; });
+    // Was seitdem von Hand dazukam, bleibt stehen.
+    const alt = Array.isArray(d.eigene) ? d.eigene : [];
+    einkauf.eigene = alt.concat(einkauf.eigene.filter(e => !alt.some(a => a.id === e.id)));
+    einkauf.davor = d.davor || null;
   }
+  saveEinkauf();
+}
+
+// Nimmt alles von der Liste, auch Abgehaktes und schon Übergebenes. Die Planung
+// bleibt, und was danach neu geplant wird, kommt wieder dazu.
+function einkaufLeeren() {
+  const posten = einkaufsPosten().filter(p => p.zustand !== "vorrat" && p.zustand !== "weg");
+  einkaufMerken("leeren");
+  posten.forEach(p => {
+    delete einkauf.gesendet[p.key];
+    if (p.eigen) {
+      if (p.eigen.alle) p.eigen.zuletzt = heuteIso();
+      else einkauf.eigene = einkauf.eigene.filter(e => e !== p.eigen);
+    } else if (p.vorrat) {
+      einkauf.reicht[p.key] = true;
+    } else {
+      einkauf.gesendet[p.key] = { text: p.text, n: p.bedarf, einheit: p.einheitPlan, quellen: p.quellen, weg: true };
+    }
+  });
+  ["haben", "menge", "nachkauf"].forEach(k => { einkauf[k] = {}; });
   saveEinkauf();
 }
 
@@ -433,7 +468,8 @@ function ekZeile(p, zeichne) {
   z.className = "ek-zeile" + (da ? " da" : "") + (offen ? " offen" : "");
   z.dataset.key = p.key;
   const frueher = vielleichtNochDa(p);
-  const hinweis = p.dazu ? `In den Erinnerungen steht schon: ${p.dazu}`
+  const hinweis = p.nachLeeren ? "Nach dem Leeren dazugekommen"
+    : p.dazu ? `In den Erinnerungen steht schon: ${p.dazu}`
     : p.mehrAlsVorhin ? "Vorhin abgehakt, jetzt braucht der Plan mehr"
     : p.neuGerechnet ? "Plan geändert, Menge neu gerechnet"
     : frueher && !da ? `Zuletzt am ${tagLabel(frueher)} gekauft, noch was da?` : "";
@@ -541,14 +577,33 @@ function einkaufZeichnen(wrap, zeichne) {
   const fehlt = posten.filter(p => p.zustand === "fehlt");
   const drin = posten.filter(p => p.zustand === "drin");
   const vorrat = posten.filter(p => p.zustand === "vorrat");
-  const fragen = vorratFragen(posten);
+  const aktiv = liste.length + drin.length > 0;
+  const geleert = posten.some(p => p.zustand === "weg") || (einkauf.davor && einkauf.davor.art === "leeren");
+  const abgehakt = liste.length - fehlt.length;
+  const sichtbar = einkauf.ausblenden ? fehlt : liste;
+  const fragen = aktiv ? vorratFragen(posten) : [];
   const auf = p => { einkauf.nachkauf[p.key] = true; saveEinkauf(); zeichne(); };
 
   const kopf = document.createElement("div");
-  kopf.innerHTML = `<h2>Einkauf</h2><p class="small-note">${posten.length
+  kopf.innerHTML = `<h2>Einkauf</h2><p class="small-note">${!aktiv && geleert
+    ? "Die Liste ist leer. Was du neu planst, kommt von selbst dazu."
+    : posten.length
     ? "Hak ab, was du schon hast. Der Rest geht in die Erinnerungen. Auf die Menge tippen, um sie zu ändern."
     : "Noch nichts geplant. Sobald Gerichte in der Woche stehen, sammelt die App hier alle Zutaten."}</p>`;
   wrap.appendChild(kopf);
+
+  const werkzeug = document.createElement("div");
+  werkzeug.className = "ek-werkzeug";
+  if (abgehakt) {
+    werkzeug.appendChild(ekKnopf("linkbtn ek-ausblenden", `Abgehaktes ${einkauf.ausblenden ? "anzeigen" : "ausblenden"} (${abgehakt})`, () => {
+      einkauf.ausblenden = !einkauf.ausblenden; saveEinkauf(); zeichne();
+    }));
+  }
+  if (einkauf.davor && einkauf.davor.art === "leeren") {
+    werkzeug.appendChild(ekKnopf("linkbtn ek-doch", "Leeren rückgängig", () => { einkaufZurueck(); zeichne(); }));
+  }
+  if (aktiv) werkzeug.appendChild(ekKnopf("linkbtn ek-leeren", "Liste leeren", () => { ekOffen = null; einkaufLeeren(); zeichne(); }));
+  if (werkzeug.children.length) wrap.appendChild(werkzeug);
 
   if (fragen.length) {
     const box = document.createElement("div");
@@ -570,7 +625,7 @@ function einkaufZeichnen(wrap, zeichne) {
   }
 
   einkauf.ordnung.forEach(id => {
-    const hier = liste.filter(p => p.abt === id);
+    const hier = sichtbar.filter(p => p.abt === id);
     if (!hier.length) return;
     const l = document.createElement("h3");
     l.className = "label ek-titel";
@@ -595,7 +650,7 @@ function einkaufZeichnen(wrap, zeichne) {
   });
   wrap.appendChild(neu);
 
-  if (posten.length) {
+  if (aktiv) {
     const fuss = document.createElement("div");
     fuss.className = "ek-fuss";
     const los = ekKnopf("btn primary full ek-senden", fehlt.length ? `${fehlt.length} Posten an Erinnerungen` : "Alles da oder übergeben",
@@ -609,7 +664,7 @@ function einkaufZeichnen(wrap, zeichne) {
     const k = ekKlappe("drin", `Steht in den Erinnerungen (${drin.length})`);
     const inhalt = k.querySelector(".klapp-inhalt");
     inhalt.innerHTML = `<p class="small-note" style="margin-top:0">${drin.map(p => escapeHtml(einkauf.gesendet[p.key].text)).join("<br>")}</p>`;
-    inhalt.appendChild(ekKnopf("linkbtn ek-zurueck", "Hat nicht geklappt, zurück auf die Liste", () => { uebergabeZurueck(); zeichne(); }));
+    inhalt.appendChild(ekKnopf("linkbtn ek-zurueck", "Hat nicht geklappt, zurück auf die Liste", () => { einkaufZurueck(); zeichne(); }));
     ekKlappen.drin = ekKlappen.drin === undefined ? true : ekKlappen.drin;
     k.open = ekKlappen.drin;
     wrap.appendChild(k);

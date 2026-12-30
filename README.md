@@ -11,6 +11,7 @@
 - Haltbares, das kürzlich auf der Liste stand, bekommt den Hinweis "noch was da?".
 - Eigene Posten, einmalig oder alle 1, 2 oder 4 Wochen.
 - Wächst der Plan nach der Übergabe, kommt nur der Unterschied auf die Liste.
+- "Abgehaktes ausblenden" räumt die Ansicht auf und merkt sich die Wahl. "Liste leeren" nimmt alles herunter, die Planung bleibt, neu Geplantes kommt wieder dazu. Rückgängig geht.
 
 ## Neu in v29
 
