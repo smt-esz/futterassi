@@ -76,6 +76,93 @@ const pruefe = (ok, text) => { if (!ok) fehler.push(text); else console.log("ok:
   pruefe(await page.locator(".ek-senden").isDisabled(), "Nichts geht doppelt in die Erinnerungen");
   await page.click(".ek-zurueck");
   pruefe(!(await page.locator(".ek-senden").isDisabled()), "Zurückholen macht die Posten wieder offen");
+  pruefe(await page.evaluate(() => Object.keys(einkauf.gekauft).length) === 0, "Zurückholen nimmt auch das Kaufdatum zurück");
+
+  // Zusammenrechnen, Grundvorrat und Mengen an einem ausgedachten Rezept.
+  const plane = zutaten => page.evaluate(z => {
+    const r = Object.assign({}, RECIPES[0], { id: "testgericht", name: "Testgericht", basis: 2, portionen_real: null, original: null, beilagen: null, zutaten: z });
+    RECIPES = RECIPES.filter(x => x.id !== "testgericht").concat(r);
+    plan = { tage: [{ datum: heuteIso(), mahlzeiten: { mittag: { art: "rezept", recipeId: "testgericht", portionen: 2 } } }] };
+    ui.view = "einkauf";
+    render();
+  }, zutaten.map(([menge, einheit, name]) => ({ menge, einheit, name })));
+  const text = key => page.evaluate(k => { const p = einkaufsPosten().find(x => x.key === k); return p ? `${p.zustand}|${p.text}` : "fehlt ganz"; }, key);
+  const TEST = [[300, "g", "Tomaten"], [1, "Stück", "Tomate"], [400, "g", "Tomaten, gehackt (Dose)"], [2, "EL", "Olivenöl"], [500, "ml", "Wasser"],
+    [null, "", "Salz, Pfeffer, Petersilie"], [100, "g", "Mehl"], [200, "g", "Feta, zerkrümelt"], [2, "Stück", "Quittenzeug"], [2, "Stück", "Eier"]];
+  await page.evaluate(() => { einkauf = einkaufSauber(null); });
+  await plane(TEST);
+  pruefe(await text("tomaten") === "fehlt|Tomaten: 4 Stück (ca. 400 g)", `Gramm und Stück kommen zusammen (${await text("tomaten")})`);
+  pruefe(await text("tomaten-dose") === "fehlt|Stückige Tomaten: 1 Dose (ca. 400 g)", "Dosentomaten bleiben getrennt");
+  pruefe((await text("olivenoel")).startsWith("vorrat") && (await text("salz")).startsWith("vorrat") && (await text("mehl")).startsWith("vorrat"), "Grundvorrat bleibt von allein draußen");
+  pruefe(await text("petersilie") === "fehlt|Petersilie", "Aufzählungen ohne Menge werden zerlegt");
+  pruefe(await text("x:quittenzeug") === "fehlt|Quittenzeug: 2 Stück", "Unbekanntes landet unter Sonstiges");
+  pruefe(!(await page.evaluate(() => einkaufsText())).includes("Wasser"), "Wasser steht nicht auf der Liste");
+  const folge = await page.evaluate(() => einkaufFehlt().map(p => einkauf.ordnung.indexOf(p.abt)));
+  pruefe(folge.every((x, i) => !i || x >= folge[i - 1]), "Liste folgt der Reihenfolge der Abteilungen");
+
+  const zeile = key => page.locator(`.ek-zeile[data-key="${key}"]`);
+  await zeile("tomaten").locator(".ek-menge").click();
+  await zeile("tomaten").getByLabel("mehr", { exact: true }).click();
+  pruefe(await text("tomaten") === "fehlt|Tomaten: 5 Stück", "Plus ändert die Menge");
+  await zeile("tomaten").locator("input").fill("2");
+  await zeile("tomaten").locator("input").press("Tab");
+  await page.waitForTimeout(100);
+  pruefe(await text("tomaten") === "fehlt|Tomaten: 2 Stück", "Menge lässt sich eintippen");
+  await zeile("eier").locator(".ek-menge").click();
+  await zeile("eier").getByLabel("weniger").click();
+  await zeile("eier").getByLabel("weniger").click();
+  pruefe((await text("eier")).startsWith("da|"), "Auf null gedreht heißt abgehakt");
+
+  await page.locator('[data-klappe="vorrat"] summary').click();
+  await page.locator('.ek-vorratzeile[data-key="olivenoel"] .ek-auf').click();
+  pruefe(await text("olivenoel") === "fehlt|Olivenöl", "Leerer Grundvorrat kommt auf die Liste");
+
+  await page.fill(".ek-neu input", "Klopapier");
+  await page.selectOption(".ek-neu select", "14");
+  await page.click(".ek-neu button");
+  pruefe((await page.evaluate(() => einkaufsText())).includes("- Klopapier"), "Eigener Posten steht auf der Liste");
+
+  await page.click(".ek-senden");
+  pruefe((await text("tomaten")).startsWith("drin"), "Gekürzte Menge kommt nach der Übergabe nicht wieder");
+  await plane(TEST.concat([[300, "g", "Feta"], [2, "Stück", "Tomaten"]]));
+  pruefe(await text("feta") === "fehlt|Feta: 300 g dazu", `Wächst der Plan, fehlt nur der Unterschied (${await text("feta")})`);
+  const spaeter = await page.evaluate(() => {
+    einkaufNeueWoche();
+    const wieder = () => einkaufsPosten().some(p => p.name === "Klopapier");
+    const vorher = wieder();
+    const vor = n => isoVon(plusTage(new Date(), -n));
+    einkauf.eigene[0].zuletzt = vor(13);
+    ["olivenoel", "salz", "pfeffer", "mehl"].forEach(k => { einkauf.geprueft[k] = vor(k === "salz" ? 40 : 3); });
+    return { vorher, nachher: wieder(), fragen: vorratFragen(einkaufsPosten()).map(p => p.key).join() };
+  });
+  pruefe(!spaeter.vorher && spaeter.nachher, "Wiederkehrendes kommt erst, wenn es wieder dran ist");
+  pruefe(spaeter.fragen === "salz", `Nachgefragt wird nur bei lange nicht Geprüftem (${spaeter.fragen})`);
+  await plane([[500, "g", "Mehl"]]);
+  pruefe(await page.locator('.ek-frage[data-key="mehl"]').count() === 1, "Große Menge Mehl löst eine Nachfrage aus");
+
+  const alt = await page.evaluate(() => {
+    const e = einkaufSauber({ haben: { "tomate": true }, vorrat: { "olivenöl": true, "sahnesteif": true }, gesendet: { "feta": "200 g Feta" } });
+    return JSON.stringify([e.haben, e.vorrat, e.gesendet.feta.text, einkaufSauber(JSON.parse(JSON.stringify(e))).vorrat]);
+  });
+  pruefe(alt === '[{"tomaten":true},{"olivenoel":true,"x:sahnesteif":true},"200 g Feta",{"olivenoel":true,"x:sahnesteif":true}]', `Einkaufsstand aus Version 29 zieht um (${alt})`);
+
+  // Kein Fehler, aber gut zu wissen: Zutaten, die zutaten.js noch nicht kennt.
+  const fremd = await page.evaluate(() => {
+    const aus = new Set();
+    ROH_RECIPES.forEach(r => [r, r.original].forEach(f => ((f && f.zutaten) || []).forEach(z => {
+      (z.menge == null ? einkaufTeile(z.name) : [z.name]).forEach(n => {
+        if (KEIN_EINKAUF.test(einkaufNorm(n))) return;
+        const a = artikelFinden(n);
+        if (!a) aus.add(n);
+        else if (z.menge != null && !a.ohne && !einkaufGramm(a, z.einheit)) aus.add(`${n} [${z.einheit}]`);
+      });
+    })));
+    return [...aus];
+  });
+  if (fremd.length) console.log("Hinweis, fehlt in zutaten.js:", fremd.join(" | "));
+  await page.evaluate(() => { einkauf = einkaufSauber(null); saveEinkauf(); });
+  await page.reload();
+  await page.waitForSelector(".tab");
 
   await page.click('.tab[data-view="daten"]');
   await page.waitForTimeout(300);
@@ -147,7 +234,7 @@ const pruefe = (ok, text) => { if (!ok) fehler.push(text); else console.log("ok:
     };
   });
   pruefe(nachTausch.liste === "kartoffelstampf:1.5 salzkartoffeln:1 erbsen:2.5", `Tauschen teilt die Beilage auf (${nachTausch.liste})`);
-  pruefe(/Kartoffeln, festkochend/.test(nachTausch.einkauf) && /Erbsen/.test(nachTausch.einkauf), "Einkaufsliste rechnet Beilagen mit");
+  pruefe(/Kartoffeln, festkochend: 250 g/.test(nachTausch.einkauf) && /Erbsen/.test(nachTausch.einkauf), "Einkaufsliste rechnet Beilagen mit");
   pruefe(nachTausch.code.includes("salzkartoffeln"), "Geteilter Plan trägt die Beilagen mit");
   pruefe(await page.locator("[data-tausch]").count() === 0, "Nach dem Tauschen kein Tauschknopf mehr");
 

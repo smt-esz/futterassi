@@ -8,7 +8,7 @@ const VERSION_FILE = "version.json";
 
 // Version dieses App-Codes. Muss zu version.json und CACHE_NAME im Service
 // Worker passen, werkzeug/pruefe.py vergleicht die drei.
-const APP_VERSION = 29;
+const APP_VERSION = 30;
 
 const FILTER_TAGS = ["vegetarisch", "vegan", "High Protein", "Low Carb", "SÄTTIGUNG", "SPORT", "Alltag", "Genuss"];
 const TYP_LABEL = { abendessen: "Abendessen", mittag: "Mittag", fruehstueck: "Frühstück", snack: "Snack", beilage: "Beilage", basis: "Basis" };
@@ -290,7 +290,7 @@ function profilDatei() {
     rahmen: profil.rahmen,
     filter: profil.filter,
     personen: haushalt.personen,
-    vorrat: Object.keys(einkauf.vorrat),
+    ...einkaufFuersProfil(),
     rezepte: profil.rezepte
   }, null, 2);
 }
@@ -325,8 +325,7 @@ function profilEinlesen(text) {
     speichern(LS_HAUSHALT, { personen: daten.personen });
     haushalt = loadHaushalt();
   }
-  textListe(daten.vorrat).forEach(k => { einkauf.vorrat[k] = true; });
-  saveEinkauf();
+  einkaufAusProfil(daten);
   RECIPES = mergeRecipes();
   if (speicherDefekt) return { ok: false, text: "Das Gerät konnte das Profil nicht dauerhaft speichern." };
   return { ok: true, text: `Profil eingelesen, Angaben zu ${Object.keys(neu.rezepte).length} Rezepten.` };
@@ -341,34 +340,6 @@ function loadArchiv() {
   }
   if (!Array.isArray(raw)) return [];
   return raw.filter(w => w && typeof w === "object" && Array.isArray(w.gerichte));
-}
-
-// Einkaufsliste: haben gilt nur für die aktuelle Planung und wird beim Leeren
-// zurückgesetzt, vorrat bleibt dauerhaft (Salz, Öl, Gewürze).
-function loadEinkauf() {
-  const d = { haben: {}, vorrat: {}, gesendet: {} };
-  try {
-    const raw = JSON.parse(localStorage.getItem(LS_EINKAUF));
-    if (!raw || typeof raw !== "object") return d;
-    return {
-      haben: raw.haben && typeof raw.haben === "object" ? raw.haben : {},
-      vorrat: raw.vorrat && typeof raw.vorrat === "object" ? raw.vorrat : {},
-      gesendet: raw.gesendet && typeof raw.gesendet === "object" ? raw.gesendet : {}
-    };
-  } catch (e) {
-    return d;
-  }
-}
-
-// Was im Haus ist und was schon in den Erinnerungen steht, gilt nur für eine Planung.
-function einkaufNeueWoche() {
-  einkauf.haben = {};
-  einkauf.gesendet = {};
-  saveEinkauf();
-}
-
-function saveEinkauf() {
-  speichern(LS_EINKAUF, einkauf);
 }
 
 // Wer mitisst und was er nicht mag. Bleibt auf dem Gerät, die Namen gehören
@@ -4284,196 +4255,6 @@ function offeneReste() {
   return reste;
 }
 
-// ---------- ZUTATEN-ROHLISTE ----------
-
-// Posten der Woche als Objekte: key zum Abhaken, text für die Liste.
-// Gleiche Zutat in gleicher Einheit wird zusammengezählt.
-function einkaufsPosten() {
-  const summe = new Map();
-  const ohneMenge = new Map();
-
-  const addiere = (r, factor) => {
-    (r.zutaten || []).forEach(z => {
-      if (!z || !z.name) return;
-      const name = einkaufName(z.name);
-      if (!name || /^(leitungs)?wasser\b/i.test(name)) return;   // kommt aus dem Hahn
-      const k = einkaufKey(name);
-      if (z.menge == null || isNaN(Number(z.menge))) {
-        if (!ohneMenge.has(k)) ohneMenge.set(k, name);
-        return;
-      }
-      const key = `${k}||${z.einheit || ""}`;
-      const alt = summe.get(key);
-      summe.set(key, { name: alt ? alt.name : name, einheit: z.einheit || "", menge: (alt ? alt.menge : 0) + Number(z.menge) * factor });
-    });
-  };
-
-  alleSlots().forEach(({ slot }) => {
-    if (slot.art !== "rezept") return;
-    const r = slotAnsicht(slot);
-    if (r) addiere(r, slotPortionen(slot) / ergiebigkeit(r));
-    slotBeilagen(slot).forEach(b => {
-      const x = rezeptMitId(b.id);
-      if (x) addiere(x, b.portionen / ergiebigkeit(x));
-    });
-  });
-
-  const posten = [...summe.values()]
-    .map(({ name, einheit, menge }) => ({
-      key: einkaufKey(name), name, text: `${einkaufMenge(menge, einheit)}${einheit ? " " + einheit : ""} ${name}`
-    }));
-  ohneMenge.forEach((name, key) => {
-    if (!posten.some(p => p.key === key)) posten.push({ key, name, text: `nach Bedarf ${name}` });
-  });
-  return posten.sort((a, b) => a.name.localeCompare(b.name, "de"));
-}
-
-// Klammerzusätze wie "(fürs Dressing)" fallen weg, damit gleiche Zutaten
-// aus verschiedenen Rezepten zusammenkommen.
-function einkaufName(name) {
-  return String(name || "").replace(/\([^)]*\)/g, "").replace(/\s+/g, " ").replace(/[\s,]+$/, "").trim();
-}
-
-// Schlüssel zum Abhaken. Einfache Mehrzahl auf -en, -ln, -rn wird gekürzt,
-// so landen Knoblauchzehe und Knoblauchzehen auf derselben Zeile.
-function einkaufKey(name) {
-  return einkaufName(name).toLowerCase().replace(/(e|l|r)n$/, "$1");
-}
-
-// Mengen zum Einkaufen: Stück und Bund aufrunden, Gramm und Milliliter auf
-// glatte Werte, Löffel auf halbe.
-function einkaufMenge(menge, einheit) {
-  let n;
-  if (["Stück", "Bund", "Scheiben", ""].includes(einheit)) n = Math.ceil(menge - 0.05);
-  else if (einheit === "g" || einheit === "ml") n = menge >= 100 ? Math.ceil(menge / 10) * 10 : Math.ceil(menge / 5) * 5;
-  else n = Math.max(0.5, Math.round(menge * 2) / 2);
-  return String(n).replace(".", ",");
-}
-
-// Text für den Chat, der daraus die geteilte Erinnerungen-Liste füllt.
-function einkaufsText() {
-  const fehlt = einkaufsPosten().filter(p => !einkauf.haben[p.key] && !einkauf.vorrat[p.key]);
-  const tage = plan.tage.map(t => t.datum).sort();
-  const kopf = tage.length ? `Einkaufsliste ${tagLabel(tage[0])} bis ${tagLabel(tage[tage.length - 1])}` : "Einkaufsliste";
-  return [kopf + ", bitte in die Erinnerungen-Liste übernehmen:"].concat(fehlt.map(p => `- ${p.text}`)).join("\n");
-}
-
-// Eine Zeile je Posten, ohne Kopf und Aufzählungszeichen. Der Kurzbefehl macht
-// aus jeder Zeile eine Erinnerung.
-function anErinnerungenGeben(posten) {
-  const text = posten.map(p => p.text).join("\n");
-  posten.forEach(p => { einkauf.gesendet[p.key] = p.text; });
-  saveEinkauf();
-  window.location.href = `shortcuts://run-shortcut?name=${encodeURIComponent(SHORTCUT_EINKAUF)}&input=text&text=${encodeURIComponent(text)}`;
-}
-
-// Liste zum Durchgehen. Antippen = ist im Haus. "Immer da" schiebt eine Zutat in
-// den Grundvorrat, der in jeder Woche automatisch abgehakt ist.
-function renderEinkauf() {
-  const wrap = document.createElement("div");
-  wrap.className = "section einkauf";
-
-  const zeichne = () => {
-    wrap.innerHTML = "";
-    const posten = einkaufsPosten();
-    if (!posten.length) {
-      wrap.innerHTML = `<h2>Einkauf</h2><p class="small-note">Noch nichts geplant. Sobald Gerichte in der Woche stehen, sammelt die App hier alle Zutaten.</p>`;
-      return;
-    }
-    // Steht der Posten mit genau dieser Menge schon in den Erinnerungen? Ändert
-    // sich die Menge, taucht er wieder unter "Fehlt" auf.
-    const uebergeben = p => einkauf.gesendet[p.key] === p.text;
-    const vorrat = posten.filter(p => einkauf.vorrat[p.key]);
-    const rest = posten.filter(p => !einkauf.vorrat[p.key]);
-    const drin = rest.filter(p => !einkauf.haben[p.key] && uebergeben(p));
-    const offen = rest.filter(p => einkauf.haben[p.key] || !uebergeben(p));
-    const fehlt = offen.filter(p => !einkauf.haben[p.key]);
-
-    const kopf = document.createElement("div");
-    kopf.innerHTML = `<h2>Einkauf</h2>
-      <p class="small-note">${fehlt.length} von ${posten.length} fehlen. Tipp an, was schon im Haus ist. "Immer da" merkt sich Grundvorrat wie Salz oder Öl.</p>`;
-    wrap.appendChild(kopf);
-
-    const titel = text => {
-      const l = document.createElement("span");
-      l.className = "label ek-titel";
-      l.textContent = text;
-      wrap.appendChild(l);
-    };
-    const zeile = (p, imVorrat) => {
-      const z = document.createElement("div");
-      const da = imVorrat || !!einkauf.haben[p.key];
-      z.className = "ek-zeile" + (da ? " da" : "");
-      z.innerHTML = `
-        <button type="button" class="ek-haken" aria-pressed="${da}">
-          <span class="ek-box">${da ? "✓" : ""}</span><span class="ek-text">${escapeHtml(p.text)}${einkauf.gesendet[p.key] && !uebergeben(p) ? `<small>In den Erinnerungen steht noch: ${escapeHtml(einkauf.gesendet[p.key])}</small>` : ""}</span>
-        </button>
-        <button type="button" class="linkbtn ek-vorrat">${imVorrat ? "nicht immer" : "immer da"}</button>`;
-      z.querySelector(".ek-haken").addEventListener("click", () => {
-        if (imVorrat) return;
-        if (einkauf.haben[p.key]) delete einkauf.haben[p.key]; else einkauf.haben[p.key] = true;
-        saveEinkauf(); zeichne();
-      });
-      z.querySelector(".ek-vorrat").addEventListener("click", () => {
-        if (imVorrat) delete einkauf.vorrat[p.key]; else einkauf.vorrat[p.key] = true;
-        saveEinkauf(); zeichne();
-      });
-      return z;
-    };
-    offen.forEach(p => wrap.appendChild(zeile(p, false)));
-
-    const los = document.createElement("button");
-    los.type = "button";
-    los.className = "btn primary full ek-senden";
-    los.disabled = !fehlt.length;
-    los.textContent = fehlt.length ? `${fehlt.length} Posten in Erinnerungen schreiben` : "Alles da oder übergeben";
-    los.addEventListener("click", () => { anErinnerungenGeben(fehlt); zeichne(); });
-    wrap.appendChild(los);
-
-    const kopieren = document.createElement("button");
-    kopieren.type = "button";
-    kopieren.className = "btn secondary full";
-    kopieren.style.marginTop = "8px";
-    kopieren.textContent = "Für Claude kopieren";
-    kopieren.addEventListener("click", () => copyToClipboard(einkaufsText(), kopieren, "Für Claude kopieren"));
-    wrap.appendChild(kopieren);
-
-    if (drin.length) {
-      titel("An Erinnerungen übergeben");
-      const ul = document.createElement("p");
-      ul.className = "small-note";
-      ul.style.marginTop = "0";
-      ul.textContent = drin.map(p => p.text).join(", ");
-      wrap.appendChild(ul);
-      const zurueck = document.createElement("button");
-      zurueck.type = "button";
-      zurueck.className = "linkbtn ek-zurueck";
-      zurueck.textContent = "Hat nicht geklappt, zurück auf die Liste";
-      zurueck.addEventListener("click", () => { einkauf.gesendet = {}; saveEinkauf(); zeichne(); });
-      wrap.appendChild(zurueck);
-    }
-    if (vorrat.length) {
-      titel("Grundvorrat, immer da");
-      vorrat.forEach(p => wrap.appendChild(zeile(p, true)));
-    }
-
-    const hilfe = document.createElement("details");
-    hilfe.className = "klapp";
-    hilfe.style.marginTop = "18px";
-    hilfe.innerHTML = `<summary>Kurzbefehl einrichten</summary><div class="klapp-inhalt">
-      <p class="small-note" style="margin-top:0">Einmalig auf dem iPhone, in der App Kurzbefehle. Die Namen der Aktionen können je nach iOS-Version leicht abweichen.</p>
-      <ol class="small-note" style="padding-left:20px;margin:0">
-        <li>Neuer Kurzbefehl, Name genau: <strong>${escapeHtml(SHORTCUT_EINKAUF)}</strong></li>
-        <li>Aktion "Text teilen", Eingabe: Kurzbefehl-Eingabe, Trennzeichen: Neue Zeilen.</li>
-        <li>Aktion "Mit jedem wiederholen", Eingabe: das Ergebnis davon.</li>
-        <li>In die Wiederholung: "Neue Erinnerung hinzufügen", Text: Wiederholungsobjekt, Liste: eure Einkaufsliste.</li>
-      </ol></div>`;
-    wrap.appendChild(hilfe);
-  };
-  zeichne();
-  return wrap;
-}
-
 // ---------- DATEN-REITER ----------
 
 function renderDaten() {
@@ -4822,7 +4603,7 @@ function sicherungJson() {
     archiv,
     profil,
     haushalt,
-    vorrat: einkauf.vorrat
+    einkauf
   }, null, 2);
 }
 
@@ -4840,8 +4621,9 @@ function sicherungEinlesen(text) {
     speichern(LS_HAUSHALT, daten.haushalt);
     haushalt = loadHaushalt();
   }
-  if (daten.vorrat && typeof daten.vorrat === "object") {
-    einkauf.vorrat = daten.vorrat;
+  if (daten.einkauf || daten.vorrat) {
+    // Bis Version 29 stand in der Sicherung nur der Grundvorrat.
+    einkauf = daten.einkauf ? einkaufSauber(daten.einkauf) : Object.assign(einkauf, { vorrat: einkaufSauber({ vorrat: daten.vorrat }).vorrat });
     saveEinkauf();
   }
   if (daten.patches && typeof daten.patches === "object") {

@@ -847,16 +847,44 @@ body.text-riesig .small-note, body.text-riesig .day-info, body.text-riesig .wb-i
 
 /* v25: Einkaufsliste und Saison */
 .badge.saison { background: #FFF1D6; color: #8A5A00; }
-.ek-zeile { min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid rgba(0,0,0,0.06); }
-.ek-haken { flex: 1; display: flex; align-items: flex-start; gap: 10px; background: none; border: 0; padding: 10px 0; text-align: left; font: inherit; color: inherit; cursor: pointer; min-width: 0; }
-.ek-box { flex: none; width: 22px; height: 22px; border: 2px solid currentColor; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; line-height: 1; opacity: 0.7; }
-.ek-text { overflow-wrap: anywhere; }
-.ek-text small { display: block; color: var(--muted); }
-.ek-titel { display: block; margin: 24px 0 6px; }
-.ek-senden { margin-top: 18px; }
-.ek-zeile.da .ek-text { text-decoration: line-through; opacity: 0.5; }
-.ek-zeile.da .ek-box { background: var(--status-stamm, #2E7D4F); border-color: var(--status-stamm, #2E7D4F); color: #fff; opacity: 1; }
-.ek-vorrat { flex: none; font-size: 12px; white-space: nowrap; }
+.ek-titel { display: block; margin: 26px 0 2px; }
+.ek-zeile { border-bottom: 1px solid var(--line); }
+.ek-kopf { display: flex; align-items: stretch; gap: 8px; }
+.ek-haken { flex: 1; min-width: 0; min-height: 50px; display: flex; align-items: center; gap: 12px; padding: 8px 0; border: 0; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.ek-box { flex: none; width: 24px; height: 24px; border: 2px solid var(--muted); border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; line-height: 1; }
+.ek-text { min-width: 0; overflow-wrap: anywhere; font-weight: 600; }
+.ek-text small, .ek-frage small, .ek-vorratzeile small { display: block; margin-top: 2px; font-size: 12px; font-weight: 400; line-height: 1.35; color: var(--muted); }
+.ek-menge { flex: none; align-self: center; min-width: 56px; max-width: 46%; min-height: 44px; padding: 4px 10px; border: 0; border-radius: var(--radius-sm); background: var(--chip-bg); color: var(--text); font-family: var(--font-number); font-size: 13px; font-weight: 500; line-height: 1.3; text-align: right; cursor: pointer; }
+.ek-menge small { display: block; font-size: 11px; color: var(--muted); }
+.ek-menge.hand { background: #FBE6DF; }
+.ek-zeile.offen .ek-menge { background: var(--text); color: #fff; }
+.ek-zeile.offen .ek-menge small { color: #D9D9D3; }
+.ek-zeile.da .ek-text { text-decoration: line-through; color: var(--muted); font-weight: 400; }
+.ek-zeile.da .ek-menge { opacity: .45; }
+.ek-zeile.da .ek-box { background: var(--status-stamm); border-color: var(--status-stamm); color: #fff; }
+.ek-detail { display: grid; gap: 10px; padding: 6px 0 16px 36px; }
+.ek-detail .small-note { margin: 0; }
+.ek-detail .linkbtn { justify-self: start; min-height: 36px; }
+.ek-stepper { display: flex; align-items: center; gap: 8px; }
+.ek-stepper button { flex: none; width: 52px; height: 48px; border: 1.5px solid var(--text); border-radius: var(--radius-md); background: none; color: var(--text); font-size: 22px; line-height: 1; }
+.ek-stepper label { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 6px; font-family: var(--font-number); font-size: 14px; }
+.ek-stepper input[type="text"] { width: 76px; min-height: 48px; padding: 0 6px; text-align: center; font-family: var(--font-number); font-size: 18px; }
+.ek-reihe { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.ek-reihe select { flex: 1 1 150px; width: auto; min-width: 0; }
+.ek-fragen { margin: 4px 0 8px; padding: 14px 16px 6px; border-radius: var(--radius-md); background: #F6ECDF; }
+.ek-frage { display: flex; align-items: center; gap: 8px; min-height: 56px; }
+.ek-frage > span { flex: 1; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+.ek-neu { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 26px; }
+.ek-neu input { grid-column: 1 / -1; }
+.ek-neu .btn { min-height: 48px; }
+.ek-fuss { position: sticky; bottom: calc(var(--fuss) + 8px); z-index: 5; margin: 18px 0; }
+.ek-senden { box-shadow: var(--shadow-floating); }
+.ek-senden[disabled] { opacity: 1; background: var(--chip-bg); color: var(--muted); box-shadow: none; }
+.ek-vorratzeile { display: flex; align-items: center; gap: 14px; min-height: 46px; border-bottom: 1px solid var(--line); }
+.ek-vorratzeile:last-child { border-bottom: 0; }
+.ek-vorratzeile > span { flex: 1; min-width: 0; font-size: 15px; overflow-wrap: anywhere; }
+.ek-pfeil { flex: none; width: 44px; height: 40px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: none; color: var(--text); font-size: 18px; }
+.ek-pfeil[disabled] { opacity: .25; }
 
 /* ---------------------------------------------------------
    v27: KOCHMODUS NEU

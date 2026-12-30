@@ -21,12 +21,13 @@ für Notizen, Commit-Nachrichten, Tests und diese Anleitung. `pruefe.py` fängt 
 
 - Felder je Rezept im Profil: `urteil`, `gekocht_am`, `favorit`, `kind_isst`, `notiz_eigen`, `status`, `tags_dazu`, dazu
   `notiz`, `notizen`, `varianten`, `leichter`, `quelle`. Diese fünf Texte ersetzen in der App den neutralen Text aus `rezepte.json`.
-- Auf oberster Ebene: `rahmen` (Vorgaben als Text), `filter` (persönliche Tags als Filter im Katalog), `personen`, `vorrat`.
+- Auf oberster Ebene: `rahmen` (Vorgaben als Text), `filter` (persönliche Tags als Filter im Katalog), `personen`, `vorrat`, `vorrat_nicht`,
+  `laden` (Reihenfolge der Abteilungen, wiederkehrende eigene Posten).
 
 ## Ablauf bei jeder Änderung
 
 1. Änderung machen (siehe unten).
-2. `python3 werkzeug/pruefe.py` muss mit 0 Fehlern durchlaufen. Bei Änderungen an `app.js`, `style.css` oder `index.html`
+2. `python3 werkzeug/pruefe.py` muss mit 0 Fehlern durchlaufen. Bei Änderungen an `app.js`, `einkauf.js`, `zutaten.js`, `style.css` oder `index.html`
    zusätzlich `python3 -m http.server 8765` starten und `node werkzeug/smoketest.js` laufen lassen.
 3. Committen und auf den Arbeitsbranch pushen.
 4. Dem Nutzer kurz sagen, was sich geändert hat. Auf `main` erst nach ausdrücklicher Freigabe pushen.
@@ -61,6 +62,10 @@ Unklares (Portionen, Gerät) lieber nachfragen als raten.
 | `beilagen` | nur bei Hauptgerichten, optional: `{ "standard": [ids], "alternativ": [ids] }`. Die ids zeigen auf Rezepte mit `typ` `beilage`. Standard kommt beim Einplanen automatisch mit, Alternativen stehen beim Tauschen oben. Fehlt eine passende Beilage, als eigenes Rezept mit `typ` `beilage` anlegen |
 | `saison` | Liste der Monate, in denen das Rezept passt, 1 = Januar, sonst `null`. Die App schlägt es dann vor |
 | `rest`, `varianten`, `portionen_real` | neu: `null` |
+
+Kommt eine Zutat vor, die `zutaten.js` noch nicht kennt, dort eine Zeile ergänzen (Artikel, Abteilung, Muster, Umrechnung).
+Sonst landet sie in der Einkaufsliste unter Sonstiges. `werkzeug/smoketest.js` nennt solche Zutaten als Hinweis. Ändert sich
+`zutaten.js`, ist ein Versionssprung nötig.
 
 Persönliche Vorgaben nicht hier festhalten, sie stehen im Profil. Nicht verbieten, sondern über `einordnung` sichtbar machen.
 

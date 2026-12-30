@@ -1,5 +1,17 @@
 # Futterassi App, v29, flache Struktur
 
+## Neu in v30
+
+**Einkaufsliste neu gebaut.** Die Logik liegt in `einkauf.js`, das Artikelverzeichnis in `zutaten.js`.
+
+- Zutaten werden Artikeln zugeordnet. 300 g Tomaten und 1 Tomate ergeben "Tomaten: 4 Stück (ca. 400 g)", Dosen werden als Dosen gezählt, "Salz, Pfeffer, Petersilie" wird zerlegt.
+- Sortiert nach Abteilungen. Die Reihenfolge lässt sich unter "Reihenfolge im Laden" ändern, ein Artikel in seiner aufgeklappten Zeile verschieben.
+- Auf die Menge tippen öffnet Minus, Feld und Plus. Auf null heißt: ist da. Ändert sich der Plan, gilt wieder die gerechnete Menge.
+- Grundvorrat (Öl, Salz, Gewürze und so weiter) bleibt von allein draußen. Etwa alle vier Wochen fragt die App "Reicht das noch?", höchstens vier Artikel auf einmal, bei viel Mehl oder Butter auch zwischendurch.
+- Haltbares, das kürzlich auf der Liste stand, bekommt den Hinweis "noch was da?".
+- Eigene Posten, einmalig oder alle 1, 2 oder 4 Wochen.
+- Wächst der Plan nach der Übergabe, kommt nur der Unterschied auf die Liste.
+
 ## Neu in v29
 
 **Profil.** Alles Persönliche ist aus `rezepte.json` raus: Bewertungen, Kochdaten, Vorlieben, Vorgaben, persönliche Tags und Notizen. Es liegt im Profil auf dem Gerät (`localStorage`, Schlüssel `futterassi_profil_v1`). Unter Daten, Mein Profil, lässt sich eine Profildatei einlesen, sichern und vom Gerät löschen. Einlesen ergänzt nur: Wurde ein Gericht auf dem Gerät später gekocht als in der Datei, bleibt die Bewertung vom Gerät stehen. Angaben aus v28 ziehen beim ersten Start von selbst ins Profil um. Gilt vor allem, was weiter unten zu älteren Versionen anders steht.
@@ -209,7 +221,7 @@ Keine Unterordner. Alle Dateien liegen im selben Verzeichnis, App-Code und Manif
 
 ## Deploy
 
-1. Im Repo `smt-esz/futterassi` die geänderten Dateien ersetzen: `index.html`, `style.css`, `app.js`, `service-worker.js`, `manifest.json`, `README.md`.
+1. Im Repo `smt-esz/futterassi` die geänderten Dateien ersetzen: `index.html`, `style.css`, `app.js`, `einkauf.js`, `zutaten.js`, `service-worker.js`, `manifest.json`, `README.md`.
 2. Die fünf Icon- und vier Splash-Dateien bleiben unverändert liegen.
 3. Commit. Nach ein bis zwei Minuten aktualisiert sich https://smt-esz.github.io/futterassi/ automatisch.
 4. Falls das Handy die alte Version im Cache hat: App vom Homescreen löschen und über Safari neu "Zum Home-Bildschirm" hinzufügen.
@@ -222,5 +234,5 @@ Der Service Worker holt die Rezeptdaten immer zuerst aus dem Netz, eine neue Dat
 
 ## Offene Punkte
 
-- Die Einkaufsliste sortiert alphabetisch, nicht nach Abteilungen im Laden.
+- Stückgewichte und Dosengrößen in `zutaten.js` sind grobe Richtwerte, keine geprüften Angaben.
 - Zwischen den Geräten wird nichts synchronisiert, das ist Absicht. Die Wochenplanung liegt in `localStorage` und gilt nur für das Gerät, auf dem sie eingegeben wurde.
