@@ -134,8 +134,8 @@ def main():
             fehler.append(f"{rid}: status {r.get('status')!r} unbekannt")
         if "einordnung" in r and r["einordnung"] not in EINORDNUNG:
             fehler.append(f"{rid}: einordnung {r['einordnung']!r} unbekannt")
-        if not isinstance(r.get("feste_menge", False), bool):
-            fehler.append(f"{rid}: feste_menge muss true oder false sein")
+        if not isinstance(r.get("feste_menge", False), (bool, str)):
+            fehler.append(f"{rid}: feste_menge muss true oder ein kurzer Text sein")
         if "basis" in r and not zahl(r["basis"]):
             fehler.append(f"{rid}: basis muss eine Zahl sein")
         for f in ("kcal", "protein", "fett"):

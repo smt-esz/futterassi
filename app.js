@@ -8,7 +8,7 @@ const VERSION_FILE = "version.json";
 
 // Version dieses App-Codes. Muss zu version.json und CACHE_NAME im Service
 // Worker passen, werkzeug/pruefe.py vergleicht die drei.
-const APP_VERSION = 39;
+const APP_VERSION = 40;
 
 const FILTER_TAGS = ["vegetarisch", "vegan", "High Protein", "Low Carb", "SÄTTIGUNG", "SPORT", "Alltag", "Genuss"];
 const TYP_LABEL = { abendessen: "Abendessen", mittag: "Mittag", fruehstueck: "Frühstück", snack: "Snack", beilage: "Beilage", basis: "Basis" };
@@ -1152,7 +1152,7 @@ function renderCard(r) {
 
 // ---------- EINPLANEN AUS DEM KATALOG ----------
 
-let planSheet = null;   // { recipeId, datum, kat, fassung, ersetzen }
+let planSheet = null;   // { recipeId, datum, kat, fassung, solo, ersetzen }
 
 function planSheetOeffnen(recipeId, datum, kat, fassung) {
   const r = rezeptMitId(recipeId);
@@ -1198,6 +1198,8 @@ function drawPlanSheet() {
   const belegt = mahlzeitSlots(tag, planSheet.kat).filter(slotGefuellt);
   const haupt = r.typ === "beilage" && !planSheet.ersetzen ? beilagenTraeger(belegt) : null;
 
+  const seiten = beilagenVorschlag(r).standard.map(rezeptMitId).filter(Boolean);
+
   el.innerHTML = `
     <div class="sheet-inhalt">
       <div class="sheet-kopf">
@@ -1234,6 +1236,12 @@ function drawPlanSheet() {
       </div>
       ${planSheet.fassung === "original" ? `<p class="small-note" style="margin:8px 0 0">Zutaten und Nährwerte des Ausgangsrezepts, die Einkaufsliste nimmt diese Fassung.</p>` : ""}` : ""}
 
+      ${seiten.length ? `<span class="label" style="display:block;margin:16px 0 8px">Dazu</span>
+      <div class="segmented">
+        <button type="button" data-seiten=""${planSheet.solo ? "" : ' class="aktiv"'}>${escapeHtml(seiten.map(x => x.name).join(", "))}</button>
+        <button type="button" data-seiten="ohne"${planSheet.solo ? ' class="aktiv"' : ""}>Ohne Beilagen</button>
+      </div>` : ""}
+
       ${belegt.length ? `<span class="label" style="display:block;margin:16px 0 4px">Schon geplant</span>
       <p class="small-note" style="margin:0 0 8px">${escapeHtml(belegt.map(slotText).join(" + "))}</p>
       <div class="segmented">
@@ -1263,13 +1271,16 @@ function drawPlanSheet() {
   el.querySelectorAll("[data-fassung]").forEach(b => {
     b.addEventListener("click", () => { planSheet.fassung = b.dataset.fassung; drawPlanSheet(); });
   });
+  el.querySelectorAll("[data-seiten]").forEach(b => {
+    b.addEventListener("click", () => { planSheet.solo = !!b.dataset.seiten; drawPlanSheet(); });
+  });
   el.querySelectorAll("[data-ersetzen]").forEach(b => {
     b.addEventListener("click", () => { planSheet.ersetzen = !!b.dataset.ersetzen; drawPlanSheet(); });
   });
   el.querySelector("#sheet-ok").addEventListener("click", () => {
     const ziel = tagObjekt(planSheet.datum, true);
     if (planSheet.ersetzen) mahlzeitSetzen(ziel, planSheet.kat, []);
-    const neu = slotHinzu(ziel, planSheet.kat, { recipeId: planSheet.recipeId, fassung: planSheet.fassung || "" });
+    const neu = slotHinzu(ziel, planSheet.kat, { recipeId: planSheet.recipeId, fassung: planSheet.fassung || "", beilagen: planSheet.solo ? [] : null });
     savePlan();
     const wohin = `${tagLabel(planSheet.datum)}, ${katLabel(planSheet.kat)}`;
     kalenderAnker = isoVon(montagVon(dateVon(planSheet.datum)));
@@ -1487,7 +1498,7 @@ function drawDetail() {
     <span class="label" style="display:block;margin:22px 0 8px">Portionen</span>
     <div class="portions" style="margin-bottom:24px">
       <span class="small-note" style="margin:0">Rezeptbasis ${escapeHtml(r.basis || 2)}${r.portionen_real ? `, gemessen ${escapeHtml(portionenText(r.portionen_real))}` : ""}</span>
-      ${r.feste_menge ? `<strong>Ganze Form</strong>` : `<div class="portion-control">
+      ${r.feste_menge ? `<strong>${escapeHtml(festeMengeName(r))}</strong>` : `<div class="portion-control">
         <button type="button" data-d="-1" aria-label="Weniger Portionen">−</button>
         <span class="portion-value">${escapeHtml(portionenText(detail.portionen))}</span>
         <button type="button" data-d="1" aria-label="Mehr Portionen">+</button>
@@ -2589,6 +2600,11 @@ function festeMenge(slot) {
   return !!(r && r.feste_menge);
 }
 
+// In feste_menge kann statt true auch stehen, wie das Ganze heißt: "Ganzes Brot".
+function festeMengeName(r) {
+  return typeof r.feste_menge === "string" ? r.feste_menge : "Ganze Form";
+}
+
 // Fehlt ein Teil der Form im Plan? Etwa, weil ein verteilter Tag gelöscht wurde.
 function formUnvollstaendig(slot) {
   if (!festeMenge(slot)) return false;
@@ -2630,7 +2646,7 @@ function slotBeilagen(slot) {
   if (!slot || slot.art !== "rezept") return [];
   if (Array.isArray(slot.beilagen)) return slot.beilagen.filter(b => rezeptMitId(b.id));
   const r = rezeptMitId(slot.recipeId);
-  return beilagenVorschlag(r).standard.map(id => ({ id, portionen: festeMenge(slot) ? STANDARD_PORTIONEN : slotPortionen(slot) }));
+  return beilagenVorschlag(r).standard.map(id => ({ id, portionen: festeMenge(slot) ? Math.min(STANDARD_PORTIONEN, slotPortionen(slot)) : slotPortionen(slot) }));
 }
 
 function beilagenKurz(slot) {
@@ -3538,8 +3554,8 @@ function renderGericht(datum, kat, tag, slot) {
       <button type="button" class="gericht-weg" data-act="weg" aria-label="${escapeAttr(r ? r.name : slot.recipeId)} entfernen">&times;</button>
     </div>
     ${r ? `<div class="row-between portionen-zeile">
-      ${festeMenge(slot) ? `<span class="prep-info">${slotPortionen(slot) === ergiebigkeit(r) ? "Ganze Form, " : `Teil der Form, ${escapeHtml(portionenText(slotPortionen(slot)))} von `}${escapeHtml(portionenText(ergiebigkeit(r)))} Portionen</span>
-      ${formUnvollstaendig(slot) ? `<button type="button" class="chip" data-act="ganze-form">Ganze Form</button>` : ""}`
+      ${festeMenge(slot) ? `<span class="prep-info">${slotPortionen(slot) === ergiebigkeit(r) ? `${escapeHtml(festeMengeName(r))}, ` : `${escapeHtml(portionenText(slotPortionen(slot)))} von `}${escapeHtml(portionenText(ergiebigkeit(r)))} Portionen</span>
+      ${formUnvollstaendig(slot) ? `<button type="button" class="chip" data-act="ganze-form">${escapeHtml(festeMengeName(r))}</button>` : ""}`
       : `<span class="prep-info">Portionen${r.portionen_real ? `, Rezept ergibt ${escapeHtml(portionenText(r.portionen_real))}` : `, Rezeptbasis ${r.basis || 2}`}${r._variante === "original" ? " (Original)" : ""}</span>
       ${stepperHtml(slotPortionen(slot), "data-p")}`}
     </div>

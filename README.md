@@ -1,4 +1,9 @@
-# Futterassi App, v39, flache Struktur
+# Futterassi App, v40, flache Struktur
+
+## Neu in v40
+
+- `feste_menge` gilt jetzt auch für Steak Pie, Shepherd's Pie, Spinatschnecke und die drei Brote. Statt `true` kann dort stehen, wie das Ganze heißt, zum Beispiel `"Ganzes Brot"`.
+- Beim Einplanen eines Gerichts mit Standardbeilagen gibt es „Ohne Beilagen“.
 
 ## Neu in v39
 

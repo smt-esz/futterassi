@@ -13,6 +13,19 @@ const pruefe = (ok, text) => { if (!ok) fehler.push(text); else console.log("ok:
   page.setDefaultTimeout(10000);
   page.on("pageerror", e => fehler.push("JS-Fehler: " + e.message));
 
+  // Am Steak Pie hängen die Tests für Portionen und Beilagen, deshalb zählt er
+  // hier als Gericht mit freier Portionswahl. Die feste Menge prüft die Lasagne.
+  await page.addInitScript(() => {
+    const holen = window.fetch.bind(window);
+    window.fetch = async (...a) => {
+      const antwort = await holen(...a);
+      if (!String(a[0].url || a[0]).includes("rezepte.json") || !antwort.ok) return antwort;
+      const daten = await antwort.json();
+      (daten.rezepte || daten).forEach(r => { if (r.id === "steak_pie") delete r.feste_menge; });
+      return new Response(JSON.stringify(daten), { status: 200, headers: { "Content-Type": "application/json" } });
+    };
+  });
+
   // Start: ohne Einstellung mit der Planung, sonst mit dem zuletzt offenen Reiter.
   const reiter = () => page.evaluate(() => `${ui.view}/${ui.planAnsicht}`);
   await page.goto(URL);
@@ -475,6 +488,18 @@ const pruefe = (ok, text) => { if (!ok) fehler.push(text); else console.log("ok:
   });
   pruefe(werte, "Kalorien pro Person folgen den Portionen");
   pruefe(await einplanen("reis", true) === "reis" && await einplanen("steak_pie") === "steak_pie+kartoffelstampf+erbsen+reis", "Beilage zuerst geplant gehört danach zum Hauptgericht");
+  await page.evaluate(() => { planSheetOeffnen("steak_pie", heuteIso(), "fruehstueck"); });
+  await page.click('[data-ersetzen="1"]');
+  await page.click('[data-seiten="ohne"]');
+  await page.click("#sheet-ok");
+  pruefe(await page.evaluate(() => { const s = mahlzeitSlots(plan.tage[0], "fruehstueck"); return s.length === 1 && s[0].recipeId === "steak_pie" && !slotBeilagen(s[0]).length; }), "Einplanen geht auch ohne Beilagen");
+  const ganz = await page.evaluate(() => ["sauerteigbrot", "spinatschnecke", "lasagne"].map(id => {
+    openDetail(id);
+    const t = document.querySelector("#overlay .portions strong").textContent + slotPortionen(Object.assign(leererSlot(), { recipeId: id }));
+    closeDetail();
+    return t;
+  }).join("|"));
+  pruefe(ganz === "Ganzes Brot15|Ganze Schnecke4|Ganze Form6", `Feste Mengen haben ihren Namen (${ganz})`);
   pruefe(await einplanen("joghurtbowl", true) === "joghurtbowl", "Ersetzen räumt die Mahlzeit vorher leer");
 
   // Karte Heute und vergangene Tage
