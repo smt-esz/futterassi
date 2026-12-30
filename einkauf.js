@@ -16,7 +16,8 @@ const ekKlappen = {};          // welche Klappen offen sind
 
 // Gilt für eine Planung und wird mit ihr geleert:
 //   haben     Schlüssel: Menge, die beim Abhaken gebraucht wurde (oder true)
-//   menge     Schlüssel: { n, bedarf }, von Hand geänderte Menge
+//   menge     Schlüssel: { n, bedarf, einheit }, von Hand geänderte Menge,
+//             einheit nur, wenn sie von der gerechneten abweicht
 //   gesendet  Schlüssel: { text, n }, steht schon in den Erinnerungen,
 //             oder mit weg: true, beim Leeren von der Liste genommen
 //   nachkauf  Schlüssel: true, Grundvorrat, der diesmal auf die Liste soll
@@ -232,29 +233,34 @@ function einkaufZaehlt({ tag, slot }, ab) {
 
 function einkaufSammeln() {
   const artikel = new Map();
-  const nimm = (name, z, faktor, quelle) => {
+  const nimm = (name, z, faktor, quelle, portionen) => {
     if (KEIN_EINKAUF.test(einkaufNorm(name))) return;
     const a = artikelFinden(name) || { key: artikelSchluessel(name), name: einkaufName(name), abt: "sonst", unbekannt: true };
     if (!a.name) return;
-    if (!artikel.has(a.key)) artikel.set(a.key, { a, summe: {}, quellen: new Set() });
+    if (!artikel.has(a.key)) artikel.set(a.key, { a, summe: {}, quellen: new Map() });
     const p = artikel.get(a.key);
-    p.quellen.add(quelle);
+    if (!p.quellen.has(quelle)) p.quellen.set(quelle, { name: quelle, summe: {}, mahlzeiten: new Map() });
+    const anteil = p.quellen.get(quelle);
+    anteil.mahlzeiten.set(portionen.id, portionen.zahl);
     if (z.menge == null || isNaN(Number(z.menge))) return;
     const einheit = z.einheit || "Stück";
-    p.summe[einheit] = (p.summe[einheit] || 0) + Number(z.menge) * faktor;
+    [p, anteil].forEach(x => { x.summe[einheit] = (x.summe[einheit] || 0) + Number(z.menge) * faktor; });
   };
-  const addiere = (r, faktor) => (r.zutaten || []).forEach(z => {
-    if (!z || !z.name) return;
-    const namen = z.menge == null ? einkaufTeile(z.name) : [z.name];
-    namen.forEach(n => nimm(n, z, faktor, r.name));
-  });
+  const addiere = (r, zahl) => {
+    const portionen = { id: {}, zahl };
+    (r.zutaten || []).forEach(z => {
+      if (!z || !z.name) return;
+      const namen = z.menge == null ? einkaufTeile(z.name) : [z.name];
+      namen.forEach(n => nimm(n, z, zahl / ergiebigkeit(r), r.name, portionen));
+    });
+  };
 
   alleSlots().filter(e => einkaufZaehlt(e, einkauf.ab)).forEach(({ slot }) => {
     const r = slotAnsicht(slot);
-    if (r) addiere(r, slotPortionen(slot) / ergiebigkeit(r));
+    if (r) addiere(r, slotPortionen(slot));
     slotBeilagen(slot).forEach(b => {
       const x = rezeptMitId(b.id);
-      if (x) addiere(x, b.portionen / ergiebigkeit(x));
+      if (x) addiere(x, b.portionen);
     });
   });
   return [...artikel.values()].map(einkaufPosten);
@@ -262,10 +268,11 @@ function einkaufSammeln() {
 
 // Aus den Summen je Einheit wird eine Menge, die man im Laden greifen kann.
 function einkaufPosten({ a, summe, quellen }) {
-  const p = { key: a.key, name: a.name, abt: abteilungFuer(a.key, a.name, a.abt, einkauf.abt[a.key]), abtHaus: a.abt, quellen: [...quellen], einheit: "", n: null, zusatz: "", rest: "" };
+  const p = { key: a.key, name: a.name, abt: abteilungFuer(a.key, a.name, a.abt, einkauf.abt[a.key]), abtHaus: a.abt, quellen: [...quellen.keys()], anteile: [...quellen.values()], einheit: "", n: null, zusatz: "", rest: "" };
   const vorrat = einkauf.vorrat[a.key];
   p.vorrat = vorrat === undefined ? !!a.vorrat : vorrat;
   p.unbekannt = !!a.unbekannt;
+  p.jeStueck = a.unbekannt ? null : einkaufGramm(a, "Stück");
 
   let gramm = 0;
   const offen = [];
@@ -339,6 +346,7 @@ function einkaufsPosten() {
     p.fuer = p.quellen.map(q => kurz.get(q)).join(", ");
     p.bedarf = p.n;
     p.einheitPlan = p.einheit;
+    p.packPlan = p.pack;
     let sent = einkauf.gesendet[p.key];
     // Geleertes kommt nur wieder, wenn der Plan danach mehr oder anderes braucht.
     if (sent && sent.weg && (sent.einheit !== p.einheit || (sent.n == null && p.quellen.some(q => !(sent.quellen || []).includes(q))))) sent = null;
@@ -354,6 +362,7 @@ function einkaufsPosten() {
     if (hand && hand.bedarf === p.n) {
       p.vonHand = true;
       p.n = hand.n;
+      if (hand.einheit) { p.einheit = hand.einheit; p.pack = null; }
       if (!p.einheit) p.einheit = "Stück";
       p.zusatz = "";
     } else if (hand) {
@@ -422,7 +431,7 @@ function anErinnerungenGeben(posten) {
   posten.forEach(p => {
     // Gemerkt wird der gedeckte Bedarf, nicht die von Hand gewählte Menge.
     // Sonst käme ein bewusst gekürzter Posten gleich wieder.
-    einkauf.gesendet[p.key] = { text: p.dazu && !p.nachLeeren ? `${p.dazu}, ${p.text}` : p.text, n: p.bedarf, einheit: p.einheit };
+    einkauf.gesendet[p.key] = { text: p.dazu && !p.nachLeeren ? `${p.dazu}, ${p.text}` : p.text, n: p.bedarf, einheit: p.einheitPlan };
     delete einkauf.menge[p.key];
     delete einkauf.haben[p.key];
     if (p.eigen) p.eigen.zuletzt = heute;
@@ -505,10 +514,33 @@ function mengeAendern(p, n) {
     // Auf null gedreht heißt: ist alles da.
     delete einkauf.menge[p.key];
     einkauf.haben[p.key] = p.bedarf == null ? true : p.bedarf;
-  } else if (n === p.gerechnet) {
+  } else if (n === p.gerechnet && p.einheit === p.einheitPlan) {
     delete einkauf.menge[p.key];
   } else {
     einkauf.menge[p.key] = { n, bedarf: p.gerechnet };
+    if (p.einheit && p.einheit !== (p.einheitPlan || "Stück")) einkauf.menge[p.key].einheit = p.einheit;
+  }
+  saveEinkauf();
+}
+
+// Einheiten zur Auswahl: die gerechnete, dazu Stück und Gramm.
+function einheitenWahl(p) {
+  return [...new Set([p.einheitPlan || "Stück", "Stück", "g"])]
+    .map(e => [e, e === "Stück" && p.packPlan ? p.packPlan[1] : e]);
+}
+
+// Wechselt die Einheit und rechnet um, wenn das Verzeichnis ein Stückgewicht
+// kennt. Sonst steht ein runder Startwert da, den man anpasst.
+function einheitWechseln(p, einheit) {
+  const wiegt = e => e === "g" || e === "ml";
+  if (einheit === (p.einheitPlan || "Stück")) {
+    delete einkauf.menge[p.key];
+  } else {
+    const gramm = !p.vonHand && !p.dazu && p.gramm ? p.gramm
+      : p.n == null ? null : wiegt(p.einheit) ? p.n : p.einheit === "Stück" && p.jeStueck ? p.n * p.jeStueck : null;
+    const n = wiegt(einheit) ? (gramm ? einkaufRunden(gramm, einheit) : 100)
+      : gramm && p.jeStueck ? einkaufRunden(gramm / p.jeStueck, "Stück") : 1;
+    einkauf.menge[p.key] = { n, bedarf: p.gerechnet, einheit };
   }
   saveEinkauf();
 }
@@ -642,11 +674,11 @@ function ekDetail(p, zeichne) {
   if (!p.eigen) {
     const n = p.n == null ? 1 : p.n;
     const s = mengenSchritt(Object.assign({}, p, { n }));
-    const einheit = p.n == null ? "Stück" : einkaufEinheit(p, p.n);
     const st = document.createElement("div");
     st.className = "ek-stepper";
     st.innerHTML = `<button type="button" aria-label="weniger">−</button>
-      <label><input type="text" inputmode="decimal" value="${einkaufZahl(n)}" aria-label="Menge"><span>${escapeHtml(einheit)}</span></label>
+      <label><input type="text" inputmode="decimal" value="${einkaufZahl(n)}" aria-label="Menge"></label>
+      <select aria-label="Einheit">${einheitenWahl(p).map(([e, name]) => `<option value="${escapeHtml(e)}"${e === (p.einheit || "Stück") ? " selected" : ""}>${escapeHtml(name)}</option>`).join("")}</select>
       <button type="button" aria-label="mehr">+</button>`;
     const [weniger, mehr] = st.querySelectorAll("button");
     const setze = wert => {
@@ -656,6 +688,7 @@ function ekDetail(p, zeichne) {
     };
     weniger.addEventListener("click", () => setze(n - s <= 0 ? 0 : Math.ceil(n / s - 1.001) * s || s));
     mehr.addEventListener("click", () => setze(Math.floor(n / s + 1.001) * s));
+    st.querySelector("select").addEventListener("change", e => { einheitWechseln(p, e.target.value); zeichne(); });
     st.querySelector("input").addEventListener("change", e => {
       const wert = parseFloat(e.target.value.replace(",", "."));
       if (isNaN(wert) || wert < 0) zeichne(); else setze(wert);
@@ -663,14 +696,18 @@ function ekDetail(p, zeichne) {
     d.appendChild(st);
   }
   if (p.vonHand) {
-    d.appendChild(ekKnopf("linkbtn ek-reset", p.gerechnet == null ? "Menge weglassen" : `Zurück auf ${einkaufMengeText(p, p.gerechnet)}`, () => {
+    d.appendChild(ekKnopf("linkbtn ek-reset", p.gerechnet == null ? "Menge weglassen" : `Zurück auf ${einkaufMengeText({ einheit: p.einheitPlan, pack: p.packPlan }, p.gerechnet)}`, () => {
       delete einkauf.menge[p.key]; saveEinkauf(); zeichne();
     }));
   }
   if (p.quellen.length) {
-    const q = document.createElement("p");
-    q.className = "small-note";
-    q.textContent = "Für " + p.quellen.join(", ");
+    const q = document.createElement("ul");
+    q.className = "small-note ek-anteile";
+    q.innerHTML = p.anteile.map(a => {
+      const menge = Object.keys(a.summe).map(e => `${einkaufZahl(e === "g" || e === "ml" ? Math.round(a.summe[e]) : a.summe[e])} ${e}`).join(" + ");
+      const portionen = [...a.mahlzeiten.values()].reduce((s, n) => s + n, 0);
+      return `<li>${escapeHtml(a.name)}: ${menge ? `<strong>${escapeHtml(menge)}</strong> ` : ""}für ${escapeHtml(portionenText(portionen))} ${portionen === 1 ? "Portion" : "Portionen"}</li>`;
+    }).join("");
     d.appendChild(q);
   }
 

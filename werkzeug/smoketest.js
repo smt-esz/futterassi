@@ -220,6 +220,30 @@ const pruefe = (ok, text) => { if (!ok) fehler.push(text); else console.log("ok:
   await page.evaluate(() => { einkaufNeueWoche(); });
   pruefe(await leer() > 5, "Neue Woche beginnt mit voller Liste");
 
+  // Einheit wechseln, Anteile je Gericht
+  await page.evaluate(() => { einkauf = einkaufSauber(null); });
+  await plane([[1, "Stück", "Karotte"], [100, "g", "Möhren"], [150, "g", "Feta"], [400, "g", "Tomaten, gehackt (Dose)"]]);
+  pruefe(await text("karotte") === "fehlt|Karotten: 2 Stück (ca. 190 g)", `Karotten aus Stück und Gramm (${await text("karotte")})`);
+  await zeile("karotte").locator(".ek-menge").click();
+  pruefe((await zeile("karotte").locator(".ek-anteile").textContent()) === "Testgericht: 1 Stück + 100 g für 2 Portionen", "Aufgeklappt steht, welches Gericht wie viel braucht");
+  await zeile("karotte").getByLabel("Einheit").selectOption("g");
+  pruefe(await text("karotte") === "fehlt|Karotten: 190 g", `Stück lässt sich auf Gramm stellen (${await text("karotte")})`);
+  await zeile("karotte").getByLabel("mehr", { exact: true }).click();
+  pruefe(await text("karotte") === "fehlt|Karotten: 200 g", `Plus zählt dann in Gramm (${await text("karotte")})`);
+  await zeile("karotte").getByLabel("Einheit").selectOption("Stück");
+  pruefe(await text("karotte") === "fehlt|Karotten: 2 Stück (ca. 190 g)", "Und wieder zurück auf Stück");
+  await zeile("karotte").getByLabel("Einheit").selectOption("g");
+  await zeile("feta").locator(".ek-menge").click();
+  await zeile("feta").getByLabel("Einheit").selectOption("Stück");
+  pruefe(await text("feta") === "fehlt|Feta: 1 Stück", "Ohne Stückgewicht beginnt es bei einem Stück");
+  await zeile("tomaten-dose").locator(".ek-menge").click();
+  await zeile("tomaten-dose").getByLabel("Einheit").selectOption("g");
+  pruefe(await text("tomaten-dose") === "fehlt|Stückige Tomaten: 400 g", "Dosen gehen auch in Gramm");
+  await page.click(".ek-senden");
+  pruefe((await text("karotte")).startsWith("drin|") && (await text("feta")).startsWith("drin|"), "Gewechselte Einheit kommt nach der Übergabe nicht wieder");
+  pruefe(await page.evaluate(() => einkauf.gesendet.karotte.text) === "Karotten: 190 g", "In die Erinnerungen geht die gewählte Einheit");
+  await page.evaluate(() => { einkauf = einkaufSauber(null); });
+
   // Geleertes nochmal kaufen, ohne vergangene Tage, mit Kennung je Gericht
   await plane(TEST);
   await page.click(".ek-senden");

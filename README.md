@@ -1,4 +1,9 @@
-# Futterassi App, v37, flache Struktur
+# Futterassi App, v38, flache Struktur
+
+## Neu in v38
+
+- Aufgeklappte Zeile im Einkauf: Die Einheit lässt sich zwischen Stück (oder Dose, Packung) und Gramm wechseln, umgerechnet über das Stückgewicht aus `zutaten.js`. Ohne Stückgewicht steht ein runder Startwert da. Die Wahl gilt, bis sich der Bedarf im Plan ändert.
+- Darunter steht je Gericht, wie viel es braucht und für wie viele Portionen.
 
 ## Neu in v37
 
