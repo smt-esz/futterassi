@@ -255,7 +255,7 @@ const pruefe = (ok, text) => { if (!ok) fehler.push(text); else console.log("ok:
   pruefe(await text("tomaten-dose") === "fehlt|Stückige Tomaten: 400 g", "Dosen gehen auch in Gramm");
   await page.click(".ek-senden");
   pruefe((await text("karotte")).startsWith("drin|") && (await text("feta")).startsWith("drin|"), "Gewechselte Einheit kommt nach der Übergabe nicht wieder");
-  pruefe(await page.evaluate(() => einkauf.gesendet.karotte.text) === "Karotten: 190 g", "In die Erinnerungen geht die gewählte Einheit");
+  pruefe(await page.evaluate(() => einkauf.gesendet.karotte.text) === "190 g Karotten", "In die Erinnerungen geht die gewählte Einheit");
   await page.evaluate(() => { einkauf = einkaufSauber(null); });
 
   // Geleertes nochmal kaufen, ohne vergangene Tage, mit Kennung je Gericht
@@ -271,9 +271,16 @@ const pruefe = (ok, text) => { if (!ok) fehler.push(text); else console.log("ok:
   pruefe(await page.locator(".einkauf").count() === 1 && await text("feta") === "fehlt|Feta: 200 g" && await text("tomaten") === "fehlt|Tomaten: 4 Stück (ca. 400 g)",
     `Alles nochmal auf die Liste, nur ab heute (${await text("feta")})`);
   pruefe((await text("olivenoel")).startsWith("vorrat"), "Grundvorrat bleibt auch dann draußen");
-  pruefe(await zeile("feta").locator(".ek-fuer").textContent() === "Testgericht" && (await page.evaluate(() => einkaufsText())).includes("- Feta: 200 g · Testgericht"), "Posten nennen ihr Gericht");
+  const heuteKurz = await page.evaluate(() => tagLabel(heuteIso()));
+  pruefe(await zeile("feta").locator(".ek-fuer").textContent() === `${heuteKurz}: Testgericht, 200 g` && (await page.evaluate(() => einkaufsText())).includes(`- 200 g Feta (${heuteKurz}: Testgericht, 200 g)`), "Posten nennen ihr Gericht");
   const anKurzbefehl = await page.evaluate(() => einkaufFehlt().filter(p => p.key === "feta").map(p => p.zeile).join());
-  pruefe(anKurzbefehl === "Feta: 200 g · Testgericht", "Kennung geht in die Erinnerungen mit");
+  pruefe(anKurzbefehl === `200 g Feta|${heuteKurz}: Testgericht, 200 g`, `Tag und Gericht gehen in die Erinnerungen mit (${anKurzbefehl})`);
+  const titel = await page.evaluate(() => {
+    const t = (key, n, name) => einkaufTitel({ key, n, name, einheit: "Stück", pack: null, rest: "", zusatz: "" });
+    return [t("avocado", 1, "Avocados"), t("avocado", 3, "Avocados"), t("gurke", 2, "Salatgurke"), t("x:quittenzeug", 2, "Quittenzeug"),
+      einkaufTitel({ key: "mais", n: 2, name: "Mais", einheit: "Stück", pack: ["Dose", "Dosen", 285], rest: "", zusatz: "" })].join("|");
+  });
+  pruefe(titel === "1 Avocado|3 Avocados|2 Salatgurken|2 Stück Quittenzeug|2 Dosen Mais", `Menge steht vorn (${titel})`);
   await page.click(".ek-meldung .linkbtn");
   // Der Tag gestern kam nach dem Leeren dazu und zählt jetzt wieder mit.
   pruefe(await text("feta") === "fehlt|Feta: 200 g dazu" && await page.evaluate(() => einkauf.ab) === null, "Alles nochmal lässt sich zurücknehmen");
@@ -434,7 +441,7 @@ const pruefe = (ok, text) => { if (!ok) fehler.push(text); else console.log("ok:
     };
   });
   pruefe(nachTausch.liste === "kartoffelstampf:1.5 salzkartoffeln:1 erbsen:2.5", `Tauschen teilt die Beilage auf (${nachTausch.liste})`);
-  pruefe(/Kartoffeln, festkochend: 250 g/.test(nachTausch.einkauf) && /Erbsen/.test(nachTausch.einkauf), "Einkaufsliste rechnet Beilagen mit");
+  pruefe(/250 g Kartoffeln, festkochend/.test(nachTausch.einkauf) && /Erbsen/.test(nachTausch.einkauf), "Einkaufsliste rechnet Beilagen mit");
   pruefe(nachTausch.code.includes("salzkartoffeln"), "Geteilter Plan trägt die Beilagen mit");
   pruefe(await page.locator("[data-tausch]").count() === 0, "Nach dem Tauschen kein Tauschknopf mehr");
 

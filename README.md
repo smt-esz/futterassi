@@ -1,4 +1,9 @@
-# Futterassi App, v40, flache Struktur
+# Futterassi App, v41, flache Struktur
+
+## Neu in v41
+
+- Einkaufsliste mit der Menge vorn („3 Avocados“, „750 g Mehl“), darunter je Gericht eine Zeile mit Tag und Anteil („Mo 09.11.: American Bowl, 1“).
+- Dasselbe geht in die Erinnerungen: Titel und Notizen sind mit `|` getrennt. Der Kurzbefehl braucht dafür drei Schritte mehr, die Anleitung steht unter Einkauf, Mein Laden.
 
 ## Neu in v40
 

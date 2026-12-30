@@ -261,6 +261,17 @@ const ARTIKEL = [
 ];
 
 // Kommt aus dem Hahn oder steht als eigener Teig im Kühlschrank.
+// Was man einfach zählt: "3 Avocados" statt "3 Stück Avocados". Hier steht die Einzahl.
+const EINZAHL = {
+  "veggie-wurst": "Vegetarisches Würstchen", "zwiebel-rot": "Rote Zwiebel", zwiebel: "Zwiebel", fleischtomaten: "Große Fleischtomate",
+  tomaten: "Tomate", paprika: "Paprika", gurke: "Salatgurke", zucchini: "Zucchini", aubergine: "Aubergine", karotte: "Karotte",
+  suesskartoffel: "Süßkartoffel", avocado: "Avocado", brokkoli: "Brokkoli", fenchel: "Fenchel", eisbergsalat: "Eisbergsalat",
+  salatherz: "Romana-Salatherz", chilischote: "Frische Chilischote", jalapeno: "Frische Jalapeño", zitrone: "Zitrone", limette: "Limette",
+  orange: "Orange", banane: "Banane", eier: "Ei", "wraps-vollkorn": "Vollkorn-Tortilla", wraps: "Tortilla-Wrap", hotdogbroetchen: "Vollkorn-Hotdogbrötchen"
+};
+// Mehrzahl, wo der Name im Verzeichnis in der Einzahl steht.
+const MEHRZAHL = { gurke: "Salatgurken", eisbergsalat: "Eisbergsalate", chilischote: "Frische Chilischoten", jalapeno: "Frische Jalapeños" };
+
 const KEIN_EINKAUF = /^(kochendes |heisses |kaltes |lauwarmes |leitungs)?wasser\b|anstellgut|belag nach vorrat/;
 
 // Beiwerk in Aufzählungen ohne Menge ("Pfeffer, frisch gemahlen").

@@ -239,15 +239,16 @@ function einkaufSammeln() {
     if (!a.name) return;
     if (!artikel.has(a.key)) artikel.set(a.key, { a, summe: {}, quellen: new Map() });
     const p = artikel.get(a.key);
-    if (!p.quellen.has(quelle)) p.quellen.set(quelle, { name: quelle, summe: {}, mahlzeiten: new Map() });
+    if (!p.quellen.has(quelle)) p.quellen.set(quelle, { name: quelle, summe: {}, mahlzeiten: new Map(), termine: [] });
     const anteil = p.quellen.get(quelle);
     anteil.mahlzeiten.set(portionen.id, portionen.zahl);
+    if (!anteil.termine.includes(portionen.wann)) anteil.termine.push(portionen.wann);
     if (z.menge == null || isNaN(Number(z.menge))) return;
     const einheit = z.einheit || "Stück";
     [p, anteil].forEach(x => { x.summe[einheit] = (x.summe[einheit] || 0) + Number(z.menge) * faktor; });
   };
-  const addiere = (r, zahl) => {
-    const portionen = { id: {}, zahl };
+  const addiere = (r, zahl, wann) => {
+    const portionen = { id: {}, zahl, wann };
     (r.zutaten || []).forEach(z => {
       if (!z || !z.name) return;
       const namen = z.menge == null ? einkaufTeile(z.name) : [z.name];
@@ -255,12 +256,13 @@ function einkaufSammeln() {
     });
   };
 
-  alleSlots().filter(e => einkaufZaehlt(e, einkauf.ab)).forEach(({ slot }) => {
+  alleSlots().filter(e => einkaufZaehlt(e, einkauf.ab)).forEach(({ tag, kat, slot }) => {
     const r = slotAnsicht(slot);
-    if (r) addiere(r, slotPortionen(slot));
+    const wann = tagLabel(tag.datum) + (["fruehstueck", "snack"].includes(kat) ? ` ${katLabel(kat)}` : "");
+    if (r) addiere(r, slotPortionen(slot), wann);
     slotBeilagen(slot).forEach(b => {
       const x = rezeptMitId(b.id);
-      if (x) addiere(x, b.portionen);
+      if (x) addiere(x, b.portionen, wann);
     });
   });
   return [...artikel.values()].map(einkaufPosten);
@@ -326,6 +328,24 @@ function kurzeGerichte(posten) {
   return new Map(namen.map(n => [n, namen.some(x => x !== n && kurz(x) === kurz(n)) ? n : kurz(n)]));
 }
 
+// Was ein Gericht von einem Posten braucht, Gezähltes ohne "Stück".
+function anteilMenge(p, a, immerEinheit) {
+  return Object.keys(a.summe).map(e => {
+    const n = a.summe[e];
+    const einheit = e !== "Stück" ? e : p.key === "knoblauch" ? (n <= 1 ? "Zehe" : "Zehen") : EINZAHL[p.key] && !immerEinheit ? "" : e;
+    return `${mengeZahl(n, e, true)} ${einheit}`.trim();
+  }).join(" + ");
+}
+
+// Zeile, wie man sie im Laden liest: "3 Avocados", "750 g Mehl", "2 Dosen Mais".
+function einkaufTitel(p) {
+  const zaehlbar = p.einheit === "Stück" && !p.rest && EINZAHL[p.key];
+  const vorn = zaehlbar ? `${einkaufZahl(p.n)} ${p.n <= 1 ? EINZAHL[p.key] : MEHRZAHL[p.key] || p.name}`
+    : `${[einkaufMengeText(p, p.n), p.rest].filter(Boolean).join(" + ")} ${p.name}`.trim();
+  const zusatz = [p.zusatz, p.dazu ? "zusätzlich" : ""].filter(Boolean).join(", ");
+  return vorn + (zusatz ? ` (${zusatz})` : "");
+}
+
 // Alle Posten mit ihrem Zustand:
 //   fehlt   kommt auf die Liste
 //   da      abgehakt, ist im Haus
@@ -343,7 +363,10 @@ function einkaufsPosten() {
 
   const kurz = kurzeGerichte(posten);
   posten.forEach(p => {
-    p.fuer = p.quellen.map(q => kurz.get(q)).join(", ");
+    p.fuer = (p.anteile || []).map(a => {
+      const menge = anteilMenge(p, a);
+      return `${a.termine.join(" + ")}: ${kurz.get(a.name)}${menge ? `, ${menge}` : ""}`;
+    });
     p.bedarf = p.n;
     p.einheitPlan = p.einheit;
     p.packPlan = p.pack;
@@ -381,7 +404,8 @@ function einkaufsPosten() {
     const mengen = [einkaufMengeText(p, p.n), p.rest].filter(Boolean).join(" + ");
     p.mengeText = mengen + (p.dazu && mengen ? " dazu" : "");
     p.text = p.name + (p.mengeText ? `: ${p.mengeText}` : "") + (p.zusatz ? ` (${p.zusatz})` : "");
-    p.zeile = p.text + (p.fuer ? ` · ${p.fuer}` : "");
+    p.titel = einkaufTitel(p);
+    p.zeile = `${p.titel}|${p.fuer.join(". ") || "Selbst eingetragen"}`;
   });
 
   const rang = id => einkauf.abteilungen.findIndex(a => a.id === id);
@@ -418,12 +442,13 @@ function vielleichtNochDa(p) {
 function einkaufsText() {
   const tage = plan.tage.map(t => t.datum).sort();
   const kopf = tage.length ? `Einkaufsliste ${tagLabel(tage[0])} bis ${tagLabel(tage[tage.length - 1])}` : "Einkaufsliste";
-  return [kopf + ", bitte in die Erinnerungen-Liste übernehmen:"].concat(einkaufFehlt().map(p => `- ${p.zeile}`)).join("\n");
+  return [kopf + ", bitte in die Erinnerungen-Liste übernehmen:"].concat(einkaufFehlt().map(p => `- ${p.titel}${p.fuer.length ? ` (${p.fuer.join(". ")})` : ""}`)).join("\n");
 }
 
 // Eine Zeile je Posten, ohne Kopf und Aufzählungszeichen. Der Kurzbefehl macht
 // aus jeder Zeile eine Erinnerung, die Reihenfolge ist die der Abteilungen.
-// Hinter dem Punkt steht, für welche Gerichte der Posten ist.
+// Hinter dem senkrechten Strich steht, für welchen Tag und welches Gericht der
+// Posten ist. Der Kurzbefehl trennt dort und schreibt es in die Notizen.
 function anErinnerungenGeben(posten) {
   const text = posten.map(p => p.zeile.replace(/\s+/g, " ")).join("\n");
   einkaufMerken("senden");
@@ -431,7 +456,7 @@ function anErinnerungenGeben(posten) {
   posten.forEach(p => {
     // Gemerkt wird der gedeckte Bedarf, nicht die von Hand gewählte Menge.
     // Sonst käme ein bewusst gekürzter Posten gleich wieder.
-    einkauf.gesendet[p.key] = { text: p.dazu && !p.nachLeeren ? `${p.dazu}, ${p.text}` : p.text, n: p.bedarf, einheit: p.einheitPlan };
+    einkauf.gesendet[p.key] = { text: p.dazu && !p.nachLeeren ? `${p.dazu}, ${p.titel}` : p.titel, n: p.bedarf, einheit: p.einheitPlan };
     delete einkauf.menge[p.key];
     delete einkauf.haben[p.key];
     if (p.eigen) p.eigen.zuletzt = heute;
@@ -482,7 +507,7 @@ function einkaufWeg(posten) {
     } else if (p.vorrat) {
       einkauf.reicht[p.key] = true;
     } else {
-      einkauf.gesendet[p.key] = { text: p.text, n: p.bedarf, einheit: p.einheitPlan, quellen: p.quellen, weg: true };
+      einkauf.gesendet[p.key] = { text: p.titel, n: p.bedarf, einheit: p.einheitPlan, quellen: p.quellen, weg: true };
     }
   });
   saveEinkauf();
@@ -634,6 +659,10 @@ function ekAbteilungen(gewaehlt) {
   return einkauf.abteilungen.map(a => `<option value="${escapeHtml(a.id)}"${a.id === gewaehlt ? " selected" : ""}>${escapeHtml(a.name)}</option>`).join("");
 }
 
+function fuerHtml(p) {
+  return p.fuer.map(f => `<small class="ek-fuer">${escapeHtml(f)}</small>`).join("");
+}
+
 function ekZeile(p, zeichne) {
   const z = document.createElement("div");
   const da = p.zustand === "da";
@@ -650,10 +679,10 @@ function ekZeile(p, zeichne) {
     <div class="ek-kopf">
       <button type="button" class="ek-haken" aria-pressed="${da}">
         <span class="ek-box" aria-hidden="true">${da ? "✓" : ""}</span>
-        <span class="ek-text">${escapeHtml(p.name)}${p.fuer ? `<small class="ek-fuer">${escapeHtml(p.fuer)}</small>` : ""}${hinweis ? `<small>${escapeHtml(hinweis)}</small>` : ""}</span>
+        <span class="ek-text">${escapeHtml(p.titel)}${fuerHtml(p)}${hinweis ? `<small>${escapeHtml(hinweis)}</small>` : ""}</span>
       </button>
       <button type="button" class="ek-menge${p.vonHand ? " hand" : ""}" aria-expanded="${offen}" aria-label="${escapeHtml(p.name)}, ${escapeHtml(p.mengeText || "ohne Menge")}, ändern">
-        ${p.mengeText ? `<span>${escapeHtml(p.mengeText)}</span>` : `<span class="ek-ohne">${p.eigen ? "···" : "Menge"}</span>`}${p.zusatz ? `<small>${escapeHtml(p.zusatz)}</small>` : ""}
+        <span class="ek-ohne">···</span>
       </button>
     </div>`;
   z.querySelector(".ek-haken").addEventListener("click", () => {
@@ -704,7 +733,7 @@ function ekDetail(p, zeichne) {
     const q = document.createElement("ul");
     q.className = "small-note ek-anteile";
     q.innerHTML = p.anteile.map(a => {
-      const menge = Object.keys(a.summe).map(e => `${einkaufZahl(e === "g" || e === "ml" ? Math.round(a.summe[e]) : a.summe[e])} ${e}`).join(" + ");
+      const menge = anteilMenge(p, a, true);
       const portionen = [...a.mahlzeiten.values()].reduce((s, n) => s + n, 0);
       return `<li>${escapeHtml(a.name)}: ${menge ? `<strong>${escapeHtml(menge)}</strong> ` : ""}für ${escapeHtml(portionenText(portionen))} ${portionen === 1 ? "Portion" : "Portionen"}</li>`;
     }).join("");
@@ -849,7 +878,7 @@ function einkaufZeichnen(wrap, zeichne) {
     const k = ekKlappe("drin", `In den Erinnerungen (${drin.length})`);
     k.classList.add("ek-drin");
     const inhalt = k.querySelector(".klapp-inhalt");
-    inhalt.innerHTML = `<ul>${drin.map(p => `<li>${escapeHtml(einkauf.gesendet[p.key].text)}${p.fuer ? `<small class="ek-fuer">${escapeHtml(p.fuer)}</small>` : ""}</li>`).join("")}</ul>`;
+    inhalt.innerHTML = `<ul>${drin.map(p => `<li>${escapeHtml(einkauf.gesendet[p.key].text)}${fuerHtml(p)}</li>`).join("")}</ul>`;
     const reihe = document.createElement("div");
     reihe.className = "ek-reihe";
     const leeren = () => nimmWeg(drin, "Übergebenes ist weggeräumt");
@@ -956,9 +985,13 @@ function ladenZeichnen(wrap, zeichne) {
     <ol class="small-note" style="padding-left:20px;margin:0 0 14px">
       <li>Neuer Kurzbefehl, Name genau: <strong>${escapeHtml(SHORTCUT_EINKAUF)}</strong></li>
       <li>"Text teilen" (Split Text), Eingabe: Kurzbefehl-Eingabe, Trennzeichen: Neue Zeilen.</li>
-      <li>"Mit jedem wiederholen" (Repeat with Each), Eingabe: das Ergebnis davon.</li>
-      <li>In die Wiederholung: "Neue Erinnerung hinzufügen" (Add New Reminder), Text: Wiederholungsobjekt, Liste: eure Einkaufsliste.</li>
-    </ol>`;
+      <li>"Mit jedem wiederholen" (Repeat with Each), Eingabe: das Ergebnis davon. Alles Weitere kommt in die Wiederholung.</li>
+      <li>"Text teilen", Eingabe: Wiederholungsobjekt, Trennzeichen: Eigenes, und zwar <strong>|</strong> (senkrechter Strich).</li>
+      <li>"Objekt aus Liste abrufen" (Get Item from List): Erstes Objekt aus dem geteilten Text.</li>
+      <li>Noch einmal "Objekt aus Liste abrufen": Letztes Objekt aus demselben geteilten Text.</li>
+      <li>"Neue Erinnerung hinzufügen" (Add New Reminder), Text: das erste Objekt, Liste: eure Einkaufsliste. Aufklappen und bei Notizen das letzte Objekt einsetzen.</li>
+    </ol>
+    <p class="small-note">Wer den Kurzbefehl schon hat: Schritt 4 bis 6 vor die Erinnerung setzen und Text und Notizen austauschen. Ohne das steht alles in einer Zeile.</p>`;
   const kopieren = ekKnopf("btn secondary full", "Liste als Text kopieren", () => copyToClipboard(einkaufsText(), kopieren, "Liste als Text kopieren"));
   hi.appendChild(kopieren);
   wrap.appendChild(hilfe);
