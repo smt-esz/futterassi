@@ -907,6 +907,8 @@ body.text-riesig .small-note, body.text-riesig .day-info, body.text-riesig .wb-i
 .ek-werkzeug .ek-leeren { margin-left: auto; }
 .ek-karte { margin: 14px 0 0; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); overflow: hidden; }
 .ek-karte > h3 { margin: 0; padding: 13px 14px 5px; font-family: var(--font-display); font-size: 17px; line-height: 1.2; }
+.ek-text small.ek-fuer, .ek-drin small.ek-fuer { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; line-height: 1.35; color: var(--muted); }
+.plan-einkauf { display: grid; gap: 8px; margin: 18px 0 0; }
 .ek-tipp { margin: 10px 2px 18px; }
 .ek-wisch { position: relative; overflow: hidden; }
 .ek-wisch::before { content: attr(data-text); position: absolute; inset: 0; display: none; align-items: center; justify-content: flex-end; padding-right: 18px; background: var(--disabled); color: #fff; font-size: 14px; font-weight: 750; }

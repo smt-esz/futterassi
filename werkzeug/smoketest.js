@@ -220,6 +220,33 @@ const pruefe = (ok, text) => { if (!ok) fehler.push(text); else console.log("ok:
   await page.evaluate(() => { einkaufNeueWoche(); });
   pruefe(await leer() > 5, "Neue Woche beginnt mit voller Liste");
 
+  // Geleertes nochmal kaufen, ohne vergangene Tage, mit Kennung je Gericht
+  await plane(TEST);
+  await page.click(".ek-senden");
+  await page.click(".ek-leeren");
+  await page.evaluate(() => {
+    const gestern = isoVon(plusTage(new Date(), -1));
+    plan.tage.unshift({ datum: gestern, mahlzeiten: { mittag: [Object.assign(leererSlot(), { recipeId: "testgericht", portionen: 2 })] } });
+    ui.view = "planung"; render();
+  });
+  await page.click(".plan-einkauf .btn.primary");
+  pruefe(await page.locator(".einkauf").count() === 1 && await text("feta") === "fehlt|Feta: 200 g" && await text("tomaten") === "fehlt|Tomaten: 4 Stück (ca. 400 g)",
+    `Alles nochmal auf die Liste, nur ab heute (${await text("feta")})`);
+  pruefe((await text("olivenoel")).startsWith("vorrat"), "Grundvorrat bleibt auch dann draußen");
+  pruefe(await zeile("feta").locator(".ek-fuer").textContent() === "Testgericht" && (await page.evaluate(() => einkaufsText())).includes("- Feta: 200 g · Testgericht"), "Posten nennen ihr Gericht");
+  const anKurzbefehl = await page.evaluate(() => einkaufFehlt().filter(p => p.key === "feta").map(p => p.zeile).join());
+  pruefe(anKurzbefehl === "Feta: 200 g · Testgericht", "Kennung geht in die Erinnerungen mit");
+  await page.click(".ek-meldung .linkbtn");
+  // Der Tag gestern kam nach dem Leeren dazu und zählt jetzt wieder mit.
+  pruefe(await text("feta") === "fehlt|Feta: 200 g dazu" && await page.evaluate(() => einkauf.ab) === null, "Alles nochmal lässt sich zurücknehmen");
+  await page.click(".ek-leeren");
+  await page.click(".ek-alles");
+  pruefe(await text("feta") === "fehlt|Feta: 200 g", "Nach dem Leeren geht das auch direkt im Einkauf");
+  const kurz = await page.evaluate(() => [...kurzeGerichte([{ quellen: ["Lasagne, mild", "Ofenfeta mit Tomaten", "Tacos mit Salsa", "Tacos mit Bohnen"] }]).values()].join("|"));
+  pruefe(kurz === "Lasagne|Ofenfeta|Tacos mit Salsa|Tacos mit Bohnen", `Kennung ist kurz und eindeutig (${kurz})`);
+  await page.evaluate(() => { einkauf = einkaufSauber(null); });
+  await plane(TEST);
+
   // Wischen: ein Posten, dann das ganze Feld mit dem Übergebenen
   const wische = async (loc, dx, dy = 0) => {
     await loc.scrollIntoViewIfNeeded();

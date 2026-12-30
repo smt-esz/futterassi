@@ -21,6 +21,7 @@ const ekKlappen = {};          // welche Klappen offen sind
 //             oder mit weg: true, beim Leeren von der Liste genommen
 //   nachkauf  Schlüssel: true, Grundvorrat, der diesmal auf die Liste soll
 //   reicht    Schlüssel: true, große Menge Grundvorrat ist geprüft
+//   ab        Datum, ab dem der Plan zählt, gesetzt mit "Alles in die Einkaufsliste"
 //   davor     Stand vor der letzten Übergabe oder dem Leeren, zum Zurückholen
 // Bleibt dauerhaft:
 //   vorrat    Schlüssel: true oder false, nur Abweichungen vom Verzeichnis
@@ -37,6 +38,7 @@ function einkaufSauber(raw) {
   const e = { v: 2 };
   ["haben", "menge", "gesendet", "nachkauf", "reicht", "vorrat", "geprueft", "gekauft", "abt"].forEach(k => { e[k] = Object.assign({}, obj(k)); });
   e.ausblenden = x.ausblenden === true;
+  e.ab = /^\d{4}-\d{2}-\d{2}$/.test(x.ab) ? x.ab : null;
   e.davor = x.davor && typeof x.davor === "object" ? x.davor : null;
   e.abteilungen = abteilungenSauber(x.abteilungen, x.ordnung);
   const ids = e.abteilungen.map(a => a.id);
@@ -91,6 +93,7 @@ function saveEinkauf() {
 function einkaufNeueWoche() {
   einkauf.eigene = einkauf.eigene.filter(p => p.alle || !einkauf.gesendet["e:" + p.id]);
   ["haben", "menge", "gesendet", "nachkauf", "reicht"].forEach(k => { einkauf[k] = {}; });
+  einkauf.ab = null;
   einkauf.davor = null;
   saveEinkauf();
 }
@@ -221,6 +224,12 @@ function einkaufMengeText(p, n) {
 }
 
 // Sammelt alle Zutaten der Woche je Artikel, noch ohne Haken und Änderungen.
+// Zählt eine Mahlzeit zum Einkauf? Wiederholungen zählen immer mit, denn ob ein
+// Gericht neu gekocht wird oder vom letzten Mal übrig ist, steht nicht im Plan.
+function einkaufZaehlt({ tag, slot }, ab) {
+  return slot.art === "rezept" && (!ab || tag.datum >= ab);
+}
+
 function einkaufSammeln() {
   const artikel = new Map();
   const nimm = (name, z, faktor, quelle) => {
@@ -240,8 +249,7 @@ function einkaufSammeln() {
     namen.forEach(n => nimm(n, z, faktor, r.name));
   });
 
-  alleSlots().forEach(({ slot }) => {
-    if (slot.art !== "rezept") return;
+  alleSlots().filter(e => einkaufZaehlt(e, einkauf.ab)).forEach(({ slot }) => {
     const r = slotAnsicht(slot);
     if (r) addiere(r, slotPortionen(slot) / ergiebigkeit(r));
     slotBeilagen(slot).forEach(b => {
@@ -303,6 +311,14 @@ function eigenerAbt(e) {
   return abteilungFuer(a ? a.key : "", e.text, a ? a.abt : "sonst", e.abt);
 }
 
+// "Lasagne" statt "Lasagne, mild", damit die Kennung in eine Zeile passt. Hießen
+// zwei Gerichte dann gleich, bleibt der volle Name.
+function kurzeGerichte(posten) {
+  const namen = [...new Set(posten.flatMap(p => p.quellen))];
+  const kurz = n => einkaufName(n).split(/:|,| (?:mit|aus|auf|vom|zum|&) /)[0].trim() || n;
+  return new Map(namen.map(n => [n, namen.some(x => x !== n && kurz(x) === kurz(n)) ? n : kurz(n)]));
+}
+
 // Alle Posten mit ihrem Zustand:
 //   fehlt   kommt auf die Liste
 //   da      abgehakt, ist im Haus
@@ -318,7 +334,9 @@ function einkaufsPosten() {
     }
   });
 
+  const kurz = kurzeGerichte(posten);
   posten.forEach(p => {
+    p.fuer = p.quellen.map(q => kurz.get(q)).join(", ");
     p.bedarf = p.n;
     p.einheitPlan = p.einheit;
     let sent = einkauf.gesendet[p.key];
@@ -354,6 +372,7 @@ function einkaufsPosten() {
     const mengen = [einkaufMengeText(p, p.n), p.rest].filter(Boolean).join(" + ");
     p.mengeText = mengen + (p.dazu && mengen ? " dazu" : "");
     p.text = p.name + (p.mengeText ? `: ${p.mengeText}` : "") + (p.zusatz ? ` (${p.zusatz})` : "");
+    p.zeile = p.text + (p.fuer ? ` · ${p.fuer}` : "");
   });
 
   const rang = id => einkauf.abteilungen.findIndex(a => a.id === id);
@@ -390,13 +409,14 @@ function vielleichtNochDa(p) {
 function einkaufsText() {
   const tage = plan.tage.map(t => t.datum).sort();
   const kopf = tage.length ? `Einkaufsliste ${tagLabel(tage[0])} bis ${tagLabel(tage[tage.length - 1])}` : "Einkaufsliste";
-  return [kopf + ", bitte in die Erinnerungen-Liste übernehmen:"].concat(einkaufFehlt().map(p => `- ${p.text}`)).join("\n");
+  return [kopf + ", bitte in die Erinnerungen-Liste übernehmen:"].concat(einkaufFehlt().map(p => `- ${p.zeile}`)).join("\n");
 }
 
 // Eine Zeile je Posten, ohne Kopf und Aufzählungszeichen. Der Kurzbefehl macht
 // aus jeder Zeile eine Erinnerung, die Reihenfolge ist die der Abteilungen.
+// Hinter dem Punkt steht, für welche Gerichte der Posten ist.
 function anErinnerungenGeben(posten) {
-  const text = posten.map(p => p.text.replace(/\s+/g, " ")).join("\n");
+  const text = posten.map(p => p.zeile.replace(/\s+/g, " ")).join("\n");
   einkaufMerken("senden");
   const heute = heuteIso();
   posten.forEach(p => {
@@ -421,6 +441,7 @@ function einkaufMerken(art) {
   const kuerze = (d, tiefe) => d && tiefe ? Object.assign({}, d, { davor: kuerze(d.davor, tiefe - 1) }) : null;
   const d = { art, davor: art === "leeren" ? kuerze(einkauf.davor, 4) : null };
   MERKEN.concat("eigene").forEach(k => { d[k] = JSON.parse(JSON.stringify(einkauf[k])); });
+  d.ab = einkauf.ab;
   einkauf.davor = d;
 }
 
@@ -433,6 +454,7 @@ function einkaufZurueck() {
     // Was seitdem von Hand dazukam, bleibt stehen.
     const alt = Array.isArray(d.eigene) ? d.eigene : [];
     einkauf.eigene = alt.concat(einkauf.eigene.filter(e => !alt.some(a => a.id === e.id)));
+    einkauf.ab = d.ab || null;
     einkauf.davor = d.davor || null;
   }
   saveEinkauf();
@@ -459,6 +481,23 @@ function einkaufWeg(posten) {
 
 function einkaufLeeren() {
   einkaufWeg(einkaufsPosten().filter(p => p.zustand !== "vorrat" && p.zustand !== "weg"));
+}
+
+function einkaufPlanbar() {
+  return alleSlots().some(e => einkaufZaehlt(e, heuteIso()));
+}
+
+// Alles, was ab heute geplant ist, kommt mit voller Menge auf die Liste, auch
+// wenn es schon abgehakt, übergeben oder geleert war. Eigene Posten bleiben.
+function einkaufAllesNeu() {
+  einkaufMerken("leeren");
+  const nurEigene = o => Object.fromEntries(Object.entries(o).filter(([k]) => k.startsWith("e:")));
+  Object.keys(einkauf.gesendet).forEach(k => { delete einkauf.nachkauf[k]; });
+  ["gesendet", "haben", "menge"].forEach(k => { einkauf[k] = nurEigene(einkauf[k]); });
+  einkauf.ab = heuteIso();
+  ekOffen = null;
+  ekMeldung = "Alles ab heute steht auf der Liste";
+  saveEinkauf();
 }
 
 function mengeAendern(p, n) {
@@ -579,7 +618,7 @@ function ekZeile(p, zeichne) {
     <div class="ek-kopf">
       <button type="button" class="ek-haken" aria-pressed="${da}">
         <span class="ek-box" aria-hidden="true">${da ? "✓" : ""}</span>
-        <span class="ek-text">${escapeHtml(p.name)}${hinweis ? `<small>${escapeHtml(hinweis)}</small>` : ""}</span>
+        <span class="ek-text">${escapeHtml(p.name)}${p.fuer ? `<small class="ek-fuer">${escapeHtml(p.fuer)}</small>` : ""}${hinweis ? `<small>${escapeHtml(hinweis)}</small>` : ""}</span>
       </button>
       <button type="button" class="ek-menge${p.vonHand ? " hand" : ""}" aria-expanded="${offen}" aria-label="${escapeHtml(p.name)}, ${escapeHtml(p.mengeText || "ohne Menge")}, ändern">
         ${p.mengeText ? `<span>${escapeHtml(p.mengeText)}</span>` : `<span class="ek-ohne">${p.eigen ? "···" : "Menge"}</span>`}${p.zusatz ? `<small>${escapeHtml(p.zusatz)}</small>` : ""}
@@ -713,6 +752,7 @@ function einkaufZeichnen(wrap, zeichne) {
     }));
   }
   if (!aktiv && geleert) werkzeug.appendChild(ekKnopf("linkbtn ek-doch", "Leeren rückgängig", zurueck));
+  if (!aktiv && einkaufPlanbar()) werkzeug.appendChild(ekKnopf("linkbtn ek-alles", "Alles aus der Planung nochmal", () => { einkaufAllesNeu(); zeichne(); }));
   if (aktiv) werkzeug.appendChild(ekKnopf("linkbtn ek-leeren", "Liste leeren", () => { ekOffen = null; einkaufLeeren(); zeichne(); }));
   if (werkzeug.children.length) wrap.appendChild(werkzeug);
 
@@ -772,7 +812,7 @@ function einkaufZeichnen(wrap, zeichne) {
     const k = ekKlappe("drin", `In den Erinnerungen (${drin.length})`);
     k.classList.add("ek-drin");
     const inhalt = k.querySelector(".klapp-inhalt");
-    inhalt.innerHTML = `<ul>${drin.map(p => `<li>${escapeHtml(einkauf.gesendet[p.key].text)}</li>`).join("")}</ul>`;
+    inhalt.innerHTML = `<ul>${drin.map(p => `<li>${escapeHtml(einkauf.gesendet[p.key].text)}${p.fuer ? `<small class="ek-fuer">${escapeHtml(p.fuer)}</small>` : ""}</li>`).join("")}</ul>`;
     const reihe = document.createElement("div");
     reihe.className = "ek-reihe";
     const leeren = () => nimmWeg(drin, "Übergebenes ist weggeräumt");

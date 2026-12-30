@@ -8,7 +8,7 @@ const VERSION_FILE = "version.json";
 
 // Version dieses App-Codes. Muss zu version.json und CACHE_NAME im Service
 // Worker passen, werkzeug/pruefe.py vergleicht die drei.
-const APP_VERSION = 36;
+const APP_VERSION = 37;
 
 const FILTER_TAGS = ["vegetarisch", "vegan", "High Protein", "Low Carb", "SÄTTIGUNG", "SPORT", "Alltag", "Genuss"];
 const TYP_LABEL = { abendessen: "Abendessen", mittag: "Mittag", fruehstueck: "Frühstück", snack: "Snack", beilage: "Beilage", basis: "Basis" };
@@ -2953,6 +2953,19 @@ function renderPlanung() {
   }
   wrap.appendChild(dayList);
 
+  if (einkaufPlanbar()) {
+    const zumEinkauf = () => { ui.view = "einkauf"; saveUi(); render(); seiteNachOben(); };
+    const reihe = document.createElement("div");
+    reihe.className = "plan-einkauf";
+    reihe.appendChild(ekKnopf("btn primary full", "Alles in die Einkaufsliste", () => { einkaufAllesNeu(); zumEinkauf(); }));
+    reihe.appendChild(ekKnopf("btn secondary full", "Zur Einkaufsliste", zumEinkauf));
+    wrap.appendChild(reihe);
+    const hinweis = document.createElement("p");
+    hinweis.className = "small-note";
+    hinweis.textContent = "Neu Geplantes kommt von selbst dazu. Der obere Knopf setzt alles ab heute nochmal mit voller Menge drauf, auch schon Gekauftes.";
+    wrap.appendChild(hinweis);
+  }
+
   wrap.appendChild(renderVorschlaege());
   wrap.appendChild(renderVorkochen());
   wrap.appendChild(renderWochenuebersicht());
@@ -4494,16 +4507,6 @@ function renderKopiertext() {
   linkBtn.textContent = "Link zur Woche kopieren";
   linkBtn.addEventListener("click", () => copyToClipboard(teilenLink(), linkBtn, "Link zur Woche kopieren"));
   wrap.appendChild(linkBtn);
-
-  if (einkaufsPosten().length) {
-    const ek = document.createElement("button");
-    ek.type = "button";
-    ek.className = "btn secondary full";
-    ek.style.marginTop = "8px";
-    ek.textContent = "Zur Einkaufsliste";
-    ek.addEventListener("click", () => { ui.view = "einkauf"; saveUi(); render(); seiteNachOben(); });
-    wrap.appendChild(ek);
-  }
 
   return wrap;
 }

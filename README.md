@@ -1,4 +1,9 @@
-# Futterassi App, v35, flache Struktur
+# Futterassi App, v37, flache Struktur
+
+## Neu in v37
+
+- Jeder Posten der Einkaufsliste nennt die Gerichte, für die er ist, auch in den Erinnerungen und im Kopiertext (`Karotten: 4 Stück · Lasagne`). Der Kurzbefehl bleibt, wie er ist.
+- „Alles in die Einkaufsliste“ in der Planung setzt alles ab heute mit voller Menge auf die Liste, auch Geleertes, Abgehaktes und Übergebenes. Vergangene Tage bleiben draußen, Rückgängig geht.
 
 ## Neu in v35
 
