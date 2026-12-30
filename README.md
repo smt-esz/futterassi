@@ -6,6 +6,8 @@
 - Einplanen aus dem Katalog nimmt dazu, wenn schon etwas geplant ist. Ersetzen steht daneben. Eine Beilage hängt sich an das Hauptgericht, der Kochmodus kocht sie mit.
 - Aufgeklappt hat jedes Gericht seine eigenen Portionen und ein × zum Entfernen. Darunter liegt eine Auswahl für Gerichte und Beilagen.
 - Einkaufsliste, Wochenblatt, geteilter Link und Kopiertext kennen alle Gerichte einer Mahlzeit. Übersicht und Salzschnitt rechnen Beilagen ein und verteilen mehrere Gerichte nach Portionen auf die Esser.
+- „Reicht für mehrere Tage?“ am Gericht verteilt die geplanten Portionen auf die folgenden Tage. Der Einkauf bleibt gleich, gekocht wird alles am ersten Tag, auch die Beilagen.
+- Kopfzeile: `apple-mobile-web-app-status-bar-style` steht auf `default`, das iPhone liest das erst beim neuen Hinzufügen zum Homescreen. Bei alten Installationen wird der Schleier von iOS 26 zum Dampf, in dem der Schriftzug beim Scrollen verschwindet.
 - Im Plan steht je Mahlzeit eine Liste (`mahlzeiten.mittag = [ ... ]`). Alte Pläne, Archiv, Sicherungen und Links werden weiter gelesen.
 
 ## Neu in v31

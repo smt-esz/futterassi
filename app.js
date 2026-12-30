@@ -3219,6 +3219,49 @@ function vorkochHinweis(slot, quelle) {
     : `vorgekocht am ${tagLabel(vk.gruppe.kochtag)}${vk.info.lagerung === "einfrieren" ? ", aus dem Gefrierfach" : ""}`;
 }
 
+// Einmal kochen, an mehreren Tagen essen: Die Portionen bleiben zusammen gleich,
+// deshalb ändert sich die Einkaufsliste nicht. Ergibt die Portionen je Tag.
+function portionenVerteilt(portionen, tage) {
+  const halbe = Math.round(portionen * 2);
+  return Array.from({ length: tage }, (_, i) => (Math.floor(halbe / tage) + (i < halbe % tage ? 1 : 0)) / 2);
+}
+
+// Zwei Tage gehen ab einer Portion, mehr nur, wenn jeder Tag eine ganze hat.
+function verteilTage(portionen) {
+  return [2, 3, 4, 5].filter(n => (n === 2 ? portionen >= 1 : portionen >= n));
+}
+
+// Ergibt die Tage, an denen das Gericht schon stand. Dann bleibt alles, wie es ist.
+function slotVerteilen(datum, kat, slot, tage) {
+  const daten = Array.from({ length: tage }, (_, i) => isoVon(plusTage(dateVon(datum), i)));
+  const gleich = s => s.art === "rezept" && s.recipeId === slot.recipeId && slotOriginal(s) === slotOriginal(slot);
+  const schonDa = daten.slice(1).filter(d => mahlzeitSlots(tagObjekt(d, false), kat).some(gleich));
+  if (schonDa.length) return schonDa;
+
+  const teile = portionenVerteilt(slotPortionen(slot), tage);
+  const beilagen = Array.isArray(slot.beilagen)
+    ? slot.beilagen.map(b => ({ id: b.id, teile: portionenVerteilt(b.portionen, tage) })) : null;
+  const beilagenAm = i => beilagen && beilagen.filter(b => b.teile[i] > 0).map(b => ({ id: b.id, portionen: b.teile[i] }));
+  daten.slice(1).forEach((d, i) => slotHinzu(tagObjekt(d, true), kat,
+    { recipeId: slot.recipeId, fassung: slot.fassung, portionen: teile[i + 1], beilagen: beilagenAm(i + 1) }));
+  slotAendern(slot, { portionen: teile[0], beilagen: beilagenAm(0) });
+  return [];
+}
+
+// Am Kochtag kommt alles in den Topf, was später davon gegessen wird, samt Beilagen.
+function kochenAusPlan(slot, quelle) {
+  const vk = vorkochInfo(slot, quelle);
+  const slots = vk && vk.kochtag ? vk.gruppe.nutzung.map(n => n.eintrag.slot) : [slot];
+  const menge = slots.reduce((a, s) => a + slotPortionen(s), 0);
+  const beilagen = [];
+  slots.forEach(s => slotBeilagen(s).forEach(b => {
+    const da = beilagen.find(x => x.id === b.id);
+    if (da) da.portionen += b.portionen;
+    else beilagen.push({ id: b.id, portionen: b.portionen });
+  }));
+  openCookMode(kochRezeptMitBeilagen(slotAnsicht(slot), menge, beilagen), menge);
+}
+
 function rezeptOption(id, aktuell) {
   const r = rezeptMitId(id);
   return `<option value="${escapeAttr(id)}"${id === aktuell ? " selected" : ""}>${escapeHtml(r.name + ((r.tags || []).includes("SPORT") ? " · SPORT" : ""))}</option>`;
@@ -3331,6 +3374,10 @@ function renderGericht(datum, kat, tag, slot) {
       <span class="prep-info">Portionen${r.portionen_real ? `, Rezept ergibt ${escapeHtml(portionenText(r.portionen_real))}` : `, Rezeptbasis ${r.basis || 2}`}${r._variante === "original" ? " (Original)" : ""}</span>
       ${stepperHtml(slotPortionen(slot), "data-p")}
     </div>
+    ${verteilTage(slotPortionen(slot)).length ? `<select class="verteilen" aria-label="Auf mehrere Tage verteilen">
+      <option value="">Reicht für mehrere Tage?</option>
+      ${verteilTage(slotPortionen(slot)).map(n => `<option value="${n}">bis ${escapeHtml(tagLabel(isoVon(plusTage(dateVon(datum), n - 1))))}: ${portionenVerteilt(slotPortionen(slot), n).map(portionenText).join(" + ")} P</option>`).join("")}
+    </select>` : ""}
     ${vk ? `<div class="mahlzeit-vk">${escapeHtml(vk)}</div>` : ""}
     ${einordnungBox(r, { rand: "0" })}
     <div class="day-info">${[
@@ -3369,9 +3416,15 @@ function renderGericht(datum, kat, tag, slot) {
     render();
   });
   box.querySelector('[data-act="open"]').addEventListener("click", () => openDetail(r.id));
-  box.querySelector('[data-act="kochen"]').addEventListener("click", () => {
-    const menge = slotPortionen(slot);
-    openCookMode(kochRezeptMitBeilagen(r, menge, slotBeilagen(slot)), menge);
+  box.querySelector('[data-act="kochen"]').addEventListener("click", () => kochenAusPlan(slot));
+  const verteilen = box.querySelector(".verteilen");
+  if (verteilen) verteilen.addEventListener("change", e => {
+    const tage = Number(e.target.value);
+    if (!tage) return;
+    const schonDa = slotVerteilen(datum, kat, slot, tage);
+    render();
+    meldung(schonDa.length ? `Steht am ${schonDa.map(tagLabel).join(" und ")} schon drin`
+      : `Verteilt bis ${tagLabel(isoVon(plusTage(dateVon(datum), tage - 1)))}`);
   });
   box.querySelector('[data-act="gekocht"]').addEventListener("click", () => {
     const eigen = profil.rezepte[r.id] || {};
@@ -3712,10 +3765,7 @@ function renderWochenblattKarte(tag, kat, slot, quelle) {
   `;
 
   karte.querySelector('[data-act="detail"]').addEventListener("click", () => openDetail(r.id));
-  karte.querySelector('[data-act="kochen"]').addEventListener("click", () => {
-    const menge = vk && vk.kochtag ? vk.gruppe.portionen : portionen;
-    openCookMode(kochRezeptMitBeilagen(r, menge, slotBeilagen(slot)), menge);
-  });
+  karte.querySelector('[data-act="kochen"]').addEventListener("click", () => kochenAusPlan(slot, quelle));
 
   return karte;
 }
@@ -4996,5 +5046,14 @@ function escapeHtml(s) {
   return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
 function escapeAttr(s) { return escapeHtml(s); }
+
+// Liegt die Seite unter der Statusleiste, wird aus dem Schleier von iOS 26 Dampf.
+function kopfDampf() {
+  const kopf = document.querySelector(".topbar");
+  kopf.classList.remove("dampfend");
+  kopf.classList.toggle("dampfend", parseFloat(getComputedStyle(kopf).paddingTop) > 20);
+}
+window.addEventListener("resize", kopfDampf);
+kopfDampf();
 
 init();

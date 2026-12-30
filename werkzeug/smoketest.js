@@ -23,6 +23,17 @@ const pruefe = (ok, text) => { if (!ok) fehler.push(text); else console.log("ok:
   const kopf = await page.evaluate(() => ({ y: window.scrollY, oben: document.querySelector(".topbar").getBoundingClientRect().top }));
   pruefe(kopf.y > 500 && kopf.oben === 0, `Die Seite selbst scrollt, die Kopfzeile bleibt oben (${kopf.y})`);
   await page.evaluate(() => window.scrollTo(0, 0));
+  const dampf = await page.evaluate(() => {
+    const k = document.querySelector(".topbar");
+    const ohne = k.classList.contains("dampfend");
+    document.documentElement.style.setProperty("--oben", "59px");
+    kopfDampf();
+    const mit = k.classList.contains("dampfend");
+    document.documentElement.style.removeProperty("--oben");
+    kopfDampf();
+    return !ohne && mit && !k.classList.contains("dampfend");
+  });
+  pruefe(dampf, "Dampf nur, wenn die Seite unter der Statusleiste liegt");
 
   // Rezept öffnen und Kochmodus starten
   await page.locator(".card h3").first().click();
@@ -378,6 +389,25 @@ const pruefe = (ok, text) => { if (!ok) fehler.push(text); else console.log("ok:
   pruefe(werte, "Kalorien pro Person folgen den Portionen");
   pruefe(await einplanen("reis", true) === "reis" && await einplanen("steak_pie") === "steak_pie+kartoffelstampf+erbsen+reis", "Beilage zuerst geplant gehört danach zum Hauptgericht");
   pruefe(await einplanen("joghurtbowl", true) === "joghurtbowl", "Ersetzen räumt die Mahlzeit vorher leer");
+
+  // Einmal kochen, an zwei Tagen essen
+  const verteilt = await page.evaluate(() => {
+    const vorher = plan;
+    const h = heuteIso(), m = isoVon(plusTage(new Date(), 1));
+    plan = { tage: [{ datum: h, sporttag: false, mahlzeiten: { mittag: [Object.assign(leererSlot(), { recipeId: "steak_pie", portionen: 3, beilagen: [{ id: "reis", portionen: 3 }] })] } }] };
+    const text = () => einkaufsPosten().map(p => p.text).join();
+    const vor = text();
+    const slot = plan.tage[0].mahlzeiten.mittag[0];
+    slotVerteilen(h, "mittag", slot, 2);
+    const am = d => mahlzeitSlots(tagObjekt(d, false), "mittag").map(s => `${s.portionen}+${s.beilagen.map(b => b.id + b.portionen)}`).join();
+    const erg = [am(h), am(m), text() === vor, slotVerteilen(h, "mittag", slot, 2).join() === m, vorkochHinweis(tagObjekt(m, false).mahlzeiten.mittag[0]).startsWith("vorgekocht")];
+    kochenAusPlan(slot);
+    erg.push(cook.recipe._beilagenKey, portionenVerteilt(2.5, 2).join("+"), portionenVerteilt(2, 2).join("+"), verteilTage(3).join());
+    closeCook();
+    plan = vorher;
+    return erg.join(" | ");
+  });
+  pruefe(verteilt === "1.5+reis1.5 | 1.5+reis1.5 | true | true | true | reis:3 | 1.5+1 | 1+1 | 2,3", `Verteilen auf Tage lässt den Einkauf gleich und kocht alles am ersten (${verteilt})`);
   await page.evaluate(() => { delete plan.tage[0].mahlzeiten.fruehstueck; savePlan(); render(); });
 
   await page.locator('[data-act="kochen"]').first().click();

@@ -56,6 +56,7 @@
   --text-lg: 19px; --text-xl: 26px; --text-2xl: 34px; --text-3xl: 44px;
 
   --touch: 48px;
+  --oben: env(safe-area-inset-top, 0px);
   --fuss: calc(62px + env(safe-area-inset-bottom));
 }
 
@@ -306,8 +307,29 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
   z-index: 20;
   background: var(--text);
   color: #fff;
-  padding: max(12px, env(safe-area-inset-top)) 16px 2px;
+  padding: max(12px, var(--oben)) 16px 2px;
 }
+.topbar .dampf { display: none; }
+
+/* Vom Homescreen mit durchsichtiger Statusleiste (Klasse setzt app.js) legt
+   iOS 26 einen hellen, unscharfen Schleier über den oberen Rand. Hier ist er
+   Dampf: Der Schriftzug steht darunter und verdampft beim Scrollen nach oben. */
+@supports (animation-timeline: scroll()) {
+  .topbar.dampfend {
+    top: calc(var(--oben) * -.85);
+    padding-top: calc(var(--oben) * 1.6);
+    overflow: hidden;
+    background: linear-gradient(to bottom, #5E615B, var(--text) 82%);
+  }
+  .dampfend .dampf {
+    display: block; position: absolute; left: 22px; bottom: 38px; width: 100px; height: 50px;
+    fill: none; stroke: #F4F3EE; stroke-width: 5; stroke-linecap: round; opacity: .45; filter: blur(2.5px);
+  }
+  .topbar.dampfend .brand { font-size: 24px; animation: verdampfen linear both; animation-timeline: scroll(root); animation-range: 0 70px; }
+  .dampfend .dampf { animation: dampf-weg linear both; animation-timeline: scroll(root); animation-range: 30px 90px; }
+}
+@keyframes verdampfen { to { opacity: 0; filter: blur(7px); transform: translateY(-14px) scaleY(1.25); } }
+@keyframes dampf-weg { to { opacity: 0; } }
 
 .topbar .brand {
   font-family: var(--font-display);
@@ -670,6 +692,7 @@ body.timer-an .overlay { padding-bottom: 96px; }
 .gericht-weg { width: 40px; height: 44px; border: 0; background: none; color: var(--muted); font-size: 24px; line-height: 1; }
 .gericht .stepper button { background: var(--card, #fff); }
 .mahlzeit-mehr { display: grid; gap: 8px; }
+.verteilen { min-height: 40px; padding-block: 6px; font-size: 14px; color: var(--muted); }
 .mahlzeit-auf { display: grid; gap: 10px; padding: 4px 0 14px; }
 .mahlzeit-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .mahlzeit-chips .chip { min-height: 40px; font-size: 12px; }
