@@ -215,6 +215,7 @@ const ARTIKEL = [
 
   // Trocken, Dosen, Gläser
   ["glasnudeln", "Glasnudeln", "trocken", /glasnudel/],
+  ["lasagneplatten", "Lasagneplatten", "trocken", /lasagneplatte/],
   ["nudeln", "Vollkornnudeln", "trocken", /nudeln|spaghetti|penne/],
   ["kritharaki", "Kritharaki", "trocken", /kritharaki|orzo/],
   ["reis-vollkorn", "Vollkornreis", "trocken", /vollkornreis/],

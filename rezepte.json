@@ -11439,6 +11439,430 @@
         }
       ],
       "status": "kandidat"
+    },
+    {
+      "id": "lasagne",
+      "name": "Lasagne, mild",
+      "basis": 6,
+      "portionen_real": null,
+      "typ": "abendessen",
+      "rest": null,
+      "ausnahme": false,
+      "tags": [
+        "SÄTTIGUNG",
+        "einfrierbar"
+      ],
+      "geraete": "Thermomix, Backofen, Auflaufform (20 x 25 x 6 cm)",
+      "zeit": "40 Min. aktiv, ca. 2 Std. gesamt",
+      "zeit_aktiv": 40,
+      "zeit_gesamt": 120,
+      "kcal": null,
+      "protein": null,
+      "fett": null,
+      "prep": {
+        "geeignet": true,
+        "haltbar_tage": 2,
+        "aufwaermen": "im Ofen",
+        "einfrierbar": true
+      },
+      "einordnung": "genuss",
+      "abweichungen": [
+        "rotes Fleisch",
+        "Weißmehl",
+        "viel Käse"
+      ],
+      "notiz": "Mildere Fassung des Klassikers, Aufbau und Saucen wie im Original. Knollensellerie durch mehr Möhren und etwas Zucchini ersetzt, Rotwein durch Wasser und Balsamico. Weniger Salz und Pfeffer, kein Zucker. Gemüse feiner zerkleinert. Die Änderungen sind noch nicht am Gerät getestet. Nährwerte: Abgleich im Projekt steht aus.",
+      "varianten": null,
+      "leichter": null,
+      "quelle": "Cookidoo, Lasagne, angepasst: https://cookidoo.de/recipes/recipe/de-DE/r364443",
+      "saison": null,
+      "zutaten": [
+        {
+          "menge": 130,
+          "einheit": "g",
+          "name": "Parmesan, in Stücken"
+        },
+        {
+          "menge": 300,
+          "einheit": "g",
+          "name": "Möhren, in Stücken"
+        },
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Zucchini, in Stücken"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stück",
+          "name": "Zwiebel, halbiert"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stück",
+          "name": "Knoblauchzehe"
+        },
+        {
+          "menge": 50,
+          "einheit": "g",
+          "name": "Olivenöl"
+        },
+        {
+          "menge": 500,
+          "einheit": "g",
+          "name": "Hackfleisch, gemischt"
+        },
+        {
+          "menge": 120,
+          "einheit": "g",
+          "name": "Wasser"
+        },
+        {
+          "menge": 1,
+          "einheit": "EL",
+          "name": "Balsamico"
+        },
+        {
+          "menge": 400,
+          "einheit": "g",
+          "name": "stückige Tomaten"
+        },
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Tomatenmark"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Salz"
+        },
+        {
+          "menge": 0.25,
+          "einheit": "TL",
+          "name": "Pfeffer, gemahlen"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Basilikum, getrocknet"
+        },
+        {
+          "menge": 2,
+          "einheit": "Stück",
+          "name": "Lorbeerblätter"
+        },
+        {
+          "menge": 650,
+          "einheit": "g",
+          "name": "Milch"
+        },
+        {
+          "menge": 50,
+          "einheit": "g",
+          "name": "Butter, in Stücken"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Butter (für die Form)"
+        },
+        {
+          "menge": 60,
+          "einheit": "g",
+          "name": "Mehl"
+        },
+        {
+          "menge": null,
+          "einheit": "",
+          "name": "Muskat (2 Prisen)"
+        },
+        {
+          "menge": 250,
+          "einheit": "g",
+          "name": "Lasagneplatten, trocken (ca. 12 Stück)"
+        }
+      ],
+      "schritte": [
+        {
+          "text": "Parmesan in den Mixtopf geben, 10 Sek./Stufe 10 zerkleinern und umfüllen. Mixtopf spülen.",
+          "zutaten": [
+            "Parmesan, in Stücken"
+          ]
+        },
+        {
+          "text": "Möhren, Zucchini, Zwiebel, Knoblauch und Öl in den Mixtopf geben und 10 Sek./Stufe 5 fein zerkleinern. Sind noch grobe Stücke drin, kurz wiederholen. Dann 5 Min./120 °C/Stufe 2 dünsten.",
+          "zutaten": [
+            "Möhren, in Stücken",
+            "Zucchini, in Stücken",
+            "Zwiebel, halbiert",
+            "Knoblauchzehe",
+            "Olivenöl"
+          ]
+        },
+        {
+          "text": "Hackfleisch grob zerzupft zugeben, mit dem Spatel vorsichtig unterheben und 10 Min./120 °C/Linkslauf/Stufe 1 dünsten.",
+          "zutaten": [
+            "Hackfleisch, gemischt"
+          ]
+        },
+        {
+          "text": "Wasser, Balsamico, Tomaten, Tomatenmark, Salz, Pfeffer, Basilikum und Lorbeer zugeben und mit dem Spatel einmal vermischen. Statt des Messbechers den Gareinsatz als Spritzschutz auf den Deckel stellen und 15 Min./100 °C/Linkslauf/Sanftrührstufe garen.",
+          "zutaten": [
+            "Wasser",
+            "Balsamico",
+            "stückige Tomaten",
+            "Tomatenmark",
+            "Salz",
+            "Pfeffer, gemahlen",
+            "Basilikum, getrocknet",
+            "Lorbeerblätter"
+          ]
+        },
+        {
+          "text": "Durchrühren und abschmecken. Ist die Sauce zu sauer, eine Prise Zucker dazu. Umfüllen, Lorbeerblätter herausnehmen, Mixtopf spülen.",
+          "zutaten": []
+        },
+        {
+          "text": "Milch, Butter, Mehl und Muskat in den Mixtopf geben und 9 Min./100 °C/Stufe 4 erhitzen.",
+          "zutaten": [
+            "Milch",
+            "Butter, in Stücken",
+            "Mehl",
+            "Muskat (2 Prisen)"
+          ]
+        },
+        {
+          "text": "Währenddessen Backofen auf 200 °C vorheizen und die Auflaufform leicht einfetten.",
+          "zutaten": [
+            "Butter (für die Form)"
+          ]
+        },
+        {
+          "text": "80 g vom zerkleinerten Parmesan zur Béchamel geben und 30 Sek./Stufe 3 verrühren.",
+          "zutaten": [
+            {
+              "name": "Parmesan, in Stücken",
+              "anteil": 0.62
+            }
+          ]
+        },
+        {
+          "text": "Eine dünne Lage Bolognese in die Form geben, Lasagneplatten darauflegen, dann wieder dünn Bolognese und etwas Béchamel. So weiterschichten, bis alles verbraucht ist. Oben sollte Béchamel sein.",
+          "zutaten": [
+            "Lasagneplatten, trocken (ca. 12 Stück)"
+          ]
+        },
+        {
+          "text": "Restlichen Parmesan darüberstreuen und 30 bis 35 Min. bei 200 °C backen.",
+          "zutaten": [
+            {
+              "name": "Parmesan, in Stücken",
+              "anteil": 0.38
+            }
+          ]
+        },
+        {
+          "text": "Aus dem Ofen nehmen und 5 Min. ruhen lassen, dann in Stücke schneiden.",
+          "zutaten": []
+        }
+      ],
+      "status": "kandidat",
+      "original": {
+        "name": "Lasagne",
+        "portionen": 6,
+        "zutaten": [
+          {
+            "menge": 130,
+            "einheit": "g",
+            "name": "Parmesan, in Stücken"
+          },
+          {
+            "menge": 200,
+            "einheit": "g",
+            "name": "Möhren, in Stücken"
+          },
+          {
+            "menge": 200,
+            "einheit": "g",
+            "name": "Knollensellerie, in Stücken"
+          },
+          {
+            "menge": 1,
+            "einheit": "Stück",
+            "name": "Zwiebel, halbiert"
+          },
+          {
+            "menge": 1,
+            "einheit": "Stück",
+            "name": "Knoblauchzehe"
+          },
+          {
+            "menge": 50,
+            "einheit": "g",
+            "name": "Olivenöl"
+          },
+          {
+            "menge": 500,
+            "einheit": "g",
+            "name": "Hackfleisch, gemischt"
+          },
+          {
+            "menge": 150,
+            "einheit": "g",
+            "name": "Rotwein"
+          },
+          {
+            "menge": 400,
+            "einheit": "g",
+            "name": "stückige Tomaten"
+          },
+          {
+            "menge": 100,
+            "einheit": "g",
+            "name": "Tomatenmark"
+          },
+          {
+            "menge": 2,
+            "einheit": "TL",
+            "name": "Salz"
+          },
+          {
+            "menge": 1.25,
+            "einheit": "TL",
+            "name": "Pfeffer, gemahlen"
+          },
+          {
+            "menge": 1,
+            "einheit": "TL",
+            "name": "Zucker"
+          },
+          {
+            "menge": 1,
+            "einheit": "TL",
+            "name": "Basilikum, getrocknet"
+          },
+          {
+            "menge": 2,
+            "einheit": "Stück",
+            "name": "Lorbeerblätter"
+          },
+          {
+            "menge": 650,
+            "einheit": "g",
+            "name": "Milch"
+          },
+          {
+            "menge": 50,
+            "einheit": "g",
+            "name": "Butter, in Stücken"
+          },
+          {
+            "menge": null,
+            "einheit": "",
+            "name": "Butter (für die Form)"
+          },
+          {
+            "menge": 60,
+            "einheit": "g",
+            "name": "Mehl"
+          },
+          {
+            "menge": 0.5,
+            "einheit": "TL",
+            "name": "Salz (Béchamel)"
+          },
+          {
+            "menge": null,
+            "einheit": "",
+            "name": "Pfeffer (Béchamel, 2 Prisen)"
+          },
+          {
+            "menge": null,
+            "einheit": "",
+            "name": "Muskat (2 Prisen)"
+          },
+          {
+            "menge": 250,
+            "einheit": "g",
+            "name": "Lasagneplatten, trocken (ca. 12 Stück)"
+          }
+        ],
+        "schritte": [
+          {
+            "text": "Parmesan 10 Sek./Stufe 10 zerkleinern und umfüllen. Mixtopf spülen.",
+            "zutaten": [
+              "Parmesan, in Stücken"
+            ]
+          },
+          {
+            "text": "Möhren, Sellerie, Zwiebel, Knoblauch und Öl 6 Sek./Stufe 5 zerkleinern, dann 5 Min./120 °C/Stufe 2 dünsten.",
+            "zutaten": [
+              "Möhren, in Stücken",
+              "Knollensellerie, in Stücken",
+              "Zwiebel, halbiert",
+              "Knoblauchzehe",
+              "Olivenöl"
+            ]
+          },
+          {
+            "text": "Hackfleisch unterheben und 10 Min./120 °C/Linkslauf/Stufe 1 dünsten.",
+            "zutaten": [
+              "Hackfleisch, gemischt"
+            ]
+          },
+          {
+            "text": "Wein, Tomaten, Tomatenmark, Salz, Pfeffer, Zucker, Basilikum und Lorbeer zugeben, vermischen, Gareinsatz als Spritzschutz auf den Deckel stellen und 15 Min./100 °C/Linkslauf/Sanftrührstufe garen. Abschmecken, umfüllen, Lorbeer entfernen, Mixtopf spülen.",
+            "zutaten": [
+              "Rotwein",
+              "stückige Tomaten",
+              "Tomatenmark",
+              "Salz",
+              "Pfeffer, gemahlen",
+              "Zucker",
+              "Basilikum, getrocknet",
+              "Lorbeerblätter"
+            ]
+          },
+          {
+            "text": "Milch, Butter, Mehl, Salz, Pfeffer und Muskat 9 Min./100 °C/Stufe 4 erhitzen. Backofen auf 200 °C vorheizen, Form einfetten.",
+            "zutaten": [
+              "Milch",
+              "Butter, in Stücken",
+              "Mehl",
+              "Salz (Béchamel)",
+              "Pfeffer (Béchamel, 2 Prisen)",
+              "Muskat (2 Prisen)",
+              "Butter (für die Form)"
+            ]
+          },
+          {
+            "text": "80 g Parmesan zugeben und 30 Sek./Stufe 3 verrühren.",
+            "zutaten": [
+              {
+                "name": "Parmesan, in Stücken",
+                "anteil": 0.62
+              }
+            ]
+          },
+          {
+            "text": "Eine dünne Lage Bolognese in die Form geben, Lasagneplatten darauflegen, dann wieder dünn Bolognese und etwas Béchamel. So weiterschichten, bis alles verbraucht ist. Oben sollte Béchamel sein. Restlichen Parmesan darüberstreuen, 30 bis 35 Min. bei 200 °C backen und 5 Min. ruhen lassen.",
+            "zutaten": [
+              "Lasagneplatten, trocken (ca. 12 Stück)",
+              {
+                "name": "Parmesan, in Stücken",
+                "anteil": 0.38
+              }
+            ]
+          }
+        ],
+        "zeit": "40 Min. aktiv, 2 Std. gesamt",
+        "kcal": 720,
+        "protein": 35,
+        "fett": 40,
+        "kohlenhydrate": 48,
+        "quelle": "Cookidoo, https://cookidoo.de/recipes/recipe/de-DE/r364443"
+      }
     }
   ]
 }
