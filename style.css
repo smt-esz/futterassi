@@ -129,7 +129,7 @@ p { line-height: 1.55; }
 .linkbtn { border: 0; background: none; padding: 6px 0; color: var(--accent); font-size: 13px; font-weight: 750; text-decoration: underline; }
 
 .recipe-list { display: grid; gap: 12px; }
-.card { position: relative; overflow: hidden; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-card); }
+.card { position: relative; overflow: hidden; padding: 16px 14px 14px 20px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-card); }
 .card-button { width: 100%; text-align: left; font: inherit; color: inherit; transition: transform .1s ease; }
 .card-button:active { transform: scale(.99); }
 .card::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 5px; background: transparent; }
@@ -138,9 +138,9 @@ p { line-height: 1.55; }
 .card[data-category="protein"]::before { background: var(--cat-protein); }
 .card[data-category="lowcarb"]::before { background: var(--cat-lowcarb); }
 .card[data-category="sport"]::before { background: var(--cat-sport); }
-.card h3 { padding-left: 4px; margin-bottom: 14px; font-size: 23px; }
+.card h3 { margin-bottom: 10px; font-size: 21px; }
 .card-meta { display: flex; flex-wrap: wrap; gap: 6px; }
-.card-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+.card-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; }
 
 .badge { display: inline-flex; align-items: center; justify-content: center; min-height: 28px; padding: 0 9px; border-radius: 6px; background: var(--chip-bg); color: var(--text); font-size: 10px; font-weight: 750; line-height: 1; letter-spacing: -.01em; }
 .badge.status { border: 1px solid transparent; }
@@ -151,8 +151,8 @@ p { line-height: 1.55; }
 .badge.sport { background: #E4EFF8; color: var(--cat-sport); }
 .badge.rest { background: #E9E9E3; color: #555852; }
 
-.metrics { display: flex; flex-wrap: wrap; gap: 7px; }
-.metric { display: inline-flex; align-items: baseline; gap: 4px; font-size: 11px; font-weight: 650; color: var(--muted); }
+.metrics { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.metric { display: inline-block; font-size: 11px; font-weight: 650; color: var(--muted); }
 .metric strong { color: var(--text); font-weight: 800; }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 20px; border: 0; border-radius: var(--radius-md); font-family: var(--font-body); font-size: 15px; font-weight: 750; transition: transform .1s ease, background .15s ease, opacity .15s ease; }
@@ -718,10 +718,10 @@ body.timer-an .overlay { padding-bottom: 96px; }
 
 .card-footer { align-items: flex-end; }
 .card-plan {
-  flex: 0 0 auto; min-height: 40px; padding: 0 14px;
-  border: 1.5px solid var(--line); border-radius: 999px;
+  flex: 0 0 auto; width: 44px; height: 44px; padding: 0;
+  border: 1.5px solid var(--line); border-radius: 50%;
   background: var(--surface); color: var(--text);
-  font-size: 12px; font-weight: 750; white-space: nowrap;
+  font-size: 22px; font-weight: 600; line-height: 1;
 }
 .card-plan:active { background: var(--chip-bg); }
 
@@ -817,7 +817,6 @@ h1, h2, h3, .detail-title, .card h3, .wb-name, .prep-name, .mahlzeit-gericht,
 .card-footer > .metrics, .row-between > span:first-child, .vk-zeile > span:first-child {
   min-width: 0;
 }
-.card-footer { flex-wrap: wrap; }
 .detail-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
 
 /* ---------------------------------------------------------
@@ -1056,3 +1055,6 @@ body.text-riesig .koch-zutat { font-size: clamp(21px, 5.6vw, 25px); }
   .haushalt-person .hh-mag { grid-column: 1 / -1; grid-row: 2; }
 }
 .koch-gruppe { margin: 16px 0 4px; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #9FA39C; }
+
+/* v34: Mengen in der Textschrift, dort sind ½ und ⅔ groß genug zum Lesen. */
+.ingredients .amount, .koch-menge { font-family: var(--font-body); font-variant-numeric: tabular-nums; }

@@ -35,6 +35,20 @@ const pruefe = (ok, text) => { if (!ok) fehler.push(text); else console.log("ok:
   });
   pruefe(dampf, "Dampf nur, wenn die Seite unter der Statusleiste liegt");
 
+  // Suche und Mengen
+  const suche = await page.evaluate(() => {
+    const such = t => { ui.search = t; const l = filteredRecipes(); ui.search = ""; return l; };
+    const hat = (r, w) => suchNorm(suchtext(r)).includes(w);
+    const zwei = such("Zucchini tomaten"), ohne = such("feta -minze"), feta = such("feta");
+    return [zwei.length > 1 && zwei.every(r => hat(r, "zucchini") && hat(r, "tomate")), ohne.length < feta.length && ohne.every(r => !hat(r, "minze")),
+      such("haehnchen").length > 0 && such("haehnchen").length === such("Hähnchen").length, suchNorm(feta[0].name).includes("feta"), such("").length === such("  ").length].join();
+  });
+  pruefe(suche === "true,true,true,true,true", `Suche versteht mehrere Wörter, Minus und Umlaute (${suche})`);
+  const mengen = await page.evaluate(() => [mengeZahl(266.7, "g", true), mengeZahl(66.7, "ml", true), mengeZahl(215, "ml", false), mengeZahl(0.67, "EL", true), mengeZahl(1.5, "Stück", false),
+    mengeZahl(2.96, "TL", true), mengeZahl(0.1, "TL", true), zutatLine({ menge: 400, einheit: "g", name: "Wasser (für den Varoma)" }, 0.5, true), schrittTextFuer("Mit 600 ml Wasser, 1½ TL Salz und ¼ TL Chili 10 Min. bei 180 Grad, 2 große Eier", 1 / 3), schrittTextFuer("1 EL Öl", 1),
+    schrittTextFuer("400 g Wasser in den Mixtopf geben, 15 Min./Varoma garen, 1 EL Öl dazu", 0.5), schrittTextFuer("Eine Toastscheibe mit ½ EL Creme bestreichen. Mit 2 EL Öl braten", 0.5)].join("|"));
+  pruefe(mengen === "265|67|215|⅔|1½|3|⅛|400 g|Mit 200 ml Wasser, ½ TL Salz und ⅛ TL Chili 10 Min. bei 180 Grad, 2 große Eier|1 EL Öl|400 g Wasser in den Mixtopf geben, 15 Min./Varoma garen, ½ EL Öl dazu|Eine Toastscheibe mit ½ EL Creme bestreichen. Mit 1 EL Öl braten", `Mengen sind messbar, auch im Schritttext (${mengen})`);
+
   // Rezept öffnen und Kochmodus starten
   await page.locator(".card h3").first().click();
   await page.waitForTimeout(300);

@@ -8,7 +8,7 @@ const VERSION_FILE = "version.json";
 
 // Version dieses App-Codes. Muss zu version.json und CACHE_NAME im Service
 // Worker passen, werkzeug/pruefe.py vergleicht die drei.
-const APP_VERSION = 33;
+const APP_VERSION = 34;
 
 const FILTER_TAGS = ["vegetarisch", "vegan", "High Protein", "Low Carb", "SÄTTIGUNG", "SPORT", "Alltag", "Genuss"];
 const TYP_LABEL = { abendessen: "Abendessen", mittag: "Mittag", fruehstueck: "Frühstück", snack: "Snack", beilage: "Beilage", basis: "Basis" };
@@ -929,7 +929,7 @@ function renderKatalog() {
 
     grid.innerHTML = "";
     if (!liste.length) {
-      grid.innerHTML = `<div class="empty">Nichts gefunden. Filter oder Suche anpassen.</div>`;
+      grid.innerHTML = `<div class="empty">Nichts gefunden. Weniger Wörter probieren oder Filter zurücksetzen. Ein Minus schließt aus, zum Beispiel „nudeln -feta“.</div>`;
       return;
     }
     liste.forEach(r => grid.appendChild(renderCard(r)));
@@ -963,12 +963,31 @@ function suchtext(r) {
   return `${r.name} ${(r.tags || []).join(" ")} ${zutaten}`.toLowerCase();
 }
 
+// Jedes Wort zählt einzeln, die Reihenfolge ist egal, ein Minus davor schließt aus.
+// Umlaute und ue gelten als gleich, "Tomaten" findet auch "Tomate".
+function suchNorm(s) {
+  return String(s).toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss");
+}
+
+function suchWorte(eingabe) {
+  return suchNorm(eingabe).split(/[\s,;]+/).map(w => {
+    const ohne = /^[-–]/.test(w);
+    const wort = w.replace(/^[-–]+/, "");
+    return { ohne, wort: wort.length > 5 ? wort.replace(/n$/, "") : wort };
+  }).filter(w => w.wort);
+}
+
 function filteredRecipes() {
-  const s = ui.search.trim().toLowerCase();
+  const worte = suchWorte(ui.search);
+  const imNamen = r => worte.length > 0 && worte.every(w => w.ohne || suchNorm(r.name).includes(w.wort));
+  const passt = r => {
+    const text = suchNorm(suchtext(r));
+    return worte.every(w => text.includes(w.wort) !== w.ohne);
+  };
   return RECIPES.filter(r => {
     if (!ui.showRaus && r.status === "raus") return false;
     if (ui.typen.length && !ui.typen.includes(r.typ)) return false;
-    if (s && !suchtext(r).includes(s)) return false;
+    if (worte.length && !passt(r)) return false;
     if (ui.kind && !kindIsstMit(r)) return false;
     if (ui.saison && !inSaison(r)) return false;
     if (ui.schnell) {
@@ -981,7 +1000,7 @@ function filteredRecipes() {
       if (!ui.tags.every(t => t === "Alltag" ? stufe === "alltag" : t === "Genuss" ? stufe === "genuss" : rtags.includes(t))) return false;
     }
     return true;
-  }).sort((a, b) => a.name.localeCompare(b.name, "de"));
+  }).sort((a, b) => imNamen(b) - imNamen(a) || a.name.localeCompare(b.name, "de"));
 }
 
 // Der farbige Streifen an der Karte steht für die Mahlzeit, nicht für Tags.
@@ -1060,7 +1079,8 @@ function renderCard(r) {
   const cat = mapCategory(r);
   if (cat) card.setAttribute("data-category", cat);
 
-  const badges = [`<span class="badge status ${statusClass(r.status)}">${escapeHtml(statusText(r.status))}</span>`];
+  // Kandidat ist der Normalfall und steht nur im Rezept selbst.
+  const badges = statusClass(r.status) === "candidate" ? [] : [`<span class="badge status ${statusClass(r.status)}">${escapeHtml(statusText(r.status))}</span>`];
   if (r.typ) badges.push(`<span class="badge typ" data-typ="${escapeAttr(r.typ)}">${escapeHtml(typLabel(r.typ))}</span>`);
   if (r._geaendert) badges.push(`<span class="badge geaendert">GEÄNDERT</span>`);
   const ein = einordnung(r);
@@ -1088,7 +1108,7 @@ function renderCard(r) {
     ${ein.stufe !== "alltag" && ein.abweichungen.length ? `<div class="card-abw">${escapeHtml(ein.abweichungen.join(" · "))}</div>` : ""}
     <div class="card-footer">
       <div class="metrics">${metrics.join("")}</div>
-      <button class="card-plan" type="button" aria-label="${escapeAttr(r.name)} einplanen">+ Einplanen</button>
+      <button class="card-plan" type="button" aria-label="${escapeAttr(r.name)} einplanen">+</button>
     </div>
   `;
   card.addEventListener("click", () => openDetail(r.id));
@@ -1451,9 +1471,7 @@ function drawDetail() {
     <ul class="ingredients" id="zutaten-list" style="margin-bottom:24px"></ul>
 
     <span class="label" style="display:block;margin-bottom:8px">Zubereitung</span>
-    <ol class="steps" style="margin-bottom:28px">
-      ${(r.schritte || []).map(s => `<li><p>${escapeHtml(schrittText(s))}</p></li>`).join("")}
-    </ol>
+    <ol class="steps" id="schritte-liste" style="margin-bottom:28px"></ol>
 
     <div class="detail-actions">
       <button class="btn secondary full" type="button" id="btn-copy">Zutaten kopieren</button>
@@ -1530,6 +1548,8 @@ function drawZutaten() {
   const factor = detail.portionen / ergiebigkeit(r);
   const el = document.getElementById("zutaten-list");
   if (!el) return;
+  document.getElementById("schritte-liste").innerHTML = (r.schritte || [])
+    .map(s => `<li><p>${escapeHtml(schrittTextFuer(s, factor))}</p></li>`).join("");
   el.innerHTML = (r.zutaten || []).map((z, i) => {
     const done = detail.erledigt.has(i) ? " done" : "";
     return `<li class="tapbar${done}" data-i="${i}"><span>${escapeHtml(z && z.name)}</span><span class="amount">${escapeHtml(zutatLine(z, factor, true))}</span></li>`;
@@ -1544,11 +1564,52 @@ function drawZutaten() {
   });
 }
 
+// Mengen, die man abmessen kann: Umgerechnetes in Gramm und ml wird gerundet,
+// Löffel und Stücke stehen als Bruch da. ⅔ statt 0,7 und 265 g statt 266,7 g.
+const BRUECHE = [[0, ""], [1 / 4, "¼"], [1 / 3, "⅓"], [1 / 2, "½"], [2 / 3, "⅔"], [3 / 4, "¾"], [1, ""]];
+
+function mengeZahl(n, einheit, umgerechnet) {
+  const komma = x => String(round1(x)).replace(".", ",");
+  if (["g", "ml", "kg", "l"].includes(einheit)) {
+    if (!umgerechnet || einheit === "kg" || einheit === "l") return komma(n);
+    if (n >= 100) return String(Math.round(n / 5) * 5);
+    return n >= 10 ? String(Math.round(n)) : komma(n);
+  }
+  if (n >= 10) return String(Math.round(n));
+  if (n <= 0) return "0";
+  if (n < 0.19) return "⅛";
+  const ganz = Math.floor(n);
+  const naechster = BRUECHE.reduce((a, b) => (Math.abs(b[0] - (n - ganz)) < Math.abs(a[0] - (n - ganz)) ? b : a));
+  const voll = ganz + (naechster[0] === 1 ? 1 : 0);
+  return (voll || !naechster[1] ? String(voll) : "") + naechster[1];
+}
+
+// Mengen im Schritttext gehen mit den Portionen mit. Zwei Ausnahmen: Wasser zum
+// Dampfgaren richtet sich nach der Garzeit, sonst kocht der Topf trocken. Und
+// was je Stück gilt ("Eine Toastscheibe mit ½ EL"), bleibt auch.
+const TEXT_MENGE = /(\d+(?:[.,]\d+)?)?([½¼¾⅓⅔])?(\s?)(g|ml|EL|TL|kg|l)(?![a-zäöüß])/g;
+
+function schrittTextFuer(s, factor) {
+  const text = schrittText(s);
+  const f = factor * ((s && s.faktor) || 1);
+  if (Math.abs(f - 1) < 0.001) return text;
+  const dampf = /varoma|dampfgar|dämpf/i.test(text);
+  return text.replace(TEXT_MENGE, (alles, zahl, bruch, luecke, einheit, stelle) => {
+    if (!zahl && !bruch) return alles;
+    if (dampf && /^\s+Wasser\b/.test(text.slice(stelle + alles.length))) return alles;
+    if (/(?:^|[.:;]\s+|,\s+)(?:eine?n?|jede[nsmr]?)\s[^.;:]*$|\b(?:je|pro)\s[^.;:]*$/i.test(text.slice(0, stelle))) return alles;
+    const n = Number((zahl || "0").replace(",", ".")) + (bruch ? BRUECHE.find(b => b[1] === bruch)[0] : 0);
+    return mengeZahl(n * f, einheit, true) + luecke + einheit;
+  });
+}
+
 function zutatLine(z, factor, onlyMenge) {
   if (!z) return "";
   let menge = "";
   if (z.menge != null && z.menge !== "" && !isNaN(Number(z.menge))) {
-    menge = `${String(round1(Number(z.menge) * factor)).replace(".", ",")}${z.einheit ? " " + z.einheit : ""}`;
+    // Wasser zum Dampfgaren bleibt gleich, siehe schrittTextFuer.
+    const f = /^Wasser\b.*Varoma/i.test(z.name || "") ? 1 : factor;
+    menge = `${mengeZahl(Number(z.menge) * f, z.einheit, f !== 1)}${z.einheit ? " " + z.einheit : ""}`;
   } else {
     menge = z.einheit || "";
   }
@@ -1902,7 +1963,7 @@ function drawCook() {
   const factor = cook.portionen / ergiebigkeit(r);
   const vorbereitung = cook.i < 0;
   const breite = gesamt ? Math.round(((cook.i + 1) / gesamt) * 100) : 0;
-  const aktText = !vorbereitung && gesamt ? schrittText(steps[cook.i]) : "";
+  const aktText = !vorbereitung && gesamt ? schrittTextFuer(steps[cook.i], factor) : "";
 
   let inhalt;
   if (cook.ansicht === "zutaten") {
@@ -1912,7 +1973,7 @@ function drawCook() {
     inhalt = `<div class="cook-scroll"><ol class="koch-uebersicht">
       <li><button type="button" data-sprung="-1" class="${vorbereitung ? "aktiv" : ""}"><span class="koch-nr">0</span><span>Vorbereiten</span></button></li>
       ${steps.map((s, i) => `<li><button type="button" data-sprung="${i}" class="${i === cook.i ? "aktiv" : ""}${i < cook.i ? " erledigt" : ""}">
-        <span class="koch-nr">${i + 1}</span><span>${escapeHtml(schrittText(s))}</span></button></li>`).join("")}
+        <span class="koch-nr">${i + 1}</span><span>${escapeHtml(schrittTextFuer(s, factor))}</span></button></li>`).join("")}
     </ol></div>`;
   } else if (vorbereitung) {
     const zl = r.zutaten || [];
@@ -1921,7 +1982,7 @@ function drawCook() {
       <p class="koch-kopf">Vorbereiten</p>
       <p class="koch-hinweis">Alles bereitstellen und abhaken. ${offen ? `Noch ${offen} von ${zl.length}.` : "Alles da."}</p>
       <div class="koch-liste">${zl.map((z, idx) => kochGruppenKopf(r, idx) + kochZutatZeile(z, factor, String(idx), cook.bereit.has(String(idx)))).join("")}</div>
-      ${gesamt ? `<p class="koch-naechster"><span>Danach</span>${escapeHtml(schrittText(steps[0]))}</p>` : ""}
+      ${gesamt ? `<p class="koch-naechster"><span>Danach</span>${escapeHtml(schrittTextFuer(steps[0], factor))}</p>` : ""}
     </div>`;
   } else {
     const treffer = schrittZutatenMitAnteil(r, steps[cook.i]);
@@ -1932,7 +1993,7 @@ function drawCook() {
         const key = `${cook.i}:${t.idx}`;
         return kochZutatZeile(t.z, factor, key, cook.drin.has(key), t.anteil);
       }).join("")}</div>` : ""}
-      ${cook.i < gesamt - 1 ? `<p class="koch-naechster"><span>Als Nächstes</span>${escapeHtml(schrittText(steps[cook.i + 1]))}</p>` : `<p class="koch-naechster"><span>Letzter Schritt</span>Danach fragt die App kurz, wie viele Portionen herausgekommen sind.</p>`}
+      ${cook.i < gesamt - 1 ? `<p class="koch-naechster"><span>Als Nächstes</span>${escapeHtml(schrittTextFuer(steps[cook.i + 1], factor))}</p>` : `<p class="koch-naechster"><span>Letzter Schritt</span>Danach fragt die App kurz, wie viele Portionen herausgekommen sind.</p>`}
     </div>`;
   }
 
@@ -2627,7 +2688,7 @@ function kochRezeptMitBeilagen(r, portionen, beilagen) {
     });
     (x.schritte || []).forEach(s => {
       const refs = schrittZutatenMitAnteil(x, s).map(t => (t.anteil ? { ref: versatz + t.idx, anteil: t.anteil } : versatz + t.idx));
-      schritte.push({ text: `${x.name}: ${schrittText(s)}`, zutaten: refs });
+      schritte.push({ text: `${x.name}: ${schrittText(s)}`, zutaten: refs, faktor });
     });
   });
   return Object.assign({}, r, {

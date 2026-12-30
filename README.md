@@ -1,4 +1,10 @@
-# Futterassi App, v33, flache Struktur
+# Futterassi App, v34, flache Struktur
+
+## Neu in v34
+
+- Suche: jedes Wort zählt einzeln, Reihenfolge egal, Umlaute und Mehrzahl werden verziehen, `-feta` schließt aus. Treffer im Namen stehen oben.
+- Mengen zum Abmessen: umgerechnete Gramm und Milliliter gerundet, Löffel und Stücke als Bruch. Mengen im Schritttext rechnen mit den Portionen mit, Wasser zum Dampfgaren nicht.
+- Katalogkarten ohne „Kandidat“, Einplanen über das runde Plus.
 
 ## Neu in v33
 
