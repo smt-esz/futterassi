@@ -8,7 +8,7 @@ const VERSION_FILE = "version.json";
 
 // Version dieses App-Codes. Muss zu version.json und CACHE_NAME im Service
 // Worker passen, werkzeug/pruefe.py vergleicht die drei.
-const APP_VERSION = 31;
+const APP_VERSION = 32;
 
 const FILTER_TAGS = ["vegetarisch", "vegan", "High Protein", "Low Carb", "SÄTTIGUNG", "SPORT", "Alltag", "Genuss"];
 const TYP_LABEL = { abendessen: "Abendessen", mittag: "Mittag", fruehstueck: "Frühstück", snack: "Snack", beilage: "Beilage", basis: "Basis" };
@@ -147,8 +147,9 @@ function loadPlan() {
       if (!t || !istIso(t.datum)) return;
       const mahlzeiten = {};
       KATEGORIE_KEYS.forEach(k => {
-        const slot = slotAus((t.mahlzeiten || {})[k]);
-        if (slot) mahlzeiten[k] = slot;
+        // Bis Version 31 stand hier ein einzelnes Gericht statt einer Liste.
+        const slots = mahlzeitSlots(t, k).map(slotAus).filter(Boolean);
+        if (slots.length) mahlzeiten[k] = slots;
       });
       tage.push({ datum: t.datum, sporttag: t.sporttag === true, mahlzeiten });
     });
@@ -167,9 +168,8 @@ function loadPlan() {
     let tag = tage.find(t => t.datum === datum);
     if (!tag) { tag = { datum, sporttag: false, mahlzeiten: {} }; tage.push(tag); }
     if (x.sporttag === true) tag.sporttag = true;
-    if (tag.mahlzeiten[kat]) return;   // doppelte Mahlzeit, die erste gewinnt
     const slot = slotAus(x);
-    if (slot) tag.mahlzeiten[kat] = slot;
+    if (slot) (tag.mahlzeiten[kat] = tag.mahlzeiten[kat] || []).push(slot);
   });
   tage.sort((a, b) => (a.datum < b.datum ? -1 : 1));
   return { tage };
@@ -797,8 +797,9 @@ function pruefePlanBezuege() {
   const fehlend = new Set();
   plan.tage.forEach(tag => {
     KATEGORIE_KEYS.forEach(k => {
-      const slot = tag.mahlzeiten[k];
-      if (slot && slot.art === "rezept" && slot.recipeId && !ids.has(slot.recipeId)) fehlend.add(slot.recipeId);
+      mahlzeitSlots(tag, k).forEach(slot => {
+        if (slot.art === "rezept" && slot.recipeId && !ids.has(slot.recipeId)) fehlend.add(slot.recipeId);
+      });
     });
   });
   planHinweis = fehlend.size
@@ -1103,7 +1104,7 @@ function renderCard(r) {
 
 // ---------- EINPLANEN AUS DEM KATALOG ----------
 
-let planSheet = null;   // { recipeId, datum, kat, fassung }
+let planSheet = null;   // { recipeId, datum, kat, fassung, ersetzen }
 
 function planSheetOeffnen(recipeId, datum, kat, fassung) {
   const r = rezeptMitId(recipeId);
@@ -1146,8 +1147,8 @@ function drawPlanSheet() {
   for (let i = 0; i < 14; i++) tage.push(isoVon(plusTage(start, i)));
 
   const tag = tagObjekt(planSheet.datum, false);
-  const belegt = tag && tag.mahlzeiten[planSheet.kat];
-  const belegtName = belegt ? slotGericht(belegt) : "";
+  const belegt = mahlzeitSlots(tag, planSheet.kat).filter(slotGefuellt);
+  const haupt = r.typ === "beilage" && !planSheet.ersetzen ? beilagenTraeger(belegt) : null;
 
   el.innerHTML = `
     <div class="sheet-inhalt">
@@ -1164,7 +1165,7 @@ function drawPlanSheet() {
         ${tage.map(iso => {
           const d = dateVon(iso);
           const t = plan.tage.find(x => x.datum === iso);
-          const anzahl = t ? KATEGORIE_KEYS.filter(k => slotGefuellt(t.mahlzeiten[k])).length : 0;
+          const anzahl = t ? KATEGORIE_KEYS.filter(k => mahlzeitSlots(t, k).some(slotGefuellt)).length : 0;
           return `<button type="button" class="sheet-tag${iso === planSheet.datum ? " aktiv" : ""}" data-iso="${iso}">
             <span class="sheet-wt">${WOCHENTAG_KURZ[d.getDay()]}</span>
             <span class="sheet-nr">${d.getDate()}</span>
@@ -1185,10 +1186,16 @@ function drawPlanSheet() {
       </div>
       ${planSheet.fassung === "original" ? `<p class="small-note" style="margin:8px 0 0">Zutaten und Nährwerte des Ausgangsrezepts, die Einkaufsliste nimmt diese Fassung.</p>` : ""}` : ""}
 
-      ${belegtName ? `<p class="small-note" style="margin:12px 0 0">${escapeHtml(tagLabel(planSheet.datum))}, ${escapeHtml(katLabel(planSheet.kat))} ist schon belegt mit ${escapeHtml(belegtName)}. Einplanen ersetzt das.</p>` : ""}
+      ${belegt.length ? `<span class="label" style="display:block;margin:16px 0 4px">Schon geplant</span>
+      <p class="small-note" style="margin:0 0 8px">${escapeHtml(belegt.map(slotText).join(" + "))}</p>
+      <div class="segmented">
+        <button type="button" data-ersetzen=""${planSheet.ersetzen ? "" : ' class="aktiv"'}>Dazu</button>
+        <button type="button" data-ersetzen="1"${planSheet.ersetzen ? ' class="aktiv"' : ""}>Ersetzen</button>
+      </div>
+      ${haupt ? `<p class="small-note" style="margin:8px 0 0">Kommt als Beilage zu ${escapeHtml(slotGericht(haupt))}.</p>` : ""}` : ""}
 
       <button class="btn primary full" type="button" id="sheet-ok" style="margin-top:16px">
-        Für ${escapeHtml(tagLabel(planSheet.datum))}, ${escapeHtml(katLabel(planSheet.kat))} einplanen
+        ${belegt.length ? (planSheet.ersetzen ? "Ersetzen: " : "Dazu: ") : "Einplanen: "}${escapeHtml(tagLabel(planSheet.datum))}, ${escapeHtml(katLabel(planSheet.kat))}
       </button>
     </div>
   `;
@@ -1200,23 +1207,29 @@ function drawPlanSheet() {
 
   el.querySelector(".back").addEventListener("click", planSheetSchliessen);
   el.querySelectorAll("[data-iso]").forEach(b => {
-    b.addEventListener("click", () => { planSheet.datum = b.dataset.iso; drawPlanSheet(); });
+    b.addEventListener("click", () => { planSheet.datum = b.dataset.iso; planSheet.ersetzen = false; drawPlanSheet(); });
   });
   el.querySelectorAll("[data-kat]").forEach(b => {
-    b.addEventListener("click", () => { planSheet.kat = b.dataset.kat; drawPlanSheet(); });
+    b.addEventListener("click", () => { planSheet.kat = b.dataset.kat; planSheet.ersetzen = false; drawPlanSheet(); });
   });
   el.querySelectorAll("[data-fassung]").forEach(b => {
     b.addEventListener("click", () => { planSheet.fassung = b.dataset.fassung; drawPlanSheet(); });
   });
+  el.querySelectorAll("[data-ersetzen]").forEach(b => {
+    b.addEventListener("click", () => { planSheet.ersetzen = !!b.dataset.ersetzen; drawPlanSheet(); });
+  });
   el.querySelector("#sheet-ok").addEventListener("click", () => {
-    slotSetzen(planSheet.datum, planSheet.kat, { art: "rezept", recipeId: planSheet.recipeId, portionen: null, notiz: "", fassung: planSheet.fassung || "", beilagen: null });
+    const ziel = tagObjekt(planSheet.datum, true);
+    if (planSheet.ersetzen) mahlzeitSetzen(ziel, planSheet.kat, []);
+    const neu = slotHinzu(ziel, planSheet.kat, { recipeId: planSheet.recipeId, fassung: planSheet.fassung || "" });
+    savePlan();
     const wohin = `${tagLabel(planSheet.datum)}, ${katLabel(planSheet.kat)}`;
     kalenderAnker = isoVon(montagVon(dateVon(planSheet.datum)));
     gewaehltesDatum = planSheet.datum;
     planSheetSchliessen();
     pruefePlanBezuege();
     render();
-    meldung(`Eingeplant für ${wohin}`);
+    meldung(neu ? `Eingeplant für ${wohin}` : `Steht schon drin: ${wohin}`);
   });
 }
 
@@ -2490,7 +2503,7 @@ function beilagenNormal(wert) {
   return wert
     .filter(b => b && typeof b.id === "string" && b.id)
     .map(b => ({ id: b.id, portionen: portionenNormal(b.portionen) || 1 }))
-    .slice(0, 6);
+    .slice(0, 12);
 }
 
 function alleBeilagen() {
@@ -2633,22 +2646,67 @@ function tagObjekt(datum, anlegenWennFehlt) {
 }
 
 function tagHatInhalt(tag) {
-  return KATEGORIE_KEYS.some(k => slotGefuellt(tag.mahlzeiten[k]));
+  return KATEGORIE_KEYS.some(k => mahlzeitSlots(tag, k).some(slotGefuellt));
 }
 
-// Alle belegten Mahlzeiten der Woche, sortiert nach Datum und Tageszeit.
+// Alle geplanten Gerichte der Woche, sortiert nach Datum und Tageszeit.
 function alleSlots(quelle) {
   const q = quelle || plan;
   const rang = k => Math.max(0, KATEGORIE_KEYS.indexOf(k));
   const raus = [];
   q.tage.forEach(tag => {
     KATEGORIE_KEYS.forEach(k => {
-      const slot = tag.mahlzeiten[k];
-      if (slotGefuellt(slot)) raus.push({ tag, kat: k, slot });
+      mahlzeitSlots(tag, k).filter(slotGefuellt).forEach(slot => raus.push({ tag, kat: k, slot }));
     });
   });
   return raus.sort((a, b) => (a.tag.datum < b.tag.datum ? -1 : a.tag.datum > b.tag.datum ? 1 :
     rang(a.kat) - rang(b.kat)));
+}
+
+// Dasselbe nach Mahlzeiten gebündelt: [{ tag, kat, slots }].
+function alleMahlzeiten(quelle) {
+  const raus = [];
+  alleSlots(quelle).forEach(({ tag, kat, slot }) => {
+    const m = raus[raus.length - 1];
+    if (m && m.tag === tag && m.kat === kat) m.slots.push(slot);
+    else raus.push({ tag, kat, slots: [slot] });
+  });
+  return raus;
+}
+
+// Was eine Person bei dieser Mahlzeit isst, Beilagen eingerechnet. Stehen
+// mehrere Gerichte da, zählt jedes nach seinem Anteil: zweimal 1 Portion für
+// zwei Leute heißt, jeder isst eins davon. Zweimal 2 Portionen heißt, alle
+// essen beides. fehlt: mindestens ein Gericht hat keine Kalorienangabe.
+function mahlzeitWerte(slots) {
+  const w = { kcal: 0, protein: 0, salz: 0, hatSalz: false, fehlt: false };
+  const gerichte = slots.filter(s => slotAnsicht(s));
+  const esser = Math.max(STANDARD_PORTIONEN, ...gerichte.map(slotPortionen));
+  const dazu = (r, anteil) => {
+    if (r.kcal == null) w.fehlt = true;
+    w.kcal += (Number(r.kcal) || 0) * anteil;
+    w.protein += (Number(r.protein) || 0) * anteil;
+    if (salzWert(r) != null) { w.salz += salzWert(r) * anteil; w.hatSalz = true; }
+  };
+  gerichte.forEach(s => {
+    const anteil = gerichte.length === 1 ? 1 : slotPortionen(s) / esser;
+    dazu(slotAnsicht(s), anteil);
+    slotBeilagen(s).forEach(b => dazu(rezeptMitId(b.id), anteil * b.portionen / slotPortionen(s)));
+  });
+  return w;
+}
+
+function werteText(w) {
+  if (!w.kcal && !w.protein) return "";
+  const teile = [];
+  if (w.kcal) teile.push(`${w.fehlt ? "mind. " : ""}${Math.round(w.kcal)} kcal`);
+  if (w.protein) teile.push(`${Math.round(w.protein)} g Eiweiß`);
+  return teile.join(" · ");
+}
+
+function slotText(slot) {
+  const dazu = beilagenKurz(slot);
+  return slotGericht(slot) + (dazu ? ` mit ${dazu}` : "");
 }
 
 function sortierteTage() {
@@ -2693,17 +2751,17 @@ function vorkochGruppen(quelle) {
 }
 
 // Zu welcher Vorkoch-Gruppe gehört diese Mahlzeit, und ist sie der Kochtag?
-function vorkochInfo(datum, kat, quelle) {
+function vorkochInfo(slot, quelle) {
   for (const g of vorkochGruppen(quelle)) {
-    const treffer = g.nutzung.find(n => n.eintrag.tag.datum === datum && n.eintrag.kat === kat);
-    if (treffer) return { gruppe: g, kochtag: treffer.abstand === 0 && g.nutzung[0].eintrag.kat === kat, info: treffer };
+    const treffer = g.nutzung.find(n => n.eintrag.slot === slot);
+    if (treffer) return { gruppe: g, kochtag: treffer === g.nutzung[0], info: treffer };
   }
   return null;
 }
 
 function mittagPortionen() {
   return alleSlots()
-    .filter(e => e.kat === "mittag" && e.slot.art === "rezept")
+    .filter(e => e.kat === "mittag" && e.slot.art === "rezept" && !istBeilage(e.slot))
     .reduce((a, e) => a + slotPortionen(e.slot), 0);
 }
 
@@ -2711,7 +2769,7 @@ function mittagPortionen() {
 
 let kalenderAnker = isoVon(montagVon(new Date()));
 let gewaehltesDatum = null;
-let offenerSlot = null;   // { datum, kat }
+let offenerSlot = null;   // { datum, kat }, die aufgeklappte Mahlzeit
 
 function renderPlanung() {
   const wrap = document.createElement("div");
@@ -2753,8 +2811,7 @@ function renderPlanung() {
       const ids = new Set(RECIPES.map(r => r.id));
       plan.tage.forEach(tag => {
         KATEGORIE_KEYS.forEach(k => {
-          const slot = tag.mahlzeiten[k];
-          if (slot && slot.art === "rezept" && slot.recipeId && !ids.has(slot.recipeId)) delete tag.mahlzeiten[k];
+          mahlzeitSetzen(tag, k, mahlzeitSlots(tag, k).filter(s => s.art !== "rezept" || ids.has(s.recipeId)));
         });
       });
       plan.tage = plan.tage.filter(tagHatInhalt);
@@ -2917,7 +2974,7 @@ function renderKalender() {
       ${tage.map(d => {
         const iso = isoVon(d);
         const tag = plan.tage.find(t => t.datum === iso);
-        const anzahl = tag ? KATEGORIE_KEYS.filter(k => slotGefuellt(tag.mahlzeiten[k])).length : 0;
+        const anzahl = tag ? KATEGORIE_KEYS.filter(k => mahlzeitSlots(tag, k).some(slotGefuellt)).length : 0;
         const cls = ["kal-tag"];
         if (iso === heute) cls.push("heute");
         if (iso === gewaehltesDatum) cls.push("gewaehlt");
@@ -2986,17 +3043,87 @@ function planbareRezepte() {
   return RECIPES.filter(r => r.status !== "raus");
 }
 
-function slotSetzen(datum, kat, aenderung) {
-  const tag = tagObjekt(datum, true);
-  const slot = Object.assign(leererSlot(), tag.mahlzeiten[kat] || {}, aenderung);
-  tag.mahlzeiten[kat] = slot;
+// Eine Mahlzeit ist eine Liste von Gerichten. Pläne aus älteren Versionen und
+// dem Archiv haben dort noch ein einzelnes Gericht.
+function mahlzeitSlots(tag, kat) {
+  const m = tag && tag.mahlzeiten && tag.mahlzeiten[kat];
+  return Array.isArray(m) ? m : m ? [m] : [];
+}
+
+function mahlzeitSetzen(tag, kat, slots) {
+  if (slots.length) tag.mahlzeiten[kat] = slots;
+  else delete tag.mahlzeiten[kat];
+}
+
+function istBeilage(slot) {
+  const r = slot.art === "rezept" && rezeptMitId(slot.recipeId);
+  return !!r && r.typ === "beilage";
+}
+
+// Das Gericht, zu dem eine neue Beilage gehört: das zuletzt geplante.
+function beilagenTraeger(slots) {
+  return slots.filter(s => s.art === "rezept" && rezeptMitId(s.recipeId) && !istBeilage(s)).pop() || null;
+}
+
+// Nimmt etwas zu einer Mahlzeit dazu, ohne das Vorhandene anzufassen. Beilagen
+// hängen sich an ein Hauptgericht, damit der Kochmodus sie mitkocht. Ergibt
+// false, wenn das Gericht schon dabei ist.
+function slotHinzu(tag, kat, aenderung) {
+  const neu = Object.assign(leererSlot(), aenderung);
+  let slots = mahlzeitSlots(tag, kat);
+  if (neu.art === "rezept") {
+    if (slots.some(s => s.art === "rezept" && s.recipeId === neu.recipeId && slotOriginal(s) === slotOriginal(neu))) return false;
+    if (istBeilage(neu)) {
+      const haupt = beilagenTraeger(slots);
+      if (haupt) {
+        const liste = slotBeilagen(haupt);
+        if (liste.some(b => b.id === neu.recipeId)) return false;
+        haupt.beilagen = beilagenNormal(liste.concat([{ id: neu.recipeId, portionen: neu.portionen || slotPortionen(haupt) }]));
+        return true;
+      }
+    } else if (rezeptMitId(neu.recipeId) && !beilagenTraeger(slots)) {
+      // Beilagen, die vor dem Hauptgericht da waren, gehören jetzt dazu.
+      const lose = slots.filter(istBeilage).map(s => ({ id: s.recipeId, portionen: slotPortionen(s) }));
+      if (lose.length) {
+        const standard = slotBeilagen(neu).filter(b => !lose.some(x => x.id === b.id));
+        neu.beilagen = beilagenNormal(standard.concat(lose));
+        slots = slots.filter(s => !istBeilage(s));
+      }
+    }
+  }
+  mahlzeitSetzen(tag, kat, slots.concat([neu]));
+  return true;
+}
+
+function slotAendern(slot, aenderung) {
+  Object.assign(slot, aenderung);
   savePlan();
 }
 
-function slotLeeren(datum, kat) {
+// Beilagen, die genauso viele Portionen hatten wie das Gericht, gehen mit.
+function slotPortionenSetzen(slot, wert) {
+  const alt = slotPortionen(slot);
+  const neu = portionenNormal(wert) || alt;
+  const beilagen = Array.isArray(slot.beilagen)
+    ? slot.beilagen.map(b => ({ id: b.id, portionen: b.portionen === alt ? neu : b.portionen })) : null;
+  slotAendern(slot, { portionen: neu, beilagen });
+}
+
+// Anderes Hauptgericht: dessen Standardbeilagen kommen, selbst Dazugenommenes bleibt.
+function slotTauschen(slot, recipeId) {
+  const standardAlt = beilagenVorschlag(rezeptMitId(slot.recipeId)).standard;
+  const eigene = (slot.beilagen || []).filter(b => !standardAlt.includes(b.id));
+  Object.assign(slot, { recipeId, fassung: "", beilagen: null });
+  if (eigene.length) {
+    slot.beilagen = beilagenNormal(slotBeilagen(slot).filter(b => !eigene.some(x => x.id === b.id)).concat(eigene));
+  }
+  savePlan();
+}
+
+function slotEntfernen(datum, kat, slot) {
   const tag = tagObjekt(datum, false);
   if (!tag) return;
-  delete tag.mahlzeiten[kat];
+  mahlzeitSetzen(tag, kat, mahlzeitSlots(tag, kat).filter(s => s !== slot));
   if (!tagHatInhalt(tag) && !tag.sporttag) plan.tage = plan.tage.filter(t => t !== tag);
   savePlan();
 }
@@ -3034,28 +3161,28 @@ function renderTagKarte(datum) {
   return card;
 }
 
+// Eine Mahlzeit: zugeklappt alle Gerichte untereinander, aufgeklappt jedes
+// Gericht mit Portionen und Beilagen, darunter eine Auswahl für mehr.
 function renderMahlzeit(datum, kategorie, tag) {
   const kat = kategorie.key;
-  const slot = tag.mahlzeiten[kat];
-  const offen = offenerSlot && offenerSlot.datum === datum && offenerSlot.kat === kat;
-  const gefuellt = slotGefuellt(slot);
-  const r = slot && slot.art === "rezept" ? slotAnsicht(slot) : null;
-  const rBasis = slot && slot.art === "rezept" ? rezeptMitId(slot.recipeId) : null;
+  const slots = mahlzeitSlots(tag, kat);
+  const belegt = slots.filter(slotGefuellt);
+  const offen = !!offenerSlot && offenerSlot.datum === datum && offenerSlot.kat === kat;
 
   const zeile = document.createElement("div");
-  zeile.className = "mahlzeit" + (offen ? " offen" : "") + (gefuellt ? " belegt" : "");
+  zeile.className = "mahlzeit" + (offen ? " offen" : "") + (belegt.length ? " belegt" : "");
 
-  const vk = gefuellt && r ? vorkochInfo(datum, kat) : null;
-  const kopfText = gefuellt
-    ? `${escapeHtml(slotGericht(slot))}${r ? ` <span class="mahlzeit-menge">${escapeHtml(portionenText(slotPortionen(slot)))} P</span>` : ""}`
-    : `<span class="mahlzeit-leer">wählen</span>`;
-
+  const werte = belegt.length ? werteText(mahlzeitWerte(belegt)) : "";
+  const mehrere = belegt.length > 1 || belegt.some(s => slotBeilagen(s).length);
   const kopf = document.createElement("button");
   kopf.type = "button";
   kopf.className = "mahlzeit-kopf";
+  kopf.setAttribute("aria-expanded", offen ? "true" : "false");
   kopf.innerHTML = `
     <span class="mahlzeit-name" data-typ="${escapeAttr(kat)}">${escapeHtml(kategorie.label)}</span>
-    <span class="mahlzeit-gericht">${kopfText}</span>
+    <span class="mahlzeit-gericht">${offen
+      ? (belegt.length ? `<span class="mahlzeit-dazu">${escapeHtml(mehrere && werte ? `Pro Person ${werte}` : "")}</span>` : `<span class="mahlzeit-leer">wählen</span>`)
+      : belegt.length ? belegt.map(mahlzeitZeile).join("") : `<span class="mahlzeit-leer">wählen</span>`}</span>
     <span class="mahlzeit-pfeil">${offen ? "−" : "+"}</span>
   `;
   kopf.addEventListener("click", () => {
@@ -3063,168 +3190,216 @@ function renderMahlzeit(datum, kategorie, tag) {
     render();
   });
   zeile.appendChild(kopf);
-
-  if (vk && !vk.kochtag) {
-    const hinweis = document.createElement("div");
-    hinweis.className = "mahlzeit-vk";
-    hinweis.textContent = `vorgekocht am ${tagLabel(vk.gruppe.kochtag)}${vk.info.lagerung === "einfrieren" ? ", aus dem Gefrierfach" : ""}`;
-    zeile.appendChild(hinweis);
-  }
-  if (vk && vk.kochtag && vk.gruppe.nutzung.length > 1) {
-    const hinweis = document.createElement("div");
-    hinweis.className = "mahlzeit-vk";
-    hinweis.textContent = `hier ${portionenText(vk.gruppe.portionen)} Portionen kochen, deckt ${vk.gruppe.nutzung.length} Mahlzeiten`;
-    zeile.appendChild(hinweis);
-  }
-  if (gefuellt && r && !offen && beilagenKurz(slot)) {
-    const dazu = document.createElement("div");
-    dazu.className = "mahlzeit-beilagen";
-    dazu.textContent = `mit ${beilagenKurz(slot)}`;
-    zeile.appendChild(dazu);
-  }
-
   if (!offen) return zeile;
 
   const auf = document.createElement("div");
   auf.className = "mahlzeit-auf";
-
-  const art = slot ? slot.art : "rezept";
-  if (art === "rezept") {
-    const { passend, weitere } = passendeRezepte(kat, tag.sporttag);
-    const opt = x => `<option value="${escapeAttr(x.id)}"${slot && x.id === slot.recipeId ? " selected" : ""}>${escapeHtml(x.name + ((x.tags || []).includes("SPORT") ? " · SPORT" : ""))}</option>`;
-    const fehlend = slot && slot.recipeId && !r;
-
-    auf.innerHTML = `
-      <select aria-label="Rezept für ${escapeAttr(kategorie.label)}">
-        <option value="">Rezept wählen</option>
-        ${fehlend ? `<option value="${escapeAttr(slot.recipeId)}" selected>Unbekannt: ${escapeHtml(slot.recipeId)}</option>` : ""}
-        ${passend.length ? `<optgroup label="Passend zu ${escapeAttr(kategorie.label)}">${passend.map(opt).join("")}</optgroup>` : ""}
-        ${weitere.length ? `<optgroup label="Weitere Rezepte">${weitere.map(opt).join("")}</optgroup>` : ""}
-      </select>
-      ${r ? `<div class="row-between portionen-zeile">
-        <span class="prep-info">Portionen${r.portionen_real ? `, Rezept ergibt ${escapeHtml(portionenText(r.portionen_real))}` : `, Rezeptbasis ${r.basis || 2}`}${r._variante === "original" ? " (Original)" : ""}</span>
-        <div class="stepper">
-          <button type="button" data-p="-0.5" aria-label="Weniger Portionen">−</button>
-          <span class="val">${escapeHtml(portionenText(slotPortionen(slot)))}</span>
-          <button type="button" data-p="0.5" aria-label="Mehr Portionen">+</button>
-        </div>
-      </div>` : ""}
-      ${r ? einordnungBox(r, { rand: "8px 0 0" }) : ""}
-      ${r ? `<div class="day-info">${[
-        r.kcal ? r.kcal + " kcal" : "",
-        r.protein ? r.protein + " g Eiweiß" : "",
-        salzWert(r) != null ? salzText(salzWert(r)) + " Salz" : "",
-        zeitText(r)
-      ].filter(Boolean).map(escapeHtml).join(" · ")}</div>` : ""}
-      ${r && tag.sporttag && (r.tags || []).includes("Low Carb") ? `<div class="warn-lowcarb">Low Carb an einem Sporttag, laut Vorgabe eigentlich nicht vorgesehen.</div>` : ""}
-      ${r && r.rest ? `<div class="day-rest">Bleibt übrig: ${escapeHtml(String(r.rest))}</div>` : ""}
-      ${r && abneigungen(r).length ? `<div class="warn-abneigung">Mag nicht alle: ${escapeHtml(abneigungText(abneigungen(r)))}</div>` : ""}
-      ${r ? `<div class="beilagen-block"></div>` : ""}
-      <div class="mahlzeit-chips">
-        <button type="button" class="chip" data-art="reste">Reste</button>
-        <button type="button" class="chip" data-art="brotzeit">Brotzeit</button>
-        ${r && rBasis && hatOriginal(rBasis) ? `<button type="button" class="chip${r._variante === "original" ? " active" : ""}" data-act="fassung">${r._variante === "original" ? "Original ✓" : "Original"}</button>` : ""}
-        ${r ? `<button type="button" class="chip" data-act="open">Rezept öffnen</button>` : ""}
-        ${r ? `<button type="button" class="chip" data-act="kochen">Kochmodus</button>` : ""}
-        ${r ? `<button type="button" class="chip${istGekochtSlot(datum, r) ? " active" : ""}" data-act="gekocht">${istGekochtSlot(datum, r) ? "gekocht ✓" : "gekocht"}</button>` : ""}
-        ${gefuellt ? `<button type="button" class="chip" data-act="leeren">Leeren</button>` : ""}
-      </div>
-    `;
-
-    auf.querySelector("select").addEventListener("change", (e) => {
-      if (!e.target.value) slotLeeren(datum, kat);
-      else slotSetzen(datum, kat, { art: "rezept", recipeId: e.target.value, portionen: null, notiz: "", fassung: "", beilagen: null });
-      render();
-    });
-    auf.querySelectorAll("[data-p]").forEach(b => {
-      b.addEventListener("click", () => {
-        slotSetzen(datum, kat, { portionen: portionenNormal(slotPortionen(slot) + parseFloat(b.dataset.p)) });
-        render();
-      });
-    });
-  } else {
-    auf.innerHTML = `
-      <div class="tag-art">${escapeHtml(ART_LABEL[art])}</div>
-      <input type="text" class="tag-notiz" value="${escapeAttr(slot.notiz || "")}"
-        placeholder="${art === "reste" ? "woher, zum Beispiel von Montag" : "was dazu, zum Beispiel Brot und Aufstriche"}"
-        aria-label="Notiz">
-      <div class="mahlzeit-chips">
-        <button type="button" class="chip${art === "reste" ? " active" : ""}" data-art="reste">Reste</button>
-        <button type="button" class="chip${art === "brotzeit" ? " active" : ""}" data-art="brotzeit">Brotzeit</button>
-        <button type="button" class="chip" data-art="rezept">Rezept</button>
-        <button type="button" class="chip" data-act="leeren">Leeren</button>
-      </div>
-    `;
-    auf.querySelector(".tag-notiz").addEventListener("input", (e) => {
-      slotSetzen(datum, kat, { notiz: e.target.value });
-      aktualisiereKopiertext();
-    });
-  }
-
-  auf.querySelectorAll("[data-art]").forEach(b => {
-    b.addEventListener("click", () => {
-      const neu = b.dataset.art;
-      if (neu === "rezept") slotSetzen(datum, kat, { art: "rezept", notiz: "", fassung: "", beilagen: null });
-      else slotSetzen(datum, kat, { art: neu, recipeId: "", portionen: null, fassung: "", beilagen: null });
-      render();
-    });
-  });
-  const fassungBtn = auf.querySelector('[data-act="fassung"]');
-  if (fassungBtn) {
-    fassungBtn.addEventListener("click", () => {
-      slotSetzen(datum, kat, { fassung: slotOriginal(slot) ? "" : "original" });
-      render();
-    });
-  }
-  const openBtn = auf.querySelector('[data-act="open"]');
-  if (openBtn) openBtn.addEventListener("click", () => openDetail(r.id));
-  const kochBtn = auf.querySelector('[data-act="kochen"]');
-  if (kochBtn) kochBtn.addEventListener("click", () => {
-    const menge = slotPortionen(slot);
-    openCookMode(kochRezeptMitBeilagen(r, menge, slotBeilagen(slot)), menge);
-  });
-  const block = auf.querySelector(".beilagen-block");
-  if (block) renderBeilagenBlock(block, datum, kat, slot);
-  const gekochtBtn = auf.querySelector('[data-act="gekocht"]');
-  if (gekochtBtn) {
-    gekochtBtn.addEventListener("click", () => {
-      const eigen = profil.rezepte[r.id] || {};
-      // Beim Zurücknehmen kommt das Datum davor wieder, nicht einfach nichts.
-      if (istGekochtSlot(datum, r)) patchSetzen(r.id, { gekocht_am: eigen.gekocht_davor, gekocht_davor: undefined });
-      else patchSetzen(r.id, { gekocht_am: datum, gekocht_davor: eigen.gekocht_am });
-      render();
-    });
-  }
-  const leerBtn = auf.querySelector('[data-act="leeren"]');
-  if (leerBtn) {
-    leerBtn.addEventListener("click", () => {
-      slotLeeren(datum, kat);
-      offenerSlot = null;
-      render();
-    });
-  }
-
+  slots.forEach(slot => auf.appendChild(slot.art === "rezept"
+    ? renderGericht(datum, kat, tag, slot)
+    : renderResteBrotzeit(datum, kat, slot)));
+  auf.appendChild(renderDazu(datum, kategorie, tag, slots));
   zeile.appendChild(auf);
   return zeile;
 }
 
-// Beilagen einer Mahlzeit: jede Zeile mit Auswahl zum Tauschen und eigenen
-// Portionen. Auf 0 gesetzt fliegt sie raus. Mag jemand aus dem Haushalt eine
-// Beilage nicht, gibt es einen Knopf, der für diese Person eine Portion tauscht.
-function renderBeilagenBlock(block, datum, kat, slot) {
-  const r = rezeptMitId(slot.recipeId);
-  const liste = slotBeilagen(slot);
-  const vorschlag = beilagenVorschlag(r);
-  const alle = alleBeilagen();
-  const eigen = Array.isArray(slot.beilagen);
-  const setzen = neu => { slotSetzen(datum, kat, { beilagen: beilagenNormal(neu) }); render(); };
+function mahlzeitZeile(slot) {
+  const r = slotAnsicht(slot);
+  const dazu = beilagenKurz(slot);
+  const vk = vorkochHinweis(slot);
+  return `<span class="mahlzeit-teil">${escapeHtml(slotGericht(slot))}${r ? ` <span class="mahlzeit-menge">${escapeHtml(portionenText(slotPortionen(slot)))} P</span>` : ""}
+    ${dazu ? `<span class="mahlzeit-dazu">mit ${escapeHtml(dazu)}</span>` : ""}
+    ${vk ? `<span class="mahlzeit-dazu vk">${escapeHtml(vk)}</span>` : ""}</span>`;
+}
 
-  const optionen = (aktuell) => {
+function vorkochHinweis(slot, quelle) {
+  const vk = slot.art === "rezept" ? vorkochInfo(slot, quelle) : null;
+  if (!vk) return "";
+  return vk.kochtag
+    ? `hier ${portionenText(vk.gruppe.portionen)} Portionen kochen, deckt ${vk.gruppe.nutzung.length} Mahlzeiten`
+    : `vorgekocht am ${tagLabel(vk.gruppe.kochtag)}${vk.info.lagerung === "einfrieren" ? ", aus dem Gefrierfach" : ""}`;
+}
+
+function rezeptOption(id, aktuell) {
+  const r = rezeptMitId(id);
+  return `<option value="${escapeAttr(id)}"${id === aktuell ? " selected" : ""}>${escapeHtml(r.name + ((r.tags || []).includes("SPORT") ? " · SPORT" : ""))}</option>`;
+}
+
+function rezeptGruppe(titel, ids, aktuell) {
+  return ids.length ? `<optgroup label="${escapeAttr(titel)}">${ids.map(id => rezeptOption(id, aktuell)).join("")}</optgroup>` : "";
+}
+
+function stepperHtml(wert, attribut) {
+  return `<div class="stepper">
+    <button type="button" ${attribut}="-0.5" aria-label="Weniger Portionen">−</button>
+    <span class="val">${escapeHtml(portionenText(wert))}</span>
+    <button type="button" ${attribut}="0.5" aria-label="Mehr Portionen">+</button>
+  </div>`;
+}
+
+// Auswahl unter der Mahlzeit. Was schon drinsteht, fehlt in der Liste.
+function renderDazu(datum, kategorie, tag, slots) {
+  const kat = kategorie.key;
+  const haupt = beilagenTraeger(slots);
+  const drin = new Set(slots.filter(s => s.art === "rezept" && !slotOriginal(s)).map(s => s.recipeId));
+  if (haupt) slotBeilagen(haupt).forEach(b => drin.add(b.id));
+  const frei = ids => ids.filter(id => !drin.has(id));
+  const { passend, weitere } = passendeRezepte(kat, tag.sporttag);
+  const vorschlag = haupt ? beilagenVorschlag(rezeptMitId(haupt.recipeId)) : { standard: [], alternativ: [] };
+  const passt = frei(vorschlag.standard.concat(vorschlag.alternativ));
+  const beilagen = frei(alleBeilagen().map(x => x.id)).filter(id => !passt.includes(id));
+  const gerichte = rezeptGruppe(`Passend zu ${kategorie.label}`, frei(passend.map(x => x.id)));
+  const seiten = rezeptGruppe("Passt dazu", passt) + rezeptGruppe("Beilagen", beilagen);
+  const rest = rezeptGruppe("Weitere Rezepte", frei(weitere.filter(x => x.typ !== "beilage").map(x => x.id)));
+
+  const box = document.createElement("div");
+  box.className = "mahlzeit-mehr";
+  box.innerHTML = `
+    <select aria-label="Zu ${escapeAttr(kategorie.label)} dazunehmen">
+      <option value="">${slots.length ? "+ Gericht oder Beilage dazu" : "Gericht wählen"}</option>
+      ${haupt ? seiten + gerichte + rest : gerichte + seiten + rest}
+    </select>
+    <div class="mahlzeit-chips">
+      ${["reste", "brotzeit"].filter(a => !slots.some(s => s.art === a)).map(a =>
+        `<button type="button" class="chip" data-art="${a}">+ ${ART_LABEL[a]}</button>`).join("")}
+      ${slots.length > 1 ? `<button type="button" class="chip" data-act="leeren">Mahlzeit leeren</button>` : ""}
+    </div>
+  `;
+  const dazu = was => {
+    slotHinzu(tagObjekt(datum, true), kat, was);
+    savePlan();
+    render();
+  };
+  box.querySelector("select").addEventListener("change", e => { if (e.target.value) dazu({ recipeId: e.target.value }); });
+  box.querySelectorAll("[data-art]").forEach(b => b.addEventListener("click", () => dazu({ art: b.dataset.art })));
+  const leeren = box.querySelector('[data-act="leeren"]');
+  if (leeren) leeren.addEventListener("click", () => {
+    slots.slice().forEach(s => slotEntfernen(datum, kat, s));
+    offenerSlot = null;
+    render();
+  });
+  return box;
+}
+
+function gerichtWeg(box, datum, kat, slot) {
+  box.querySelector('[data-act="weg"]').addEventListener("click", () => {
+    slotEntfernen(datum, kat, slot);
+    pruefePlanBezuege();
+    render();
+  });
+}
+
+function renderResteBrotzeit(datum, kat, slot) {
+  const box = document.createElement("div");
+  box.className = "gericht";
+  box.innerHTML = `
+    <div class="gericht-kopf">
+      <span class="tag-art">${escapeHtml(ART_LABEL[slot.art])}</span>
+      <button type="button" class="gericht-weg" data-act="weg" aria-label="${escapeAttr(ART_LABEL[slot.art])} entfernen">&times;</button>
+    </div>
+    <input type="text" class="tag-notiz" value="${escapeAttr(slot.notiz || "")}"
+      placeholder="${slot.art === "reste" ? "woher, zum Beispiel von Montag" : "was dazu, zum Beispiel Brot und Aufstriche"}"
+      aria-label="Notiz">
+  `;
+  box.querySelector(".tag-notiz").addEventListener("input", e => {
+    slotAendern(slot, { notiz: e.target.value });
+    aktualisiereKopiertext();
+  });
+  gerichtWeg(box, datum, kat, slot);
+  return box;
+}
+
+function renderGericht(datum, kat, tag, slot) {
+  const r = slotAnsicht(slot);
+  const rBasis = rezeptMitId(slot.recipeId);
+  const { passend, weitere } = passendeRezepte(kat, tag.sporttag);
+  const ids = passend.concat(weitere).map(x => x.id);
+  const vk = r ? vorkochHinweis(slot) : "";
+
+  const box = document.createElement("div");
+  box.className = "gericht";
+  box.innerHTML = `
+    <div class="gericht-kopf">
+      <select class="gericht-wahl" aria-label="Gericht tauschen">
+        ${r ? (ids.includes(slot.recipeId) ? "" : rezeptOption(slot.recipeId, slot.recipeId))
+            : `<option value="${escapeAttr(slot.recipeId)}" selected>Unbekannt: ${escapeHtml(slot.recipeId)}</option>`}
+        ${rezeptGruppe(`Passend zu ${katLabel(kat)}`, passend.map(x => x.id), slot.recipeId)}
+        ${rezeptGruppe("Weitere Rezepte", weitere.map(x => x.id), slot.recipeId)}
+      </select>
+      <button type="button" class="gericht-weg" data-act="weg" aria-label="${escapeAttr(r ? r.name : slot.recipeId)} entfernen">&times;</button>
+    </div>
+    ${r ? `<div class="row-between portionen-zeile">
+      <span class="prep-info">Portionen${r.portionen_real ? `, Rezept ergibt ${escapeHtml(portionenText(r.portionen_real))}` : `, Rezeptbasis ${r.basis || 2}`}${r._variante === "original" ? " (Original)" : ""}</span>
+      ${stepperHtml(slotPortionen(slot), "data-p")}
+    </div>
+    ${vk ? `<div class="mahlzeit-vk">${escapeHtml(vk)}</div>` : ""}
+    ${einordnungBox(r, { rand: "0" })}
+    <div class="day-info">${[
+      r.kcal ? r.kcal + " kcal" : "",
+      r.protein ? r.protein + " g Eiweiß" : "",
+      salzWert(r) != null ? salzText(salzWert(r)) + " Salz" : "",
+      zeitText(r)
+    ].filter(Boolean).map(escapeHtml).join(" · ")}</div>
+    ${tag.sporttag && (r.tags || []).includes("Low Carb") ? `<div class="warn-lowcarb">Low Carb an einem Sporttag, laut Vorgabe eigentlich nicht vorgesehen.</div>` : ""}
+    ${r.rest ? `<div class="day-rest">Bleibt übrig: ${escapeHtml(String(r.rest))}</div>` : ""}
+    ${abneigungen(r).length ? `<div class="warn-abneigung">Mag nicht alle: ${escapeHtml(abneigungText(abneigungen(r)))}</div>` : ""}
+    <div class="beilagen-block"></div>
+    <div class="mahlzeit-chips">
+      <button type="button" class="chip" data-act="open">Rezept öffnen</button>
+      <button type="button" class="chip" data-act="kochen">Kochmodus</button>
+      <button type="button" class="chip${istGekochtSlot(datum, r) ? " active" : ""}" data-act="gekocht">${istGekochtSlot(datum, r) ? "gekocht ✓" : "gekocht"}</button>
+      ${hatOriginal(rBasis) ? `<button type="button" class="chip${r._variante === "original" ? " active" : ""}" data-act="fassung">${r._variante === "original" ? "Original ✓" : "Original"}</button>` : ""}
+    </div>` : ""}
+  `;
+
+  gerichtWeg(box, datum, kat, slot);
+  box.querySelector(".gericht-wahl").addEventListener("change", e => {
+    slotTauschen(slot, e.target.value);
+    pruefePlanBezuege();
+    render();
+  });
+  if (!r) return box;
+
+  box.querySelectorAll("[data-p]").forEach(b => b.addEventListener("click", () => {
+    slotPortionenSetzen(slot, slotPortionen(slot) + parseFloat(b.dataset.p));
+    render();
+  }));
+  const fassungBtn = box.querySelector('[data-act="fassung"]');
+  if (fassungBtn) fassungBtn.addEventListener("click", () => {
+    slotAendern(slot, { fassung: slotOriginal(slot) ? "" : "original" });
+    render();
+  });
+  box.querySelector('[data-act="open"]').addEventListener("click", () => openDetail(r.id));
+  box.querySelector('[data-act="kochen"]').addEventListener("click", () => {
+    const menge = slotPortionen(slot);
+    openCookMode(kochRezeptMitBeilagen(r, menge, slotBeilagen(slot)), menge);
+  });
+  box.querySelector('[data-act="gekocht"]').addEventListener("click", () => {
+    const eigen = profil.rezepte[r.id] || {};
+    // Beim Zurücknehmen kommt das Datum davor wieder, nicht einfach nichts.
+    if (istGekochtSlot(datum, r)) patchSetzen(r.id, { gekocht_am: eigen.gekocht_davor, gekocht_davor: undefined });
+    else patchSetzen(r.id, { gekocht_am: datum, gekocht_davor: eigen.gekocht_am });
+    render();
+  });
+  renderBeilagenBlock(box.querySelector(".beilagen-block"), slot);
+  return box;
+}
+
+// Beilagen eines Gerichts: jede mit Auswahl zum Tauschen und eigenen Portionen.
+// Mag jemand aus dem Haushalt eine Beilage nicht, gibt es einen Knopf, der für
+// diese Person eine Portion tauscht. Dazu kommen sie über die Auswahl darunter.
+function renderBeilagenBlock(block, slot) {
+  const liste = slotBeilagen(slot);
+  const vorschlag = beilagenVorschlag(rezeptMitId(slot.recipeId));
+  const eigen = Array.isArray(slot.beilagen) && vorschlag.standard.length > 0;
+  if (!liste.length && !eigen) { block.remove(); return; }
+  const setzen = neu => { slotAendern(slot, { beilagen: beilagenNormal(neu) }); render(); };
+  const kopie = () => liste.map(b => Object.assign({}, b));
+
+  const optionen = aktuell => {
     const oben = vorschlag.standard.concat(vorschlag.alternativ).filter((id, i, a) => a.indexOf(id) === i);
-    const rest = alle.map(x => x.id).filter(id => !oben.includes(id));
-    const opt = id => `<option value="${escapeAttr(id)}"${id === aktuell ? " selected" : ""}>${escapeHtml(rezeptMitId(id).name)}</option>`;
-    return (oben.length ? `<optgroup label="Passt dazu">${oben.map(opt).join("")}</optgroup>` : "") +
-      (rest.length ? `<optgroup label="Weitere Beilagen">${rest.map(opt).join("")}</optgroup>` : "");
+    // Eine Beilage kann inzwischen einen anderen Typ haben und muss trotzdem dastehen.
+    const rest = [aktuell].concat(alleBeilagen().map(x => x.id)).filter((id, i, a) => !oben.includes(id) && a.indexOf(id) === i);
+    return rezeptGruppe("Passt dazu", oben, aktuell) + rezeptGruppe("Weitere Beilagen", rest, aktuell);
   };
 
   const hinweise = [];
@@ -3237,41 +3412,33 @@ function renderBeilagenBlock(block, datum, kat, slot) {
     });
   });
 
-  if (!liste.length && !alle.length) { block.remove(); return; }
   block.innerHTML = `
-    <span class="label" style="display:block;margin:12px 0 6px">Beilagen</span>
+    <span class="label">Dazu</span>
     ${liste.map((b, i) => {
       const x = rezeptMitId(b.id);
       const ab = abneigungen(x);
       return `<div class="beilage-zeile" data-i="${i}">
         <select aria-label="Beilage tauschen">${optionen(b.id)}</select>
-        <div class="stepper">
-          <button type="button" data-bp="-0.5" aria-label="Weniger Portionen">−</button>
-          <span class="val">${escapeHtml(portionenText(b.portionen))}</span>
-          <button type="button" data-bp="0.5" aria-label="Mehr Portionen">+</button>
-        </div>
+        <button type="button" class="gericht-weg" data-act="beilage-weg" aria-label="${escapeAttr(x.name)} entfernen">&times;</button>
+        <span class="prep-info">${escapeHtml(x.kcal != null ? `${x.kcal} kcal je Portion` : "Portionen")}</span>
+        ${stepperHtml(b.portionen, "data-bp")}
         ${ab.length ? `<div class="beilage-ab">${escapeHtml(abneigungText(ab))}</div>` : ""}
       </div>`;
     }).join("")}
     ${hinweise.map(h => `<button type="button" class="chip tauschen" data-tausch="${h.i}" data-person="${escapeAttr(h.person.name)}">${escapeHtml(rezeptMitId(liste[h.i].id).name)} für ${escapeHtml(h.person.name || "eine Person")} tauschen</button>`).join("")}
-    <div class="beilage-dazu">
-      <select aria-label="Beilage dazunehmen">
-        <option value="">+ Beilage dazu</option>
-        ${optionen("")}
-      </select>
-      ${eigen ? `<button type="button" class="chip" data-act="beilagen-zurueck">Vorschlag des Rezepts</button>` : ""}
-    </div>
+    ${eigen ? `<button type="button" class="chip" data-act="beilagen-zurueck">Vorschlag des Rezepts</button>` : ""}
   `;
 
   block.querySelectorAll(".beilage-zeile").forEach(z => {
     const i = Number(z.dataset.i);
     z.querySelector("select").addEventListener("change", e => {
-      const neu = liste.map(b => Object.assign({}, b));
+      const neu = kopie();
       neu[i].id = e.target.value;
       setzen(neu);
     });
+    z.querySelector('[data-act="beilage-weg"]').addEventListener("click", () => setzen(liste.filter((b, j) => j !== i)));
     z.querySelectorAll("[data-bp]").forEach(btn => btn.addEventListener("click", () => {
-      const neu = liste.map(b => Object.assign({}, b));
+      const neu = kopie();
       const wert = neu[i].portionen + parseFloat(btn.dataset.bp);
       if (wert <= 0) neu.splice(i, 1); else neu[i].portionen = wert;
       setzen(neu);
@@ -3281,12 +3448,8 @@ function renderBeilagenBlock(block, datum, kat, slot) {
     const person = haushalt.personen.find(p => p.name === btn.dataset.person) || null;
     setzen(beilageTauschen(slot, Number(btn.dataset.tausch), person));
   }));
-  block.querySelector(".beilage-dazu select").addEventListener("change", e => {
-    if (!e.target.value) return;
-    setzen(liste.concat([{ id: e.target.value, portionen: slotPortionen(slot) }]));
-  });
   const zurueck = block.querySelector('[data-act="beilagen-zurueck"]');
-  if (zurueck) zurueck.addEventListener("click", () => { slotSetzen(datum, kat, { beilagen: null }); render(); });
+  if (zurueck) zurueck.addEventListener("click", () => { slotAendern(slot, { beilagen: null }); render(); });
 }
 
 function istGekochtSlot(datum, r) {
@@ -3366,21 +3529,20 @@ function renderVorkochen() {
 
 function renderWochenuebersicht() {
   const wrap = document.createElement("div");
-  const slots = alleSlots();
-  if (!slots.length) return wrap;
+  const mahlzeiten = alleMahlzeiten();
+  if (!mahlzeiten.length) return wrap;
 
   const gruppen = [];
-  slots.forEach(({ tag, kat, slot }) => {
+  mahlzeiten.forEach(({ tag, kat, slots }) => {
     let g = gruppen.find(x => x.datum === tag.datum);
     if (!g) { g = { datum: tag.datum, zeilen: [], kcal: 0, protein: 0, salz: 0, hatSalz: false, sport: tag.sporttag }; gruppen.push(g); }
-    const dazu = beilagenKurz(slot);
-    g.zeilen.push(`${katLabel(kat)}: ${slotGericht(slot)}${dazu ? ` mit ${dazu}` : ""}`);
-    const r = slot.art === "rezept" ? slotAnsicht(slot) : null;
-    if (r) {
-      g.kcal += Number(r.kcal) || 0;
-      g.protein += Number(r.protein) || 0;
-      if (salzWert(r) != null) { g.salz += salzWert(r); g.hatSalz = true; }
-    }
+    g.zeilen.push(`${katLabel(kat)}: ${slots.map(slotText).join(" + ")}`);
+    const w = mahlzeitWerte(slots);
+    g.kcal += w.kcal;
+    g.protein += w.protein;
+    g.salz += w.salz;
+    g.hatSalz = g.hatSalz || w.hatSalz;
+    g.fehlt = g.fehlt || w.fehlt;
   });
 
   const label = document.createElement("span");
@@ -3396,7 +3558,7 @@ function renderWochenuebersicht() {
     <div class="uebersicht-tag">
       <div class="uebersicht-kopf">
         <span>${escapeHtml(tagLabel(g.datum))}${g.sport ? " · Sport" : ""}</span>
-        <span class="uebersicht-zahlen">${g.kcal || g.protein ? `${g.kcal} kcal · ${g.protein} g EW` : ""}${g.hatSalz ? ` · ${salzText(g.salz)} Salz` : ""}</span>
+        <span class="uebersicht-zahlen">${escapeHtml(werteText(g).replace("Eiweiß", "EW"))}${g.hatSalz ? ` · ${salzText(g.salz)} Salz` : ""}</span>
       </div>
       ${g.zeilen.map(z => `<div class="uebersicht-zeile">${escapeHtml(z)}</div>`).join("")}
     </div>
@@ -3459,7 +3621,7 @@ function renderWochenblatt(quelle) {
   kopf.className = "wb-kopf";
   kopf.innerHTML = `
     <div class="wb-zeitraum">${escapeHtml(tagLabel(von))} bis ${escapeHtml(tagLabel(bis))}</div>
-    <div class="wb-zahlen">${slots.length} Mahlzeiten · ${gerichte.size} Gerichte · ${tageAnzahl} Tage</div>
+    <div class="wb-zahlen">${alleMahlzeiten(quelle).length} Mahlzeiten · ${gerichte.size} Gerichte · ${tageAnzahl} Tage</div>
   `;
   wrap.appendChild(kopf);
 
@@ -3512,7 +3674,8 @@ function renderWochenblattKarte(tag, kat, slot, quelle) {
 
   const portionen = slotPortionen(slot);
   const factor = portionen / ergiebigkeit(r);
-  const vk = vorkochInfo(tag.datum, kat, quelle);
+  const vk = vorkochInfo(slot, quelle);
+  const zutaten = kochRezeptMitBeilagen(r, portionen, slotBeilagen(slot)).zutaten || [];
 
   const infos = [
     `${portionenText(portionen)} Portionen`,
@@ -3538,7 +3701,7 @@ function renderWochenblattKarte(tag, kat, slot, quelle) {
       <summary>Zutaten für ${escapeHtml(portionenText(portionen))} Portionen</summary>
       <div class="klapp-inhalt">
         <ul class="ingredients">
-          ${(r.zutaten || []).map(z => `<li><span>${escapeHtml(z && z.name)}</span><span class="amount">${escapeHtml(zutatLine(z, factor, true))}</span></li>`).join("")}
+          ${zutaten.map((z, i) => `${z && z.gruppe && z.gruppe !== (zutaten[i - 1] || {}).gruppe ? `<li class="wb-gruppe">${escapeHtml(z.gruppe)}</li>` : ""}<li><span>${escapeHtml(z && z.name)}</span><span class="amount">${escapeHtml(zutatLine(z, factor, true))}</span></li>`).join("")}
         </ul>
       </div>
     </details>
@@ -3797,13 +3960,12 @@ function planCode(quelle) {
     t: q.tage.filter(tagHatInhalt).map(tag => [
       tag.datum,
       tag.sporttag ? 1 : 0,
-      KATEGORIE_KEYS.map((k, i) => {
-        const slot = tag.mahlzeiten[k];
-        if (!slotGefuellt(slot)) return null;
+      // Mehrere Gerichte einer Mahlzeit sind mehrere Einträge mit derselben Nummer.
+      KATEGORIE_KEYS.flatMap((k, i) => mahlzeitSlots(tag, k).filter(slotGefuellt).map(slot => {
         const m = [i, ART_CODE.indexOf(slot.art), slot.art === "rezept" ? slot.recipeId : (slot.notiz || ""), slot.portionen || 0, slot.fassung === "original" ? 1 : 0];
         if (slot.art === "rezept" && Array.isArray(slot.beilagen)) m.push(slot.beilagen.map(b => [b.id, b.portionen]));
         return m;
-      }).filter(Boolean)
+      }))
     ])
   };
   return CODE_PRAEFIX + b64Encode(JSON.stringify(daten));
@@ -3831,7 +3993,7 @@ function planAusCode(text) {
       const kat = KATEGORIE_KEYS[m[0]];
       const art = ART_CODE[m[1]] || "rezept";
       if (!kat) return;
-      mahlzeiten[kat] = {
+      (mahlzeiten[kat] = mahlzeiten[kat] || []).push({
         art,
         recipeId: art === "rezept" ? String(m[2] || "") : "",
         portionen: portionenNormal(m[3]),
@@ -3840,7 +4002,7 @@ function planAusCode(text) {
         beilagen: art === "rezept" && Array.isArray(m[5])
           ? beilagenNormal(m[5].filter(Array.isArray).map(b => ({ id: String(b[0] || ""), portionen: b[1] })))
           : null
-      };
+      });
     });
     tage.push({ datum: eintrag[0], sporttag: eintrag[1] === 1, mahlzeiten });
   });
@@ -3975,7 +4137,7 @@ Fr 21.08.: Reste von Mittwoch"></textarea>
 }
 
 function importMeldung(result) {
-  const anzahl = result.tage.reduce((a, t) => a + KATEGORIE_KEYS.filter(k => t.mahlzeiten[k]).length, 0);
+  const anzahl = result.tage.reduce((a, t) => a + KATEGORIE_KEYS.filter(k => mahlzeitSlots(t, k).length).length, 0);
   const parts = [`${anzahl} Mahlzeit(en) an ${result.tage.length} Tag(en) übernommen`];
   if (result.prepZeilen) parts.push(`${result.prepZeilen} Meal-Prep-Zeile(n) übersprungen, das Vorkochen rechnet die App jetzt selbst aus`);
   if (result.ohneDatum) parts.push(`${result.ohneDatum} Zeile(n) ohne erkennbares Datum übersprungen`);
@@ -3984,7 +4146,8 @@ function importMeldung(result) {
 }
 
 // Format bleibt kompatibel: "Tag: Rezeptname (Sporttag)", Kategorie in Klammern
-// hinter dem Tag, Portionen als xN hinter dem Namen.
+// hinter dem Tag, Portionen als xN hinter dem Namen. Mehrere Zeilen für dieselbe
+// Mahlzeit ergeben mehrere Gerichte.
 function parseImportText(text) {
   const tage = [];
   const unmatched = [];
@@ -4046,12 +4209,12 @@ function parseImportText(text) {
 
     const artMatch = name.match(/^(reste|brotzeit)\b[,:]?\s*(.*)$/i);
     if (artMatch) {
-      tag.mahlzeiten[kategorie] = { art: artMatch[1].toLowerCase(), recipeId: "", portionen: null, notiz: artMatch[2].trim(), fassung: "" };
+      slotHinzu(tag, kategorie, { art: artMatch[1].toLowerCase(), notiz: artMatch[2].trim() });
       return;
     }
 
     const r = findRecipeByName(name);
-    if (r) tag.mahlzeiten[kategorie] = { art: "rezept", recipeId: r.id, portionen, notiz: "", fassung: fassung === "original" && hatOriginal(r) ? "original" : "" };
+    if (r) slotHinzu(tag, kategorie, { recipeId: r.id, portionen, fassung: fassung === "original" && hatOriginal(r) ? "original" : "" });
     else unmatched.push(line);
   });
 
@@ -4163,13 +4326,12 @@ function renderKopiertext() {
 function wochenText() {
   const zeilen = [];
   let letzterTag = "";
-  alleSlots().forEach(({ tag, kat, slot }) => {
+  alleMahlzeiten().forEach(({ tag, kat, slots }) => {
     if (tag.datum !== letzterTag) {
       zeilen.push(`${tagLabel(tag.datum)}${tag.sporttag ? " (Sport)" : ""}`);
       letzterTag = tag.datum;
     }
-    const dazu = beilagenKurz(slot);
-    zeilen.push(`  ${katLabel(kat)}: ${slotGericht(slot)}${dazu ? ` mit ${dazu}` : ""}`);
+    zeilen.push(`  ${katLabel(kat)}: ${slots.map(slotText).join(" + ")}`);
   });
   return zeilen.join("\n");
 }
@@ -4188,6 +4350,11 @@ function buildKopiertext() {
     const r = slot.art === "rezept" ? rezeptMitId(slot.recipeId) : null;
     const menge = r && slotPortionen(slot) !== STANDARD_PORTIONEN ? ` x${portionenText(slotPortionen(slot))}` : "";
     lines.push(`${tagLabel(tag.datum)}${katTeil}: ${gericht}${menge}${tag.sporttag ? " (Sporttag)" : ""}`);
+    // Standardbeilagen bringt das Rezept selbst mit, nur Dazugenommenes steht extra.
+    const standard = r ? beilagenVorschlag(r).standard : [];
+    slotBeilagen(slot).filter(b => !standard.includes(b.id)).forEach(b => {
+      lines.push(`${tagLabel(tag.datum)}${katTeil}: ${rezeptMitId(b.id).name}${b.portionen !== slotPortionen(slot) ? ` x${portionenText(b.portionen)}` : ""}`);
+    });
   });
 
   // Vorkochen im gewohnten Format, damit der Chat es unverändert lesen kann.
@@ -4221,10 +4388,10 @@ function wochenHinweise() {
     hinweise.push(`Salzig-herzhaft: ${salzig.map(x => x.r.name).join(", ")}. Zur Info, in rezepte.json steht kein Salzwert, das ist nur der Tag-Blick.`);
   }
 
-  const mitSalz = gerichte.filter(x => salzWert(x.r) != null);
-  if (mitSalz.length) {
+  const werte = alleMahlzeiten().map(m => mahlzeitWerte(m.slots));
+  if (werte.some(w => w.hatSalz)) {
     const tage = new Set(gerichte.map(x => x.tag.datum)).size || 1;
-    const proTag = mitSalz.reduce((a, x) => a + salzWert(x.r), 0) / tage;
+    const proTag = werte.reduce((a, w) => a + w.salz, 0) / tage;
     hinweise.push(`Salz aus den geplanten Gerichten: im Schnitt ${salzText(proTag)} pro Tag und Person, ohne Frühstück und Brotzeit.`);
   }
 

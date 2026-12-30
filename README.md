@@ -1,4 +1,12 @@
-# Futterassi App, v29, flache Struktur
+# Futterassi App, v32, flache Struktur
+
+## Neu in v32
+
+- Eine Mahlzeit ist eine Liste von Gerichten statt eines einzelnen. Zwei Frühstücke, Hauptgericht plus Beilage, dazu Reste oder Brotzeit: alles in einer Zeile des Tages.
+- Einplanen aus dem Katalog nimmt dazu, wenn schon etwas geplant ist. Ersetzen steht daneben. Eine Beilage hängt sich an das Hauptgericht, der Kochmodus kocht sie mit.
+- Aufgeklappt hat jedes Gericht seine eigenen Portionen und ein × zum Entfernen. Darunter liegt eine Auswahl für Gerichte und Beilagen.
+- Einkaufsliste, Wochenblatt, geteilter Link und Kopiertext kennen alle Gerichte einer Mahlzeit. Übersicht und Salzschnitt rechnen Beilagen ein und verteilen mehrere Gerichte nach Portionen auf die Esser.
+- Im Plan steht je Mahlzeit eine Liste (`mahlzeiten.mittag = [ ... ]`). Alte Pläne, Archiv, Sicherungen und Links werden weiter gelesen.
 
 ## Neu in v31
 

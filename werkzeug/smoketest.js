@@ -315,17 +315,70 @@ const pruefe = (ok, text) => { if (!ok) fehler.push(text); else console.log("ok:
   if (await tausch.count()) await tausch.first().click();
   await page.waitForTimeout(300);
   const nachTausch = await page.evaluate(() => {
-    const slot = plan.tage[0].mahlzeiten.mittag;
+    const slot = plan.tage[0].mahlzeiten.mittag[0];
     return {
       liste: slotBeilagen(slot).map(b => `${b.id}:${b.portionen}`).join(" "),
       einkauf: einkaufsText(),
-      code: JSON.stringify(planAusCode(planCode()).tage[0].mahlzeiten.mittag.beilagen)
+      code: JSON.stringify(planAusCode(planCode()).tage[0].mahlzeiten.mittag[0].beilagen)
     };
   });
   pruefe(nachTausch.liste === "kartoffelstampf:1.5 salzkartoffeln:1 erbsen:2.5", `Tauschen teilt die Beilage auf (${nachTausch.liste})`);
   pruefe(/Kartoffeln, festkochend: 250 g/.test(nachTausch.einkauf) && /Erbsen/.test(nachTausch.einkauf), "Einkaufsliste rechnet Beilagen mit");
   pruefe(nachTausch.code.includes("salzkartoffeln"), "Geteilter Plan trägt die Beilagen mit");
   pruefe(await page.locator("[data-tausch]").count() === 0, "Nach dem Tauschen kein Tauschknopf mehr");
+
+  // Mehrere Gerichte in einer Mahlzeit
+  const mittag = () => page.evaluate(() => mahlzeitSlots(plan.tage[0], "mittag").map(s => s.art === "rezept"
+    ? `${s.recipeId}:${slotPortionen(s)}(${slotBeilagen(s).map(b => b.id + ":" + b.portionen).join()})` : `${s.art}:${s.notiz}`).join(" "));
+  await page.selectOption(".mahlzeit-mehr select", "reis");
+  pruefe(await mittag() === "steak_pie:2.5(kartoffelstampf:1.5,salzkartoffeln:1,erbsen:2.5,reis:2.5)", `Beilage hängt sich ans Gericht (${await mittag()})`);
+  await page.locator('.gericht [data-p="0.5"]').click();
+  pruefe(await mittag() === "steak_pie:3(kartoffelstampf:1.5,salzkartoffeln:1,erbsen:3,reis:3)", `Portionen nehmen gleich große Beilagen mit (${await mittag()})`);
+  await page.locator('.gericht [data-p="-0.5"]').click();
+  await page.locator('[data-act="beilage-weg"]').last().click();
+  await page.selectOption(".mahlzeit-mehr select", "kritharaki");
+  await page.click('.mahlzeit-mehr [data-art="reste"]');
+  await page.fill(".tag-notiz", "vom Montag");
+  const drei = "steak_pie:2.5(kartoffelstampf:1.5,salzkartoffeln:1,erbsen:2.5) kritharaki:2() reste:vom Montag";
+  pruefe(await mittag() === drei, `Zweites Gericht und Reste kommen dazu (${await mittag()})`);
+  const rund = await page.evaluate(() => {
+    const vor = JSON.stringify(plan.tage[0].mahlzeiten.mittag);
+    const text = parseImportText(buildKopiertext()).tage[0].mahlzeiten.mittag;
+    const alt = "futterassi1:" + b64Encode(JSON.stringify({ v: 1, t: [[heuteIso(), 0, [[1, 0, "reis", 2, 0]]]] }));
+    return { code: JSON.stringify(planAusCode(planCode()).tage[0].mahlzeiten.mittag) === vor, laden: JSON.stringify(loadPlan().tage[0].mahlzeiten.mittag) === vor,
+      text: text.map(s => s.recipeId || s.notiz).join(), alt: planAusCode(alt).tage[0].mahlzeiten.mittag[0].recipeId,
+      quellen: einkaufsPosten().some(p => p.quellen.includes(rezeptMitId("kritharaki").name)) && einkaufsPosten().some(p => p.quellen.includes(rezeptMitId("steak_pie").name)) };
+  });
+  pruefe(rund.code && rund.laden && rund.text === "steak_pie,kritharaki,vom Montag" && rund.alt === "reis", `Link, Speicher und Kopiertext tragen alle Gerichte (${JSON.stringify(rund)})`);
+  pruefe(rund.quellen, "Einkaufsliste enthält beide Gerichte");
+  await page.click('[data-ansicht="woche"]');
+  pruefe(await page.locator(".wb-karte").count() === 3 && await page.locator(".wb-gruppe").count() === 3, "Wochenblatt zeigt alle Gerichte und die Zutaten der Beilagen");
+  await page.click('[data-ansicht="planen"]');
+  await page.locator('.gericht [data-act="weg"]').nth(1).click();
+  await page.locator('.gericht [data-act="weg"]').nth(1).click();
+  pruefe((await mittag()).split(" ").length === 1, "Gerichte lassen sich einzeln entfernen");
+
+  // Einplanen aus dem Katalog nimmt dazu, ersetzt nur auf Wunsch
+  const einplanen = async (id, ersetzen) => {
+    await page.evaluate(i => planSheetOeffnen(i, heuteIso(), "fruehstueck"), id);
+    if (ersetzen) await page.click('[data-ersetzen="1"]');
+    await page.click("#sheet-ok");
+    return page.evaluate(() => mahlzeitSlots(plan.tage[0], "fruehstueck").map(s => s.recipeId + slotBeilagen(s).map(b => "+" + b.id).join("")).join());
+  };
+  await einplanen("joghurtbowl");
+  pruefe(await einplanen("proteinporridge") === "joghurtbowl,proteinporridge", "Zwei Frühstücke am selben Tag");
+  const werte = await page.evaluate(() => {
+    const s = mahlzeitSlots(plan.tage[0], "fruehstueck");
+    const k = s.map(x => rezeptMitId(x.recipeId).kcal);
+    const beide = mahlzeitWerte(s).kcal === k[0] + k[1];
+    s.forEach(x => { x.portionen = 1; });
+    const je = mahlzeitWerte(s).kcal === (k[0] + k[1]) / 2;
+    return beide && je && mahlzeitWerte([s[0]]).kcal === k[0];
+  });
+  pruefe(werte, "Kalorien pro Person folgen den Portionen");
+  pruefe(await einplanen("reis", true) === "reis" && await einplanen("steak_pie") === "steak_pie+kartoffelstampf+erbsen+reis", "Beilage zuerst geplant gehört danach zum Hauptgericht");
+  pruefe(await einplanen("joghurtbowl", true) === "joghurtbowl", "Ersetzen räumt die Mahlzeit vorher leer");
+  await page.evaluate(() => { delete plan.tage[0].mahlzeiten.fruehstueck; savePlan(); render(); });
 
   await page.locator('[data-act="kochen"]').first().click();
   await page.waitForTimeout(300);
