@@ -11444,6 +11444,7 @@
       "id": "lasagne",
       "name": "Lasagne, mild",
       "basis": 6,
+      "feste_menge": true,
       "portionen_real": null,
       "typ": "abendessen",
       "rest": null,

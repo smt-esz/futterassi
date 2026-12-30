@@ -1,4 +1,8 @@
-# Futterassi App, v38, flache Struktur
+# Futterassi App, v39, flache Struktur
+
+## Neu in v39
+
+- `feste_menge: true` im Rezept: Das Gericht passt genau in eine Form und wird immer ganz geplant, gekocht und eingekauft. Statt der Portionswahl steht „Ganze Form“, verteilen auf mehrere Tage geht weiter. Gilt bisher für die Lasagne.
 
 ## Neu in v38
 

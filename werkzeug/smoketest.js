@@ -10,6 +10,7 @@ const pruefe = (ok, text) => { if (!ok) fehler.push(text); else console.log("ok:
 (async () => {
   const browser = await chromium.launch();
   const page = await browser.newPage();
+  page.setDefaultTimeout(10000);
   page.on("pageerror", e => fehler.push("JS-Fehler: " + e.message));
 
   // Start: ohne Einstellung mit der Planung, sonst mit dem zuletzt offenen Reiter.
@@ -518,6 +519,29 @@ const pruefe = (ok, text) => { if (!ok) fehler.push(text); else console.log("ok:
     return erg.join(" | ");
   });
   pruefe(verteilt === "1.5+reis1.5 | 1.5+reis1.5 | true | true | true | reis:3 | 1.5+1 | 1+1 | 2,3", `Verteilen auf Tage lässt den Einkauf gleich und kocht alles am ersten (${verteilt})`);
+
+  // Lasagne gibt es nur als ganze Form
+  const form = await page.evaluate(() => {
+    const vorher = plan, offenVorher = offenerSlot, tagVorher = gewaehltesDatum;
+    const h = heuteIso(), m = isoVon(plusTage(new Date(), 1));
+    plan = { tage: [] };
+    slotHinzu(tagObjekt(h, true), "abendessen", { recipeId: "lasagne" });
+    const slot = plan.tage[0].mahlzeiten.abendessen[0];
+    const hack = () => einkaufsPosten().find(p => p.key === "hack").text;
+    const erg = [slotPortionen(slot), hack()];
+    offenerSlot = { datum: h, kat: "abendessen" }; gewaehltesDatum = h; ui.view = "planung"; render();
+    erg.push(document.querySelectorAll("[data-p]").length, document.querySelector(".portionen-zeile").textContent.trim());
+    slotVerteilen(h, "abendessen", slot, 2);
+    erg.push(slot.portionen, hack(), formUnvollstaendig(slot));
+    slotEntfernen(m, "abendessen", tagObjekt(m, false).mahlzeiten.abendessen[0]);
+    render();
+    document.querySelector('[data-act="ganze-form"]').click();
+    erg.push(slotPortionen(slot), document.querySelectorAll('[data-act="ganze-form"]').length);
+    slotTauschen(slot, "steak_pie"); erg.push(slotPortionen(slot));
+    plan = vorher; offenerSlot = offenVorher; gewaehltesDatum = tagVorher; savePlan(); render();
+    return erg.join(" | ");
+  });
+  pruefe(form === "6 | Gemischtes Hack: 500 g | 0 | Ganze Form, 6 Portionen | 3 | Gemischtes Hack: 500 g | false | 6 | 0 | 2", `Feste Form wird immer ganz geplant (${form})`);
   await page.evaluate(() => { delete plan.tage[0].mahlzeiten.fruehstueck; savePlan(); render(); });
 
   await page.locator('[data-act="kochen"]').first().click();

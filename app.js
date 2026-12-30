@@ -8,7 +8,7 @@ const VERSION_FILE = "version.json";
 
 // Version dieses App-Codes. Muss zu version.json und CACHE_NAME im Service
 // Worker passen, werkzeug/pruefe.py vergleicht die drei.
-const APP_VERSION = 38;
+const APP_VERSION = 39;
 
 const FILTER_TAGS = ["vegetarisch", "vegan", "High Protein", "Low Carb", "SÄTTIGUNG", "SPORT", "Alltag", "Genuss"];
 const TYP_LABEL = { abendessen: "Abendessen", mittag: "Mittag", fruehstueck: "Frühstück", snack: "Snack", beilage: "Beilage", basis: "Basis" };
@@ -1487,11 +1487,11 @@ function drawDetail() {
     <span class="label" style="display:block;margin:22px 0 8px">Portionen</span>
     <div class="portions" style="margin-bottom:24px">
       <span class="small-note" style="margin:0">Rezeptbasis ${escapeHtml(r.basis || 2)}${r.portionen_real ? `, gemessen ${escapeHtml(portionenText(r.portionen_real))}` : ""}</span>
-      <div class="portion-control">
+      ${r.feste_menge ? `<strong>Ganze Form</strong>` : `<div class="portion-control">
         <button type="button" data-d="-1" aria-label="Weniger Portionen">−</button>
         <span class="portion-value">${escapeHtml(portionenText(detail.portionen))}</span>
         <button type="button" data-d="1" aria-label="Mehr Portionen">+</button>
-      </div>
+      </div>`}
     </div>
 
     <span class="label" style="display:block;margin-bottom:4px">Zutaten</span>
@@ -2578,7 +2578,22 @@ function slotGericht(slot) {
 // wie viele davon auf den Tisch kommen.
 function slotPortionen(slot) {
   if (!slot) return STANDARD_PORTIONEN;
-  return slot.portionen || STANDARD_PORTIONEN;
+  if (slot.portionen) return slot.portionen;
+  return festeMenge(slot) ? ergiebigkeit(slotAnsicht(slot)) : STANDARD_PORTIONEN;
+}
+
+// Gerichte wie Lasagne passen genau in eine Form (feste_menge im Rezept). Sie
+// werden ganz gekocht und höchstens auf mehrere Tage verteilt.
+function festeMenge(slot) {
+  const r = slot && slot.art === "rezept" && rezeptMitId(slot.recipeId);
+  return !!(r && r.feste_menge);
+}
+
+// Fehlt ein Teil der Form im Plan? Etwa, weil ein verteilter Tag gelöscht wurde.
+function formUnvollstaendig(slot) {
+  if (!festeMenge(slot)) return false;
+  const vk = vorkochInfo(slot);
+  return (vk ? vk.gruppe.portionen : slotPortionen(slot)) % ergiebigkeit(slotAnsicht(slot)) !== 0;
 }
 
 // ---------- BEILAGEN ----------
@@ -2615,7 +2630,7 @@ function slotBeilagen(slot) {
   if (!slot || slot.art !== "rezept") return [];
   if (Array.isArray(slot.beilagen)) return slot.beilagen.filter(b => rezeptMitId(b.id));
   const r = rezeptMitId(slot.recipeId);
-  return beilagenVorschlag(r).standard.map(id => ({ id, portionen: slotPortionen(slot) }));
+  return beilagenVorschlag(r).standard.map(id => ({ id, portionen: festeMenge(slot) ? STANDARD_PORTIONEN : slotPortionen(slot) }));
 }
 
 function beilagenKurz(slot) {
@@ -2770,7 +2785,8 @@ function alleMahlzeiten(quelle) {
 function mahlzeitWerte(slots) {
   const w = { kcal: 0, protein: 0, salz: 0, hatSalz: false, fehlt: false };
   const gerichte = slots.filter(s => slotAnsicht(s));
-  const esser = Math.max(STANDARD_PORTIONEN, ...gerichte.map(slotPortionen));
+  // Die ganze Form sagt nichts darüber, wie viele Leute heute mitessen.
+  const esser = Math.max(STANDARD_PORTIONEN, ...gerichte.filter(s => !festeMenge(s)).map(slotPortionen));
   const dazu = (r, anteil) => {
     if (r.kcal == null) w.fehlt = true;
     w.kcal += (Number(r.kcal) || 0) * anteil;
@@ -2778,9 +2794,9 @@ function mahlzeitWerte(slots) {
     if (salzWert(r) != null) { w.salz += salzWert(r) * anteil; w.hatSalz = true; }
   };
   gerichte.forEach(s => {
-    const anteil = gerichte.length === 1 ? 1 : slotPortionen(s) / esser;
+    const anteil = gerichte.length === 1 || festeMenge(s) ? 1 : slotPortionen(s) / esser;
     dazu(slotAnsicht(s), anteil);
-    slotBeilagen(s).forEach(b => dazu(rezeptMitId(b.id), anteil * b.portionen / slotPortionen(s)));
+    slotBeilagen(s).forEach(b => dazu(rezeptMitId(b.id), anteil * b.portionen / (festeMenge(s) ? esser : slotPortionen(s))));
   });
   return w;
 }
@@ -3227,7 +3243,7 @@ function slotHinzu(tag, kat, aenderung) {
       if (haupt) {
         const liste = slotBeilagen(haupt);
         if (liste.some(b => b.id === neu.recipeId)) return false;
-        haupt.beilagen = beilagenNormal(liste.concat([{ id: neu.recipeId, portionen: neu.portionen || slotPortionen(haupt) }]));
+        haupt.beilagen = beilagenNormal(liste.concat([{ id: neu.recipeId, portionen: neu.portionen || (festeMenge(haupt) ? STANDARD_PORTIONEN : slotPortionen(haupt)) }]));
         return true;
       }
     } else if (rezeptMitId(neu.recipeId) && !beilagenTraeger(slots)) {
@@ -3262,7 +3278,9 @@ function slotPortionenSetzen(slot, wert) {
 function slotTauschen(slot, recipeId) {
   const standardAlt = beilagenVorschlag(rezeptMitId(slot.recipeId)).standard;
   const eigene = (slot.beilagen || []).filter(b => !standardAlt.includes(b.id));
+  const warFest = festeMenge(slot);
   Object.assign(slot, { recipeId, fassung: "", beilagen: null });
+  if (warFest || festeMenge(slot)) slot.portionen = null;
   if (eigene.length) {
     slot.beilagen = beilagenNormal(slotBeilagen(slot).filter(b => !eigene.some(x => x.id === b.id)).concat(eigene));
   }
@@ -3520,8 +3538,10 @@ function renderGericht(datum, kat, tag, slot) {
       <button type="button" class="gericht-weg" data-act="weg" aria-label="${escapeAttr(r ? r.name : slot.recipeId)} entfernen">&times;</button>
     </div>
     ${r ? `<div class="row-between portionen-zeile">
-      <span class="prep-info">Portionen${r.portionen_real ? `, Rezept ergibt ${escapeHtml(portionenText(r.portionen_real))}` : `, Rezeptbasis ${r.basis || 2}`}${r._variante === "original" ? " (Original)" : ""}</span>
-      ${stepperHtml(slotPortionen(slot), "data-p")}
+      ${festeMenge(slot) ? `<span class="prep-info">${slotPortionen(slot) === ergiebigkeit(r) ? "Ganze Form, " : `Teil der Form, ${escapeHtml(portionenText(slotPortionen(slot)))} von `}${escapeHtml(portionenText(ergiebigkeit(r)))} Portionen</span>
+      ${formUnvollstaendig(slot) ? `<button type="button" class="chip" data-act="ganze-form">Ganze Form</button>` : ""}`
+      : `<span class="prep-info">Portionen${r.portionen_real ? `, Rezept ergibt ${escapeHtml(portionenText(r.portionen_real))}` : `, Rezeptbasis ${r.basis || 2}`}${r._variante === "original" ? " (Original)" : ""}</span>
+      ${stepperHtml(slotPortionen(slot), "data-p")}`}
     </div>
     ${verteilTage(slotPortionen(slot)).length ? `<select class="verteilen" aria-label="Auf mehrere Tage verteilen">
       <option value="">Reicht für mehrere Tage?</option>
@@ -3559,6 +3579,8 @@ function renderGericht(datum, kat, tag, slot) {
     slotPortionenSetzen(slot, slotPortionen(slot) + parseFloat(b.dataset.p));
     render();
   }));
+  const formBtn = box.querySelector('[data-act="ganze-form"]');
+  if (formBtn) formBtn.addEventListener("click", () => { slotAendern(slot, { portionen: null }); render(); });
   const fassungBtn = box.querySelector('[data-act="fassung"]');
   if (fassungBtn) fassungBtn.addEventListener("click", () => {
     slotAendern(slot, { fassung: slotOriginal(slot) ? "" : "original" });
