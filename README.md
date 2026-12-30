@@ -1,11 +1,17 @@
 # Futterassi App, v29, flache Struktur
 
+## Neu in v31
+
+- **Mein Laden.** Abteilungen am Griff sortieren, umbenennen, neu anlegen, löschen. Was unter "Was liegt hier?" steht, sortiert die App dorthin. Vorrang: von Hand verschoben, dann Beschreibung, dann `zutaten.js`. Die Einrichtung des Kurzbefehls ist mit hierher gezogen.
+- **Wischen.** Nach links nimmt einen Posten von der Liste, auf dem Feld "In den Erinnerungen" räumt es das ganze Feld ab. Rückgängig steht direkt darunter.
+- Einkaufsseite aufgeräumt: eine Karte je Abteilung, Fortschritt oben, eigene Posten oben eintragen.
+
 ## Neu in v30
 
 **Einkaufsliste neu gebaut.** Die Logik liegt in `einkauf.js`, das Artikelverzeichnis in `zutaten.js`.
 
 - Zutaten werden Artikeln zugeordnet. 300 g Tomaten und 1 Tomate ergeben "Tomaten: 4 Stück (ca. 400 g)", Dosen werden als Dosen gezählt, "Salz, Pfeffer, Petersilie" wird zerlegt.
-- Sortiert nach Abteilungen. Die Reihenfolge lässt sich unter "Reihenfolge im Laden" ändern, ein Artikel in seiner aufgeklappten Zeile verschieben.
+- Sortiert nach Abteilungen. Die Reihenfolge lässt sich ändern, ein Artikel in seiner aufgeklappten Zeile verschieben.
 - Auf die Menge tippen öffnet Minus, Feld und Plus. Auf null heißt: ist da. Ändert sich der Plan, gilt wieder die gerechnete Menge.
 - Grundvorrat (Öl, Salz, Gewürze und so weiter) bleibt von allein draußen. Etwa alle vier Wochen fragt die App "Reicht das noch?", höchstens vier Artikel auf einmal, bei viel Mehl oder Butter auch zwischendurch.
 - Haltbares, das kürzlich auf der Liste stand, bekommt den Hinweis "noch was da?".

@@ -7,6 +7,9 @@ const VORRAT_TAGE = 28;        // so oft fragt die App bei Grundvorrat nach
 const VORRAT_FRAGEN = 4;       // höchstens so viele Nachfragen auf einmal
 
 let ekOffen = null;            // Schlüssel der aufgeklappten Zeile
+let ekLaden = false;           // Unterseite "Mein Laden" statt der Liste
+let ekAbtOffen = null;         // dort aufgeklappte Abteilung
+let ekMeldung = null;          // einmalige Zeile mit Rückgängig, z. B. nach dem Wischen
 const ekKlappen = {};          // welche Klappen offen sind
 
 // ---------- ZUSTAND ----------
@@ -25,20 +28,20 @@ const ekKlappen = {};          // welche Klappen offen sind
 //   gekauft   Schlüssel: Datum der letzten Übergabe
 //   abt       Schlüssel: Abteilung, wenn von Hand verschoben
 //   ausblenden  true, wenn Abgehaktes nicht angezeigt wird
-//   ordnung   Abteilungen in der Reihenfolge des eigenen Ladens
+//   abteilungen  [{ id, name, worte }] in der Reihenfolge des eigenen Ladens,
+//                worte = was dort liegt, mit Komma getrennt
 //   eigene    [{ id, text, abt, alle, zuletzt }], alle = Tage, 0 = einmalig
 function einkaufSauber(raw) {
   const x = raw && typeof raw === "object" ? raw : {};
   const obj = k => x[k] && typeof x[k] === "object" && !Array.isArray(x[k]) ? x[k] : {};
-  const ids = ABTEILUNGEN.map(a => a[0]);
   const e = { v: 2 };
   ["haben", "menge", "gesendet", "nachkauf", "reicht", "vorrat", "geprueft", "gekauft", "abt"].forEach(k => { e[k] = Object.assign({}, obj(k)); });
   e.ausblenden = x.ausblenden === true;
   e.davor = x.davor && typeof x.davor === "object" ? x.davor : null;
-  const ordnung = (Array.isArray(x.ordnung) ? x.ordnung : []).filter((id, i, alle) => ids.includes(id) && alle.indexOf(id) === i);
-  e.ordnung = ordnung.concat(ids.filter(id => !ordnung.includes(id)));
+  e.abteilungen = abteilungenSauber(x.abteilungen, x.ordnung);
+  const ids = e.abteilungen.map(a => a.id);
   e.eigene = (Array.isArray(x.eigene) ? x.eigene : []).filter(p => p && p.id && p.text).map(p => ({
-    id: String(p.id), text: String(p.text), abt: ids.includes(p.abt) ? p.abt : "sonst",
+    id: String(p.id), text: String(p.text), abt: ids.includes(p.abt) ? p.abt : null,
     alle: Number(p.alle) || 0, zuletzt: p.zuletzt || null
   }));
   // Bis Version 29 waren die Schlüssel gekürzte Zutatennamen.
@@ -53,6 +56,23 @@ function einkaufSauber(raw) {
     e.gesendet = neu;
   }
   return e;
+}
+
+// Ohne eigene Abteilungen gilt das Verzeichnis, sortiert nach der ordnung aus
+// Version 30. "Sonstiges" gibt es immer, dort landet alles ohne Platz.
+function abteilungenSauber(liste, ordnung) {
+  let aus = (Array.isArray(liste) ? liste : []).filter(a => a && a.id && String(a.name || "").trim())
+    .map(a => ({ id: String(a.id), name: String(a.name).trim(), worte: String(a.worte || "") }))
+    .filter((a, i, alle) => alle.findIndex(b => b.id === a.id) === i);
+  if (!aus.length) {
+    aus = ABTEILUNGEN.map(([id, name]) => ({ id, name, worte: "" }));
+    if (Array.isArray(ordnung)) {
+      const rang = id => { const i = ordnung.indexOf(id); return i < 0 ? 99 : i; };
+      aus.sort((a, b) => rang(a.id) - rang(b.id));
+    }
+  }
+  if (!aus.some(a => a.id === "sonst")) aus.push({ id: "sonst", name: "Sonstiges", worte: "" });
+  return aus;
 }
 
 function loadEinkauf() {
@@ -80,7 +100,7 @@ function einkaufFuersProfil() {
   return {
     vorrat: Object.keys(einkauf.vorrat).filter(k => einkauf.vorrat[k]),
     vorrat_nicht: Object.keys(einkauf.vorrat).filter(k => !einkauf.vorrat[k]),
-    laden: { ordnung: einkauf.ordnung, abt: einkauf.abt, eigene: einkauf.eigene.filter(p => p.alle) }
+    laden: { abteilungen: einkauf.abteilungen, abt: einkauf.abt, eigene: einkauf.eigene.filter(p => p.alle) }
   };
 }
 
@@ -90,7 +110,7 @@ function einkaufAusProfil(daten) {
   const laden = daten.laden && typeof daten.laden === "object" ? daten.laden : {};
   const da = einkauf.eigene.map(p => p.text.toLowerCase());
   einkauf = einkaufSauber(Object.assign({}, einkauf, {
-    ordnung: Array.isArray(laden.ordnung) ? laden.ordnung : einkauf.ordnung,
+    abteilungen: laden.abteilungen || laden.ordnung ? abteilungenSauber(laden.abteilungen, laden.ordnung) : einkauf.abteilungen,
     abt: Object.assign({}, laden.abt, einkauf.abt),
     eigene: einkauf.eigene.concat((Array.isArray(laden.eigene) ? laden.eigene : []).filter(p => p && p.text && !da.includes(String(p.text).toLowerCase())))
   }));
@@ -128,6 +148,31 @@ function artikelSchluessel(name) {
   if (/^[ex]:/.test(k) || ARTIKEL.some(z => z[0] === k)) return k;
   const a = artikelFinden(k);
   return a ? a.key : "x:" + einkaufNorm(einkaufName(k));
+}
+
+// Wohin gehört ein Artikel? Von Hand verschoben geht vor, dann die Beschreibung
+// der Abteilungen, dann das Verzeichnis. Bei mehreren Treffern gewinnt das
+// längere Wort, "Räuchertofu" also vor "Tofu".
+function abteilungFuer(key, name, vonHaus, hand) {
+  const gibt = id => einkauf.abteilungen.some(a => a.id === id);
+  if (gibt(hand)) return hand;
+  const norm = einkaufNorm(name);
+  let treffer = null, laenge = 0;
+  einkauf.abteilungen.forEach(a => abteilungWorte(a).forEach(w => {
+    if (w.norm.length <= laenge) return;
+    // "Tomaten" soll Kirschtomaten mitnehmen, aber nicht die passierten aus dem
+    // Glasregal: Teilwörter zählen nur innerhalb derselben Abteilung ab Werk.
+    const passt = w.artikel ? w.artikel.key === key || (w.artikel.abt === vonHaus && norm.includes(w.stamm)) : norm.includes(w.stamm);
+    if (passt) { treffer = a.id; laenge = w.norm.length; }
+  }));
+  return treffer || (gibt(vonHaus) ? vonHaus : "sonst");
+}
+
+function abteilungWorte(a) {
+  return a.worte.split(/[,;\n]/).map(w => w.trim()).filter(w => w.length > 1).map(w => {
+    const norm = einkaufNorm(w);
+    return { norm, stamm: norm.length > 4 ? norm.replace(/(en|n)$/, "") : norm, artikel: artikelFinden(w) };
+  });
 }
 
 // Aufzählungen ohne Menge ("Salz, Pfeffer") in einzelne Zutaten zerlegen.
@@ -209,7 +254,7 @@ function einkaufSammeln() {
 
 // Aus den Summen je Einheit wird eine Menge, die man im Laden greifen kann.
 function einkaufPosten({ a, summe, quellen }) {
-  const p = { key: a.key, name: a.name, abt: einkauf.abt[a.key] || a.abt, quellen: [...quellen], einheit: "", n: null, zusatz: "", rest: "" };
+  const p = { key: a.key, name: a.name, abt: abteilungFuer(a.key, a.name, a.abt, einkauf.abt[a.key]), abtHaus: a.abt, quellen: [...quellen], einheit: "", n: null, zusatz: "", rest: "" };
   const vorrat = einkauf.vorrat[a.key];
   p.vorrat = vorrat === undefined ? !!a.vorrat : vorrat;
   p.unbekannt = !!a.unbekannt;
@@ -253,6 +298,11 @@ function eigenerFaellig(p) {
   return !p.zuletzt || (p.alle > 0 && tageSeit(p.zuletzt) >= p.alle - 2);
 }
 
+function eigenerAbt(e) {
+  const a = artikelFinden(e.text.replace(/^[\d.,]+\s*(g|kg|ml|l|x)?\s+/i, ""));
+  return abteilungFuer(a ? a.key : "", e.text, a ? a.abt : "sonst", e.abt);
+}
+
 // Alle Posten mit ihrem Zustand:
 //   fehlt   kommt auf die Liste
 //   da      abgehakt, ist im Haus
@@ -264,7 +314,7 @@ function einkaufsPosten() {
   einkauf.eigene.forEach(e => {
     const key = "e:" + e.id;
     if (einkauf.gesendet[key] || eigenerFaellig(e)) {
-      posten.push({ key, name: e.text, abt: e.abt, quellen: [], einheit: "", n: null, zusatz: "", rest: "", eigen: e });
+      posten.push({ key, name: e.text, abt: eigenerAbt(e), quellen: [], einheit: "", n: null, zusatz: "", rest: "", eigen: e });
     }
   });
 
@@ -306,7 +356,7 @@ function einkaufsPosten() {
     p.text = p.name + (p.mengeText ? `: ${p.mengeText}` : "") + (p.zusatz ? ` (${p.zusatz})` : "");
   });
 
-  const rang = id => einkauf.ordnung.indexOf(id);
+  const rang = id => einkauf.abteilungen.findIndex(a => a.id === id);
   return posten.sort((a, b) => rang(a.abt) - rang(b.abt) || a.name.localeCompare(b.name, "de"));
 }
 
@@ -333,7 +383,7 @@ function vorratFragen(posten) {
 // Haltbares, das vor nicht allzu langer Zeit schon einmal auf der Liste stand.
 function vielleichtNochDa(p) {
   const tage = tageSeit(einkauf.gekauft[p.key]);
-  return !p.dazu && !p.eigen && !p.vorrat && tage > 0 && tage <= (ABTEILUNG_HALTBAR[p.abt] || 0) ? einkauf.gekauft[p.key] : null;
+  return !p.dazu && !p.eigen && !p.vorrat && tage > 0 && tage <= (ABTEILUNG_HALTBAR[p.abtHaus] || 0) ? einkauf.gekauft[p.key] : null;
 }
 
 // Text zum Kopieren, falls der Kurzbefehl einmal nicht zur Hand ist.
@@ -367,8 +417,9 @@ const MERKEN = ["gesendet", "gekauft", "geprueft", "menge", "haben", "nachkauf",
 
 // Hält den Stand fest, bevor übergeben oder geleert wird.
 function einkaufMerken(art) {
-  const davor = einkauf.davor;
-  const d = { art, davor: art === "leeren" && davor && davor.art === "senden" ? davor : null };
+  // Mehrmals Wischen lässt sich schrittweise zurücknehmen, höchstens fünf Mal.
+  const kuerze = (d, tiefe) => d && tiefe ? Object.assign({}, d, { davor: kuerze(d.davor, tiefe - 1) }) : null;
+  const d = { art, davor: art === "leeren" ? kuerze(einkauf.davor, 4) : null };
   MERKEN.concat("eigene").forEach(k => { d[k] = JSON.parse(JSON.stringify(einkauf[k])); });
   einkauf.davor = d;
 }
@@ -387,24 +438,27 @@ function einkaufZurueck() {
   saveEinkauf();
 }
 
-// Nimmt alles von der Liste, auch Abgehaktes und schon Übergebenes. Die Planung
-// bleibt, und was danach neu geplant wird, kommt wieder dazu.
-function einkaufLeeren() {
-  const posten = einkaufsPosten().filter(p => p.zustand !== "vorrat" && p.zustand !== "weg");
+// Nimmt Posten von der Liste, ob offen, abgehakt oder schon übergeben. Die
+// Planung bleibt, und was danach neu geplant wird, kommt wieder dazu.
+function einkaufWeg(posten) {
   einkaufMerken("leeren");
   posten.forEach(p => {
-    delete einkauf.gesendet[p.key];
+    const war = einkauf.gesendet[p.key];
+    ["gesendet", "haben", "menge", "nachkauf"].forEach(k => { delete einkauf[k][p.key]; });
     if (p.eigen) {
-      if (p.eigen.alle) p.eigen.zuletzt = heuteIso();
-      else einkauf.eigene = einkauf.eigene.filter(e => e !== p.eigen);
+      if (!p.eigen.alle) einkauf.eigene = einkauf.eigene.filter(e => e !== p.eigen);
+      else if (!war) p.eigen.zuletzt = heuteIso();
     } else if (p.vorrat) {
       einkauf.reicht[p.key] = true;
     } else {
       einkauf.gesendet[p.key] = { text: p.text, n: p.bedarf, einheit: p.einheitPlan, quellen: p.quellen, weg: true };
     }
   });
-  ["haben", "menge", "nachkauf"].forEach(k => { einkauf[k] = {}; });
   saveEinkauf();
+}
+
+function einkaufLeeren() {
+  einkaufWeg(einkaufsPosten().filter(p => p.zustand !== "vorrat" && p.zustand !== "weg"));
 }
 
 function mengeAendern(p, n) {
@@ -430,9 +484,60 @@ function mengenSchritt(p) {
 function renderEinkauf() {
   const wrap = document.createElement("div");
   wrap.className = "section einkauf";
-  const zeichne = () => { wrap.innerHTML = ""; einkaufZeichnen(wrap, zeichne); };
+  ekLaden = false;
+  const zeichne = () => {
+    wrap.innerHTML = "";
+    if (ekLaden) ladenZeichnen(wrap, zeichne); else einkaufZeichnen(wrap, zeichne);
+  };
   zeichne();
   return wrap;
+}
+
+// Nach links wischen. Der Inhalt fährt mit, dahinter steht, was passiert.
+function ekWischbar(inhalt, text, tun) {
+  const huelle = document.createElement("div");
+  huelle.className = "ek-wisch";
+  huelle.dataset.text = text;
+  huelle.appendChild(inhalt);
+  let start = null, weg = 0, zieht = false;
+  const ende = fertig => {
+    if (!start) return;
+    start = null;
+    if (!zieht) return;
+    inhalt.style.transition = "transform .18s ease";
+    if (fertig && weg < -90) {
+      inhalt.style.transform = "translateX(-100%)";
+      setTimeout(tun, 170);
+    } else {
+      inhalt.style.transform = "";
+      huelle.classList.remove("zieht");
+    }
+  };
+  inhalt.addEventListener("pointerdown", e => {
+    if (e.target.closest("input, select, textarea") || (e.pointerType === "mouse" && e.button)) return;
+    start = { x: e.clientX, y: e.clientY, id: e.pointerId };
+    weg = 0; zieht = false;
+    inhalt.style.transition = "";
+  });
+  inhalt.addEventListener("pointermove", e => {
+    if (!start || e.pointerId !== start.id) return;
+    const dx = e.clientX - start.x, dy = e.clientY - start.y;
+    if (!zieht) {
+      if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) { start = null; return; }
+      if (dx > -12 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      zieht = true;
+      huelle.classList.add("zieht");
+      inhalt.setPointerCapture(e.pointerId);
+    }
+    weg = Math.min(0, dx);
+    huelle.classList.toggle("reicht", weg < -90);
+    inhalt.style.transform = `translateX(${weg}px)`;
+  });
+  inhalt.addEventListener("pointerup", () => ende(true));
+  inhalt.addEventListener("pointercancel", () => ende(false));
+  // Der Klick nach dem Wischen darf nicht noch abhaken.
+  inhalt.addEventListener("click", e => { if (zieht) { e.stopPropagation(); e.preventDefault(); zieht = false; } }, true);
+  return huelle;
 }
 
 function ekKnopf(klasse, text, tun) {
@@ -455,10 +560,7 @@ function ekKlappe(id, titel) {
 }
 
 function ekAbteilungen(gewaehlt) {
-  return einkauf.ordnung.map(id => {
-    const name = ABTEILUNGEN.find(a => a[0] === id)[1];
-    return `<option value="${id}"${id === gewaehlt ? " selected" : ""}>${escapeHtml(name)}</option>`;
-  }).join("");
+  return einkauf.abteilungen.map(a => `<option value="${escapeHtml(a.id)}"${a.id === gewaehlt ? " selected" : ""}>${escapeHtml(a.name)}</option>`).join("");
 }
 
 function ekZeile(p, zeichne) {
@@ -473,7 +575,6 @@ function ekZeile(p, zeichne) {
     : p.mehrAlsVorhin ? "Vorhin abgehakt, jetzt braucht der Plan mehr"
     : p.neuGerechnet ? "Plan geändert, Menge neu gerechnet"
     : frueher && !da ? `Zuletzt am ${tagLabel(frueher)} gekauft, noch was da?` : "";
-  const menge = p.mengeText || (p.eigen ? "" : "–");
   z.innerHTML = `
     <div class="ek-kopf">
       <button type="button" class="ek-haken" aria-pressed="${da}">
@@ -481,7 +582,7 @@ function ekZeile(p, zeichne) {
         <span class="ek-text">${escapeHtml(p.name)}${hinweis ? `<small>${escapeHtml(hinweis)}</small>` : ""}</span>
       </button>
       <button type="button" class="ek-menge${p.vonHand ? " hand" : ""}" aria-expanded="${offen}" aria-label="${escapeHtml(p.name)}, ${escapeHtml(p.mengeText || "ohne Menge")}, ändern">
-        ${menge ? `<span>${escapeHtml(menge)}</span>` : "<span>…</span>"}${p.zusatz ? `<small>${escapeHtml(p.zusatz)}</small>` : ""}
+        ${p.mengeText ? `<span>${escapeHtml(p.mengeText)}</span>` : `<span class="ek-ohne">${p.eigen ? "···" : "Menge"}</span>`}${p.zusatz ? `<small>${escapeHtml(p.zusatz)}</small>` : ""}
       </button>
     </div>`;
   z.querySelector(".ek-haken").addEventListener("click", () => {
@@ -578,18 +679,30 @@ function einkaufZeichnen(wrap, zeichne) {
   const drin = posten.filter(p => p.zustand === "drin");
   const vorrat = posten.filter(p => p.zustand === "vorrat");
   const aktiv = liste.length + drin.length > 0;
-  const geleert = posten.some(p => p.zustand === "weg") || (einkauf.davor && einkauf.davor.art === "leeren");
+  const geleert = !!einkauf.davor && einkauf.davor.art === "leeren";
   const abgehakt = liste.length - fehlt.length;
   const sichtbar = einkauf.ausblenden ? fehlt : liste;
   const fragen = aktiv ? vorratFragen(posten) : [];
   const auf = p => { einkauf.nachkauf[p.key] = true; saveEinkauf(); zeichne(); };
+  const nimmWeg = (welche, text) => { ekOffen = null; einkaufWeg(welche); ekMeldung = text; zeichne(); };
+  const zurueck = () => { einkaufZurueck(); zeichne(); };
 
+  // Kopf: wie weit bin ich, und die zwei Handgriffe zum Aufräumen.
   const kopf = document.createElement("div");
-  kopf.innerHTML = `<h2>Einkauf</h2><p class="small-note">${!aktiv && geleert
-    ? "Die Liste ist leer. Was du neu planst, kommt von selbst dazu."
-    : posten.length
-    ? "Hak ab, was du schon hast. Der Rest geht in die Erinnerungen. Auf die Menge tippen, um sie zu ändern."
-    : "Noch nichts geplant. Sobald Gerichte in der Woche stehen, sammelt die App hier alle Zutaten."}</p>`;
+  kopf.className = "ek-oben";
+  const stand = fehlt.length ? `<strong>${fehlt.length}</strong> offen${abgehakt ? `, ${abgehakt} schon da` : ""}`
+    : drin.length ? "Alles übergeben" : liste.length ? "Alles schon da"
+    : geleert || posten.length ? "Die Liste ist leer. Was du neu planst, kommt von selbst dazu."
+    : "Noch nichts geplant. Sobald Gerichte in der Woche stehen, sammelt die App hier alle Zutaten.";
+  kopf.innerHTML = `<h2>Einkauf</h2><p class="ek-stand">${stand}</p>`;
+  kopf.appendChild(ekKnopf("btn secondary klein ek-laden", "Mein Laden", () => { ekLaden = true; ekAbtOffen = null; zeichne(); seiteNachOben(); }));
+  if (liste.length) {
+    const balken = document.createElement("div");
+    balken.className = "ek-balken";
+    balken.setAttribute("aria-hidden", "true");
+    balken.innerHTML = `<span style="width:${Math.round(abgehakt / liste.length * 100)}%"></span>`;
+    kopf.appendChild(balken);
+  }
   wrap.appendChild(kopf);
 
   const werkzeug = document.createElement("div");
@@ -599,16 +712,14 @@ function einkaufZeichnen(wrap, zeichne) {
       einkauf.ausblenden = !einkauf.ausblenden; saveEinkauf(); zeichne();
     }));
   }
-  if (einkauf.davor && einkauf.davor.art === "leeren") {
-    werkzeug.appendChild(ekKnopf("linkbtn ek-doch", "Leeren rückgängig", () => { einkaufZurueck(); zeichne(); }));
-  }
+  if (!aktiv && geleert) werkzeug.appendChild(ekKnopf("linkbtn ek-doch", "Leeren rückgängig", zurueck));
   if (aktiv) werkzeug.appendChild(ekKnopf("linkbtn ek-leeren", "Liste leeren", () => { ekOffen = null; einkaufLeeren(); zeichne(); }));
   if (werkzeug.children.length) wrap.appendChild(werkzeug);
 
   if (fragen.length) {
     const box = document.createElement("div");
     box.className = "ek-fragen";
-    box.innerHTML = `<span class="label">Reicht das noch?</span>`;
+    box.innerHTML = `<h3 class="label">Reicht das noch?</h3>`;
     fragen.forEach(p => {
       const z = document.createElement("div");
       z.className = "ek-frage";
@@ -624,50 +735,55 @@ function einkaufZeichnen(wrap, zeichne) {
     wrap.appendChild(box);
   }
 
-  einkauf.ordnung.forEach(id => {
-    const hier = sichtbar.filter(p => p.abt === id);
-    if (!hier.length) return;
-    const l = document.createElement("h3");
-    l.className = "label ek-titel";
-    l.textContent = ABTEILUNGEN.find(a => a[0] === id)[1];
-    wrap.appendChild(l);
-    hier.forEach(p => wrap.appendChild(ekZeile(p, zeichne)));
-  });
-
-  // Eigenes dazu: Klopapier, Milch, was in keinem Rezept steht.
+  // Eigenes dazu: Klopapier, Milch, was in keinem Rezept steht. Die Wiederholung
+  // erscheint erst, wenn etwas im Feld steht.
   const neu = document.createElement("form");
   neu.className = "ek-neu";
-  neu.innerHTML = `<input type="text" placeholder="Noch was? Zum Beispiel Milch" aria-label="Eigener Posten" enterkeyhint="done">
-    <select aria-label="Wiederholung">${ekTakte(0)}</select><button type="submit" class="btn secondary klein">Dazu</button>`;
+  neu.innerHTML = `<input type="text" placeholder="Noch was dazu, z. B. Milch" aria-label="Eigener Posten" enterkeyhint="done">
+    <button type="submit" class="btn primary" aria-label="Dazu">+</button><select aria-label="Wiederholung">${ekTakte(0)}</select>`;
+  neu.querySelector("input").addEventListener("input", e => neu.classList.toggle("tippt", !!e.target.value.trim()));
   neu.addEventListener("submit", e => {
     e.preventDefault();
     const text = neu.querySelector("input").value.replace(/\s+/g, " ").trim();
     if (!text) return;
-    const a = artikelFinden(text.replace(/^[\d.,]+\s*(g|kg|ml|l|x)?\s+/i, ""));
-    einkauf.eigene.push({ id: Date.now().toString(36), text, abt: a ? a.abt : "sonst", alle: Number(neu.querySelector("select").value), zuletzt: null });
+    einkauf.eigene.push({ id: Date.now().toString(36), text, abt: null, alle: Number(neu.querySelector("select").value), zuletzt: null });
     saveEinkauf(); zeichne();
     wrap.querySelector(".ek-neu input").focus({ preventScroll: true });
   });
   wrap.appendChild(neu);
 
-  if (aktiv) {
-    const fuss = document.createElement("div");
-    fuss.className = "ek-fuss";
-    const los = ekKnopf("btn primary full ek-senden", fehlt.length ? `${fehlt.length} Posten an Erinnerungen` : "Alles da oder übergeben",
-      () => { ekOffen = null; anErinnerungenGeben(fehlt); zeichne(); });
-    los.disabled = !fehlt.length;
-    fuss.appendChild(los);
-    wrap.appendChild(fuss);
+  einkauf.abteilungen.forEach(a => {
+    const hier = sichtbar.filter(p => p.abt === a.id);
+    if (!hier.length) return;
+    const karte = document.createElement("section");
+    karte.className = "ek-karte";
+    karte.innerHTML = `<h3>${escapeHtml(a.name)}</h3>`;
+    hier.forEach(p => karte.appendChild(ekWischbar(ekZeile(p, zeichne), "Weg", () => nimmWeg([p], `${p.name} ist runter von der Liste`))));
+    wrap.appendChild(karte);
+  });
+  if (sichtbar.length) {
+    const tipp = document.createElement("p");
+    tipp.className = "small-note ek-tipp";
+    tipp.textContent = "Antippen: hab ich. Nach links wischen: brauch ich nicht.";
+    wrap.appendChild(tipp);
   }
 
   if (drin.length) {
-    const k = ekKlappe("drin", `Steht in den Erinnerungen (${drin.length})`);
+    const k = ekKlappe("drin", `In den Erinnerungen (${drin.length})`);
+    k.classList.add("ek-drin");
     const inhalt = k.querySelector(".klapp-inhalt");
-    inhalt.innerHTML = `<p class="small-note" style="margin-top:0">${drin.map(p => escapeHtml(einkauf.gesendet[p.key].text)).join("<br>")}</p>`;
-    inhalt.appendChild(ekKnopf("linkbtn ek-zurueck", "Hat nicht geklappt, zurück auf die Liste", () => { einkaufZurueck(); zeichne(); }));
-    ekKlappen.drin = ekKlappen.drin === undefined ? true : ekKlappen.drin;
+    inhalt.innerHTML = `<ul>${drin.map(p => `<li>${escapeHtml(einkauf.gesendet[p.key].text)}</li>`).join("")}</ul>`;
+    const reihe = document.createElement("div");
+    reihe.className = "ek-reihe";
+    const leeren = () => nimmWeg(drin, "Übergebenes ist weggeräumt");
+    reihe.appendChild(ekKnopf("btn secondary klein ek-drin-leeren", "Leeren", leeren));
+    reihe.appendChild(ekKnopf("linkbtn ek-zurueck", "Hat nicht geklappt, zurück auf die Liste", zurueck));
+    inhalt.appendChild(reihe);
+    if (ekKlappen.drin === undefined) ekKlappen.drin = true;
     k.open = ekKlappen.drin;
-    wrap.appendChild(k);
+    const h = ekWischbar(k, "Leeren", leeren);
+    h.classList.add("ek-wisch-karte");
+    wrap.appendChild(h);
   }
 
   if (vorrat.length) {
@@ -701,29 +817,60 @@ function einkaufZeichnen(wrap, zeichne) {
     wrap.appendChild(k);
   }
 
-  const laden = ekKlappe("laden", "Reihenfolge im Laden");
-  const li = laden.querySelector(".klapp-inhalt");
-  li.innerHTML = `<p class="small-note" style="margin-top:0">So, wie du durch den Laden gehst. In dieser Reihenfolge gehen die Posten auch an die Erinnerungen.</p>`;
-  einkauf.ordnung.forEach((id, i) => {
-    const z = document.createElement("div");
-    z.className = "ek-vorratzeile";
-    const name = ABTEILUNGEN.find(a => a[0] === id)[1];
-    z.innerHTML = `<span>${escapeHtml(name)}</span>`;
-    const schiebe = um => () => {
-      einkauf.ordnung.splice(i, 1);
-      einkauf.ordnung.splice(i + um, 0, id);
-      saveEinkauf(); zeichne();
-    };
-    const hoch = ekKnopf("ek-pfeil", "↑", schiebe(-1));
-    const runter = ekKnopf("ek-pfeil", "↓", schiebe(1));
-    hoch.disabled = i === 0;
-    runter.disabled = i === einkauf.ordnung.length - 1;
-    hoch.setAttribute("aria-label", `${name} nach oben`);
-    runter.setAttribute("aria-label", `${name} nach unten`);
-    z.append(hoch, runter);
-    li.appendChild(z);
-  });
-  wrap.appendChild(laden);
+  // Unten festgehalten: der eine Knopf, und darüber kurz das Rückgängig.
+  const fuss = document.createElement("div");
+  fuss.className = "ek-fuss";
+  if (ekMeldung && geleert) {
+    const m = document.createElement("div");
+    m.className = "ek-meldung";
+    m.setAttribute("role", "status");
+    m.innerHTML = `<span>${escapeHtml(ekMeldung)}</span>`;
+    m.appendChild(ekKnopf("linkbtn", "Rückgängig", zurueck));
+    fuss.appendChild(m);
+  }
+  ekMeldung = null;
+  if (fehlt.length) {
+    fuss.appendChild(ekKnopf("btn primary full ek-senden", `${fehlt.length} Posten an Erinnerungen`,
+      () => { ekOffen = null; anErinnerungenGeben(fehlt); zeichne(); }));
+  }
+  if (fuss.children.length) wrap.appendChild(fuss);
+}
+
+// ---------- MEIN LADEN ----------
+
+// Abteilungen benennen, beschreiben, sortieren, dazu die Einrichtung des Kurzbefehls.
+function ladenZeichnen(wrap, zeichne) {
+  const kopf = document.createElement("div");
+  kopf.className = "ek-oben";
+  kopf.innerHTML = `<h2>Mein Laden</h2>`;
+  kopf.appendChild(ekKnopf("btn secondary klein ek-fertig", "Fertig", () => { ekLaden = false; zeichne(); seiteNachOben(); }));
+  wrap.appendChild(kopf);
+  const text = document.createElement("p");
+  text.className = "small-note";
+  text.textContent = "Am Griff in deine Reihenfolge ziehen. Antippen, um eine Abteilung umzubenennen und zu beschreiben, was dort liegt.";
+  wrap.appendChild(text);
+
+  const karte = document.createElement("section");
+  karte.className = "ek-karte ek-abteilungen";
+  einkauf.abteilungen.forEach(a => karte.appendChild(abteilungZeile(a, karte, zeichne)));
+  wrap.appendChild(karte);
+
+  wrap.appendChild(ekKnopf("btn secondary full ek-abt-neu", "Neue Abteilung", () => {
+    const a = { id: "a" + Date.now().toString(36), name: "Neue Abteilung", worte: "" };
+    const i = einkauf.abteilungen.findIndex(x => x.id === "sonst");
+    einkauf.abteilungen.splice(i, 0, a);
+    ekAbtOffen = a.id;
+    saveEinkauf(); zeichne();
+    const feld = wrap.querySelector(".ek-abt.offen input");
+    if (feld) { feld.focus(); feld.select(); }
+  }));
+  wrap.appendChild(ekKnopf("linkbtn ek-standard", "Alles auf Standard zurücksetzen", () => {
+    if (!confirm("Eigene Abteilungen, Beschreibungen und Reihenfolge verwerfen?")) return;
+    einkauf.abteilungen = abteilungenSauber();
+    einkauf.abt = {};
+    ekAbtOffen = null;
+    saveEinkauf(); zeichne();
+  }));
 
   const hilfe = ekKlappe("hilfe", "Kurzbefehl und Kopieren");
   const hi = hilfe.querySelector(".klapp-inhalt");
@@ -738,4 +885,109 @@ function einkaufZeichnen(wrap, zeichne) {
   const kopieren = ekKnopf("btn secondary full", "Liste als Text kopieren", () => copyToClipboard(einkaufsText(), kopieren, "Liste als Text kopieren"));
   hi.appendChild(kopieren);
   wrap.appendChild(hilfe);
+}
+
+// Was laut Verzeichnis und Beschreibungen gerade in einer Abteilung liegt.
+function abteilungInhalt(id) {
+  return ARTIKEL.filter(z => abteilungFuer(z[0], z[1], z[2], einkauf.abt[z[0]]) === id).map(z => z[1]);
+}
+
+function abteilungZeile(a, karte, zeichne) {
+  const offen = ekAbtOffen === a.id;
+  const z = document.createElement("div");
+  z.className = "ek-abt" + (offen ? " offen" : "");
+  z.dataset.id = a.id;
+  const kurz = () => a.worte.trim() || abteilungInhalt(a.id).slice(0, 4).join(", ") || "Noch nichts beschrieben";
+  z.innerHTML = `<div class="ek-abt-kopf">
+      <button type="button" class="ek-griff" aria-label="${escapeHtml(a.name)} verschieben, auch mit Pfeiltasten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14M5 12h14M5 16h14"/></svg></button>
+      <button type="button" class="ek-abt-name" aria-expanded="${offen}"><strong>${escapeHtml(a.name)}</strong><small>${escapeHtml(kurz())}</small></button>
+    </div>`;
+  z.querySelector(".ek-abt-name").addEventListener("click", () => { ekAbtOffen = offen ? null : a.id; zeichne(); });
+  abteilungZiehen(z, karte, zeichne);
+  if (!offen) return z;
+
+  const d = document.createElement("div");
+  d.className = "ek-abt-detail";
+  d.innerHTML = `<label>Name<input type="text" value="${escapeHtml(a.name)}" autocomplete="off"></label>
+    <label>Was liegt hier?<textarea rows="2" placeholder="Zum Beispiel Tofu, Käse, Hummus">${escapeHtml(a.worte)}</textarea></label>
+    <p class="small-note ek-abt-inhalt"></p>`;
+  const inhalt = () => {
+    const alle = abteilungInhalt(a.id);
+    d.querySelector(".ek-abt-inhalt").textContent = alle.length
+      ? `Landet hier: ${alle.slice(0, 14).join(", ")}${alle.length > 14 ? ` und ${alle.length - 14} weitere` : ""}`
+      : "Schreib mit Komma getrennt auf, was hier liegt. Die App sortiert es dann hierher.";
+    z.querySelector(".ek-abt-name small").textContent = kurz();
+  };
+  inhalt();
+  d.querySelector("input").addEventListener("input", e => {
+    const name = e.target.value.trim();
+    if (!name) return;                       // leer gilt nicht, der alte Name bleibt
+    a.name = name;
+    z.querySelector(".ek-abt-name strong").textContent = name;
+    saveEinkauf();
+  });
+  d.querySelector("textarea").addEventListener("input", e => { a.worte = e.target.value; saveEinkauf(); inhalt(); });
+  const reihe = document.createElement("div");
+  reihe.className = "ek-reihe";
+  reihe.appendChild(ekKnopf("btn secondary klein", "Fertig", () => { ekAbtOffen = null; zeichne(); }));
+  if (a.id !== "sonst") {
+    reihe.appendChild(ekKnopf("linkbtn ek-abt-weg", "Abteilung löschen", () => {
+      if (!confirm(`"${a.name}" löschen? Was dort liegt, wandert zurück an seinen üblichen Platz oder nach ${einkauf.abteilungen.find(x => x.id === "sonst").name}.`)) return;
+      einkauf.abteilungen = einkauf.abteilungen.filter(x => x !== a);
+      ekAbtOffen = null;
+      saveEinkauf(); zeichne();
+    }));
+  }
+  d.appendChild(reihe);
+  z.appendChild(d);
+  return z;
+}
+
+// Ziehen am Griff. Verschoben werden die Nachbarn, die gezogene Zeile bleibt im
+// Dokument, sonst verliert der Finger sie.
+function abteilungZiehen(z, karte, zeichne) {
+  const griff = z.querySelector(".ek-griff");
+  let versatz = null;
+  const sichern = () => {
+    const ids = [...karte.children].map(x => x.dataset.id);
+    einkauf.abteilungen.sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id));
+    saveEinkauf();
+  };
+  griff.addEventListener("pointerdown", e => {
+    if (e.pointerType === "mouse" && e.button) return;
+    e.preventDefault();
+    griff.setPointerCapture(e.pointerId);
+    versatz = e.clientY - z.getBoundingClientRect().top;
+    z.classList.add("zieht");
+  });
+  griff.addEventListener("pointermove", e => {
+    if (versatz === null) return;
+    const rand = 110;
+    if (e.clientY < rand) document.body.scrollTop -= 8;
+    else if (e.clientY > window.innerHeight - rand) document.body.scrollTop += 8;
+    z.style.transform = "";
+    const hoehe = z.offsetHeight;
+    const oben = e.clientY - versatz;
+    let n;
+    while ((n = z.previousElementSibling) && oben < n.getBoundingClientRect().top + n.offsetHeight / 2) z.after(n);
+    while ((n = z.nextElementSibling) && oben + hoehe > n.getBoundingClientRect().top + n.offsetHeight / 2) z.before(n);
+    z.style.transform = `translateY(${oben - z.getBoundingClientRect().top}px)`;
+  });
+  const ende = () => {
+    if (versatz === null) return;
+    versatz = null;
+    z.classList.remove("zieht");
+    z.style.transform = "";
+    sichern();
+  };
+  griff.addEventListener("pointerup", ende);
+  griff.addEventListener("pointercancel", ende);
+  griff.addEventListener("keydown", e => {
+    const n = e.key === "ArrowUp" ? z.previousElementSibling : e.key === "ArrowDown" ? z.nextElementSibling : null;
+    if (!n) return;
+    e.preventDefault();
+    if (e.key === "ArrowUp") z.after(n); else z.before(n);
+    sichern();
+    griff.focus();
+  });
 }

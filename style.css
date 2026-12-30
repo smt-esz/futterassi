@@ -847,11 +847,33 @@ body.text-riesig .small-note, body.text-riesig .day-info, body.text-riesig .wb-i
 
 /* v25: Einkaufsliste und Saison */
 .badge.saison { background: #FFF1D6; color: #8A5A00; }
-.ek-werkzeug { display: flex; flex-wrap: wrap; gap: 0 20px; margin: -8px 0 10px; }
+.ek-oben { position: relative; min-height: 48px; padding-right: 128px; }
+.ek-oben h2 { margin-bottom: 4px; }
+.ek-oben > .btn { position: absolute; top: 0; right: 0; }
+.ek-stand { margin: 0; font-size: 15px; line-height: 1.45; color: var(--muted); }
+.ek-stand strong { color: var(--text); }
+.ek-balken { height: 6px; margin: 14px -128px 0 0; border-radius: 3px; background: var(--chip-bg); overflow: hidden; }
+.ek-balken span { display: block; height: 100%; border-radius: 3px; background: var(--status-stamm); }
+.ek-werkzeug { display: flex; flex-wrap: wrap; gap: 0 20px; margin: 4px 0 0; }
 .ek-werkzeug .linkbtn { min-height: 44px; }
 .ek-werkzeug .ek-leeren { margin-left: auto; }
-.ek-titel { display: block; margin: 26px 0 2px; }
-.ek-zeile { border-bottom: 1px solid var(--line); }
+.ek-karte { margin: 14px 0 0; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); overflow: hidden; }
+.ek-karte > h3 { margin: 0; padding: 13px 14px 5px; font-family: var(--font-display); font-size: 17px; line-height: 1.2; }
+.ek-tipp { margin: 10px 2px 18px; }
+.ek-wisch { position: relative; overflow: hidden; }
+.ek-wisch::before { content: attr(data-text); position: absolute; inset: 0; display: none; align-items: center; justify-content: flex-end; padding-right: 18px; background: var(--disabled); color: #fff; font-size: 14px; font-weight: 750; }
+.ek-wisch.zieht::before { display: flex; }
+.ek-wisch.reicht::before { background: var(--warning); }
+.ek-wisch > * { position: relative; touch-action: pan-y; }
+.ek-wisch-karte { margin-bottom: 12px; border-radius: var(--radius-md); }
+.ek-wisch-karte > .klapp { margin: 0; }
+.ek-drin ul { margin: 0 0 14px; padding: 0; list-style: none; font-size: 15px; line-height: 1.4; }
+.ek-drin li { padding: 7px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.ek-drin li:last-child { border-bottom: 0; }
+.ek-zeile { padding: 0 10px 0 14px; background: var(--surface); }
+.ek-wisch + .ek-wisch .ek-zeile { border-top: 1px solid var(--line); }
+.ek-ohne { color: var(--muted); }
+.ek-zeile.offen .ek-ohne { color: #fff; }
 .ek-kopf { display: flex; align-items: stretch; gap: 8px; }
 .ek-haken { flex: 1; min-width: 0; min-height: 50px; display: flex; align-items: center; gap: 12px; padding: 8px 0; border: 0; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer; }
 .ek-box { flex: none; width: 24px; height: 24px; border: 2px solid var(--muted); border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; line-height: 1; }
@@ -874,20 +896,38 @@ body.text-riesig .small-note, body.text-riesig .day-info, body.text-riesig .wb-i
 .ek-stepper input[type="text"] { width: 76px; min-height: 48px; padding: 0 6px; text-align: center; font-family: var(--font-number); font-size: 18px; }
 .ek-reihe { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
 .ek-reihe select { flex: 1 1 150px; width: auto; min-width: 0; }
-.ek-fragen { margin: 4px 0 8px; padding: 14px 16px 6px; border-radius: var(--radius-md); background: #F6ECDF; }
+.ek-fragen { margin: 12px 0 0; padding: 14px 14px 6px; border-radius: var(--radius-md); background: #F6ECDF; }
+.ek-fragen h3 { margin: 0; }
 .ek-frage { display: flex; align-items: center; gap: 8px; min-height: 56px; }
 .ek-frage > span { flex: 1; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
-.ek-neu { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin: 26px 0 18px; }
-.ek-neu input { grid-column: 1 / -1; }
-.ek-neu .btn { min-height: 48px; }
-.ek-fuss { position: sticky; bottom: calc(var(--fuss) + 8px); z-index: 5; margin: 18px 0; }
+.ek-neu { display: grid; grid-template-columns: 1fr 52px; gap: 8px; margin: 14px 0 0; }
+.ek-neu select { display: none; grid-column: 1 / -1; }
+.ek-neu.tippt select { display: block; }
+.ek-neu .btn { min-height: 48px; padding: 0; background: var(--text); font-size: 24px; font-weight: 500; }
+.ek-fuss { position: sticky; bottom: calc(var(--fuss) + 8px); z-index: 5; display: grid; gap: 8px; margin: 18px 0; }
+.ek-meldung { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 48px; padding: 0 16px; border-radius: var(--radius-md); background: var(--text); color: #fff; font-size: 14px; box-shadow: var(--shadow-floating); }
+.ek-meldung span { min-width: 0; overflow-wrap: anywhere; }
+.ek-meldung .linkbtn { flex: none; min-height: 44px; color: #FFB39C; }
+.ek-karte + .klapp, .ek-neu + .klapp, .ek-neu + .ek-wisch-karte { margin-top: 18px; }
 .ek-senden { box-shadow: var(--shadow-floating); }
-.ek-senden[disabled] { opacity: 1; background: var(--chip-bg); color: var(--muted); box-shadow: none; }
 .ek-vorratzeile { display: flex; align-items: center; gap: 14px; min-height: 46px; border-bottom: 1px solid var(--line); }
 .ek-vorratzeile:last-child { border-bottom: 0; }
 .ek-vorratzeile > span { flex: 1; min-width: 0; font-size: 15px; overflow-wrap: anywhere; }
-.ek-pfeil { flex: none; width: 44px; height: 40px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: none; color: var(--text); font-size: 18px; }
-.ek-pfeil[disabled] { opacity: .25; }
+.ek-abt { background: var(--surface); }
+.ek-abt + .ek-abt { border-top: 1px solid var(--line); }
+.ek-abt.zieht { position: relative; z-index: 2; box-shadow: var(--shadow-floating); }
+.ek-abt-kopf { display: flex; align-items: stretch; }
+.ek-griff { flex: none; width: 52px; display: flex; align-items: center; justify-content: center; border: 0; background: none; color: var(--muted); touch-action: none; cursor: grab; -webkit-user-select: none; user-select: none; }
+.ek-griff svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; pointer-events: none; }
+.ek-abt-name { flex: 1; min-width: 0; min-height: 60px; padding: 9px 14px 9px 0; border: 0; background: none; color: var(--text); text-align: left; font: inherit; }
+.ek-abt-name strong { display: block; font-size: 16px; overflow-wrap: anywhere; }
+.ek-abt-name small { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ek-abt-detail { display: grid; gap: 12px; padding: 4px 14px 16px 52px; }
+.ek-abt-detail label { display: grid; gap: 5px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.ek-abt-detail input, .ek-abt-detail textarea { width: 100%; font-weight: 400; }
+.ek-abt-detail .small-note { margin: 0; }
+.ek-abt-neu { margin-top: 14px; }
+.ek-standard { display: block; margin: 8px 0 24px; min-height: 44px; }
 
 /* ---------------------------------------------------------
    v27: KOCHMODUS NEU

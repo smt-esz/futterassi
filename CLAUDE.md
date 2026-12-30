@@ -22,7 +22,7 @@ für Notizen, Commit-Nachrichten, Tests und diese Anleitung. `pruefe.py` fängt 
 - Felder je Rezept im Profil: `urteil`, `gekocht_am`, `favorit`, `kind_isst`, `notiz_eigen`, `status`, `tags_dazu`, dazu
   `notiz`, `notizen`, `varianten`, `leichter`, `quelle`. Diese fünf Texte ersetzen in der App den neutralen Text aus `rezepte.json`.
 - Auf oberster Ebene: `rahmen` (Vorgaben als Text), `filter` (persönliche Tags als Filter im Katalog), `personen`, `vorrat`, `vorrat_nicht`,
-  `laden` (Reihenfolge der Abteilungen, wiederkehrende eigene Posten).
+  `laden` (eigene Abteilungen mit Beschreibung und Reihenfolge, wiederkehrende eigene Posten).
 
 ## Ablauf bei jeder Änderung
 

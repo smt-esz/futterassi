@@ -73,9 +73,9 @@ const pruefe = (ok, text) => { if (!ok) fehler.push(text); else console.log("ok:
   await page.waitForTimeout(200);
   const gesendet = await page.evaluate(() => Object.keys(einkauf.gesendet).length);
   pruefe(gesendet === nachher - 1, `Übergeben werden nur fehlende Posten (${gesendet})`);
-  pruefe(await page.locator(".ek-senden").isDisabled(), "Nichts geht doppelt in die Erinnerungen");
+  pruefe(await page.locator(".ek-senden").count() === 0, "Nichts geht doppelt in die Erinnerungen");
   await page.click(".ek-zurueck");
-  pruefe(!(await page.locator(".ek-senden").isDisabled()), "Zurückholen macht die Posten wieder offen");
+  pruefe(await page.locator(".ek-senden").count() === 1, "Zurückholen macht die Posten wieder offen");
   pruefe(await page.evaluate(() => Object.keys(einkauf.gekauft).length) === 0, "Zurückholen nimmt auch das Kaufdatum zurück");
 
   // Zusammenrechnen, Grundvorrat und Mengen an einem ausgedachten Rezept.
@@ -97,7 +97,7 @@ const pruefe = (ok, text) => { if (!ok) fehler.push(text); else console.log("ok:
   pruefe(await text("petersilie") === "fehlt|Petersilie", "Aufzählungen ohne Menge werden zerlegt");
   pruefe(await text("x:quittenzeug") === "fehlt|Quittenzeug: 2 Stück", "Unbekanntes landet unter Sonstiges");
   pruefe(!(await page.evaluate(() => einkaufsText())).includes("Wasser"), "Wasser steht nicht auf der Liste");
-  const folge = await page.evaluate(() => einkaufFehlt().map(p => einkauf.ordnung.indexOf(p.abt)));
+  const folge = await page.evaluate(() => einkaufFehlt().map(p => einkauf.abteilungen.findIndex(a => a.id === p.abt)));
   pruefe(folge.every((x, i) => !i || x >= folge[i - 1]), "Liste folgt der Reihenfolge der Abteilungen");
 
   const zeile = key => page.locator(`.ek-zeile[data-key="${key}"]`);
@@ -166,6 +166,61 @@ const pruefe = (ok, text) => { if (!ok) fehler.push(text); else console.log("ok:
   pruefe(danach === "Feta: 100 g dazu | Halloumi: 200 g", `Nach dem Leeren kommt nur neu Geplantes dazu (${danach})`);
   await page.evaluate(() => { einkaufNeueWoche(); });
   pruefe(await leer() > 5, "Neue Woche beginnt mit voller Liste");
+
+  // Wischen: ein Posten, dann das ganze Feld mit dem Übergebenen
+  const wische = async (loc, dx, dy = 0) => {
+    await loc.scrollIntoViewIfNeeded();
+    const b = await loc.boundingBox();
+    const x = b.x + b.width - 90, y = b.y + Math.min(25, b.height / 2);
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + dx / 2, y + dy / 2, { steps: 4 });
+    await page.mouse.move(x + dx, y + dy, { steps: 4 });
+    await page.mouse.up();
+    await page.waitForTimeout(260);
+  };
+  await wische(zeile("feta"), -40);
+  pruefe((await text("feta")).startsWith("fehlt|"), "Kurzes Wischen tut nichts");
+  await wische(zeile("feta"), -200);
+  pruefe((await text("feta")).startsWith("weg|") && await zeile("feta").count() === 0, "Wischen nimmt einen Posten von der Liste");
+  await page.click(".ek-meldung .linkbtn");
+  pruefe((await text("feta")).startsWith("fehlt|"), "Wischen lässt sich zurücknehmen");
+  await page.click(".ek-senden");
+  await zeile("feta").waitFor({ state: "detached" });
+  await wische(page.locator(".ek-drin"), -200);
+  pruefe(await page.locator(".ek-drin").count() === 0 && (await text("feta")).startsWith("weg|"), "Wischen leert das Übergebene");
+  await page.click(".ek-meldung .linkbtn");
+  await page.click(".ek-drin-leeren");
+  pruefe(await page.locator(".ek-drin").count() === 0, "Der Knopf leert das Übergebene auch");
+
+  // Mein Laden: neue Abteilung beschreiben, ziehen, löschen
+  await page.click(".ek-laden");
+  await page.click(".ek-abt-neu");
+  await page.fill(".ek-abt.offen input", "Käsetheke <b>");
+  await page.fill(".ek-abt.offen textarea", "Feta, Käse, Tomaten");
+  const orte = () => page.evaluate(() => {
+    const o = (k => { const z = ARTIKEL.find(x => x[0] === k); return einkauf.abteilungen.find(a => a.id === abteilungFuer(z[0], z[1], z[2], einkauf.abt[k])).name; });
+    return ["feta", "huettenkaese", "kirschtomaten", "tomaten-passiert", "gurke"].map(o).join("|");
+  });
+  pruefe(await orte() === "Käsetheke <b>|Käsetheke <b>|Käsetheke <b>|Dosen, Saucen, Gläser|Obst und Gemüse", `Beschreibung sortiert Artikel in die Abteilung (${await orte()})`);
+  await page.locator(".ek-abt.offen .ek-abt-name").click();
+  await page.evaluate(() => { document.body.scrollTop = 0; });
+  const erste = await page.locator(".ek-abt").first().locator(".ek-griff").boundingBox();
+  const dritte = await page.locator(".ek-abt").nth(2).boundingBox();
+  await page.mouse.move(erste.x + 20, erste.y + 20);
+  await page.mouse.down();
+  await page.mouse.move(erste.x + 20, dritte.y + dritte.height / 2, { steps: 8 });
+  await page.mouse.up();
+  pruefe(await page.evaluate(() => einkauf.abteilungen.map(a => a.id).slice(0, 3).join()) === "brot,fleisch,obst", "Abteilungen lassen sich ziehen");
+  pruefe(await page.evaluate(() => { const vor = JSON.stringify(einkauf.abteilungen); const d = JSON.parse(profilDatei()); einkauf = einkaufSauber(null); einkaufAusProfil(d); return JSON.stringify(einkauf.abteilungen) === vor; }), "Eigene Abteilungen stehen in der Profildatei");
+  await page.click(".ek-fertig");
+  await page.click(".ek-laden");
+  page.once("dialog", d => d.accept());
+  await page.locator(".ek-abt-name", { hasText: "Käsetheke" }).click();
+  await page.click(".ek-abt-weg");
+  pruefe((await orte()).startsWith("Kühlregal|Kühlregal|Obst"), "Nach dem Löschen liegt alles wieder am üblichen Platz");
+  await page.click(".ek-fertig");
+  pruefe(await page.evaluate(() => einkaufSauber({ v: 2, ordnung: ["brot", "obst"] }).abteilungen.map(a => a.id).slice(0, 3).join()) === "brot,obst,fleisch", "Reihenfolge aus Version 30 bleibt erhalten");
 
   const alt = await page.evaluate(() => {
     const e = einkaufSauber({ haben: { "tomate": true }, vorrat: { "olivenöl": true, "sahnesteif": true }, gesendet: { "feta": "200 g Feta" } });
