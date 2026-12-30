@@ -543,7 +543,7 @@
           "zutaten": []
         }
       ],
-      "notiz": "Hülsenfrüchte, Magerquark, Essig statt Salz. Bestes Gericht im Bestand.",
+      "notiz": "Hülsenfrüchte, Magerquark, Essig statt Salz.",
       "ausnahme": false,
       "leichter": null,
       "varianten": null,
@@ -1816,7 +1816,7 @@
           "zutaten": []
         }
       ],
-      "notiz": "Halloumi von 400 g auf 200 g halbiert, dafür Kichererbsen dazu. Gleiche Sättigung, halbe Salzlast, mehr Ballaststoffe. Nach Kochtest: Minze kann weggelassen werden, schmeckt auch ohne. Sehr gut als Wrap im Fladenbrot serviert.",
+      "notiz": "Halloumi von 400 g auf 200 g halbiert, dafür Kichererbsen dazu. Gleiche Sättigung, halbe Salzlast, mehr Ballaststoffe. Minze kann weggelassen werden, schmeckt auch ohne. Sehr gut als Wrap im Fladenbrot serviert.",
       "ausnahme": false,
       "leichter": null,
       "varianten": "Minze optional, kann weggelassen werden. Als Wrap im Fladenbrot serviert schmeckt es sehr gut.",
@@ -3522,7 +3522,7 @@
           ]
         }
       ],
-      "notiz": "Nährwerte geschätzt. Milchprodukt, Abstand zu L-Thyroxin beachten, falls morgens.",
+      "notiz": "Nährwerte geschätzt.",
       "ausnahme": false,
       "leichter": null,
       "varianten": null,
@@ -3584,7 +3584,7 @@
           ]
         }
       ],
-      "notiz": "Nährwerte geschätzt. Von Claude vorgeschlagen, noch nicht getestet.",
+      "notiz": "Nährwerte geschätzt. Noch nicht getestet.",
       "ausnahme": false,
       "leichter": null,
       "varianten": null,
@@ -3831,7 +3831,7 @@
         }
       ],
       "notiz": "Kein Zucker, keine Nüsse. Leinschrot bringt Ballaststoffe und liefert die Fettsäuren, die sonst über Nüsse kämen. Naehrwerte sind geschätzt.",
-      "quelle": "Eigenbau, Baukasten-Frühstück aus dem Chat vom 13.08.2026",
+      "quelle": "Eigenbau",
       "notizen": "Flüssigkeitsmenge, Leinschrot und Zubereitungsreihenfolge sind ergänzt, um das Glas transportfähig zu machen.",
       "ausnahme": false,
       "leichter": null,
@@ -3941,7 +3941,7 @@
         }
       ],
       "notiz": "Die stärkere der beiden Frühstücksoptionen, weil kein süßer Reiz am Morgen. Naehrwerte sind geschätzt.",
-      "quelle": "Eigenbau, Baukasten-Frühstück aus dem Chat vom 13.08.2026",
+      "quelle": "Eigenbau",
       "notizen": "Mengen, Tahin-Verdünnung und die Trennung von Brot und Bowl sind ergänzt, im Baukasten stand nur die Kombination.",
       "ausnahme": false,
       "leichter": null,
@@ -4210,7 +4210,7 @@
           ]
         }
       ],
-      "notiz": "Nährwerte sind Schätzung. Protein liegt bei etwa 12 g pro Portion, das ist für dieses Projekt eher niedrig, deshalb kein High-Protein-Tag. Als Mittagessen mit einem Becher Skyr dazu oder mit Vollkornbrot ergänzen. Salzarm gebaut, die Säure der Tomate und das Kraut tragen den Geschmack.",
+      "notiz": "Nährwerte sind Schätzung. Protein liegt bei etwa 12 g pro Portion, das ist eher niedrig, deshalb kein High-Protein-Tag. Als Mittagessen mit einem Becher Skyr dazu oder mit Vollkornbrot ergänzen. Salzarm gebaut, die Säure der Tomate und das Kraut tragen den Geschmack.",
       "ausnahme": false,
       "leichter": null,
       "varianten": "Für Kinder Kartoffeln und Bohnen vor dem Servieren separat auf den Teller, Sauce daneben statt darüber.",
@@ -4502,7 +4502,7 @@
           ]
         }
       ],
-      "notiz": "Nährwerte geschätzt. Lachs ist eine echte Jodquelle. Nach Kochtest: TK-Brokkoli separat blanchiert statt im Ofen mitgeröstet, behält so Biss. Portionsdefinition am 18.08.2026 von 3 auf 2 umgestellt, Zutatenmengen unverändert, Nährwerte pro Portion entsprechend hochgerechnet.",
+      "notiz": "Nährwerte geschätzt. Lachs ist eine echte Jodquelle. TK-Brokkoli separat blanchiert statt im Ofen mitgeröstet, behält so Biss. Portionsdefinition am 18.08.2026 von 3 auf 2 umgestellt, Zutatenmengen unverändert, Nährwerte pro Portion entsprechend hochgerechnet.",
       "ausnahme": false,
       "leichter": null,
       "varianten": null,
@@ -4713,7 +4713,7 @@
           "zutaten": []
         }
       ],
-      "notiz": "Nährwerte geschätzt. Salzig wegen Feta, in derselben Woche nicht mit Halloumi oder Oliven-Gerichten kombinieren. Nach Kochtest: sehr gut mit selbstgebackenem Fladenbrot und Tzatziki als Beilage. Portionsdefinition am 18.08.2026 von 3 auf 2 umgestellt, Zutatenmengen unverändert, Nährwerte pro Portion entsprechend hochgerechnet.",
+      "notiz": "Nährwerte geschätzt. Salzig wegen Feta, in derselben Woche nicht mit Halloumi oder Oliven-Gerichten kombinieren. Sehr gut mit selbstgebackenem Fladenbrot und Tzatziki als Beilage. Portionsdefinition am 18.08.2026 von 3 auf 2 umgestellt, Zutatenmengen unverändert, Nährwerte pro Portion entsprechend hochgerechnet.",
       "ausnahme": false,
       "leichter": null,
       "varianten": "Gut ergänzt mit Fladenbrot und Tzatziki als Beilage.",
@@ -5027,7 +5027,7 @@
           "zutaten": []
         }
       ],
-      "notiz": "Nährwerte geschätzt. Milchprodukt am Abend, L-Thyroxin-Abstand hier nicht relevant, da kein Frühstück. Portionsdefinition am 18.08.2026 von 3 auf 2 umgestellt, Zutatenmengen unverändert, Nährwerte pro Portion entsprechend hochgerechnet.",
+      "notiz": "Nährwerte geschätzt. Portionsdefinition am 18.08.2026 von 3 auf 2 umgestellt, Zutatenmengen unverändert, Nährwerte pro Portion entsprechend hochgerechnet.",
       "ausnahme": false,
       "leichter": null,
       "varianten": null,
@@ -5435,7 +5435,7 @@
         }
       ],
       "notiz": "Kein Eiweißbrot im Handelssinne, die kommen nur über Nussmehle und Sojaprotein-Isolat auf ihre Werte. Hier ungefähr 7 g Eiweiß je Scheibe statt 4 g beim Grundrezept. Lupinen- und Sojamehl muss man meist extra kaufen. Nährwerte geschätzt, Packungsangaben des Mehls prüfen.",
-      "quelle": "Eigenbau, Eiweißvariante des groben Roggenvollkornbrots, Chat vom 13.08.2026",
+      "quelle": "Eigenbau, Eiweißvariante des groben Roggenvollkornbrots",
       "notizen": "Mengen, Wasseranteil, abgesenkte Backtemperatur und die längere Stückgare sind ergänzt.",
       "ausnahme": false,
       "leichter": null,
@@ -5584,7 +5584,7 @@
           "zutaten": []
         }
       ],
-      "notiz": "Ausgangsrichtung ist Tex-Mex, nicht mediterran, passt aber als gelegentliches Comfort-Food-Gericht. Enchiladasauce und Taco-Gewürz auf Natriumgehalt prüfen, das ist der Hebel bei Bluthochdruck. Nährwerte geschätzt, mit YAZIO zu prüfen.",
+      "notiz": "Ausgangsrichtung ist Tex-Mex, nicht mediterran, passt aber als gelegentliches Comfort-Food-Gericht. Enchiladasauce und Taco-Gewürz auf Natriumgehalt prüfen. Nährwerte geschätzt.",
       "quelle": "proteindeficientvegan.com, High Protein Black Bean & TVP Enchiladas, angepasst",
       "notizen": "Cashew-Queso durch Tofu-Käse-Sauce ersetzt, damit nussfrei. Portionsmenge von 4 auf 2 halbiert, Tortillas auf Vollkorn umgestellt, der zusätzliche geriebene Käse-Belag aus dem Original wurde gestrichen.",
       "ausnahme": false,
@@ -6343,8 +6343,8 @@
           ]
         }
       ],
-      "notiz": "Eigenbau, kein Vorbild übernommen. Mais bewusst in kleiner Menge. Keine Möhren drin, ließen sich in kleiner Menge mitkochen. Richtung ist Tex-Mex, nicht mediterran, das ist hier bewusst so. Nährwerte geschätzt, mit YAZIO zu prüfen.",
-      "quelle": "Eigenbau, TVP-Chili nach Comfort-Food-Wunsch aus dem Chat vom 05.09.2026",
+      "notiz": "Eigenbau, kein Vorbild übernommen. Mais bewusst in kleiner Menge. Keine Möhren drin, ließen sich in kleiner Menge mitkochen. Richtung ist Tex-Mex, nicht mediterran, das ist hier bewusst so. Nährwerte geschätzt.",
+      "quelle": "Eigenbau, TVP-Chili",
       "notizen": "Komplett neu zusammengestellt, keine Zutatenliste oder Mengen von einer fremden Quelle übernommen. Gewürzmengen sind Einschätzungen, beim ersten Kochen nachschmecken.",
       "ausnahme": false,
       "leichter": null,
@@ -6505,8 +6505,8 @@
           ]
         }
       ],
-      "notiz": "Eigenbau, kein Vorbild übernommen. Tofu-Sahne statt saurer Sahne oder Cashewsahne, keine Nüsse. Eher ein Herbst-Winter-Gericht als sommerlich, das ist hier bewusst so, weil explizit Comfort Food gewünscht war. Nährwerte geschätzt, mit YAZIO zu prüfen.",
-      "quelle": "Eigenbau, TVP-Pilz-Stroganoff nach Comfort-Food-Wunsch aus dem Chat vom 05.09.2026",
+      "notiz": "Eigenbau, kein Vorbild übernommen. Tofu-Sahne statt saurer Sahne oder Cashewsahne, keine Nüsse. Eher ein Herbst-Winter-Gericht als sommerlich, das ist hier bewusst so. Nährwerte geschätzt.",
+      "quelle": "Eigenbau, TVP-Pilz-Stroganoff",
       "notizen": "Komplett neu zusammengestellt, keine Zutatenliste oder Mengen von einer fremden Quelle übernommen.",
       "ausnahme": false,
       "leichter": null,

@@ -1,4 +1,10 @@
-# Futterassi App, v32, flache Struktur
+# Futterassi App, v33, flache Struktur
+
+## Neu in v33
+
+- Planung beginnt mit einer Karte „Heute“: was dran ist, was schon vorgekocht ist, ein Knopf in den Kochmodus, darunter ein Blick auf morgen.
+- Vergangene Tage stehen eingeklappt über den kommenden.
+- `pruefe.py` meldet mehr persönliche Formulierungen in den Rezepttexten.
 
 ## Neu in v32
 

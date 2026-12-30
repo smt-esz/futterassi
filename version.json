@@ -1,5 +1,5 @@
 {
-  "version": 32,
-  "datum": "2026-12-30",
-  "neu": "Eine Mahlzeit kann jetzt mehrere Gerichte und Beilagen haben, zum Beispiel zwei Frühstücke. Einplanen nimmt dazu statt zu ersetzen, die Einkaufsliste rechnet alles zusammen. Portionen lassen sich auf mehrere Tage verteilen, und oben dampft es."
+  "version": 33,
+  "datum": "2026-12-31",
+  "neu": "In der Planung steht oben, was heute dran ist, mit direktem Weg in den Kochmodus. Vergangene Tage klappen ein."
 }

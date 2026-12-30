@@ -19,7 +19,8 @@ PFLICHT = ["id", "name", "basis", "typ", "tags", "zutaten", "schritte", "kcal", 
 
 # rezepte.json ist öffentlich. Diese Felder und Formulierungen gehören ins Profil.
 PERSOENLICH = ["urteil", "gekocht_am", "favorit", "kind_isst", "notiz_eigen"]
-PERSOENLICH_TEXT = re.compile(r"\bPerson \d|\bArzt|\bGesundheits|\blaut (?:Profil|Vorgabe)|\bProfil:|\bbei euch\b|[Ff]ürs Kind\b")
+PERSOENLICH_TEXT = re.compile(r"\bPerson \d|\bArzt|\bGesundheits|\blaut (?:Profil|Vorgabe)|\bProfil:|\bbei euch\b|[Ff]ürs Kind\b"
+                              r"|aus dem Chat|Chat vom|(?i:medikament|tablette|thyrox|schilddrüse|blutdruck|cholesterin|diabet|blutzucker|allergi|unverträglich|intoleran|reflux|gicht\b)")
 TAGS = {"vegetarisch", "vegan", "High Protein", "Low Carb", "SÄTTIGUNG", "SPORT", "schnell", "einfrierbar", "salzig",
         "salzig-herzhaft", "verarbeitet", "breiig", "warm", "süß", "ballaststoffreich", "ohne Kochen", "Frühstück",
         "Resteverwertung", "Ausnahme", "Ooni"}

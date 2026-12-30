@@ -8,7 +8,7 @@ const VERSION_FILE = "version.json";
 
 // Version dieses App-Codes. Muss zu version.json und CACHE_NAME im Service
 // Worker passen, werkzeug/pruefe.py vergleicht die drei.
-const APP_VERSION = 32;
+const APP_VERSION = 33;
 
 const FILTER_TAGS = ["vegetarisch", "vegan", "High Protein", "Low Carb", "SÄTTIGUNG", "SPORT", "Alltag", "Genuss"];
 const TYP_LABEL = { abendessen: "Abendessen", mittag: "Mittag", fruehstueck: "Frühstück", snack: "Snack", beilage: "Beilage", basis: "Basis" };
@@ -2769,6 +2769,7 @@ function mittagPortionen() {
 
 let kalenderAnker = isoVon(montagVon(new Date()));
 let gewaehltesDatum = null;
+let vergangeneOffen = false;
 let offenerSlot = null;   // { datum, kat }, die aufgeklappte Mahlzeit
 
 function renderPlanung() {
@@ -2823,6 +2824,9 @@ function renderPlanung() {
     wrap.appendChild(w);
   }
 
+  const heuteKarte = renderHeute();
+  if (heuteKarte) wrap.appendChild(heuteKarte);
+
   const hinweise = wochenHinweise();
   if (hinweise.length) {
     const box = document.createElement("div");
@@ -2839,7 +2843,18 @@ function renderPlanung() {
   const zuZeigen = sortierteTage().filter(tagHatInhalt).map(t => t.datum);
   if (gewaehltesDatum && !zuZeigen.includes(gewaehltesDatum)) zuZeigen.push(gewaehltesDatum);
   zuZeigen.sort();
-  zuZeigen.forEach(datum => dayList.appendChild(renderTagKarte(datum)));
+  // Vergangene Tage klappen ein, sonst scrollt man ab Mitte der Woche immer daran vorbei.
+  const vorbei = zuZeigen.filter(d => d < heuteIso() && d !== gewaehltesDatum);
+  if (vorbei.length) {
+    const alt = document.createElement("details");
+    alt.className = "klapp vorbei";
+    alt.open = vergangeneOffen;
+    alt.innerHTML = `<summary>${vorbei.length === 1 ? "1 vergangener Tag" : `${vorbei.length} vergangene Tage`}</summary><div class="day-list"></div>`;
+    alt.addEventListener("toggle", () => { vergangeneOffen = alt.open; });
+    vorbei.forEach(datum => alt.lastElementChild.appendChild(renderTagKarte(datum)));
+    dayList.appendChild(alt);
+  }
+  zuZeigen.filter(d => !vorbei.includes(d)).forEach(datum => dayList.appendChild(renderTagKarte(datum)));
 
   if (!zuZeigen.length) {
     const leer = document.createElement("p");
@@ -2872,6 +2887,38 @@ function renderPlanung() {
   wrap.appendChild(renderImportPanel());
 
   return wrap;
+}
+
+// ---------- HEUTE ----------
+
+// Was heute dran ist, mit direktem Weg in den Kochmodus, darunter ein Blick auf morgen.
+function renderHeute() {
+  const heute = heuteIso();
+  const morgen = isoVon(plusTage(new Date(), 1));
+  const am = datum => alleSlots().filter(e => e.tag.datum === datum);
+  const jetzt = am(heute);
+  const dann = am(morgen);
+  if (!jetzt.length && !dann.length) return null;
+
+  const karte = document.createElement("div");
+  karte.className = "day-card heute-karte";
+  karte.innerHTML = `
+    <div class="day-datum">Heute</div>
+    ${jetzt.length ? "" : `<p class="small-note" style="margin:0">Nichts geplant.</p>`}
+    ${jetzt.map(({ kat, slot }, i) => {
+      const r = slotAnsicht(slot);
+      const vk = vorkochHinweis(slot);
+      const fertig = istGekochtSlot(heute, r);
+      return `<div class="heute-zeile">
+        <span class="mahlzeit-name" data-typ="${escapeAttr(kat)}">${escapeHtml(katLabel(kat))}</span>
+        <span class="mahlzeit-teil">${escapeHtml(slotText(slot))}${vk ? `<span class="mahlzeit-dazu vk">${escapeHtml(vk)}</span>` : ""}</span>
+        ${r && !vk.startsWith("vorgekocht") ? (fertig ? `<span class="heute-fertig">gekocht ✓</span>` : `<button type="button" class="chip" data-koch="${i}">Kochen</button>`) : ""}
+      </div>`;
+    }).join("")}
+    ${dann.length ? `<p class="small-note" style="margin:4px 0 0"><strong>Morgen:</strong> ${escapeHtml(dann.map(e => slotText(e.slot)).join(" · "))}</p>` : ""}
+  `;
+  karte.querySelectorAll("[data-koch]").forEach(b => b.addEventListener("click", () => kochenAusPlan(jetzt[Number(b.dataset.koch)].slot)));
+  return karte;
 }
 
 // ---------- VORSCHLÄGE ----------
@@ -3386,7 +3433,7 @@ function renderGericht(datum, kat, tag, slot) {
       salzWert(r) != null ? salzText(salzWert(r)) + " Salz" : "",
       zeitText(r)
     ].filter(Boolean).map(escapeHtml).join(" · ")}</div>
-    ${tag.sporttag && (r.tags || []).includes("Low Carb") ? `<div class="warn-lowcarb">Low Carb an einem Sporttag, laut Vorgabe eigentlich nicht vorgesehen.</div>` : ""}
+    ${tag.sporttag && (r.tags || []).includes("Low Carb") ? `<div class="warn-lowcarb">Low Carb an einem Sporttag.</div>` : ""}
     ${r.rest ? `<div class="day-rest">Bleibt übrig: ${escapeHtml(String(r.rest))}</div>` : ""}
     ${abneigungen(r).length ? `<div class="warn-abneigung">Mag nicht alle: ${escapeHtml(abneigungText(abneigungen(r)))}</div>` : ""}
     <div class="beilagen-block"></div>

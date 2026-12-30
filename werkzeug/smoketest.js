@@ -390,6 +390,30 @@ const pruefe = (ok, text) => { if (!ok) fehler.push(text); else console.log("ok:
   pruefe(await einplanen("reis", true) === "reis" && await einplanen("steak_pie") === "steak_pie+kartoffelstampf+erbsen+reis", "Beilage zuerst geplant gehört danach zum Hauptgericht");
   pruefe(await einplanen("joghurtbowl", true) === "joghurtbowl", "Ersetzen räumt die Mahlzeit vorher leer");
 
+  // Karte Heute und vergangene Tage
+  const heuteTest = await page.evaluate(() => {
+    const vorher = plan;
+    const am = (n, id) => ({ datum: isoVon(plusTage(new Date(), n)), sporttag: false, mahlzeiten: { mittag: [Object.assign(leererSlot(), { recipeId: id })] } });
+    plan = { tage: [am(-2, "reis"), am(-1, "kritharaki"), am(0, "kritharaki"), am(1, "sandwich")] };
+    plan.tage[2].mahlzeiten.abendessen = [Object.assign(leererSlot(), { recipeId: "steak_pie" })];
+    gewaehltesDatum = null;
+    render();
+    const k = document.querySelector(".heute-karte");
+    const erg = [k.querySelectorAll(".heute-zeile").length, k.querySelectorAll("[data-koch]").length, k.textContent.includes("vorgekocht am"),
+      k.textContent.includes(rezeptMitId("sandwich").name), document.querySelectorAll(".vorbei .tag-karte").length, document.querySelectorAll(".section > .day-list > .tag-karte").length];
+    k.querySelector("[data-koch]").click();
+    erg.push(cook.recipe.id);
+    closeCook();
+    plan = { tage: [] };
+    render();
+    erg.push(document.querySelectorAll(".heute-karte, .vorbei").length);
+    plan = vorher;
+    gewaehltesDatum = heuteIso();
+    render();
+    return erg.join();
+  });
+  pruefe(heuteTest === "2,1,true,true,2,2,steak_pie,0", `Heute steht oben, Vergangenes ist eingeklappt (${heuteTest})`);
+
   // Einmal kochen, an zwei Tagen essen
   const verteilt = await page.evaluate(() => {
     const vorher = plan;
