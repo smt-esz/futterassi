@@ -17,6 +17,13 @@ const pruefe = (ok, text) => { if (!ok) fehler.push(text); else console.log("ok:
   const karten = await page.locator(".card").count();
   pruefe(karten > 10, `Katalog zeigt ${karten} Karten`);
 
+  // Scrollt die Seite nicht selbst, legt iOS 26 einen Schleier über die Kopfzeile.
+  await page.mouse.wheel(0, 900);
+  await page.waitForTimeout(200);
+  const kopf = await page.evaluate(() => ({ y: window.scrollY, oben: document.querySelector(".topbar").getBoundingClientRect().top }));
+  pruefe(kopf.y > 500 && kopf.oben === 0, `Die Seite selbst scrollt, die Kopfzeile bleibt oben (${kopf.y})`);
+  await page.evaluate(() => window.scrollTo(0, 0));
+
   // Rezept öffnen und Kochmodus starten
   await page.locator(".card h3").first().click();
   await page.waitForTimeout(300);
@@ -204,7 +211,7 @@ const pruefe = (ok, text) => { if (!ok) fehler.push(text); else console.log("ok:
   });
   pruefe(await orte() === "Käsetheke <b>|Käsetheke <b>|Käsetheke <b>|Dosen, Saucen, Gläser|Obst und Gemüse", `Beschreibung sortiert Artikel in die Abteilung (${await orte()})`);
   await page.locator(".ek-abt.offen .ek-abt-name").click();
-  await page.evaluate(() => { document.body.scrollTop = 0; });
+  await page.evaluate(() => { document.scrollingElement.scrollTop = 0; });
   const erste = await page.locator(".ek-abt").first().locator(".ek-griff").boundingBox();
   const dritte = await page.locator(".ek-abt").nth(2).boundingBox();
   await page.mouse.move(erste.x + 20, erste.y + 20);

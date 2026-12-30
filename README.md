@@ -4,6 +4,7 @@
 
 - **Mein Laden.** Abteilungen am Griff sortieren, umbenennen, neu anlegen, löschen. Was unter "Was liegt hier?" steht, sortiert die App dorthin. Vorrang: von Hand verschoben, dann Beschreibung, dann `zutaten.js`. Die Einrichtung des Kurzbefehls ist mit hierher gezogen.
 - **Wischen.** Nach links nimmt einen Posten von der Liste, auf dem Feld "In den Erinnerungen" räumt es das ganze Feld ab. Rückgängig steht direkt darunter.
+- Kopfzeile unter iOS 26: Die Seite scrollt jetzt selbst und `html`/`body` sind so dunkel wie die Kopfzeile, damit der Schleier des Systems nicht mehr hell darüber liegt.
 - Einkaufsseite aufgeräumt: eine Karte je Abteilung, Fortschritt oben, eigene Posten oben eintragen.
 
 ## Neu in v30

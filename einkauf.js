@@ -963,8 +963,8 @@ function abteilungZiehen(z, karte, zeichne) {
   griff.addEventListener("pointermove", e => {
     if (versatz === null) return;
     const rand = 110;
-    if (e.clientY < rand) document.body.scrollTop -= 8;
-    else if (e.clientY > window.innerHeight - rand) document.body.scrollTop += 8;
+    if (e.clientY < rand) document.scrollingElement.scrollTop -= 8;
+    else if (e.clientY > window.innerHeight - rand) document.scrollingElement.scrollTop += 8;
     z.style.transform = "";
     const hoehe = z.offsetHeight;
     const oben = e.clientY - versatz;

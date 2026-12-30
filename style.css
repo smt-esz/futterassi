@@ -62,7 +62,6 @@
 * { box-sizing: border-box; }
 
 html {
-  background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
   font-size: 16px;
@@ -70,7 +69,17 @@ html {
   text-rendering: optimizeLegibility;
 }
 
-body { margin: 0; min-width: 320px; min-height: 100vh; background: var(--bg); color: var(--text); }
+body { margin: 0; min-width: 320px; min-height: 100vh; color: var(--text); }
+
+/* iOS 26 legt bei installierten Web-Apps einen Schleier über den oberen Rand, in
+   der Farbe von html und body. Die ist deshalb so dunkel wie die Kopfzeile, die
+   helle Seite liegt als eigene Fläche darüber. Außerdem muss die Seite selbst
+   scrollen: kein height: 100% und kein overflow-x: hidden auf html oder body. */
+html, body { background: var(--text); }
+body { isolation: isolate; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--bg); }
+html:has(.overlay:not(.hidden)):not(:has(.cook.fullscreen)),
+html:has(.overlay:not(.hidden)):not(:has(.cook.fullscreen)) body { background: var(--bg); }
 
 button, input, select, textarea { font: inherit; }
 button { -webkit-tap-highlight-color: transparent; }
@@ -334,7 +343,6 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
    --------------------------------------------------------- */
 
 html, body {
-  height: 100%;
   overscroll-behavior-y: none;   /* kein Gummiband-Bounce, der den weißen Rand zeigt */
   -webkit-text-size-adjust: 100%;
 }
@@ -753,7 +761,8 @@ body.timer-an .overlay { padding-bottom: 96px; }
    ganze Seite verschiebbar gemacht.
    --------------------------------------------------------- */
 
-html, body { overflow-x: hidden; max-width: 100%; }
+html, body { max-width: 100%; }
+body { overflow-x: clip; }   /* clip statt hidden, sonst scrollt der body statt der Seite */
 /* touch-action nur gegen den Doppeltipp-Zoom. Ein pan-y hier würde die
    seitlich scrollenden Chip-Reihen mit blockieren, das Zusammenkneifen wird
    deshalb in app.js über gesturestart abgefangen. */

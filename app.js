@@ -806,10 +806,8 @@ function pruefePlanBezuege() {
     : "";
 }
 
-// Gescrollt wird wegen overflow-x der body, nicht das Fenster.
 function seiteNachOben() {
-  document.body.scrollTop = 0;
-  document.documentElement.scrollTop = 0;
+  document.scrollingElement.scrollTop = 0;
 }
 
 function textgroesseAnwenden() {
