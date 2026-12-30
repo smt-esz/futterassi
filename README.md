@@ -1,4 +1,9 @@
-# Futterassi App, v35, flache Struktur
+# Futterassi App, v36, flache Struktur
+
+## Neu in v36
+
+- Sechs Frühstücke zum Mitnehmen: Hafer-Quark-Brötchen, Eiermuffins, Hafer-Quark-Muffins, Tofu-Bohnen-Wraps, Kichererbsen-Schnitten, Bohnencreme-Stulle.
+- Einkaufsliste kennt Kichererbsenmehl, Backpulver und Sonnenblumenkerne.
 
 ## Neu in v35
 

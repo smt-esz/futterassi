@@ -228,6 +228,7 @@ const ARTIKEL = [
   ["linsen-rot", "Rote Linsen", "trocken", /rote (oder braune )?linsen/, { ganz: true }],
   ["linsen", "Braune oder grüne Linsen", "trocken", /linsen/, { ganz: true }],
   ["spalterbsen", "Gelbe Spalterbsen", "trocken", /spalterbsen/],
+  ["mehl-kichererbsen", "Kichererbsenmehl", "backen", /kichererbsenmehl/],
   ["kichererbsen", "Kichererbsen", "dosen", /kichererbsen/, { pack: ["Dose", "Dosen", 240] }],
   ["kidneybohnen", "Kidneybohnen", "dosen", /kidneybohnen/, { pack: ["Dose", "Dosen", 240] }],
   ["bohnen-schwarz", "Schwarze Bohnen", "dosen", /schwarze bohnen/, { pack: ["Dose", "Dosen", 240] }],
@@ -254,6 +255,8 @@ const ARTIKEL = [
   ["backkakao", "Backkakao", "backen", /backkakao/, STAPEL],
   ["schokolade", "Zartbitterschokolade", "snack", /schokolade/],
   ["leinsamen", "Leinsamen, geschrotet", "backen", /leinsamen/, { ohne: true }],
+  ["backpulver", "Backpulver", "backen", /backpulver/, STAPEL],
+  ["sonnenblumenkerne", "Sonnenblumenkerne", "backen", /sonnenblumenkerne/, { ohne: true }],
   ["sesam", "Sesam", "backen", /^sesam/, STAPEL],
   ["saaten", "Saatenmischung", "backen", /saaten/],
   ["cashew", "Cashewkerne", "backen", /cashew/]
