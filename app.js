@@ -8,7 +8,7 @@ const VERSION_FILE = "version.json";
 
 // Version dieses App-Codes. Muss zu version.json und CACHE_NAME im Service
 // Worker passen, werkzeug/pruefe.py vergleicht die drei.
-const APP_VERSION = 42;
+const APP_VERSION = 43;
 
 const FILTER_TAGS = ["vegetarisch", "vegan", "High Protein", "Low Carb", "SÄTTIGUNG", "SPORT", "Alltag", "Genuss"];
 const TYP_LABEL = { abendessen: "Abendessen", mittag: "Mittag", fruehstueck: "Frühstück", snack: "Snack", beilage: "Beilage", basis: "Basis" };
@@ -869,6 +869,33 @@ function render() {
 
 // ---------- KATALOG ----------
 
+// Oben im Katalog stehen nur die vier Mahlzeiten, in der Reihenfolge des Tages.
+// Alles andere liegt nach Gruppen sortiert hinter dem Filterknopf.
+const KOPF_TYPEN = ["fruehstueck", "mittag", "abendessen", "snack"];
+const FILTER_NAMEN = { "SÄTTIGUNG": "macht satt", "SPORT": "Sport" };
+let filterOffen = false;
+
+function filterGruppen() {
+  const umschalten = (feld, wert) => () => {
+    ui[feld] = ui[feld].includes(wert) ? ui[feld].filter(x => x !== wert) : ui[feld].concat(wert);
+  };
+  const tag = x => ({ text: FILTER_NAMEN[x] || x, an: ui.tags.includes(x), tun: umschalten("tags", x) });
+  const typ = x => ({ text: typLabel(x), an: ui.typen.includes(x), tun: umschalten("typen", x) });
+  const schalter = (text, feld) => ({ text, an: ui[feld], tun: () => { ui[feld] = !ui[feld]; } });
+  const passt = ["SPORT", "Alltag", "Genuss"];
+  const eigene = filterTags().filter(x => !FILTER_TAGS.includes(x));
+  return {
+    kopf: KOPF_TYPEN.filter(x => vorhandeneTypen().includes(x)).map(typ),
+    gruppen: [
+      ["Ernährung", FILTER_TAGS.filter(x => !passt.includes(x)).map(tag)],
+      ["Passt für", FILTER_TAGS.filter(x => passt.includes(x)).map(tag).concat(schalter("Kind isst mit", "kind"))],
+      ["Zeit", [schalter(`bis ${SCHNELL_GRENZE} Min.`, "schnell"), schalter(`Saison ${MONAT_NAME[new Date().getMonth()]}`, "saison")]],
+      ["Eigene", eigene.map(tag)],
+      ["Sonst noch", vorhandeneTypen().filter(x => !KOPF_TYPEN.includes(x)).map(typ).concat(schalter("Aussortierte mitzeigen", "showRaus"))]
+    ].filter(g => g[1].length)
+  };
+}
+
 function renderKatalog() {
   const wrap = document.createElement("div");
   wrap.className = "section";
@@ -882,12 +909,40 @@ function renderKatalog() {
   input.setAttribute("autocomplete", "off");
   input.setAttribute("autocorrect", "off");
   input.setAttribute("enterkeyhint", "done");
-  sb.appendChild(input);
+  input.setAttribute("aria-label", "Rezept oder Zutat suchen");
+  const feld = document.createElement("div");
+  feld.className = "such-feld";
+  feld.appendChild(input);
+  const leeren = document.createElement("button");
+  leeren.type = "button";
+  leeren.className = "such-leeren";
+  leeren.setAttribute("aria-label", "Suche löschen");
+  leeren.innerHTML = "<span>&times;</span>";
+  // Der Fokus bleibt, wo er ist: Ist die Tastatur offen, kann man gleich weitertippen.
+  leeren.addEventListener("pointerdown", e => e.preventDefault());
+  leeren.addEventListener("mousedown", e => e.preventDefault());
+  leeren.addEventListener("click", () => {
+    ui.search = "";
+    input.value = "";
+    saveUi();
+    update();
+  });
+  feld.appendChild(leeren);
+  sb.appendChild(feld);
+  const filterKnopf = document.createElement("button");
+  filterKnopf.type = "button";
+  filterKnopf.className = "filter-knopf";
+  filterKnopf.addEventListener("click", () => { filterOffen = !filterOffen; update(); });
+  sb.appendChild(filterKnopf);
   wrap.appendChild(sb);
 
   const chipbar = document.createElement("div");
-  chipbar.className = "chips";
+  chipbar.className = "chips mahlzeiten";
   wrap.appendChild(chipbar);
+
+  const tafel = document.createElement("div");
+  tafel.className = "filter-tafel";
+  wrap.appendChild(tafel);
 
   const zeile = document.createElement("div");
   zeile.className = "list-head";
@@ -910,45 +965,59 @@ function renderKatalog() {
   // Nur Chips und Liste werden neu gezeichnet, das Suchfeld bleibt stehen.
   // Sonst schließt sich auf dem iPhone bei jedem Filterklick die Tastatur.
   function update() {
-    chipbar.innerHTML = "";
-    vorhandeneTypen().forEach(t => {
-      chipbar.appendChild(chip(typLabel(t), ui.typen.includes(t), () => {
-        ui.typen = ui.typen.includes(t) ? ui.typen.filter(x => x !== t) : ui.typen.concat(t);
-      }));
-    });
-    filterTags().forEach(tag => {
-      chipbar.appendChild(chip(tag, ui.tags.includes(tag), () => {
-        ui.tags = ui.tags.includes(tag) ? ui.tags.filter(x => x !== tag) : ui.tags.concat(tag);
-      }));
-    });
-    chipbar.appendChild(chip(`unter ${SCHNELL_GRENZE} Min gesamt`, ui.schnell, () => {
-      ui.schnell = !ui.schnell;
-    }));
-    chipbar.appendChild(chip("Kind isst mit", ui.kind, () => {
-      ui.kind = !ui.kind;
-    }));
-    chipbar.appendChild(chip(`Saison ${MONAT_NAME[new Date().getMonth()]}`, ui.saison, () => {
-      ui.saison = !ui.saison;
-    }));
-    chipbar.appendChild(chip(ui.showRaus ? "raus: eingeblendet" : "raus ausgeblendet", ui.showRaus, () => {
-      ui.showRaus = !ui.showRaus;
-    }));
-
     const liste = filteredRecipes();
+    const { kopf, gruppen } = filterGruppen();
+    const an = gruppen.flatMap(g => g[1]).filter(f => f.an);
+    leeren.hidden = !ui.search;
+    filterKnopf.innerHTML = `Filter${an.length ? `<b>${an.length}</b>` : ""}`;
+    filterKnopf.classList.toggle("offen", filterOffen);
+    filterKnopf.setAttribute("aria-expanded", filterOffen ? "true" : "false");
+
+    chipbar.innerHTML = "";
+    kopf.forEach(f => chipbar.appendChild(chip(f.text, f.an, f.tun)));
+
+    // Zugeklappt stehen nur die gesetzten Filter da, Antippen nimmt sie weg.
+    tafel.innerHTML = "";
+    tafel.classList.toggle("offen", filterOffen);
+    if (filterOffen) {
+      gruppen.forEach(([name, filter]) => {
+        const g = document.createElement("div");
+        g.className = "filter-gruppe";
+        g.setAttribute("role", "group");
+        g.setAttribute("aria-label", name);
+        g.innerHTML = `<span class="label">${escapeHtml(name)}</span><div></div>`;
+        filter.forEach(f => g.lastElementChild.appendChild(chip(f.text, f.an, f.tun)));
+        tafel.appendChild(g);
+      });
+      const zu = document.createElement("button");
+      zu.type = "button";
+      zu.className = "btn primary full";
+      zu.textContent = liste.length === 1 ? "1 Rezept zeigen" : `${liste.length} Rezepte zeigen`;
+      zu.addEventListener("click", () => { filterOffen = false; update(); seiteNachOben(); });
+      tafel.appendChild(zu);
+    } else {
+      an.forEach(f => {
+        const c = chip(f.text, false, f.tun);
+        c.classList.add("gesetzt");
+        c.removeAttribute("aria-pressed");
+        c.setAttribute("aria-label", `Filter ${f.text} entfernen`);
+        tafel.appendChild(c);
+      });
+    }
+
     zeile.innerHTML = "";
     const zahl = document.createElement("span");
     zahl.className = "small-note";
     zahl.style.margin = "0";
     zahl.textContent = `${liste.length} von ${RECIPES.length} Rezepten`;
     zeile.appendChild(zahl);
-    if (ui.tags.length || ui.typen.length || ui.search || ui.showRaus || ui.schnell || ui.kind || ui.saison) {
+    if (ui.tags.length || ui.typen.length || ui.showRaus || ui.schnell || ui.kind || ui.saison) {
       const reset = document.createElement("button");
       reset.type = "button";
       reset.className = "linkbtn";
       reset.textContent = "Filter zurücksetzen";
       reset.addEventListener("click", () => {
-        ui.tags = []; ui.typen = []; ui.search = ""; ui.showRaus = false; ui.schnell = false; ui.kind = false; ui.saison = false;
-        input.value = "";
+        ui.tags = []; ui.typen = []; ui.showRaus = false; ui.schnell = false; ui.kind = false; ui.saison = false;
         saveUi();
         update();
       });

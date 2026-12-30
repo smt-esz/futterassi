@@ -1,5 +1,10 @@
 # Futterassi App, v41, flache Struktur
 
+## Neu in v43
+
+- Suche im Katalog mit x zum Löschen.
+- Oben stehen nur noch die vier Mahlzeiten. Alle anderen Filter liegen nach Gruppen sortiert hinter „Filter“, gesetzte bleiben sichtbar und lassen sich einzeln wegtippen.
+
 ## Neu in v42
 
 - Rezept: „Einplanen“ steht neben „Kochmodus“ in der Kopfzeile, die beim Scrollen stehen bleibt. „Anpassen“ steht unten.

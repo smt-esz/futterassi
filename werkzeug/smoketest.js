@@ -78,6 +78,26 @@ const pruefe = (ok, text) => { if (!ok) fehler.push(text); else console.log("ok:
     return [zwei.length > 1 && zwei.every(r => hat(r, "zucchini") && hat(r, "tomate")), ohne.length < feta.length && ohne.every(r => !hat(r, "minze")),
       such("haehnchen").length > 0 && such("haehnchen").length === such("Hähnchen").length, suchNorm(feta[0].name).includes("feta"), such("").length === such("  ").length].join();
   });
+  const filter = await page.evaluate(() => {
+    const vorher = [ui.view, ui.search]; ui.view = "katalog"; ui.search = ""; render();
+    const da = s => document.querySelector(s), erg = [], n = () => document.querySelectorAll(".recipe-list > *").length;
+    const alle = n();
+    erg.push(da(".such-leeren").hidden);
+    const feld = da(".search input"); feld.value = "feta"; feld.dispatchEvent(new Event("input"));
+    erg.push(n() < alle && !da(".such-leeren").hidden);
+    da(".such-leeren").click();
+    erg.push(n() === alle && feld.value === "" && da(".such-leeren").hidden);
+    da(".filter-knopf").click();
+    [...document.querySelectorAll(".filter-gruppe .chip")].find(c => c.textContent === "vegan").click();
+    const vegan = n();
+    da(".filter-tafel .btn").click();
+    erg.push(vegan < alle && da(".filter-knopf b").textContent === "1" && document.querySelectorAll(".chip.gesetzt").length === 1);
+    da(".chip.gesetzt").click();
+    erg.push(n() === alle && !da(".filter-knopf b"));
+    [ui.view, ui.search] = vorher; saveUi(); render();
+    return erg.join();
+  });
+  pruefe(filter === "true,true,true,true,true", `Suche lässt sich löschen, Filter setzen und wegtippen (${filter})`);
   pruefe(suche === "true,true,true,true,true", `Suche versteht mehrere Wörter, Minus und Umlaute (${suche})`);
   const mengen = await page.evaluate(() => [mengeZahl(266.7, "g", true), mengeZahl(66.7, "ml", true), mengeZahl(215, "ml", false), mengeZahl(0.67, "EL", true), mengeZahl(1.5, "Stück", false),
     mengeZahl(2.96, "TL", true), mengeZahl(0.1, "TL", true), zutatLine({ menge: 400, einheit: "g", name: "Wasser (für den Varoma)" }, 0.5, true), schrittTextFuer("Mit 600 ml Wasser, 1½ TL Salz und ¼ TL Chili 10 Min. bei 180 Grad, 2 große Eier", 1 / 3), schrittTextFuer("1 EL Öl", 1),
