@@ -126,7 +126,7 @@ p { line-height: 1.55; }
 .chip.active::before { content: "✓"; margin-right: 7px; font-family: var(--font-body); font-weight: 800; }
 
 .list-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 4px 2px 12px; }
-.linkbtn { border: 0; background: none; padding: 6px 0; color: var(--accent); font-size: 13px; font-weight: 750; text-decoration: underline; }
+.linkbtn { min-height: 44px; border: 0; background: none; padding: 6px 0; color: var(--accent); font-size: 13px; font-weight: 750; text-decoration: underline; }
 
 .recipe-list { display: grid; gap: 12px; }
 .card { position: relative; overflow: hidden; padding: 16px 14px 14px 20px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-card); }
@@ -231,6 +231,7 @@ input:focus, textarea:focus, select:focus { border-color: var(--accent); box-sha
 }
 .detail-title { max-width: 680px; margin-bottom: 14px; font-size: var(--text-2xl); }
 .detail-actions { display: grid; gap: 10px; grid-template-columns: 1fr 1fr; }
+.detail-actions .btn { padding-inline: 8px; }
 
 body.locked { overflow: hidden; }
 
@@ -277,6 +278,7 @@ body.locked { overflow: hidden; }
 .sport-switch { display: flex; align-items: center; gap: 8px; }
 
 .toggle { position: relative; flex: 0 0 auto; width: 52px; height: 32px; border: 0; border-radius: 999px; background: #C8CAC4; }
+.toggle::before { content: ""; position: absolute; inset: -7px -6px; }
 .toggle::after { content: ""; position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.2); transition: transform .18s ease; }
 .toggle.active { background: var(--teal); }
 .toggle.active::after { transform: translateX(20px); }
@@ -460,9 +462,9 @@ input.day-label {
   font-size: 13px; font-weight: 750; letter-spacing: -.01em;
 }
 .segmented button.aktiv { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(23,25,22,.12); }
-.segmented.klein button { min-height: 40px; font-size: 12px; }
+.segmented.klein button { min-height: 44px; font-size: 12px; }
 .segmented.winzig { display: inline-grid; padding: 3px; }
-.segmented.winzig button { min-height: 34px; padding: 0 12px; font-size: 12px; }
+.segmented.winzig button { min-height: 44px; padding: 0 12px; font-size: 12px; }
 
 /* ---------------------------------------------------------
    8. TAGE, ÜBERSICHT, MEAL PREP
@@ -689,7 +691,7 @@ body.timer-an .overlay { padding-bottom: 96px; }
 .gericht { display: grid; gap: 10px; min-width: 0; padding: 12px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--bg); }
 .gericht-kopf { display: grid; grid-template-columns: minmax(0, 1fr) 40px; align-items: center; gap: 6px; }
 .gericht-wahl { min-width: 0; font-weight: 700; }
-.gericht-weg { width: 40px; height: 44px; border: 0; background: none; color: var(--muted); font-size: 24px; line-height: 1; }
+.gericht-weg { width: 44px; height: 44px; border: 0; background: none; color: var(--muted); font-size: 24px; line-height: 1; }
 .gericht .stepper button { background: var(--card, #fff); }
 .heute-karte { gap: 0; margin-bottom: 14px; }
 .heute-zeile { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 52px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 15px; font-weight: 650; line-height: 1.3; }
@@ -698,10 +700,10 @@ body.timer-an .overlay { padding-bottom: 96px; }
 .vorbei { margin: 0; }
 .vorbei > .day-list { padding: 12px; }
 .mahlzeit-mehr { display: grid; gap: 8px; }
-.verteilen { min-height: 40px; padding-block: 6px; font-size: 14px; color: var(--muted); }
+.verteilen { min-height: 44px; padding-block: 6px; font-size: 14px; color: var(--muted); }
 .mahlzeit-auf { display: grid; gap: 10px; padding: 4px 0 14px; }
 .mahlzeit-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.mahlzeit-chips .chip { min-height: 40px; font-size: 12px; }
+.mahlzeit-chips .chip { min-height: 44px; padding-inline: 13px; font-size: 12px; }
 
 .vk-nutzung { display: grid; gap: 4px; margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--line); }
 .vk-zeile { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; }
@@ -883,7 +885,7 @@ body.text-riesig .small-note, body.text-riesig .day-info, body.text-riesig .wb-i
 
 /* Umschalter Original / Angepasst in der Rezeptkarte */
 .segmented.variante { margin-top: 14px; }
-.segmented.variante button { min-height: 42px; }
+.segmented.variante button { min-height: 44px; }
 
 /* Einordnung: Genuss und Abstriche, sichtbar aber ohne Warnton */
 .badge.genuss { background: #F3E4EE; color: #7A2E63; }
@@ -904,7 +906,7 @@ body.text-riesig .small-note, body.text-riesig .day-info, body.text-riesig .wb-i
 .ek-balken span { display: block; height: 100%; border-radius: 3px; background: var(--status-stamm); }
 .ek-werkzeug { display: flex; flex-wrap: wrap; gap: 0 20px; margin: 4px 0 0; }
 .ek-werkzeug .linkbtn { min-height: 44px; }
-.ek-werkzeug .ek-leeren { margin-left: auto; }
+.linkbtn.ek-leeren { display: block; margin: 8px auto 0; color: var(--muted); }
 .ek-karte { margin: 14px 0 0; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); overflow: hidden; }
 .ek-karte > h3 { margin: 0; padding: 13px 14px 5px; font-family: var(--font-display); font-size: 17px; line-height: 1.2; }
 .ek-text small.ek-fuer, .ek-drin small.ek-fuer { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; line-height: 1.35; color: var(--muted); }
@@ -912,6 +914,7 @@ body.text-riesig .small-note, body.text-riesig .day-info, body.text-riesig .wb-i
 .ek-stepper select { flex: none; width: auto; min-width: 74px; min-height: 48px; }
 .ek-anteile { padding: 0; list-style: none; }
 .ek-anteile strong { color: var(--text); }
+.ek-zeile:not(.offen) .ek-menge:not(.hand) { background: none; }
 .ek-zeile .ek-menge { min-width: 44px; padding: 4px 8px; text-align: center; }
 .ek-tipp { margin: 10px 2px 18px; }
 .ek-wisch { position: relative; overflow: hidden; }
@@ -1045,7 +1048,7 @@ body.text-riesig .koch-zutat { font-size: clamp(21px, 5.6vw, 25px); }
 .beilage-zeile .stepper { grid-column: 1 / -1; grid-row: 2; justify-self: end; }
 .beilage-zeile .prep-info { grid-column: 1; grid-row: 2; }
 .beilage-zeile select { min-width: 0; }
-.beilage-zeile .stepper button { width: 36px; height: 36px; font-size: 18px; }
+.beilage-zeile .stepper button { width: 44px; height: 44px; font-size: 18px; }
 .beilage-ab { grid-column: 1 / -1; font-size: 12.5px; color: var(--warning); margin-top: -2px; }
 .chip.tauschen { display: block; margin: 0 0 8px; border-color: var(--warning); }
 .warn-abneigung { color: var(--warning); font-size: 12.5px; margin-top: 6px; }

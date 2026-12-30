@@ -8,7 +8,7 @@ const VERSION_FILE = "version.json";
 
 // Version dieses App-Codes. Muss zu version.json und CACHE_NAME im Service
 // Worker passen, werkzeug/pruefe.py vergleicht die drei.
-const APP_VERSION = 41;
+const APP_VERSION = 42;
 
 const FILTER_TAGS = ["vegetarisch", "vegan", "High Protein", "Low Carb", "SÄTTIGUNG", "SPORT", "Alltag", "Genuss"];
 const TYP_LABEL = { abendessen: "Abendessen", mittag: "Mittag", fruehstueck: "Frühstück", snack: "Snack", beilage: "Beilage", basis: "Basis" };
@@ -729,7 +729,7 @@ function renderVersionKarte() {
   `;
   const pruefen = document.createElement("button");
   pruefen.type = "button";
-  pruefen.className = updateDa() ? "btn secondary full" : "btn primary full";
+  pruefen.className = "btn secondary full";
   pruefen.textContent = "Nach Updates suchen";
   pruefen.addEventListener("click", async () => {
     pruefen.disabled = true;
@@ -1465,7 +1465,10 @@ function drawDetail() {
   overlay.innerHTML = `
     <div class="overlay-head">
       <button class="back" type="button" aria-label="Zurück">&larr;</button>
-      <button class="btn primary klein js-cook" type="button">Kochmodus</button>
+      <div class="overlay-head-aktionen">
+        <button class="btn secondary klein" type="button" id="btn-plan">Einplanen</button>
+        <button class="btn primary klein js-cook" type="button">Kochmodus</button>
+      </div>
     </div>
     <h1 class="detail-title">${escapeHtml(r._variante === "original" && r.original && r.original.name ? r.original.name : r.name)}</h1>
     <div class="recipe-meta">${metaBadges.join("")}</div>
@@ -1473,13 +1476,9 @@ function drawDetail() {
       <button type="button" data-variante="angepasst"${detail.variante !== "original" ? ' class="aktiv"' : ""}>Angepasst</button>
       <button type="button" data-variante="original"${detail.variante === "original" ? ' class="aktiv"' : ""}>Original</button>
     </div>
-    <p class="small-note" style="margin:8px 0 0">${detail.variante === "original"
+    <p class="small-note" style="margin:8px 0 14px">${detail.variante === "original"
       ? "Ausgangsrezept. In die Woche kommt es nur, wenn du beim Einplanen die Fassung Original wählst."
       : "Angepasste Fassung. Das Ausgangsrezept steht unter Original."}</p>` : ""}
-    <div class="detail-chips">
-      <button type="button" class="chip" id="btn-plan">Einplanen</button>
-      <button type="button" class="chip" id="btn-edit">Anpassen</button>
-    </div>
     ${naehrwertZeile(r)}
 
     ${einordnungBox(r, { leichter: true })}
@@ -1514,7 +1513,7 @@ function drawDetail() {
 
     <div class="detail-actions">
       <button class="btn secondary full" type="button" id="btn-copy">Zutaten kopieren</button>
-      <button class="btn primary full js-cook" type="button">Kochmodus</button>
+      <button class="btn secondary full" type="button" id="btn-edit">Anpassen</button>
     </div>
   `;
 
@@ -1551,7 +1550,7 @@ function drawDetail() {
     copyToClipboard(lines.join("\n"), e.currentTarget, "Zutaten kopieren");
   });
 
-  // Oben in der Kopfzeile und unten unter dem Rezept, beide starten dasselbe.
+  // Die Kopfzeile bleibt beim Scrollen stehen, der Kochmodus ist also immer erreichbar.
   overlay.querySelectorAll(".js-cook").forEach(b => {
     b.addEventListener("click", () => openCookMode(r, detail.portionen));
   });
@@ -2893,6 +2892,8 @@ let gewaehltesDatum = null;
 let vergangeneOffen = false;
 let offenerSlot = null;   // { datum, kat }, die aufgeklappte Mahlzeit
 
+let chatOffen = false;
+
 function renderPlanung() {
   const wrap = document.createElement("div");
   wrap.className = "section";
@@ -2948,15 +2949,6 @@ function renderPlanung() {
   const heuteKarte = renderHeute();
   if (heuteKarte) wrap.appendChild(heuteKarte);
 
-  const hinweise = wochenHinweise();
-  if (hinweise.length) {
-    const box = document.createElement("div");
-    box.className = "note-box";
-    box.style.marginBottom = "14px";
-    box.innerHTML = `<strong>Was auffällt</strong>${hinweise.map(h => `<p>${escapeHtml(h)}</p>`).join("")}`;
-    wrap.appendChild(box);
-  }
-
   wrap.appendChild(renderKalender());
 
   const dayList = document.createElement("div");
@@ -2989,36 +2981,57 @@ function renderPlanung() {
     const zumEinkauf = () => { ui.view = "einkauf"; saveUi(); render(); seiteNachOben(); };
     const reihe = document.createElement("div");
     reihe.className = "plan-einkauf";
-    reihe.appendChild(ekKnopf("btn primary full", "Alles in die Einkaufsliste", () => { einkaufAllesNeu(); zumEinkauf(); }));
-    reihe.appendChild(ekKnopf("btn secondary full", "Zur Einkaufsliste", zumEinkauf));
+    reihe.appendChild(ekKnopf("btn primary full", "Zur Einkaufsliste", zumEinkauf));
+    reihe.appendChild(ekKnopf("btn secondary full", "Alles in die Einkaufsliste", () => { einkaufAllesNeu(); zumEinkauf(); }));
     wrap.appendChild(reihe);
     const hinweis = document.createElement("p");
     hinweis.className = "small-note";
-    hinweis.textContent = "Neu Geplantes kommt von selbst dazu. Der obere Knopf setzt alles ab heute nochmal mit voller Menge drauf, auch schon Gekauftes.";
+    hinweis.textContent = "Neu Geplantes kommt von selbst dazu. Der zweite Knopf setzt alles ab heute nochmal mit voller Menge drauf, auch schon Gekauftes.";
     wrap.appendChild(hinweis);
+  }
+
+  const hinweise = wochenHinweise();
+  if (hinweise.length) {
+    const box = document.createElement("div");
+    box.className = "note-box";
+    box.style.margin = "18px 0";
+    box.innerHTML = `<strong>Was auffällt</strong>${hinweise.map(h => `<p>${escapeHtml(h)}</p>`).join("")}`;
+    wrap.appendChild(box);
   }
 
   wrap.appendChild(renderVorschlaege());
   wrap.appendChild(renderVorkochen());
   wrap.appendChild(renderWochenuebersicht());
-  wrap.appendChild(renderKopiertext());
-
   if (plan.tage.length) {
-    const ab = document.createElement("button");
-    ab.type = "button";
-    ab.className = "btn secondary full";
-    ab.style.marginTop = "18px";
-    ab.textContent = "Woche abschließen";
-    ab.addEventListener("click", abschlussOeffnen);
-    wrap.appendChild(ab);
+    const reihe = document.createElement("div");
+    reihe.className = "detail-actions";
+    reihe.style.marginTop = "18px";
+    const teilen = ekKnopf("btn secondary full", "Woche teilen", () => {
+      const text = wochenText();
+      const url = teilenLink();
+      if (navigator.share) navigator.share({ title: "Essensplan", text, url }).catch(() => {});
+      else copyToClipboard(`${text}\n\n${url}`, teilen, "Woche teilen");
+    });
+    reihe.appendChild(teilen);
+    reihe.appendChild(ekKnopf("btn secondary full", "Woche abschließen", abschlussOeffnen));
+    wrap.appendChild(reihe);
 
     const hin = document.createElement("p");
     hin.className = "small-note";
-    hin.textContent = "Bewerten, ins Archiv legen, Planung leeren. Geht auch ohne Bewertung.";
+    hin.textContent = "Abschließen heißt: bewerten, ins Archiv legen, Planung leeren. Geht auch ohne Bewertung.";
     wrap.appendChild(hin);
   }
 
-  wrap.appendChild(renderImportPanel());
+  // Braucht man selten, deshalb zugeklappt. Nach dem Übernehmen offen, damit die Meldung zu sehen ist.
+  const chat = document.createElement("details");
+  chat.className = "klapp";
+  chat.style.marginTop = "18px";
+  chat.open = chatOffen;
+  chat.innerHTML = `<summary>Text für den Chat, Woche übernehmen</summary><div class="klapp-inhalt"></div>`;
+  chat.addEventListener("toggle", () => { chatOffen = chat.open; });
+  chat.lastElementChild.appendChild(renderKopiertext());
+  chat.lastElementChild.appendChild(renderImportPanel());
+  wrap.appendChild(chat);
 
   return wrap;
 }
@@ -3195,7 +3208,7 @@ function renderKalender() {
     kalenderAnker = isoVon(montagVon(new Date()));
     render();
   });
-  box.appendChild(heuteBtn);
+  if (kalenderAnker !== isoVon(montagVon(new Date()))) box.appendChild(heuteBtn);
 
   return box;
 }
@@ -4323,13 +4336,12 @@ function renderGeteilt() {
 
 function renderImportPanel() {
   const box = document.createElement("div");
-  box.className = "day-card";
   box.style.marginTop = "18px";
 
   box.innerHTML = `
     <span class="label" style="display:block;margin-bottom:8px">Aus dem Chat übernehmen</span>
     <p class="small-note" style="margin-top:0">
-      Plan-Text aus dem Chat hier einfügen, gleiches Format wie der Kopiertext oben.
+      Plan-Text aus dem Chat hier einfügen, gleiches Format wie der Kopiertext.
       Ein geteilter Link oder Code aus der App funktioniert hier ebenfalls.
       Ersetzt die aktuelle Wochenplanung auf diesem Gerät.
     </p>
@@ -4338,7 +4350,7 @@ function renderImportPanel() {
 Do 20.08. (Mittag): Linsen-Bolognese
 Fr 21.08.: Reste von Mittwoch"></textarea>
     </div>
-    <button class="btn primary full" type="button" id="import-btn" style="margin-top:8px">Übernehmen</button>
+    <button class="btn secondary full" type="button" id="import-btn" style="margin-top:8px">Übernehmen</button>
     <div id="import-result" class="small-note" style="margin-bottom:0"></div>
   `;
 
@@ -4504,7 +4516,7 @@ function renderKopiertext() {
   const label = document.createElement("span");
   label.className = "label";
   label.style.display = "block";
-  label.style.margin = "26px 0 8px";
+  label.style.margin = "0 0 8px";
   label.textContent = "Kopiertext für den Chat";
   wrap.appendChild(label);
 
@@ -4519,24 +4531,11 @@ function renderKopiertext() {
 
   const btn = document.createElement("button");
   btn.type = "button";
-  btn.className = "btn primary full";
+  btn.className = "btn secondary full";
   btn.style.marginTop = "8px";
   btn.textContent = "Kopiertext kopieren";
   btn.addEventListener("click", () => copyToClipboard(out.value, btn, "Kopiertext kopieren"));
   wrap.appendChild(btn);
-
-  const teilen = document.createElement("button");
-  teilen.type = "button";
-  teilen.className = "btn secondary full";
-  teilen.style.marginTop = "8px";
-  teilen.textContent = "Woche teilen";
-  teilen.addEventListener("click", () => {
-    const text = wochenText();
-    const url = teilenLink();
-    if (navigator.share) navigator.share({ title: "Essensplan", text, url }).catch(() => {});
-    else copyToClipboard(`${text}\n\n${url}`, teilen, "Woche teilen");
-  });
-  wrap.appendChild(teilen);
 
   const linkBtn = document.createElement("button");
   linkBtn.type = "button";
@@ -4672,71 +4671,52 @@ function renderDaten() {
   }
 
   wrap.appendChild(renderProfilKarte());
-  wrap.appendChild(renderVersionKarte());
   if (geaendert.length) wrap.appendChild(repoKarte(geaendert));
 
-  const kopf = document.createElement("div");
-  kopf.className = "day-card";
-  kopf.style.marginBottom = "18px";
-  kopf.innerHTML = `
-    <span class="label">Datenstand</span>
-    <div class="daten-zahlen">
-      <div><strong>${ROH_RECIPES.length}</strong><span>Rezepte in ${escapeHtml(DATA_FILE)}</span></div>
-      <div><strong>${geaendert.length}</strong><span>davon lokal angepasst</span></div>
-    </div>
-    <p class="small-note" style="margin:4px 0 10px">Stand der Datei: ${escapeHtml(dateiStand || "unbekannt, der Server liefert kein Datum")}</p>
-    <p class="small-note" style="margin-bottom:0">
-      Änderungen aus der App liegen getrennt auf diesem Gerät und legen sich beim Laden über die Datei.
-      Wird ${escapeHtml(DATA_FILE)} im Repo ausgetauscht, bleiben sie bestehen und greifen weiter, solange die Rezept-ID gleich bleibt.
-    </p>
-  `;
-  wrap.appendChild(kopf);
+  // Rückblick
+  const label2 = document.createElement("span");
+  label2.className = "label";
+  label2.style.display = "block";
+  label2.style.margin = "24px 0 8px";
+  label2.textContent = "Rückblick";
+  wrap.appendChild(label2);
 
-  // Liste der Änderungen
-  const label1 = document.createElement("span");
-  label1.className = "label";
-  label1.style.display = "block";
-  label1.style.margin = "24px 0 8px";
-  label1.textContent = "Meine Änderungen";
-  wrap.appendChild(label1);
-
-  if (!geaendert.length) {
+  const gekocht = kuerzlichGekocht();
+  if (!gekocht.length) {
     const leer = document.createElement("p");
     leer.className = "small-note";
-    leer.textContent = "Noch nichts angepasst. Im Katalog ein Rezept öffnen und oben rechts auf Anpassen tippen.";
+    leer.textContent = "In den letzten drei Wochen nichts als gekocht markiert. Das geht in der Planung auf der Tageskarte.";
     wrap.appendChild(leer);
   }
 
-  geaendert.forEach(r => {
-    const p = patches[r.id] || {};
-    const felder = [];
-    if (p.zutaten) felder.push("Zutaten");
-    if (p.schritte) felder.push("Schritte");
-    if (p.basis) felder.push("Basis");
-    if (p.portionen_real != null) felder.push("gemessene Portionen");
-    if (driftHinweis.includes(r.name)) felder.push("Original geändert");
-
+  gekocht.forEach(r => {
     const karte = document.createElement("div");
     karte.className = "day-card";
     karte.style.marginBottom = "10px";
+    const urteile = URTEILE;
     karte.innerHTML = `
       <div class="prep-kopf">
         <span class="prep-name">${escapeHtml(r.name)}</span>
+        <span class="prep-info">${escapeHtml(r.gekocht_am)}</span>
       </div>
-      <span class="prep-info">${escapeHtml(felder.join(" · ") || "keine Felder")}</span>
-      <div class="day-actions">
-        <button class="btn secondary" type="button" data-act="open">Öffnen</button>
-        <button class="btn secondary" type="button" data-act="reset">Zurücksetzen</button>
+      <div class="segmented winzig urteil">
+        ${urteile.map(u => `<button type="button" data-urteil="${escapeAttr(u)}"${r.urteil === u ? ' class="aktiv"' : ""}>${escapeHtml(u)}</button>`).join("")}
       </div>
     `;
-    karte.querySelector('[data-act="open"]').addEventListener("click", () => openDetail(r.id));
-    karte.querySelector('[data-act="reset"]').addEventListener("click", () => {
-      if (!confirm(`Änderungen an "${r.name}" verwerfen?`)) return;
-      patchLoeschen(r.id);
-      render();
+    karte.querySelectorAll("[data-urteil]").forEach(b => {
+      b.addEventListener("click", () => {
+        const wert = b.dataset.urteil;
+        patchSetzen(r.id, { urteil: r.urteil === wert ? undefined : wert });
+        render();
+      });
     });
     wrap.appendChild(karte);
   });
+
+  if (gekocht.length) {
+    wrap.appendChild(textBlock("Rückblick für den Chat", rueckblickText(),
+      "Nur zum Besprechen. Gespeichert sind die Urteile in deinem Profil auf diesem Gerät."));
+  }
 
   // Archiv abgeschlossener Wochen
   const labelA = document.createElement("span");
@@ -4799,92 +4779,6 @@ function renderDaten() {
     });
     wrap.appendChild(karte);
   });
-
-  // Rückblick
-  const label2 = document.createElement("span");
-  label2.className = "label";
-  label2.style.display = "block";
-  label2.style.margin = "24px 0 8px";
-  label2.textContent = "Rückblick";
-  wrap.appendChild(label2);
-
-  const gekocht = kuerzlichGekocht();
-  if (!gekocht.length) {
-    const leer = document.createElement("p");
-    leer.className = "small-note";
-    leer.textContent = "In den letzten drei Wochen nichts als gekocht markiert. Das geht in der Planung auf der Tageskarte.";
-    wrap.appendChild(leer);
-  }
-
-  gekocht.forEach(r => {
-    const karte = document.createElement("div");
-    karte.className = "day-card";
-    karte.style.marginBottom = "10px";
-    const urteile = URTEILE;
-    karte.innerHTML = `
-      <div class="prep-kopf">
-        <span class="prep-name">${escapeHtml(r.name)}</span>
-        <span class="prep-info">${escapeHtml(r.gekocht_am)}</span>
-      </div>
-      <div class="segmented winzig urteil">
-        ${urteile.map(u => `<button type="button" data-urteil="${escapeAttr(u)}"${r.urteil === u ? ' class="aktiv"' : ""}>${escapeHtml(u)}</button>`).join("")}
-      </div>
-    `;
-    karte.querySelectorAll("[data-urteil]").forEach(b => {
-      b.addEventListener("click", () => {
-        const wert = b.dataset.urteil;
-        patchSetzen(r.id, { urteil: r.urteil === wert ? undefined : wert });
-        render();
-      });
-    });
-    wrap.appendChild(karte);
-  });
-
-  if (gekocht.length) {
-    wrap.appendChild(textBlock("Rückblick für den Chat", rueckblickText(),
-      "Nur zum Besprechen. Gespeichert sind die Urteile in deinem Profil auf diesem Gerät."));
-  }
-
-  // Export
-  const label3 = document.createElement("span");
-  label3.className = "label";
-  label3.style.display = "block";
-  label3.style.margin = "24px 0 8px";
-  label3.textContent = "Export";
-  wrap.appendChild(label3);
-
-  const exp = document.createElement("div");
-  exp.className = "day-card";
-  exp.innerHTML = `
-    <p class="small-note" style="margin-top:0">
-      Normalerweise reicht oben "Zurück ins Repo". Die vollständige Datei ist die Notlösung,
-      falls du ${escapeHtml(DATA_FILE)} von Hand im Repo ersetzen willst.
-    </p>
-  `;
-  const dl = document.createElement("button");
-  dl.className = "btn primary full";
-  dl.type = "button";
-  dl.textContent = `${DATA_FILE} herunterladen`;
-  dl.addEventListener("click", () => {
-    datenDownload(DATA_FILE, exportJson(), "application/json");
-  });
-  exp.appendChild(dl);
-
-  const cp = document.createElement("button");
-  cp.className = "btn secondary full";
-  cp.type = "button";
-  cp.style.marginTop = "8px";
-  cp.textContent = "Vollständiges JSON kopieren";
-  cp.addEventListener("click", () => copyToClipboard(exportJson(), cp, "Vollständiges JSON kopieren"));
-  exp.appendChild(cp);
-
-  const hinweis = document.createElement("p");
-  hinweis.className = "small-note";
-  hinweis.style.marginBottom = "0";
-  hinweis.textContent = "Auf dem iPhone landet der Download in Dateien. Ob das in der installierten App genauso zuverlässig läuft wie in Safari, konnte ich nicht prüfen, im Zweifel den Kopierknopf nehmen.";
-  exp.appendChild(hinweis);
-  wrap.appendChild(exp);
-
 
   // Haushalt
   const labelH = document.createElement("span");
@@ -4993,6 +4887,110 @@ function renderDaten() {
   det.querySelector(".klapp-inhalt").appendChild(einlesen);
   sich.appendChild(det);
   wrap.appendChild(sich);
+
+  const version = renderVersionKarte();
+  version.style.marginTop = "24px";
+  wrap.appendChild(version);
+
+  // Liste der Änderungen
+  const label1 = document.createElement("span");
+  label1.className = "label";
+  label1.style.display = "block";
+  label1.style.margin = "24px 0 8px";
+  label1.textContent = "Meine Änderungen";
+  wrap.appendChild(label1);
+
+  if (!geaendert.length) {
+    const leer = document.createElement("p");
+    leer.className = "small-note";
+    leer.textContent = "Noch nichts angepasst. Im Katalog ein Rezept öffnen und ganz unten auf Anpassen tippen.";
+    wrap.appendChild(leer);
+  }
+
+  geaendert.forEach(r => {
+    const p = patches[r.id] || {};
+    const felder = [];
+    if (p.zutaten) felder.push("Zutaten");
+    if (p.schritte) felder.push("Schritte");
+    if (p.basis) felder.push("Basis");
+    if (p.portionen_real != null) felder.push("gemessene Portionen");
+    if (driftHinweis.includes(r.name)) felder.push("Original geändert");
+
+    const karte = document.createElement("div");
+    karte.className = "day-card";
+    karte.style.marginBottom = "10px";
+    karte.innerHTML = `
+      <div class="prep-kopf">
+        <span class="prep-name">${escapeHtml(r.name)}</span>
+      </div>
+      <span class="prep-info">${escapeHtml(felder.join(" · ") || "keine Felder")}</span>
+      <div class="day-actions">
+        <button class="btn secondary" type="button" data-act="open">Öffnen</button>
+        <button class="btn secondary" type="button" data-act="reset">Zurücksetzen</button>
+      </div>
+    `;
+    karte.querySelector('[data-act="open"]').addEventListener("click", () => openDetail(r.id));
+    karte.querySelector('[data-act="reset"]').addEventListener("click", () => {
+      if (!confirm(`Änderungen an "${r.name}" verwerfen?`)) return;
+      patchLoeschen(r.id);
+      render();
+    });
+    wrap.appendChild(karte);
+  });
+
+  const kopf = document.createElement("div");
+  kopf.className = "day-card";
+  kopf.style.marginBottom = "18px";
+  kopf.innerHTML = `
+    <span class="label">Datenstand</span>
+    <div class="daten-zahlen">
+      <div><strong>${ROH_RECIPES.length}</strong><span>Rezepte in ${escapeHtml(DATA_FILE)}</span></div>
+      <div><strong>${geaendert.length}</strong><span>davon lokal angepasst</span></div>
+    </div>
+    <p class="small-note" style="margin:4px 0 10px">Stand der Datei: ${escapeHtml(dateiStand || "unbekannt, der Server liefert kein Datum")}</p>
+    <p class="small-note" style="margin-bottom:0">
+      Änderungen aus der App liegen getrennt auf diesem Gerät und legen sich beim Laden über die Datei.
+      Wird ${escapeHtml(DATA_FILE)} im Repo ausgetauscht, bleiben sie bestehen und greifen weiter, solange die Rezept-ID gleich bleibt.
+    </p>
+  `;
+  wrap.appendChild(kopf);
+
+  // Export
+  const expKlapp = document.createElement("details");
+  expKlapp.className = "klapp";
+  expKlapp.innerHTML = `<summary>Ganze Rezeptdatei exportieren</summary>`;
+  const exp = document.createElement("div");
+  exp.className = "klapp-inhalt";
+  exp.innerHTML = `
+    <p class="small-note" style="margin-top:0">
+      Normalerweise reicht oben "Zurück ins Repo". Die vollständige Datei ist die Notlösung,
+      falls du ${escapeHtml(DATA_FILE)} von Hand im Repo ersetzen willst.
+    </p>
+  `;
+  const dl = document.createElement("button");
+  dl.className = "btn secondary full";
+  dl.type = "button";
+  dl.textContent = `${DATA_FILE} herunterladen`;
+  dl.addEventListener("click", () => {
+    datenDownload(DATA_FILE, exportJson(), "application/json");
+  });
+  exp.appendChild(dl);
+
+  const cp = document.createElement("button");
+  cp.className = "btn secondary full";
+  cp.type = "button";
+  cp.style.marginTop = "8px";
+  cp.textContent = "Vollständiges JSON kopieren";
+  cp.addEventListener("click", () => copyToClipboard(exportJson(), cp, "Vollständiges JSON kopieren"));
+  exp.appendChild(cp);
+
+  const hinweis = document.createElement("p");
+  hinweis.className = "small-note";
+  hinweis.style.marginBottom = "0";
+  hinweis.textContent = "Auf dem iPhone landet der Download in Dateien. Ob das in der installierten App genauso zuverlässig läuft wie in Safari, konnte ich nicht prüfen, im Zweifel den Kopierknopf nehmen.";
+  exp.appendChild(hinweis);
+  expKlapp.appendChild(exp);
+  wrap.appendChild(expKlapp);
 
   return wrap;
 }

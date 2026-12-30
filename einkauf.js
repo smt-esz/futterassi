@@ -332,7 +332,8 @@ function kurzeGerichte(posten) {
 function anteilMenge(p, a, immerEinheit) {
   return Object.keys(a.summe).map(e => {
     const n = a.summe[e];
-    const einheit = e !== "Stück" ? e : p.key === "knoblauch" ? (n <= 1 ? "Zehe" : "Zehen") : EINZAHL[p.key] && !immerEinheit ? "" : e;
+    const einheit = e !== "Stück" ? e : p.key === "knoblauch" ? (n <= 1 ? "Zehe" : "Zehen")
+      : p.key === "thymian" ? (n <= 1 ? "Zweig" : "Zweige") : EINZAHL[p.key] && !immerEinheit ? "" : e;
     return `${mengeZahl(n, e, true)} ${einheit}`.trim();
   }).join(" + ");
 }
@@ -819,7 +820,6 @@ function einkaufZeichnen(wrap, zeichne) {
   }
   if (!aktiv && geleert) werkzeug.appendChild(ekKnopf("linkbtn ek-doch", "Leeren rückgängig", zurueck));
   if (!aktiv && einkaufPlanbar()) werkzeug.appendChild(ekKnopf("linkbtn ek-alles", "Alles aus der Planung nochmal", () => { einkaufAllesNeu(); zeichne(); }));
-  if (aktiv) werkzeug.appendChild(ekKnopf("linkbtn ek-leeren", "Liste leeren", () => { ekOffen = null; einkaufLeeren(); zeichne(); }));
   if (werkzeug.children.length) wrap.appendChild(werkzeug);
 
   if (fragen.length) {
@@ -922,6 +922,9 @@ function einkaufZeichnen(wrap, zeichne) {
     });
     wrap.appendChild(k);
   }
+
+  // Ganz unten, damit man oben nicht aus Versehen drankommt.
+  if (aktiv) wrap.appendChild(ekKnopf("linkbtn ek-leeren", "Liste leeren", () => { ekOffen = null; einkaufLeeren(); zeichne(); }));
 
   // Unten festgehalten: der eine Knopf, und darüber kurz das Rückgängig.
   const fuss = document.createElement("div");

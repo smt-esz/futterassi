@@ -1,5 +1,5 @@
 {
-  "version": 41,
-  "datum": "2026-12-31",
-  "neu": "Einkaufsliste mit Menge vorn und Tag und Gericht darunter. Für die Notizen in den Erinnerungen den Kurzbefehl einmal anpassen: Einkauf, Mein Laden."
+  "version": 42,
+  "datum": "2026-12-30",
+  "neu": "Knöpfe aufgeräumt: Einplanen steht im Rezept oben, Anpassen unten. In Planung und Daten kommt zuerst, was du oft brauchst."
 }

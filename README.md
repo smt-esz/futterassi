@@ -1,5 +1,13 @@
 # Futterassi App, v41, flache Struktur
 
+## Neu in v42
+
+- Rezept: „Einplanen“ steht neben „Kochmodus“ in der Kopfzeile, die beim Scrollen stehen bleibt. „Anpassen“ steht unten.
+- Planung: Kalender direkt unter Heute, „Zur Einkaufsliste“ ist der Hauptknopf, Kopiertext und Übernehmen sind zugeklappt.
+- Einkauf: „Liste leeren“ steht ganz unten statt oben.
+- Daten: Rückblick, Haushalt, Darstellung und Sicherung zuerst, Technisches danach.
+- Kleine Knöpfe sind jetzt groß genug für den Daumen.
+
 ## Neu in v41
 
 - Einkaufsliste mit der Menge vorn („3 Avocados“, „750 g Mehl“), darunter je Gericht eine Zeile mit Tag und Anteil („Mo 09.11.: American Bowl, 1“).

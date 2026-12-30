@@ -267,7 +267,7 @@ const pruefe = (ok, text) => { if (!ok) fehler.push(text); else console.log("ok:
     plan.tage.unshift({ datum: gestern, mahlzeiten: { mittag: [Object.assign(leererSlot(), { recipeId: "testgericht", portionen: 2 })] } });
     ui.view = "planung"; render();
   });
-  await page.click(".plan-einkauf .btn.primary");
+  await page.click(".plan-einkauf .btn.secondary");
   pruefe(await page.locator(".einkauf").count() === 1 && await text("feta") === "fehlt|Feta: 200 g" && await text("tomaten") === "fehlt|Tomaten: 4 Stück (ca. 400 g)",
     `Alles nochmal auf die Liste, nur ab heute (${await text("feta")})`);
   pruefe((await text("olivenoel")).startsWith("vorrat"), "Grundvorrat bleibt auch dann draußen");
