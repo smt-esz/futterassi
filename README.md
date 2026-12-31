@@ -1,5 +1,11 @@
 # Futterassi App, v41, flache Struktur
 
+## Neu in v45
+
+- Kochmodus auf dem iPad: Zutaten links, Schritte rechts, die Schrift passt sich an, damit möglichst nichts gescrollt werden muss. Auf dem Handy sind es Reiter.
+- Alle Schrittnummern stehen oben zum Antippen, „Alle Schritte“ zeigt die Übersicht.
+- Abhaken baut die Seite nicht mehr neu auf, schräges Scrollen blättert nicht mehr um.
+
 ## Neu in v44
 
 - „Heute“ zeigt, was schon für morgen zu tun ist, zum Beispiel Sauerteig ansetzen (Feld `vortag` im Rezept), mit Knopf zum Abhaken.

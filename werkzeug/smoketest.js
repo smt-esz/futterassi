@@ -117,6 +117,18 @@ const pruefe = (ok, text) => { if (!ok) fehler.push(text); else console.log("ok:
     fehler.push("Kein Knopf Kochmodus im Rezept");
   }
   pruefe(await page.locator(".koch-kopf").count() === 1, "Kochmodus beginnt mit Vorbereiten");
+  const ruhe = await page.evaluate(() => {
+    const sp = document.querySelector(".koch-links"), z = sp.querySelectorAll(".koch-zutat"), letzte = z[z.length - 1];
+    sp.style.height = "120px"; sp.scrollTop = 60;
+    const vor = sp.scrollTop;
+    letzte.click();
+    const erg = [vor > 0, sp.isConnected && sp.scrollTop === vor, letzte.classList.contains("haken")];
+    drawCook();
+    letzte.isConnected || document.querySelector(".koch-links .haken").click();
+    erg.push(cook.bereit.size === 0);
+    return erg.join();
+  });
+  pruefe(ruhe === "true,true,true,true", `Abhaken lässt die Liste stehen (${ruhe})`);
   await page.click("#cook-next");
   pruefe(await page.locator(".koch-text").count() === 1, "Erster Schritt erscheint");
   await page.reload();

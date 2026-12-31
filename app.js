@@ -8,7 +8,7 @@ const VERSION_FILE = "version.json";
 
 // Version dieses App-Codes. Muss zu version.json und CACHE_NAME im Service
 // Worker passen, werkzeug/pruefe.py vergleicht die drei.
-const APP_VERSION = 44;
+const APP_VERSION = 45;
 
 const FILTER_TAGS = ["vegetarisch", "vegan", "High Protein", "Low Carb", "SÄTTIGUNG", "SPORT", "Alltag", "Genuss"];
 const TYP_LABEL = { abendessen: "Abendessen", mittag: "Mittag", fruehstueck: "Frühstück", snack: "Snack", beilage: "Beilage", basis: "Basis" };
@@ -1984,7 +1984,8 @@ function zutatZuRef(r, ref) {
 // ---------- KOCHMODUS ----------
 
 // cook.i: -1 ist die Vorbereitung, danach 0 bis n-1 die Schritte.
-// cook.ansicht: "schritt", "zutaten" oder "uebersicht".
+// cook.ansicht: "schritt", "zutaten" oder "uebersicht". Auf dem iPad stehen die
+// Zutaten immer links und die Schritte rechts, auf dem Handy sind es Reiter.
 // Fortschritt wird gespeichert, damit ein versehentliches Schließen nichts kostet.
 const LS_KOCH = "futterassi_koch_v1";
 const KOCH_MERKEN_STUNDEN = 12;
@@ -2031,19 +2032,25 @@ function openCookMode(r, portionen) {
     bereit: new Set(fortsetzen ? stand.bereit || [] : []),
     drin: new Set(fortsetzen ? stand.drin || [] : []),
     fortgesetzt: !!fortsetzen,
-    touchX: null
+    // Welche Zutat in welchen Schritten gebraucht wird, für die Liste links.
+    nutzung: (r.schritte || []).map(s => schrittZutatenMitAnteil(r, s)),
+    touch: null
   };
   scrollSperre(true);
   wakeLockAn();
 
+  // Geblättert wird nur bei einem klar waagerechten Wisch über den Schritt.
+  // Schräges Scrollen hat sonst mitten im Lesen den Schritt gewechselt.
   el.addEventListener("touchstart", (e) => {
-    cook.touchX = e.changedTouches[0].clientX;
+    const p = e.touches.length === 1 && e.target.closest(".koch-rechts") ? e.touches[0] : null;
+    cook.touch = p && { x: p.clientX, y: p.clientY };
   }, { passive: true });
   el.addEventListener("touchend", (e) => {
-    if (!cook || cook.touchX == null) return;
-    const dx = e.changedTouches[0].clientX - cook.touchX;
-    cook.touchX = null;
-    if (Math.abs(dx) < 60 || cook.ansicht !== "schritt") return;
+    if (!cook || !cook.touch) return;
+    const dx = e.changedTouches[0].clientX - cook.touch.x;
+    const dy = e.changedTouches[0].clientY - cook.touch.y;
+    cook.touch = null;
+    if (Math.abs(dx) < 80 || Math.abs(dx) < 3 * Math.abs(dy) || cook.ansicht !== "schritt" || cook.i < 0) return;
     if (dx < 0) schrittVor(); else schrittZurueck();
   }, { passive: true });
 
@@ -2087,6 +2094,48 @@ function kochZutatZeile(z, factor, key, haken, anteil) {
   </button>`;
 }
 
+// Linke Spalte: alle Zutaten. Beim Vorbereiten zum Abhaken, danach sind die für
+// den aktuellen Schritt hervorgehoben und die verbrauchten blass.
+function kochZutatenListe(r, factor) {
+  return (r.zutaten || []).map((z, idx) => {
+    const kopf = kochGruppenKopf(r, idx);
+    if (cook.i < 0) return kopf + kochZutatZeile(z, factor, String(idx), cook.bereit.has(String(idx)));
+    const jetzt = cook.nutzung[cook.i].find(n => n.idx === idx);
+    if (jetzt) {
+      const key = `${cook.i}:${idx}`;
+      return kopf + kochZutatZeile(z, factor, key, cook.drin.has(key), jetzt.anteil).replace('class="koch-zutat', 'class="koch-zutat jetzt');
+    }
+    const war = cook.nutzung.slice(0, cook.i).some(s => s.some(n => n.idx === idx));
+    const kommt = cook.nutzung.slice(cook.i + 1).some(s => s.some(n => n.idx === idx));
+    return kopf + `<div class="koch-zutat${war && !kommt ? " vorbei" : ""}"><span class="koch-box leer"></span>
+      <span class="koch-name">${escapeHtml(z && z.name)}</span><span class="koch-menge">${escapeHtml(zutatLine(z, factor, true))}</span></div>`;
+  }).join("");
+}
+
+function kochOffenText() {
+  const alle = (cook.recipe.zutaten || []).length;
+  const offen = alle - cook.bereit.size;
+  return offen > 0 ? `Bereitstellen und abhaken, noch ${offen} von ${alle}` : "Alles da";
+}
+
+// Verkleinert die Schrift einer Spalte so weit, bis alles ohne Scrollen passt.
+// Auf dem Handy nur ein wenig, dort bleibt Lesbarkeit wichtiger.
+function kochPassen() {
+  if (!cook) return;
+  const breit = window.matchMedia(KOCH_BREIT).matches;
+  cook.el.querySelectorAll(".cook-scroll").forEach(sp => {
+    const kleinst = breit ? 0.3 : 0.7;
+    let k = 1;
+    sp.style.setProperty("--k", k);
+    while (sp.clientHeight && sp.scrollHeight > sp.clientHeight + 1 && k > kleinst) {
+      k = Math.round((k - 0.05) * 100) / 100;
+      sp.style.setProperty("--k", k);
+    }
+  });
+}
+const KOCH_BREIT = "(min-width: 760px) and (min-height: 600px)";
+window.addEventListener("resize", kochPassen);
+
 function drawCook() {
   if (!cook) return;
   const r = cook.recipe;
@@ -2094,65 +2143,65 @@ function drawCook() {
   const gesamt = steps.length;
   const factor = cook.portionen / ergiebigkeit(r);
   const vorbereitung = cook.i < 0;
-  const breite = gesamt ? Math.round(((cook.i + 1) / gesamt) * 100) : 0;
   const aktText = !vorbereitung && gesamt ? schrittTextFuer(steps[cook.i], factor) : "";
+  // Beim Neuzeichnen bleibt jede Spalte dort stehen, wo sie war.
+  const seite = `${cook.i}|${cook.ansicht}`;
+  const stand = sel => { const x = cook.el.querySelector(sel); return x ? x.scrollTop : 0; };
+  const obenLinks = stand(".koch-links"), obenRechts = cook.seite === seite ? stand(".koch-rechts") : 0;
+  cook.seite = seite;
 
-  let inhalt;
-  if (cook.ansicht === "zutaten") {
-    inhalt = `<div class="cook-scroll"><div class="koch-liste">${(r.zutaten || []).map((z, idx) =>
-      kochGruppenKopf(r, idx) + `<div class="koch-zutat statisch"><span class="koch-name">${escapeHtml(z && z.name)}</span><span class="koch-menge">${escapeHtml(zutatLine(z, factor, true))}</span></div>`).join("")}</div></div>`;
-  } else if (cook.ansicht === "uebersicht") {
-    inhalt = `<div class="cook-scroll"><ol class="koch-uebersicht">
-      <li><button type="button" data-sprung="-1" class="${vorbereitung ? "aktiv" : ""}"><span class="koch-nr">0</span><span>Vorbereiten</span></button></li>
-      ${steps.map((s, i) => `<li><button type="button" data-sprung="${i}" class="${i === cook.i ? "aktiv" : ""}${i < cook.i ? " erledigt" : ""}">
-        <span class="koch-nr">${i + 1}</span><span>${escapeHtml(schrittTextFuer(s, factor))}</span></button></li>`).join("")}
-    </ol></div>`;
-  } else if (vorbereitung) {
-    const zl = r.zutaten || [];
-    const offen = zl.filter((z, idx) => !cook.bereit.has(String(idx))).length;
-    inhalt = `<div class="cook-scroll">
-      <p class="koch-kopf">Vorbereiten</p>
-      <p class="koch-hinweis">Alles bereitstellen und abhaken. ${offen ? `Noch ${offen} von ${zl.length}.` : "Alles da."}</p>
-      <div class="koch-liste">${zl.map((z, idx) => kochGruppenKopf(r, idx) + kochZutatZeile(z, factor, String(idx), cook.bereit.has(String(idx)))).join("")}</div>
-      ${gesamt ? `<p class="koch-naechster"><span>Danach</span>${escapeHtml(schrittTextFuer(steps[0], factor))}</p>` : ""}
-    </div>`;
+  let rechts;
+  if (cook.ansicht === "uebersicht" || vorbereitung) {
+    rechts = `<ol class="koch-uebersicht">${steps.map((s, i) => `<li><button type="button" data-sprung="${i}" class="${i === cook.i ? "aktiv" : ""}${i < cook.i ? " erledigt" : ""}">
+        <span class="koch-nr">${i + 1}</span><span>${kochTextHtml(schrittTextFuer(s, factor))}</span></button></li>`).join("")}</ol>`;
   } else {
-    const treffer = schrittZutatenMitAnteil(r, steps[cook.i]);
+    const treffer = cook.nutzung[cook.i] || [];
     const lang = aktText.length > 150 ? " lang" : aktText.length > 90 ? " mittel" : "";
-    inhalt = `<div class="cook-scroll" id="cook-step">
-      <p class="koch-text${lang}">${kochTextHtml(aktText)}</p>
+    rechts = `<p class="koch-text${lang}">${kochTextHtml(aktText)}</p>
       ${treffer.length ? `<div class="koch-liste koch-im-schritt">${treffer.map(t => {
         const key = `${cook.i}:${t.idx}`;
         return kochZutatZeile(t.z, factor, key, cook.drin.has(key), t.anteil);
       }).join("")}</div>` : ""}
-      ${cook.i < gesamt - 1 ? `<p class="koch-naechster"><span>Als Nächstes</span>${escapeHtml(schrittTextFuer(steps[cook.i + 1], factor))}</p>` : `<p class="koch-naechster"><span>Letzter Schritt</span>Danach fragt die App kurz, wie viele Portionen herausgekommen sind.</p>`}
-    </div>`;
+      ${cook.i < gesamt - 1 ? `<p class="koch-naechster"><span>Als Nächstes</span>${escapeHtml(schrittTextFuer(steps[cook.i + 1], factor))}</p>` : `<p class="koch-naechster"><span>Letzter Schritt</span>Danach fragt die App kurz, wie viele Portionen herausgekommen sind.</p>`}`;
   }
 
-  const weiterText = cook.ansicht !== "schritt" ? "Zurück zum Schritt" : vorbereitung ? "Los geht's" : cook.i < gesamt - 1 ? "Weiter" : "Fertig";
+  const zeigtLinks = cook.ansicht === "zutaten" || (vorbereitung && cook.ansicht === "schritt");
+  const reiter = (ansicht, text, an) => `<button class="cook-pill${an ? " an" : ""}" type="button" data-ansicht="${ansicht}" aria-pressed="${an}">${text}</button>`;
+  const weiterText = vorbereitung ? "Los geht's" : cook.ansicht !== "schritt" ? "Zum Schritt" : cook.i < gesamt - 1 ? "Weiter" : "Fertig";
 
+  cook.el.classList.toggle("zeigt-links", zeigtLinks);
+  cook.el.classList.toggle("vorbereiten", vorbereitung);
+  cook.el.classList.toggle("viele", (r.zutaten || []).length > 14);
   cook.el.innerHTML = `
-    <div>
-      <div class="cook-progress">
-        <button class="cook-close" type="button" aria-label="Kochmodus schließen">&times;</button>
-        <button class="cook-pill${cook.ansicht === "uebersicht" ? " an" : ""}" type="button" data-ansicht="uebersicht">${vorbereitung ? "Vorbereiten" : `Schritt ${cook.i + 1} / ${gesamt}`} ▾</button>
-        <button class="cook-pill${cook.ansicht === "zutaten" ? " an" : ""}" type="button" data-ansicht="zutaten">Zutaten</button>
-      </div>
-      <div class="cook-progress-bar"><span style="width:${vorbereitung ? 0 : breite}%"></span></div>
-      <div class="cook-title">${escapeHtml(r.name)} · ${escapeHtml(portionenText(cook.portionen))} Portionen${r._variante === "original" ? " · Original" : ""}${cook.fortgesetzt ? ` · <button type="button" class="koch-vonvorn">fortgesetzt, von vorn?</button>` : ""}</div>
-      ${timerZeile(cook.ansicht === "schritt" ? aktText : "")}
+    <div class="koch-oben">
+      <button class="cook-close" type="button" aria-label="Kochmodus schließen">&times;</button>
+      <div class="cook-title">${escapeHtml(r.name)}<small>${escapeHtml(portionenText(cook.portionen))} Portionen${r._variante === "original" ? " · Original" : ""}${cook.fortgesetzt ? ` · <button type="button" class="koch-vonvorn">fortgesetzt, von vorn?</button>` : ""}</small></div>
     </div>
-    ${inhalt}
+    <div class="koch-reiter${vorbereitung ? " vorbereiten" : ""}">
+      ${reiter("zutaten", "Zutaten", zeigtLinks)}
+      ${vorbereitung ? "" : reiter("schritt", `Schritt ${cook.i + 1} / ${gesamt}`, cook.ansicht === "schritt")}
+      ${reiter("uebersicht", "Alle Schritte", cook.ansicht === "uebersicht")}
+    </div>
+    <div class="koch-leiste">${steps.map((s, i) => `<button type="button" data-sprung="${i}" class="${i === cook.i ? "aktiv" : i < cook.i ? "erledigt" : ""}" aria-label="Schritt ${i + 1}">${i + 1}</button>`).join("")}</div>
+    <div class="koch-timerfeld">${timerZeile(vorbereitung ? "" : aktText)}</div>
+    <div class="cook-scroll koch-links">
+      ${vorbereitung ? `<p class="koch-kopf">Vorbereiten</p><p class="koch-hinweis">${kochOffenText()}</p>` : ""}
+      <div class="koch-liste">${kochZutatenListe(r, factor)}</div>
+    </div>
+    <div class="cook-scroll koch-rechts">${rechts}</div>
     <div class="cook-actions">
-      <button class="btn secondary" type="button" id="cook-prev" ${cook.ansicht === "schritt" && vorbereitung ? "disabled" : ""}>Zurück</button>
+      <button class="btn secondary" type="button" id="cook-prev" ${vorbereitung && cook.ansicht === "schritt" ? "disabled" : ""}>Zurück</button>
       <button class="btn primary" type="button" id="cook-next">${weiterText}</button>
     </div>
   `;
+  kochPassen();
+  cook.el.querySelector(".koch-links").scrollTop = obenLinks;
+  cook.el.querySelector(".koch-rechts").scrollTop = obenRechts;
 
   const q = sel => cook.el.querySelector(sel);
   q(".cook-close").addEventListener("click", closeCook);
   cook.el.querySelectorAll("[data-ansicht]").forEach(b => b.addEventListener("click", () => {
-    cook.ansicht = cook.ansicht === b.dataset.ansicht ? "schritt" : b.dataset.ansicht;
+    cook.ansicht = cook.i < 0 && b.dataset.ansicht === "zutaten" ? "schritt" : b.dataset.ansicht;
     drawCook();
   }));
   cook.el.querySelectorAll("[data-sprung]").forEach(b => b.addEventListener("click", () => {
@@ -2165,9 +2214,18 @@ function drawCook() {
   cook.el.querySelectorAll(".koch-zutat[data-key]").forEach(b => b.addEventListener("click", () => {
     const menge = vorbereitung ? cook.bereit : cook.drin;
     const key = b.dataset.key;
-    if (menge.has(key)) menge.delete(key); else menge.add(key);
+    const an = !menge.has(key);
+    if (an) menge.add(key); else menge.delete(key);
     kochStandSpeichern();
-    drawCook();
+    // Nur den Haken setzen, nichts neu bauen: So bleibt die Seite ruhig stehen.
+    cook.el.querySelectorAll(".koch-zutat[data-key]").forEach(z => {
+      if (z.dataset.key !== key) return;
+      z.classList.toggle("haken", an);
+      z.setAttribute("aria-pressed", an ? "true" : "false");
+      z.querySelector(".koch-box").textContent = an ? "✓" : "";
+    });
+    const hinweis = q(".koch-hinweis");
+    if (hinweis) hinweis.textContent = kochOffenText();
   }));
   const vonvorn = q(".koch-vonvorn");
   if (vonvorn) vonvorn.addEventListener("click", () => {
@@ -2475,10 +2533,12 @@ function schrittZutatenRaten(r, schritt) {
 
 function schrittVor() {
   if (!cook) return;
-  if (cook.ansicht !== "schritt") { cook.ansicht = "schritt"; drawCook(); return; }
+  // Vor dem ersten Schritt heißt der Knopf immer "Los geht's".
+  if (cook.ansicht !== "schritt" && cook.i >= 0) { cook.ansicht = "schritt"; drawCook(); return; }
+  cook.ansicht = "schritt";
   const gesamt = (cook.recipe.schritte || []).length;
   cook.fortgesetzt = false;
-  if (cook.i < gesamt - 1) { cook.i++; kochStandSpeichern(); drawCook(); kochNachOben(); }
+  if (cook.i < gesamt - 1) { cook.i++; kochStandSpeichern(); drawCook(); }
   else {
     const r = cook.recipe;
     const menge = cook.portionen;
@@ -2488,11 +2548,6 @@ function schrittVor() {
     // zur angepassten Fassung.
     if (!r._variante) mengeFragen(r, menge);
   }
-}
-
-function kochNachOben() {
-  const sc = cook && cook.el.querySelector(".cook-scroll");
-  if (sc) sc.scrollTop = 0;
 }
 
 // Direkt nach dem Kochen steht der Topf da, das ist der ehrlichste Moment für
@@ -2581,7 +2636,6 @@ function schrittZurueck() {
   cook.fortgesetzt = false;
   kochStandSpeichern();
   drawCook();
-  kochNachOben();
 }
 
 // Bildschirmsperre im Kochmodus verhindern. Wird nicht überall unterstützt,
